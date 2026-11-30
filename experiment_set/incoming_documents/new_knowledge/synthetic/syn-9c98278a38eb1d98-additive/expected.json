@@ -17,5 +17,8 @@
   "content/en/docs/setup/production-environment/tools/kubeadm/kubelet-integration.md#kubelet-configuration-patterns/propagating-cluster-level-configuration-to-each-kubelet#p4",
   "content/en/docs/tasks/debug-application-cluster/debug-service.md#does-the-service-work-by-dns-name#p20"
  ],
- "label_quality": "human-verified"
+ "label_quality": "human-verified",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

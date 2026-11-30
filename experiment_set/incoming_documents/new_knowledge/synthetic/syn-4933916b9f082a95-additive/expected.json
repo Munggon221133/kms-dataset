@@ -17,5 +17,8 @@
   "content/en/docs/tasks/debug-application-cluster/debug-application.md#diagnosing-the-problem/debugging-pods/my-pod-stays-waiting#p1",
   "content/en/docs/tasks/debug-application-cluster/debug-pod-replication-controller.md#debugging-pods/my-pod-stays-waiting#p1"
  ],
- "label_quality": "LLM-generated, checked by an independent model"
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

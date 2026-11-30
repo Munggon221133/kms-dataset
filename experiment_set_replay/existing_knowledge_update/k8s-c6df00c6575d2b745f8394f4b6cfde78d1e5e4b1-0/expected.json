@@ -1,0 +1,31 @@
+{
+ "event_id": "k8s-c6df00c6575d2b745f8394f4b6cfde78d1e5e4b1-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 56d234b44c5e5f8e46d3f13b673930f579101d78 (run `kmsdata materialize --sha 56d234b44c5e5f8e46d3f13b673930f579101d78`)",
+ "base_commit": "56d234b44c5e5f8e46d3f13b673930f579101d78",
+ "document_path_in_kb": "existing_knowledge_base/concepts/extend-kubernetes/api-extension/custom-resources.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/reference/node/kubelet-files.md",
+  "existing_knowledge_base/tutorials/cluster-management/admission-policies.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/reference/node/kubelet-files.md#_intro",
+  "content/en/docs/reference/node/kubelet-files.md#_intro#p2",
+  "content/en/docs/reference/node/kubelet-files.md#state/pod-resource-checkpoints",
+  "content/en/docs/reference/node/kubelet-files.md#state/pod-resource-checkpoints#l4",
+  "content/en/docs/reference/node/kubelet-files.md#security-profiles-configuration/apparmor",
+  "content/en/docs/reference/node/kubelet-files.md#security-profiles-configuration/apparmor#p1",
+  "content/en/docs/tutorials/cluster-management/admission-policies.md#what-are-declarative-admission-policies/policy-elements",
+  "content/en/docs/tutorials/cluster-management/admission-policies.md#what-are-declarative-admission-policies/policy-elements#p3",
+  "content/en/docs/tutorials/cluster-management/admission-policies.md#what-are-declarative-admission-policies/policy-elements#p4"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Fix duplicate words and minor grammar typos in documentation",
+ "base_kb": "56d234b44c5e5f8e46d3f13b673930f579101d78"
+}

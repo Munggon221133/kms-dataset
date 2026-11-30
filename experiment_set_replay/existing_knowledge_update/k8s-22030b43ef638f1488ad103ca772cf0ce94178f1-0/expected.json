@@ -1,0 +1,23 @@
+{
+ "event_id": "k8s-22030b43ef638f1488ad103ca772cf0ce94178f1-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 897d0df998c85101d7c653fea964675ad395f06a (run `kmsdata materialize --sha 897d0df998c85101d7c653fea964675ad395f06a`)",
+ "base_commit": "897d0df998c85101d7c653fea964675ad395f06a",
+ "document_path_in_kb": "existing_knowledge_base/tasks/configure-pod-container/pull-image-private-registry.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/concepts/containers/images.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/concepts/containers/images.md#using-a-private-registry",
+  "content/en/docs/concepts/containers/images.md#using-a-private-registry#l2"
+ ],
+ "label_source": "human review",
+ "label_quality": "gold",
+ "change_title": "Clarify image pull secret documentation (#48718)",
+ "base_kb": "897d0df998c85101d7c653fea964675ad395f06a"
+}

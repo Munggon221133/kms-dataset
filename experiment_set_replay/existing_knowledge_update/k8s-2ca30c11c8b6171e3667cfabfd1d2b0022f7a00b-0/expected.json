@@ -1,0 +1,20 @@
+{
+ "event_id": "k8s-2ca30c11c8b6171e3667cfabfd1d2b0022f7a00b-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 7a44e32fb993d3410ac38c58cf46e3c7a617a8e7 (run `kmsdata materialize --sha 7a44e32fb993d3410ac38c58cf46e3c7a617a8e7`)",
+ "base_commit": "7a44e32fb993d3410ac38c58cf46e3c7a617a8e7",
+ "document_path_in_kb": "existing_knowledge_base/tasks/administer-cluster/migrating-from-dockershim/_index.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
+  "existing_knowledge_base/tasks/administer-cluster/migrating-from-dockershim/check-if-dockershim-deprecation-affects-you.md"
+ ],
+ "uncertain_documents": [],
+ "must_flag_units": [],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "rejected",
+ "change_title": "Highlight discussion issue for dockershim deprecation",
+ "base_kb": "7a44e32fb993d3410ac38c58cf46e3c7a617a8e7"
+}

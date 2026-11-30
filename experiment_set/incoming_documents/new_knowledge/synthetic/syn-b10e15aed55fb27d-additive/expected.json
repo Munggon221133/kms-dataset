@@ -17,5 +17,8 @@
   "content/en/docs/concepts/configuration/configmap.md#configmap-object#p4",
   "content/en/docs/concepts/configuration/secret.md#immutable-secrets#p4"
  ],
- "label_quality": "human-verified"
+ "label_quality": "human-verified",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

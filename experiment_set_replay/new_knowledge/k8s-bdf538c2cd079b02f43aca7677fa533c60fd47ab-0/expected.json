@@ -1,0 +1,28 @@
+{
+ "event_id": "k8s-bdf538c2cd079b02f43aca7677fa533c60fd47ab-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "commit 3f38325ccb08895a42382eedac062ed7341876d5 (run `kmsdata materialize --sha 3f38325ccb08895a42382eedac062ed7341876d5`)",
+ "base_commit": "3f38325ccb08895a42382eedac062ed7341876d5",
+ "document_path_in_kb": "existing_knowledge_base/tasks/administer-cluster/decrypt-data.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tasks/administer-cluster/encrypt-data.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tasks/administer-cluster/encrypt-data.md#whats-next",
+  "content/en/docs/tasks/administer-cluster/encrypt-data.md#whats-next#l1",
+  "content/en/docs/tasks/administer-cluster/encrypt-data.md#decrypting-all-data",
+  "content/en/docs/tasks/administer-cluster/encrypt-data.md#decrypting-all-data#p1",
+  "content/en/docs/tasks/administer-cluster/encrypt-data.md#decrypting-all-data#c2",
+  "content/en/docs/tasks/administer-cluster/encrypt-data.md#decrypting-all-data#p3",
+  "content/en/docs/tasks/administer-cluster/encrypt-data.md#decrypting-all-data#c4"
+ ],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "gold",
+ "change_title": "Split at-rest decryption into its own page",
+ "base_kb": "3f38325ccb08895a42382eedac062ed7341876d5"
+}

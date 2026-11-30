@@ -18,5 +18,8 @@
   "content/en/docs/tasks/administer-cluster/cpu-management-policies.md#cpu-management-policies/static-policy#p4",
   "content/en/docs/tasks/administer-cluster/reserve-compute-resources.md#node-allocatable/explicitly-reserved-cpu-list#p3"
  ],
- "label_quality": "LLM-generated, checked by an independent model"
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

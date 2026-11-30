@@ -1,0 +1,23 @@
+{
+ "event_id": "k8s-5d2f1a317cc3c3cf5d860b5865520674f07535da-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit bf40d496c190158bcf15d078c3f0e86881bcdf7a (run `kmsdata materialize --sha bf40d496c190158bcf15d078c3f0e86881bcdf7a`)",
+ "base_commit": "bf40d496c190158bcf15d078c3f0e86881bcdf7a",
+ "document_path_in_kb": "existing_knowledge_base/tasks/configure-pod-container/configure-gmsa.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/setup/production-environment/windows/intro-windows-in-kubernetes.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/setup/production-environment/windows/intro-windows-in-kubernetes.md#supported-functionality-and-limitations/supported-functionality/container-runtime/cri-containerd",
+  "content/en/docs/setup/production-environment/windows/intro-windows-in-kubernetes.md#supported-functionality-and-limitations/supported-functionality/container-runtime/cri-containerd#p4"
+ ],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "gold",
+ "change_title": "Added Windows Containerd GMSA Updates",
+ "base_kb": "bf40d496c190158bcf15d078c3f0e86881bcdf7a"
+}

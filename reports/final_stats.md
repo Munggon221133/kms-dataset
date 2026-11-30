@@ -1,4 +1,4 @@
-# Final statistics (v0.1)
+# Final statistics (v0.2)
 
 T0 `40728c2fbabd5facf6dae3028cb9aca0ed37e211` (2021-01-01T00:00:00Z), end `1d3e64d31f7f2fa48cfef7be690bc5d0bfd7e44f`, seed 13, split time cut 2022-05-30T08:58:51Z.
 
@@ -46,6 +46,18 @@ T0 `40728c2fbabd5facf6dae3028cb9aca0ed37e211` (2021-01-01T00:00:00Z), end `1d3e6
 | additive | 116 | 16 |
 | superseding | 97 | 16 |
 | conflicting | 102 | 16 |
+
+### Synthetic label × declared document type
+
+If a label sits in only one column, the document type alone gives it away (review finding, v0.2).
+
+| label | new_knowledge | existing_knowledge_update |
+| --- | --- | --- |
+| additive | 116 | 0 |
+| superseding | 0 | 97 |
+| conflicting | 102 | 0 |
+
+Type-only baseline (predict the majority label for each declared type, read no content): accuracy 0.676; superseding recall 1.000, precision 1.000.
 
 ## Software
 

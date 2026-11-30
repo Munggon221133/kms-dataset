@@ -1,0 +1,21 @@
+{
+ "event_id": "k8s-4b18015cd363b2c23a119258201dd274940cdc0f-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 8155f1d16da72cadc2ea4702e9203788cb40d8a4 (run `kmsdata materialize --sha 8155f1d16da72cadc2ea4702e9203788cb40d8a4`)",
+ "base_commit": "8155f1d16da72cadc2ea4702e9203788cb40d8a4",
+ "document_path_in_kb": "existing_knowledge_base/setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [
+  "existing_knowledge_base/reference/setup-tools/kubeadm/_index.md",
+  "existing_knowledge_base/setup/production-environment/tools/kubeadm/install-kubeadm.md"
+ ],
+ "must_flag_units": [],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "silver",
+ "change_title": "Fix markdown link rendering & move image kubeadm-stacked-color.png to this repo",
+ "base_kb": "8155f1d16da72cadc2ea4702e9203788cb40d8a4"
+}

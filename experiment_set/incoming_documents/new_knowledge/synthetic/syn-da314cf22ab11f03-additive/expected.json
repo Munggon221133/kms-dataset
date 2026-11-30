@@ -23,5 +23,8 @@
   "content/en/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md#specifying-a-structural-schema#p1",
   "content/en/docs/tasks/job/automated-tasks-with-cron-jobs.md#writing-a-cron-job-spec#p1"
  ],
- "label_quality": "LLM-generated, checked by an independent model"
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

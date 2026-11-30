@@ -1,0 +1,23 @@
+{
+ "event_id": "k8s-3b19dbf22fcf0ecd306fc40681bc3cb1b663419b-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "commit f764ec7338a168248e31f0ebf854b1a4055365cc (run `kmsdata materialize --sha f764ec7338a168248e31f0ebf854b1a4055365cc`)",
+ "base_commit": "f764ec7338a168248e31f0ebf854b1a4055365cc",
+ "document_path_in_kb": "existing_knowledge_base/tasks/administer-cluster/kubeadm/kubeadm-reconfigure.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
+  "existing_knowledge_base/setup/production-environment/tools/kubeadm/control-plane-flags.md",
+  "existing_knowledge_base/setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md"
+ ],
+ "uncertain_documents": [
+  "existing_knowledge_base/tasks/administer-cluster/kubeadm/kubeadm-upgrade.md"
+ ],
+ "must_flag_units": [],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "silver",
+ "change_title": "kubeadm: add task page for cluster reconf",
+ "base_kb": "f764ec7338a168248e31f0ebf854b1a4055365cc"
+}

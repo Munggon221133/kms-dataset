@@ -1,0 +1,24 @@
+{
+ "event_id": "k8s-9f5e728cc11bc479cddc3f708733f3fe98683bfe-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit d8e3875eeb9035954201a8f882bace834f287d85 (run `kmsdata materialize --sha d8e3875eeb9035954201a8f882bace834f287d85`)",
+ "base_commit": "d8e3875eeb9035954201a8f882bace834f287d85",
+ "document_path_in_kb": "existing_knowledge_base/tasks/administer-cluster/memory-manager.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/concepts/policy/node-resource-managers.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/concepts/policy/node-resource-managers.md#memory-management-policies",
+  "content/en/docs/concepts/policy/node-resource-managers.md#memory-management-policies#p2",
+  "content/en/docs/concepts/policy/node-resource-managers.md"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Improve memory manager documentation",
+ "base_kb": "d8e3875eeb9035954201a8f882bace834f287d85"
+}

@@ -18,5 +18,8 @@
   "content/en/docs/tutorials/clusters/apparmor.md#api-reference/profile-reference#l1",
   "content/en/docs/tutorials/clusters/apparmor.md#securing-a-pod#l5"
  ],
- "label_quality": "LLM-generated, checked by an independent model"
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

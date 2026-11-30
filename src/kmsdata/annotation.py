@@ -124,7 +124,25 @@ def item_id(event_id: str, doc_id: str) -> str:
     return hashlib.sha256(f"{event_id}|{doc_id}".encode()).hexdigest()[:10]
 
 
-def build_batch(cfg, batch: str = "batch_01", force: bool = False) -> dict:
+def reviewed_event_ids(cfg, batches: list[str]) -> set[str]:
+    """Event ids already in the given annotation batches (from their items.jsonl)."""
+    out: set[str] = set()
+    for b in batches:
+        p = cfg.path("annotation") / b / "items.jsonl"
+        if not p.exists():
+            raise FileNotFoundError(f"cannot exclude {b}: {p} not found")
+        out |= {it["event_id"] for it in _read(p)}
+    return out
+
+
+def build_batch(cfg, batch: str = "batch_01", force: bool = False, n_events: int | None = None,
+                exclude_batches: list[str] | None = None) -> dict:
+    """Sample events (stratified), add decoys, write blind review files.
+
+    n_events defaults to annotation.n_events. Events already in exclude_batches are never sampled, so a
+    later batch (e.g. batch_03) adds new events instead of repeating reviewed ones. The sampling seed
+    includes the batch name when anything is excluded, so batch_01 keeps its original sample.
+    """
     import tiktoken
 
     from .parse import load_i18n, parse_document
@@ -135,11 +153,14 @@ def build_batch(cfg, batch: str = "batch_01", force: bool = False) -> dict:
     key_dir = cfg.path("annotation") / f"{batch}_key"
     if (out_dir / "events").exists() and any((out_dir / "events").iterdir()) and not force:
         raise FileExistsError(f"{out_dir} already holds review files (and maybe answers); use --force to overwrite")
+    skip = reviewed_event_ids(cfg, exclude_batches or [])
     (out_dir / "events").mkdir(parents=True, exist_ok=True)
     key_dir.mkdir(parents=True, exist_ok=True)
 
-    events = [e for e in _read(cfg.path("processed") / "k8s" / "events.jsonl") if e["gold_impact"]["doc_ids"]]
-    sample = stratified_sample(events, a["n_events"], cfg.seed, root)
+    events = [e for e in _read(cfg.path("processed") / "k8s" / "events.jsonl")
+              if e["gold_impact"]["doc_ids"] and e["event_id"] not in skip]
+    seed = f"{cfg.seed}:{batch}" if skip else cfg.seed
+    sample = stratified_sample(events, n_events or a["n_events"], seed, root)
     enc = tiktoken.get_encoding(cfg["tokenizer"]["encoding"])
     i18n = load_i18n(cfg.raw_dir("k8s"), cfg["sources"]["k8s"]["t0_sha"])
     links = LinkIndex(cfg)
@@ -198,7 +219,8 @@ def build_batch(cfg, batch: str = "batch_01", force: bool = False) -> dict:
     roles = Counter(k["role"] for k in key)
     strata = Counter((size_bucket(len(e["gold_impact"]["doc_ids"])), e["trigger"]["doc_id"][len(root):].split("/", 1)[0])
                      for e in sample)
-    return {"events": len(sample), "items": len(items), "impact_items": roles["impact"],
+    return {"events": len(sample), "excluded_already_reviewed": len(skip), "items": len(items),
+            "impact_items": roles["impact"],
             "decoy_items": roles["decoy"], "events_with_fewer_decoys": decoy_short,
             "strata": {f"{a}|{b}": v for (a, b), v in sorted(strata.items())}}
 
@@ -410,6 +432,40 @@ def build_human_check(cfg, src: str = "batch_01", dst: str = "batch_01h", per_st
             "by_stratum": {s: min(per_stratum, len(strata[s])) for s in ("gold", "rejected", "silver")},
             "roles": dict(Counter(key[it["item_id"]]["role"] for it in sub_items)),
             "event_files": sorted({f"{it['event_no']:03d}.md" for it in sub_items})}
+
+
+def build_second_reviewer(cfg, src: str = "batch_01h", dst: str = "batch_01h2", force: bool = False) -> dict:
+    """Copy a human batch for a second, independent reviewer: same event files and item ids, a blank
+    answer sheet, and no answers or key. Import both sheets together into the source batch,
+    `kmsdata annotate-import --batch <src> <H1.csv> <H2.csv>`, which reports human-human kappa and keeps
+    an impact document `gold` only when both reviewers agree."""
+    import shutil
+
+    ann = cfg.path("annotation")
+    if (ann / dst / "events").exists() and any((ann / dst / "events").iterdir()) and not force:
+        raise FileExistsError(f"{ann / dst} already holds review files (and maybe answers); use --force to overwrite")
+    if not (ann / src / "items.jsonl").exists():
+        raise FileNotFoundError(f"{ann / src / 'items.jsonl'} not found")
+    (ann / dst / "events").mkdir(parents=True, exist_ok=True)
+    for p in sorted((ann / src / "events").glob("*.md")):
+        shutil.copyfile(p, ann / dst / "events" / p.name)
+    for name in ("items.jsonl", "answers_template.csv"):
+        shutil.copyfile(ann / src / name, ann / dst / name)
+    items = _read(ann / dst / "items.jsonl")
+    (ann / dst / "README.md").write_text(
+        f"# {dst}: second reviewer for {src}\n\n"
+        f"The same {len({it['event_id'] for it in items})} events and {len(items)} items as `{src}`, for a second "
+        "person who has **not** seen the first reviewer's answers. Follow `../GUIDELINES.md`.\n\n"
+        "1. Copy `answers_template.csv` to `answers_<your id>.csv` and fill the `answer` column (yes / no / unsure).\n"
+        "2. Open `review.html` (or the files in `events/`) to read each event.\n"
+        f"   Work alone. **Do not open** `../{src}/answers_*.csv`, `../{src}_key/`, `../batch_01/llm/`, "
+        "`../batch_01/answers_llm_*.csv`, `../batch_01_key/` or `../../reports/`: they hold other reviewers' "
+        "answers or the key.\n"
+        f"3. Import both reviewers together: `uv run kmsdata annotate-import --batch {src} "
+        f"annotation/{src}/answers_H1.csv annotation/{dst}/answers_<your id>.csv`.\n"
+        "   The import reports human-human kappa; an impact document stays `yes` only when both say yes.\n",
+        encoding="utf-8", newline="\n")
+    return {"events": len({it["event_id"] for it in items}), "items": len(items), "dst": str(ann / dst)}
 
 
 def compare_human_llm(cfg, human_batch: str = "batch_01h", llm_batch: str = "batch_01") -> dict:

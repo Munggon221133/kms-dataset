@@ -71,13 +71,29 @@ def _existing_files(paths: list[Path]) -> list[Path]:
 
 @app.command("annotate-build")
 def annotate_build(batch: str = "batch_01",
-                   force: bool = typer.Option(False, "--force", help="overwrite an existing batch (deletes it)")):
+                   force: bool = typer.Option(False, "--force", help="overwrite an existing batch (deletes it)"),
+                   n: Optional[int] = typer.Option(None, help="events to sample (default annotation.n_events)"),
+                   exclude: Optional[list[str]] = typer.Option(None, help="never sample events already in this batch "
+                                                                          "(repeatable)")):
     """Phase 6: sample events, add decoys, write blind review files to annotation/<batch>/."""
     from . import annotation as mod
 
     try:
-        typer.echo(json.dumps(mod.build_batch(load_config(), batch, force=force), indent=2))
-    except FileExistsError as e:
+        typer.echo(json.dumps(mod.build_batch(load_config(), batch, force=force, n_events=n,
+                                              exclude_batches=exclude), indent=2))
+    except (FileExistsError, FileNotFoundError) as e:
+        raise typer.BadParameter(str(e))
+
+
+@app.command("annotate-second-reviewer")
+def annotate_second_reviewer(src: str = "batch_01h", dst: str = "batch_01h2",
+                             force: bool = typer.Option(False, "--force", help="overwrite an existing batch")):
+    """Copy a human batch (same items, blank sheet) for an independent second reviewer."""
+    from . import annotation as mod
+
+    try:
+        typer.echo(json.dumps(mod.build_second_reviewer(load_config(), src, dst, force=force), indent=2))
+    except (FileExistsError, FileNotFoundError) as e:
         raise typer.BadParameter(str(e))
 
 
@@ -134,6 +150,39 @@ def import_batch02(answers: list[Path]):
     from . import synth
 
     typer.echo(json.dumps(synth.import_batch02(load_config(), _existing_files(answers)), indent=2))
+
+
+@app.command("crosstype-export")
+def crosstype_export(force: bool = typer.Option(False, "--force", help="overwrite stored 7.3x outputs (deletes them)")):
+    """v0.2: work folders for cross-type synthetic triggers (conflicting edits, superseding new pages)."""
+    from . import synth
+
+    try:
+        typer.echo(json.dumps(synth.export_crosstype(load_config(), force=force), indent=2))
+    except FileExistsError as e:
+        raise typer.BadParameter(str(e))
+
+
+@app.command("crosstype-status")
+def crosstype_status():
+    """v0.2: which cross-type work folders are complete and usable."""
+    from . import synth
+
+    typer.echo(json.dumps(synth.crosstype_status(load_config()), indent=2))
+
+
+@app.command("check-export")
+def check_export(variant: str = typer.Option("cross_type", help="standard | cross_type"),
+                 force: bool = typer.Option(False, "--force", help="overwrite stored items, key and answers")):
+    """7.4 blind check: write label-hidden items for an independent checker (7.4x for cross-type)."""
+    from . import synth
+
+    if variant not in ("standard", "cross_type"):
+        raise typer.BadParameter("variant must be standard or cross_type")
+    try:
+        typer.echo(json.dumps(synth.export_check(load_config(), force=force, variant=variant), indent=2))
+    except FileExistsError as e:
+        raise typer.BadParameter(str(e))
 
 
 @app.command()

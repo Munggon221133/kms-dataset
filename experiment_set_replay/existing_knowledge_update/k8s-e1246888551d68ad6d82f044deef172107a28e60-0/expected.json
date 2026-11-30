@@ -1,0 +1,20 @@
+{
+ "event_id": "k8s-e1246888551d68ad6d82f044deef172107a28e60-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit e4a2ab2bd03b54156ff2bc66e558ca5c8d033c9b (run `kmsdata materialize --sha e4a2ab2bd03b54156ff2bc66e558ca5c8d033c9b`)",
+ "base_commit": "e4a2ab2bd03b54156ff2bc66e558ca5c8d033c9b",
+ "document_path_in_kb": "existing_knowledge_base/concepts/scheduling-eviction/assign-pod-node.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
+  "existing_knowledge_base/concepts/storage/volumes.md"
+ ],
+ "uncertain_documents": [],
+ "must_flag_units": [],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "rejected",
+ "change_title": "Clearer information about the emptyDir and correction for how topologyKey works (#42780)",
+ "base_kb": "e4a2ab2bd03b54156ff2bc66e558ca5c8d033c9b"
+}

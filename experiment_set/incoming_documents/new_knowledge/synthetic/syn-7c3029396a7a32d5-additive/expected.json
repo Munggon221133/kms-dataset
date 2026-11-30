@@ -17,5 +17,8 @@
   "content/en/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins.md#_intro#l2",
   "content/en/docs/setup/production-environment/windows/intro-windows-in-kubernetes.md#supported-functionality-and-limitations/limitations/networking-networking-limitations/cni-plugins#l1"
  ],
- "label_quality": "human-verified"
+ "label_quality": "human-verified",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

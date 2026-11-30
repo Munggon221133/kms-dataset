@@ -1,0 +1,20 @@
+{
+ "event_id": "k8s-b91979ef89d09c7eba1f87449d00856cb49f1bf6-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit cafc3455a0cd7e82e69c5e30f6918ddc82909c60 (run `kmsdata materialize --sha cafc3455a0cd7e82e69c5e30f6918ddc82909c60`)",
+ "base_commit": "cafc3455a0cd7e82e69c5e30f6918ddc82909c60",
+ "document_path_in_kb": "existing_knowledge_base/tasks/access-application-cluster/access-cluster.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
+  "existing_knowledge_base/tasks/run-application/access-api-from-pod.md"
+ ],
+ "uncertain_documents": [],
+ "must_flag_units": [],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "rejected",
+ "change_title": "Remove duplicated contents for accessing the API server",
+ "base_kb": "cafc3455a0cd7e82e69c5e30f6918ddc82909c60"
+}

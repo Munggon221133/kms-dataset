@@ -81,6 +81,27 @@ def write_manifest(cfg) -> dict:
     return manifest
 
 
+def type_only_baseline(events: list[dict]) -> dict:
+    """Predict each synthetic event's label from its declared_type alone (majority label per type).
+
+    High scores mean the label can be read off the document type without reading the content."""
+    from collections import Counter
+
+    by_type: dict[str, Counter] = {}
+    for e in events:
+        by_type.setdefault(e["declared_type"], Counter())[e["change_label"]] += 1
+    guess = {t: max(sorted(c), key=lambda lab: c[lab]) for t, c in by_type.items()}
+    pairs = [(e["change_label"], guess[e["declared_type"]]) for e in events]
+    labs = sorted({t for t, _ in pairs} | {p for _, p in pairs})
+    recall = {lab: (sum(t == p == lab for t, p in pairs) / max(1, sum(t == lab for t, _ in pairs))) for lab in labs}
+    precision = {lab: (sum(t == p == lab for t, p in pairs) / max(1, sum(p == lab for _, p in pairs))) for lab in labs}
+    for lab in ("additive", "superseding", "conflicting"):
+        recall.setdefault(lab, 0.0)
+        precision.setdefault(lab, 0.0)
+    return {"guess": guess, "accuracy": sum(t == p for t, p in pairs) / max(1, len(pairs)),
+            "recall": recall, "precision": precision}
+
+
 def final_stats(cfg) -> Path:
     """reports/final_stats.md: record counts of every output file, by split where one applies."""
     import platform
@@ -121,7 +142,11 @@ def final_stats(cfg) -> Path:
     from collections import Counter
     pk = ["pydantic", "pyyaml", "typer", "markdown-it-py", "tiktoken", "huggingface-hub", "requests", "matplotlib"]
     vers = {p: metadata.version(p) for p in pk}
-    L = ["# Final statistics (v0.1)\n",
+    labs = ("additive", "superseding", "conflicting")
+    types = ("new_knowledge", "existing_knowledge_update")
+    cross = Counter((e["change_label"], e["declared_type"]) for e in syn)
+    base = type_only_baseline(syn)
+    L = ["# Final statistics (v0.2)\n",
          f"T0 `{cfg['sources']['k8s']['t0_sha']}` ({cfg['sources']['k8s']['t0_date']}), end "
          f"`{cfg['sources']['k8s']['end_sha']}`, seed {cfg.seed}, split time cut {lists['meta']['time_cut']}.\n",
          "## Records per file and split\n",
@@ -131,7 +156,13 @@ def final_stats(cfg) -> Path:
          table(["git event llm_quality", "events"], sorted(Counter(e["gold_impact"].get("llm_quality", "not reviewed") for e in ev).items())) + "\n",
          table(["synthetic label", "events", "human_verified"],
                 [[lab, sum(e["change_label"] == lab for e in syn), sum(e["change_label"] == lab and e["human_verified"] for e in syn)]
-                 for lab in ("additive", "superseding", "conflicting")]) + "\n",
+                 for lab in labs]) + "\n",
+         "### Synthetic label × declared document type\n",
+         "If a label sits in only one column, the document type alone gives it away (review finding, v0.2).\n",
+         table(["label"] + list(types), [[lab] + [cross[(lab, t)] for t in types] for lab in labs]) + "\n",
+         f"Type-only baseline (predict the majority label for each declared type, read no content): accuracy "
+         f"{base['accuracy']:.3f}; superseding recall {base['recall']['superseding']:.3f}, precision "
+         f"{base['precision']['superseding']:.3f}.\n",
          "## Software\n",
          f"Python {platform.python_version()}; " + ", ".join(f"{k} {v}" for k, v in vers.items())
          + ". Exact pins are in `uv.lock`. Tokenizer for token counts: tiktoken `" + cfg["tokenizer"]["encoding"] + "`.\n"]

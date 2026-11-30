@@ -20,5 +20,8 @@
   "content/en/docs/reference/access-authn-authz/authentication.md#authentication-strategies/bootstrap-tokens#p6"
  ],
  "related_units_not_to_change": [],
- "label_quality": "LLM-generated, checked by an independent model"
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

@@ -1,0 +1,25 @@
+{
+ "event_id": "k8s-555a445856ec426f6ca372c7006369a9e8e4605c-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 0db9d2f94cfe5291b273e817cbf3844983600d38 (run `kmsdata materialize --sha 0db9d2f94cfe5291b273e817cbf3844983600d38`)",
+ "base_commit": "0db9d2f94cfe5291b273e817cbf3844983600d38",
+ "document_path_in_kb": "existing_knowledge_base/tasks/administer-cluster/kubeadm/adding-windows-nodes.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tasks/administer-cluster/kubeadm/adding-linux-nodes.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tasks/administer-cluster/kubeadm/adding-linux-nodes.md#adding-linux-worker-nodes/additional-information-for-kubeadm-join",
+  "content/en/docs/tasks/administer-cluster/kubeadm/adding-linux-nodes.md#adding-linux-worker-nodes/additional-information-for-kubeadm-join#c3",
+  "content/en/docs/tasks/administer-cluster/kubeadm/adding-linux-nodes.md#adding-linux-worker-nodes/additional-information-for-kubeadm-join#c7",
+  "content/en/docs/tasks/administer-cluster/kubeadm/adding-linux-nodes.md#adding-linux-worker-nodes/additional-information-for-kubeadm-join#c11"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Emphasize that some kubeadm node setup commands run on control plane",
+ "base_kb": "0db9d2f94cfe5291b273e817cbf3844983600d38"
+}

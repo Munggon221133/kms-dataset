@@ -1,0 +1,23 @@
+{
+ "event_id": "k8s-1b56dc5ad5f5a1de263e2195484091f80f486115-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "commit a2690163fe827e94c8b07b757611858dd5ea6995 (run `kmsdata materialize --sha a2690163fe827e94c8b07b757611858dd5ea6995`)",
+ "base_commit": "a2690163fe827e94c8b07b757611858dd5ea6995",
+ "document_path_in_kb": "existing_knowledge_base/tasks/debug/debug-cluster/troubleshoot-kubectl.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tasks/debug/debug-cluster/_index.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tasks/debug/debug-cluster/_index.md#_intro",
+  "content/en/docs/tasks/debug/debug-cluster/_index.md#_intro"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Add a task page for troubleshooting kubectl (#42347)",
+ "base_kb": "a2690163fe827e94c8b07b757611858dd5ea6995"
+}

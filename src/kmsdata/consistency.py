@@ -100,6 +100,20 @@ def check_all(cfg) -> dict[str, list[str]]:
         masks = _read(k8s / "link_masks.jsonl")
         if masks and {m["mask_id"] for m in masks} != set(lists["k8s_link_masks"]["dev"]) | set(lists["k8s_link_masks"]["test"]):
             fail("splits cover every record (P10)", "k8s_link_masks")
+    # experiment_set/ is tested on T0 only: every page an event replaces or must (not) flag is in its knowledge base
+    proj = cfg.path("processed").parents[1]
+    es = proj / "experiment_set"
+    for r in _read(es / "incoming_documents" / "index.jsonl"):
+        if r.get("base_kb") != "T0":
+            fail("experiment_set events run on T0 (P11)", r["event_id"])
+        exp = json.loads((es / r["folder"] / "expected.json").read_text(encoding="utf-8"))
+        need = exp.get("must_flag_documents", []) + exp.get("must_not_flag_documents", [])
+        if exp["upload_as"] == "existing_knowledge_update":
+            need.append(exp["document_path_in_kb"])
+        for p in need:
+            if not (es / p).is_file():
+                fail("experiment_set events run on T0 (P11)", f"{r['event_id']}: {p}")
+
     seq = _read(k8s / "replay" / "sequence.jsonl")
     cps = _read(k8s / "replay" / "checkpoints.jsonl")
     if seq and cps:

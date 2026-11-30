@@ -1,0 +1,39 @@
+{
+ "event_id": "k8s-f06651bbfb321e16d1843a175d796a5074dafeb1-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 4fe29d49ab6d4ba0a7789e90b6c64372844cf05d (run `kmsdata materialize --sha 4fe29d49ab6d4ba0a7789e90b6c64372844cf05d`)",
+ "base_commit": "4fe29d49ab6d4ba0a7789e90b6c64372844cf05d",
+ "document_path_in_kb": "existing_knowledge_base/concepts/storage/persistent-volumes.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/concepts/cluster-administration/flow-control.md",
+  "existing_knowledge_base/concepts/scheduling-eviction/assign-pod-node.md",
+  "existing_knowledge_base/concepts/services-networking/gateway.md",
+  "existing_knowledge_base/reference/kubectl/_index.md",
+  "existing_knowledge_base/tasks/access-application-cluster/access-cluster.md",
+  "existing_knowledge_base/tasks/administer-cluster/kubeadm/kubeadm-certs.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/concepts/cluster-administration/flow-control.md#enablingdisabling-api-priority-and-fairness",
+  "content/en/docs/concepts/cluster-administration/flow-control.md#enablingdisabling-api-priority-and-fairness#p1",
+  "content/en/docs/concepts/scheduling-eviction/assign-pod-node.md#affinity-and-anti-affinity/inter-pod-affinity-and-anti-affinity/pod-affinity-example",
+  "content/en/docs/concepts/scheduling-eviction/assign-pod-node.md#affinity-and-anti-affinity/inter-pod-affinity-and-anti-affinity/pod-affinity-example#p4",
+  "content/en/docs/concepts/scheduling-eviction/assign-pod-node.md#affinity-and-anti-affinity/inter-pod-affinity-and-anti-affinity/pod-affinity-example#p5",
+  "content/en/docs/concepts/services-networking/gateway.md#whats-next",
+  "content/en/docs/concepts/services-networking/gateway.md#whats-next#p1",
+  "content/en/docs/reference/kubectl/_index.md#_intro",
+  "content/en/docs/reference/kubectl/_index.md#_intro#p5",
+  "content/en/docs/tasks/access-application-cluster/access-cluster.md#accessing-for-the-first-time-with-kubectl",
+  "content/en/docs/tasks/access-application-cluster/access-cluster.md#accessing-for-the-first-time-with-kubectl#p5",
+  "content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-certs.md#signing-certificate-signing-requests-csr-generated-by-kubeadm/generate-csrs/control-plane-nodes",
+  "content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-certs.md#signing-certificate-signing-requests-csr-generated-by-kubeadm/generate-csrs/control-plane-nodes#p3"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Fix several link errors",
+ "base_kb": "4fe29d49ab6d4ba0a7789e90b6c64372844cf05d"
+}

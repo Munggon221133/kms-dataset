@@ -1,0 +1,25 @@
+{
+ "event_id": "k8s-a9c9268c2065b598dc6738fc34030efe1dc8648d-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 94c832e49f737eeccb212eb09a6a0508a6ce61ff (run `kmsdata materialize --sha 94c832e49f737eeccb212eb09a6a0508a6ce61ff`)",
+ "base_commit": "94c832e49f737eeccb212eb09a6a0508a6ce61ff",
+ "document_path_in_kb": "existing_knowledge_base/concepts/overview/working-with-objects/object-management.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tasks/manage-kubernetes-objects/imperative-config.md"
+ ],
+ "must_not_flag_documents": [
+  "existing_knowledge_base/tasks/manage-kubernetes-objects/imperative-command.md"
+ ],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tasks/manage-kubernetes-objects/imperative-config.md#whats-next",
+  "content/en/docs/tasks/manage-kubernetes-objects/imperative-config.md#whats-next#l1"
+ ],
+ "label_source": "human review",
+ "label_quality": "gold",
+ "change_title": "Updated references in different pages with the correct titles",
+ "base_kb": "94c832e49f737eeccb212eb09a6a0508a6ce61ff"
+}

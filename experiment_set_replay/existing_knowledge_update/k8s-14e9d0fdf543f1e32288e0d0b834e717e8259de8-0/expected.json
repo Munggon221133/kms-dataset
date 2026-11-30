@@ -1,0 +1,20 @@
+{
+ "event_id": "k8s-14e9d0fdf543f1e32288e0d0b834e717e8259de8-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 704c007ddf93b368df5cd4a89b440767ed9f41f2 (run `kmsdata materialize --sha 704c007ddf93b368df5cd4a89b440767ed9f41f2`)",
+ "base_commit": "704c007ddf93b368df5cd4a89b440767ed9f41f2",
+ "document_path_in_kb": "existing_knowledge_base/tasks/administer-cluster/reconfigure-kubelet.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
+  "existing_knowledge_base/tasks/administer-cluster/manage-resources/memory-default-namespace.md"
+ ],
+ "uncertain_documents": [],
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
+ "change_title": "fix typo",
+ "base_kb": "704c007ddf93b368df5cd4a89b440767ed9f41f2"
+}

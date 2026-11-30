@@ -1,0 +1,23 @@
+{
+ "event_id": "k8s-68131092af87261d8254d2f8e013da9c0ab2f59f-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit e7a7fab18d049647b9bebd9836870bd2d76d4f3e (run `kmsdata materialize --sha e7a7fab18d049647b9bebd9836870bd2d76d4f3e`)",
+ "base_commit": "e7a7fab18d049647b9bebd9836870bd2d76d4f3e",
+ "document_path_in_kb": "existing_knowledge_base/concepts/services-networking/endpoint-slices.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/concepts/workloads/pods/pod-lifecycle.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/concepts/workloads/pods/pod-lifecycle.md#container-probes/types-of-probe",
+  "content/en/docs/concepts/workloads/pods/pod-lifecycle.md#container-probes/types-of-probe#p3"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Improve glossary entries for EndpointSlice and Endpoints",
+ "base_kb": "e7a7fab18d049647b9bebd9836870bd2d76d4f3e"
+}

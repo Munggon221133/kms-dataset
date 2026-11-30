@@ -1,0 +1,23 @@
+{
+ "event_id": "k8s-04d0c72c32bc42ca2b608a7d0df295ca0c4f1ec1-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 3548f2852ff861979427216ce3ece5374e3cc595 (run `kmsdata materialize --sha 3548f2852ff861979427216ce3ece5374e3cc595`)",
+ "base_commit": "3548f2852ff861979427216ce3ece5374e3cc595",
+ "document_path_in_kb": "existing_knowledge_base/concepts/configuration/organize-cluster-access-kubeconfig.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tasks/access-application-cluster/configure-access-multiple-clusters.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tasks/access-application-cluster/configure-access-multiple-clusters.md#_intro",
+  "content/en/docs/tasks/access-application-cluster/configure-access-multiple-clusters.md#_intro"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Kube config warnings for code execution (#28248)",
+ "base_kb": "3548f2852ff861979427216ce3ece5374e3cc595"
+}

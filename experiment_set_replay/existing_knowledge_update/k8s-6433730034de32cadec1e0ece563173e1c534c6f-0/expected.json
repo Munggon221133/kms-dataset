@@ -1,0 +1,31 @@
+{
+ "event_id": "k8s-6433730034de32cadec1e0ece563173e1c534c6f-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit ee147d328185e878c723741507385ed1fdb611a1 (run `kmsdata materialize --sha ee147d328185e878c723741507385ed1fdb611a1`)",
+ "base_commit": "ee147d328185e878c723741507385ed1fdb611a1",
+ "document_path_in_kb": "existing_knowledge_base/concepts/cluster-administration/swap-memory-management.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/reference/node/_index.md",
+  "existing_knowledge_base/tutorials/_index.md",
+  "existing_knowledge_base/tutorials/configuration/provision-swap-memory.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/reference/node/_index.md#_intro",
+  "content/en/docs/reference/node/_index.md#_intro#l2",
+  "content/en/docs/tutorials/_index.md#cluster-management",
+  "content/en/docs/tutorials/_index.md#cluster-management#l1",
+  "content/en/docs/tutorials/configuration/provision-swap-memory.md#install-a-swap-enabled-cluster-with-kubeadm/set-up-kubelet-configuration",
+  "content/en/docs/tutorials/configuration/provision-swap-memory.md#install-a-swap-enabled-cluster-with-kubeadm/set-up-kubelet-configuration#p1",
+  "content/en/docs/tutorials/configuration/provision-swap-memory.md#install-a-swap-enabled-cluster-with-kubeadm/set-up-kubelet-configuration#p3",
+  "content/en/docs/tutorials/configuration/provision-swap-memory.md#install-a-swap-enabled-cluster-with-kubeadm/set-up-kubelet-configuration"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Redo swap docs",
+ "base_kb": "ee147d328185e878c723741507385ed1fdb611a1"
+}

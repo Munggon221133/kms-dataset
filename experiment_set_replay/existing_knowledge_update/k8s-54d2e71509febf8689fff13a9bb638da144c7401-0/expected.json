@@ -1,0 +1,22 @@
+{
+ "event_id": "k8s-54d2e71509febf8689fff13a9bb638da144c7401-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 9f1bf2c352932d9b62a052f9e13f700e3e71eeb1 (run `kmsdata materialize --sha 9f1bf2c352932d9b62a052f9e13f700e3e71eeb1`)",
+ "base_commit": "9f1bf2c352932d9b62a052f9e13f700e3e71eeb1",
+ "document_path_in_kb": "existing_knowledge_base/concepts/security/pod-security-policy.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/reference/labels-annotations-taints/_index.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/reference/labels-annotations-taints/_index.md#labels-annotations-and-taints-used-on-api-objects"
+ ],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "gold",
+ "change_title": "Document the deprecated kubernetes.io/psp annotation",
+ "base_kb": "9f1bf2c352932d9b62a052f9e13f700e3e71eeb1"
+}

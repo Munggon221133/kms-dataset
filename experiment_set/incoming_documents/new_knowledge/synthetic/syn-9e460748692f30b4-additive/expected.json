@@ -18,5 +18,8 @@
   "content/en/docs/reference/setup-tools/kubeadm/kubeadm-join.md#using-join-phases-with-kubeadm#p5",
   "content/en/docs/reference/setup-tools/kubeadm/kubeadm-reset.md#reset-workflow#p2"
  ],
- "label_quality": "human-verified"
+ "label_quality": "human-verified",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

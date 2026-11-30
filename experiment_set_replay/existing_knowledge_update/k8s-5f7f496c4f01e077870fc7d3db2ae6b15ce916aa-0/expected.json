@@ -1,0 +1,35 @@
+{
+ "event_id": "k8s-5f7f496c4f01e077870fc7d3db2ae6b15ce916aa-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit f496e634fda177e6448faef91d655781511cba67 (run `kmsdata materialize --sha f496e634fda177e6448faef91d655781511cba67`)",
+ "base_commit": "f496e634fda177e6448faef91d655781511cba67",
+ "document_path_in_kb": "existing_knowledge_base/tasks/debug/debug-application/debug-pods.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tasks/debug/debug-cluster/local-debugging.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#_intro",
+  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#_intro#p2",
+  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#_intro#p3",
+  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#_intro#p4",
+  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#connecting-your-local-machine-to-a-remote-kubernetes-cluster",
+  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#connecting-your-local-machine-to-a-remote-kubernetes-cluster#p1",
+  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#developing-or-debugging-an-existing-service",
+  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#developing-or-debugging-an-existing-service#p1",
+  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#developing-or-debugging-an-existing-service#p2",
+  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#developing-or-debugging-an-existing-service#p5",
+  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#how-does-telepresence-work",
+  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#how-does-telepresence-work#p1",
+  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#whats-next",
+  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#whats-next#p1"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Tweak line wrappings in local-debugging.md debug-pods.md",
+ "base_kb": "f496e634fda177e6448faef91d655781511cba67"
+}

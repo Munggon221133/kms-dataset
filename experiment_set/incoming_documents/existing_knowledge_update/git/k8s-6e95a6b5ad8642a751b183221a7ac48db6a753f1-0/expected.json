@@ -86,5 +86,6 @@
  ],
  "label_source": "silver (co-edited in the same commit; not reviewed)",
  "label_quality": "silver",
- "change_title": "remove stackdriver, elastic task pages"
+ "change_title": "remove stackdriver, elastic task pages",
+ "base_kb": "T0"
 }

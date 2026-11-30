@@ -1,0 +1,30 @@
+{
+ "event_id": "k8s-593a5d3747c00ab3dcc816c5452bd471a0cbd916-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 6ee58cd67b9f57e3ab477fc2ee5a11ec708b5e22 (run `kmsdata materialize --sha 6ee58cd67b9f57e3ab477fc2ee5a11ec708b5e22`)",
+ "base_commit": "6ee58cd67b9f57e3ab477fc2ee5a11ec708b5e22",
+ "document_path_in_kb": "existing_knowledge_base/reference/kubectl/cheatsheet.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tasks/debug/debug-cluster/local-debugging.md",
+  "existing_knowledge_base/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning.md",
+  "existing_knowledge_base/tasks/run-application/horizontal-pod-autoscale.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#connecting-your-local-machine-to-a-remote-kubernetes-cluster",
+  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#connecting-your-local-machine-to-a-remote-kubernetes-cluster#p1",
+  "content/en/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning.md#webhook-conversion/configure-customresourcedefinition-to-use-conversion-webhooks",
+  "content/en/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning.md#webhook-conversion/configure-customresourcedefinition-to-use-conversion-webhooks#c2",
+  "content/en/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning.md#webhook-conversion/configure-customresourcedefinition-to-use-conversion-webhooks#c3",
+  "content/en/docs/tasks/run-application/horizontal-pod-autoscale.md#configurable-scaling-behavior/stabilization-window",
+  "content/en/docs/tasks/run-application/horizontal-pod-autoscale.md#configurable-scaling-behavior/stabilization-window#p1"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Fix typos in tasks docs",
+ "base_kb": "6ee58cd67b9f57e3ab477fc2ee5a11ec708b5e22"
+}

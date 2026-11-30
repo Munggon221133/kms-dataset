@@ -1,0 +1,23 @@
+{
+ "event_id": "k8s-c3c36c7e7a7c338b5024cc2877107b3f4a7b5979-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit be8e1a5371e39cf03e8d10558c6433368e5fb3cc (run `kmsdata materialize --sha be8e1a5371e39cf03e8d10558c6433368e5fb3cc`)",
+ "base_commit": "be8e1a5371e39cf03e8d10558c6433368e5fb3cc",
+ "document_path_in_kb": "existing_knowledge_base/concepts/scheduling-eviction/topology-spread-constraints.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/concepts/scheduling-eviction/assign-pod-node.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/concepts/scheduling-eviction/assign-pod-node.md#affinity-and-anti-affinity/node-affinity/node-affinity-per-scheduling-profile",
+  "content/en/docs/concepts/scheduling-eviction/assign-pod-node.md#affinity-and-anti-affinity/node-affinity/node-affinity-per-scheduling-profile#c3"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Update API version from `kubescheduler.config.k8s.io/v1beta3` to `kubescheduler.config.k8s.io/v1`",
+ "base_kb": "be8e1a5371e39cf03e8d10558c6433368e5fb3cc"
+}

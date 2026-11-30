@@ -17,5 +17,8 @@
   "content/en/docs/concepts/cluster-administration/kubelet-garbage-collection.md#deprecation#t3",
   "content/en/docs/tasks/administer-cluster/out-of-resource.md#deprecation-of-existing-feature-flags-to-reclaim-disk#t3"
  ],
- "label_quality": "human-verified"
+ "label_quality": "human-verified",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

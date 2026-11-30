@@ -19,5 +19,8 @@
   "content/en/docs/tasks/run-application/run-stateless-application-deployment.md#creating-and-exploring-an-nginx-deployment#l3",
   "content/en/docs/tasks/run-application/run-stateless-application-deployment.md#creating-and-exploring-an-nginx-deployment#p1"
  ],
- "label_quality": "LLM-generated, checked by an independent model"
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

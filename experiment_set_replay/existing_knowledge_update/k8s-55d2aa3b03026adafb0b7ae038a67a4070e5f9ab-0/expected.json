@@ -1,0 +1,25 @@
+{
+ "event_id": "k8s-55d2aa3b03026adafb0b7ae038a67a4070e5f9ab-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 0a0b8859e35662ae7210ad17e3ffeec376e34385 (run `kmsdata materialize --sha 0a0b8859e35662ae7210ad17e3ffeec376e34385`)",
+ "base_commit": "0a0b8859e35662ae7210ad17e3ffeec376e34385",
+ "document_path_in_kb": "existing_knowledge_base/concepts/policy/pod-security-policy.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/concepts/security/pod-security-standards.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/concepts/security/pod-security-standards.md#policies/baseline",
+  "content/en/docs/concepts/security/pod-security-standards.md#policies/baseline#p2",
+  "content/en/docs/concepts/security/pod-security-standards.md#policies/restricted",
+  "content/en/docs/concepts/security/pod-security-standards.md#policies/restricted#p2"
+ ],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "gold",
+ "change_title": "PodSecurity Standards & PSP Best Practices",
+ "base_kb": "0a0b8859e35662ae7210ad17e3ffeec376e34385"
+}

@@ -17,5 +17,8 @@
   "content/en/docs/concepts/overview/working-with-objects/annotations.md#syntax-and-character-set#p1",
   "content/en/docs/concepts/overview/working-with-objects/labels.md#syntax-and-character-set#p1"
  ],
- "label_quality": "human-verified"
+ "label_quality": "human-verified",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

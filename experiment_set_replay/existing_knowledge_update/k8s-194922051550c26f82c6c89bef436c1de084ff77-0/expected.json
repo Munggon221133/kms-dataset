@@ -1,0 +1,29 @@
+{
+ "event_id": "k8s-194922051550c26f82c6c89bef436c1de084ff77-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 846ad1bd2b8de4eb2b12c7e07afaf4b3232796d2 (run `kmsdata materialize --sha 846ad1bd2b8de4eb2b12c7e07afaf4b3232796d2`)",
+ "base_commit": "846ad1bd2b8de4eb2b12c7e07afaf4b3232796d2",
+ "document_path_in_kb": "existing_knowledge_base/tasks/inject-data-application/distribute-credentials-secure.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tasks/inject-data-application/define-command-argument-container.md",
+  "existing_knowledge_base/tasks/inject-data-application/define-environment-variable-container.md",
+  "existing_knowledge_base/tasks/inject-data-application/define-interdependent-environment-variables.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tasks/inject-data-application/define-command-argument-container.md#define-a-command-and-arguments-when-you-create-a-pod",
+  "content/en/docs/tasks/inject-data-application/define-command-argument-container.md#define-a-command-and-arguments-when-you-create-a-pod#l6",
+  "content/en/docs/tasks/inject-data-application/define-environment-variable-container.md#define-an-environment-variable-for-a-container",
+  "content/en/docs/tasks/inject-data-application/define-environment-variable-container.md#define-an-environment-variable-for-a-container#l4",
+  "content/en/docs/tasks/inject-data-application/define-interdependent-environment-variables.md#define-an-environment-dependent-variable-for-a-container",
+  "content/en/docs/tasks/inject-data-application/define-interdependent-environment-variables.md#define-an-environment-dependent-variable-for-a-container#l4"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "[en]fix some layout of /docs/tasks/inject-data-application",
+ "base_kb": "846ad1bd2b8de4eb2b12c7e07afaf4b3232796d2"
+}

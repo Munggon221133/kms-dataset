@@ -1,0 +1,30 @@
+{
+ "event_id": "k8s-abdc457a7e9c237ea6a225787350de9e9e674039-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit a792c59f1d295737f20069603ae76affba7b6da7 (run `kmsdata materialize --sha a792c59f1d295737f20069603ae76affba7b6da7`)",
+ "base_commit": "a792c59f1d295737f20069603ae76affba7b6da7",
+ "document_path_in_kb": "existing_knowledge_base/tasks/network/validate-dual-stack.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tasks/network/extend-service-ip-ranges.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tasks/network/extend-service-ip-ranges.md#api",
+  "content/en/docs/tasks/network/extend-service-ip-ranges.md#api#p1",
+  "content/en/docs/tasks/network/extend-service-ip-ranges.md#api#p10",
+  "content/en/docs/tasks/network/extend-service-ip-ranges.md#extend-the-number-of-available-ips-for-services",
+  "content/en/docs/tasks/network/extend-service-ip-ranges.md#extend-the-number-of-available-ips-for-services#p1",
+  "content/en/docs/tasks/network/extend-service-ip-ranges.md#extend-the-number-of-available-ips-for-services/adding-a-new-servicecidr",
+  "content/en/docs/tasks/network/extend-service-ip-ranges.md#extend-the-number-of-available-ips-for-services/adding-a-new-servicecidr#p1",
+  "content/en/docs/tasks/network/extend-service-ip-ranges.md#extend-the-number-of-available-ips-for-services/deleting-a-servicecidr",
+  "content/en/docs/tasks/network/extend-service-ip-ranges.md#extend-the-number-of-available-ips-for-services/deleting-a-servicecidr#c6"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Tweak two network tasks: validate-dual-stack and extend-service-ip-ranges",
+ "base_kb": "a792c59f1d295737f20069603ae76affba7b6da7"
+}

@@ -18,5 +18,6 @@
  ],
  "label_source": "human review",
  "label_quality": "gold",
- "change_title": "Fixed deprecated delete cascade 'false' value"
+ "change_title": "Fixed deprecated delete cascade 'false' value",
+ "base_kb": "T0"
 }

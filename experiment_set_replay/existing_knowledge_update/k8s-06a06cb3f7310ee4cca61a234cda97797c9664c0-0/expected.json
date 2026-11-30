@@ -1,0 +1,29 @@
+{
+ "event_id": "k8s-06a06cb3f7310ee4cca61a234cda97797c9664c0-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 4afe987f3f80c113e79610ed86edfc4bfcb32f44 (run `kmsdata materialize --sha 4afe987f3f80c113e79610ed86edfc4bfcb32f44`)",
+ "base_commit": "4afe987f3f80c113e79610ed86edfc4bfcb32f44",
+ "document_path_in_kb": "existing_knowledge_base/tasks/administer-cluster/migrating-from-dockershim/find-out-runtime-you-use.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/concepts/architecture/cri.md",
+  "existing_knowledge_base/setup/production-environment/tools/kubeadm/setup-ha-etcd-with-kubeadm.md",
+  "existing_knowledge_base/tasks/administer-cluster/migrating-from-dockershim/change-runtime-containerd.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/concepts/architecture/cri.md#the-api",
+  "content/en/docs/concepts/architecture/cri.md#the-api#p2",
+  "content/en/docs/setup/production-environment/tools/kubeadm/setup-ha-etcd-with-kubeadm.md#setting-up-the-cluster",
+  "content/en/docs/setup/production-environment/tools/kubeadm/setup-ha-etcd-with-kubeadm.md#setting-up-the-cluster#l4",
+  "content/en/docs/tasks/administer-cluster/migrating-from-dockershim/change-runtime-containerd.md#configure-the-kubelet-to-use-containerd-as-its-container-runtime",
+  "content/en/docs/tasks/administer-cluster/migrating-from-dockershim/change-runtime-containerd.md#configure-the-kubelet-to-use-containerd-as-its-container-runtime#p1"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Container runtime cleanup",
+ "base_kb": "4afe987f3f80c113e79610ed86edfc4bfcb32f44"
+}

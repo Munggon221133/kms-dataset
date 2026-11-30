@@ -17,5 +17,8 @@
   "content/en/docs/concepts/cluster-administration/system-logs.md#klog/log-verbosity-level#p1",
   "content/en/docs/reference/kubectl/cheatsheet.md#interacting-with-nodes-and-cluster/kubectl-output-verbosity-and-debugging#p1"
  ],
- "label_quality": "LLM-generated, checked by an independent model"
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

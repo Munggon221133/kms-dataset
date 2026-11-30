@@ -1,0 +1,34 @@
+{
+ "event_id": "k8s-67eca4178c02a263acb4e6be8bafb888437f6966-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit a80328f5823d5c1970ea34cd67d51c9c2830906e (run `kmsdata materialize --sha a80328f5823d5c1970ea34cd67d51c9c2830906e`)",
+ "base_commit": "a80328f5823d5c1970ea34cd67d51c9c2830906e",
+ "document_path_in_kb": "existing_knowledge_base/contribute/generate-ref-docs/contribute-upstream.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/contribute/generate-ref-docs/kubectl.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/contribute/generate-ref-docs/kubectl.md#setting-up-the-local-repositories",
+  "content/en/docs/contribute/generate-ref-docs/kubectl.md#setting-up-the-local-repositories#p13",
+  "content/en/docs/contribute/generate-ref-docs/kubectl.md#setting-up-the-local-repositories#c14",
+  "content/en/docs/contribute/generate-ref-docs/kubectl.md#editing-the-kubectl-source-code",
+  "content/en/docs/contribute/generate-ref-docs/kubectl.md#editing-the-kubectl-source-code#p3",
+  "content/en/docs/contribute/generate-ref-docs/kubectl.md#cherry-picking-your-change-into-a-release-branch",
+  "content/en/docs/contribute/generate-ref-docs/kubectl.md#cherry-picking-your-change-into-a-release-branch#p2",
+  "content/en/docs/contribute/generate-ref-docs/kubectl.md#setting-build-variables",
+  "content/en/docs/contribute/generate-ref-docs/kubectl.md#setting-build-variables#l2",
+  "content/en/docs/contribute/generate-ref-docs/kubectl.md#setting-build-variables#c4",
+  "content/en/docs/contribute/generate-ref-docs/kubectl.md#checking-out-a-release-tag-in-k8siokubernetes",
+  "content/en/docs/contribute/generate-ref-docs/kubectl.md#checking-out-a-release-tag-in-k8siokubernetes#p1",
+  "content/en/docs/contribute/generate-ref-docs/kubectl.md#checking-out-a-release-tag-in-k8siokubernetes#c2"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Improve docs about contributing upstream for generated content",
+ "base_kb": "a80328f5823d5c1970ea34cd67d51c9c2830906e"
+}

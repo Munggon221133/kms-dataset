@@ -19,5 +19,8 @@
   "content/en/docs/reference/setup-tools/kubeadm/kubeadm-init.md#init-workflow#l2",
   "content/en/docs/reference/setup-tools/kubeadm/kubeadm-init.md#using-init-phases-with-kubeadm#p10"
  ],
- "label_quality": "LLM-generated, checked by an independent model"
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

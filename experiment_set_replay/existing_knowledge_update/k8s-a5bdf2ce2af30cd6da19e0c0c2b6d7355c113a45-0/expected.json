@@ -1,0 +1,18 @@
+{
+ "event_id": "k8s-a5bdf2ce2af30cd6da19e0c0c2b6d7355c113a45-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 36e96470f9d8ed5d2f300f7289c13ab615df908a (run `kmsdata materialize --sha 36e96470f9d8ed5d2f300f7289c13ab615df908a`)",
+ "base_commit": "36e96470f9d8ed5d2f300f7289c13ab615df908a",
+ "document_path_in_kb": "existing_knowledge_base/concepts/scheduling-eviction/dynamic-resource-allocation.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Add foundational docs improvements for DRA",
+ "base_kb": "36e96470f9d8ed5d2f300f7289c13ab615df908a"
+}

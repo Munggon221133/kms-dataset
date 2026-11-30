@@ -1,0 +1,21 @@
+{
+ "event_id": "k8s-d29b547ea7511a467b0cc87f8eb192471a4350aa-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit b4cd08fcb8e55e9fa349f5b346dc5150d01d0b84 (run `kmsdata materialize --sha b4cd08fcb8e55e9fa349f5b346dc5150d01d0b84`)",
+ "base_commit": "b4cd08fcb8e55e9fa349f5b346dc5150d01d0b84",
+ "document_path_in_kb": "existing_knowledge_base/concepts/services-networking/_index.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
+  "existing_knowledge_base/concepts/cluster-administration/networking.md",
+  "existing_knowledge_base/concepts/services-networking/service-traffic-policy.md"
+ ],
+ "uncertain_documents": [],
+ "must_flag_units": [],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "rejected",
+ "change_title": "Reorganize “Services, Load Balancing, and Networking” concept",
+ "base_kb": "b4cd08fcb8e55e9fa349f5b346dc5150d01d0b84"
+}

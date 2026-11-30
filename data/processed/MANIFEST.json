@@ -57,8 +57,8 @@
    "sha256": "9b03f00d23aa20750ae86f07594b921c877a7e2d59f73f0fb6b9024250f9dfd0"
   },
   "k8s/synthetic_events.jsonl": {
-   "bytes": 4111451,
-   "sha256": "0878bf1bc24ace93e6020ecd6f25888ddd93d0559273e2df965bb81b1a33e9f5"
+   "bytes": 4111505,
+   "sha256": "255b457f710ce76062051453cfb088d03368f66c687fb7304764c05a7eefac99"
   },
   "k8s/units.jsonl": {
    "bytes": 34301794,
@@ -73,5 +73,5 @@
    "sha256": "b330eaa7ec6aef39041a36c04c34e33cfd0cb8d4ff4190f1d1a0de8f9a9ef4a8"
   }
  },
- "sha256_of_manifest": "ed18da4afe10e4fc07688b67570849fa18d51589242150a136ff9cadb2c231a2"
+ "sha256_of_manifest": "5f1720162697d246569ec425d1deeb27b26ddafff4bfc83ea0264715c269846a"
 }

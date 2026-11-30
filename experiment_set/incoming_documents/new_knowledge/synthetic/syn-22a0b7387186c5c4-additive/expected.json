@@ -17,5 +17,8 @@
   "content/en/docs/reference/setup-tools/kubeadm/kubeadm-init-phase.md#kubeadm-init-phase-addon#p6",
   "content/en/docs/reference/setup-tools/kubeadm/kubeadm-init.md#init-workflow#l2"
  ],
- "label_quality": "human-verified"
+ "label_quality": "human-verified",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

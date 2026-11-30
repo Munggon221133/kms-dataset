@@ -1,0 +1,26 @@
+{
+ "event_id": "k8s-18b5b1fb93627e4005447620a5ac04119f759774-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit cfb4d2ab9384fb83349e6b199838578253ce914e (run `kmsdata materialize --sha cfb4d2ab9384fb83349e6b199838578253ce914e`)",
+ "base_commit": "cfb4d2ab9384fb83349e6b199838578253ce914e",
+ "document_path_in_kb": "existing_knowledge_base/concepts/workloads/pods/pod-topology-spread-constraints.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/concepts/scheduling-eviction/assign-pod-node.md",
+  "existing_knowledge_base/concepts/scheduling-eviction/resource-bin-packing.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/concepts/scheduling-eviction/assign-pod-node.md#affinity-and-anti-affinity/node-affinity/node-affinity-per-scheduling-profile",
+  "content/en/docs/concepts/scheduling-eviction/assign-pod-node.md#affinity-and-anti-affinity/node-affinity/node-affinity-per-scheduling-profile#c3",
+  "content/en/docs/concepts/scheduling-eviction/resource-bin-packing.md#enabling-bin-packing-using-requestedtocapacityratioresourceallocation",
+  "content/en/docs/concepts/scheduling-eviction/resource-bin-packing.md#enabling-bin-packing-using-requestedtocapacityratioresourceallocation#c3"
+ ],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "gold",
+ "change_title": "Update scheduler configuration sample version",
+ "base_kb": "cfb4d2ab9384fb83349e6b199838578253ce914e"
+}

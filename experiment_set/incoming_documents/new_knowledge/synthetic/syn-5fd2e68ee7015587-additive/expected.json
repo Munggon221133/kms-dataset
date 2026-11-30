@@ -19,5 +19,8 @@
   "content/en/docs/reference/access-authn-authz/node.md#migration-considerations/kubelets-with-undifferentiated-usernames#p1",
   "content/en/docs/reference/access-authn-authz/node.md#overview#p9"
  ],
- "label_quality": "human-verified"
+ "label_quality": "human-verified",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

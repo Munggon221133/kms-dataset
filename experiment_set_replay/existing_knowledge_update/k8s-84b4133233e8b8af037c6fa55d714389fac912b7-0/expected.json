@@ -1,0 +1,20 @@
+{
+ "event_id": "k8s-84b4133233e8b8af037c6fa55d714389fac912b7-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit d5271aaffa4258c4b75c60fe861b10bc02590ce2 (run `kmsdata materialize --sha d5271aaffa4258c4b75c60fe861b10bc02590ce2`)",
+ "base_commit": "d5271aaffa4258c4b75c60fe861b10bc02590ce2",
+ "document_path_in_kb": "existing_knowledge_base/reference/access-authn-authz/validating-admission-policy.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
+  "existing_knowledge_base/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md"
+ ],
+ "uncertain_documents": [],
+ "must_flag_units": [],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "rejected",
+ "change_title": "Add CEL Playground link",
+ "base_kb": "d5271aaffa4258c4b75c60fe861b10bc02590ce2"
+}

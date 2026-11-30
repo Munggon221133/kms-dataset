@@ -1,0 +1,24 @@
+{
+ "event_id": "k8s-d1f6abfd93df54f693ea4c6f73c4618e446f321d-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 07ffcd158b43d44acff82bd99af0efc0f6eb43c2 (run `kmsdata materialize --sha 07ffcd158b43d44acff82bd99af0efc0f6eb43c2`)",
+ "base_commit": "07ffcd158b43d44acff82bd99af0efc0f6eb43c2",
+ "document_path_in_kb": "existing_knowledge_base/reference/access-authn-authz/extensible-admission-controllers.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/reference/access-authn-authz/validating-admission-policy.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/reference/access-authn-authz/validating-admission-policy.md#getting-started-with-validating-admission-policy/audit-annotations",
+  "content/en/docs/reference/access-authn-authz/validating-admission-policy.md#getting-started-with-validating-admission-policy/audit-annotations#p5",
+  "content/en/docs/reference/access-authn-authz/validating-admission-policy.md#getting-started-with-validating-admission-policy/audit-annotations"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Fix examples test for 1.27",
+ "base_kb": "07ffcd158b43d44acff82bd99af0efc0f6eb43c2"
+}

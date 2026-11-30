@@ -19,5 +19,6 @@
  "must_flag_units": [],
  "label_source": "human review",
  "label_quality": "rejected",
- "change_title": "Tidy task pages within Manage Memory, CPU, and API Resources"
+ "change_title": "Tidy task pages within Manage Memory, CPU, and API Resources",
+ "base_kb": "T0"
 }

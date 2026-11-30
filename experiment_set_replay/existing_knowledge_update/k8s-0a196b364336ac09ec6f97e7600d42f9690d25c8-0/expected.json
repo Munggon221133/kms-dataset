@@ -1,0 +1,28 @@
+{
+ "event_id": "k8s-0a196b364336ac09ec6f97e7600d42f9690d25c8-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit f476bd34e0bf06ca63ef1564a545708a98019326 (run `kmsdata materialize --sha f476bd34e0bf06ca63ef1564a545708a98019326`)",
+ "base_commit": "f476bd34e0bf06ca63ef1564a545708a98019326",
+ "document_path_in_kb": "existing_knowledge_base/setup/production-environment/container-runtimes.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/setup/production-environment/tools/kubeadm/install-kubeadm.md",
+  "existing_knowledge_base/tasks/tools/install-kubectl-linux.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/setup/production-environment/tools/kubeadm/install-kubeadm.md#installing-kubeadm-kubelet-and-kubectl",
+  "content/en/docs/setup/production-environment/tools/kubeadm/install-kubeadm.md#installing-kubeadm-kubelet-and-kubectl#c8",
+  "content/en/docs/setup/production-environment/tools/kubeadm/install-kubeadm.md#installing-kubeadm-kubelet-and-kubectl",
+  "content/en/docs/tasks/tools/install-kubectl-linux.md#install-kubectl-on-linux/install-using-native-package-management",
+  "content/en/docs/tasks/tools/install-kubectl-linux.md#install-kubectl-on-linux/install-using-native-package-management#p1",
+  "content/en/docs/tasks/tools/install-kubectl-linux.md#install-kubectl-on-linux/install-using-native-package-management"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Update Ubuntu/Debian installation instructions to use Signed-By option",
+ "base_kb": "f476bd34e0bf06ca63ef1564a545708a98019326"
+}

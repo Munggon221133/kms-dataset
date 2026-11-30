@@ -104,6 +104,15 @@ llm:
   generator_label: "claude-sonnet (Claude Code subagent)"
   # 7.4 blind check; the exact Codex model version was not recorded
   checker_label: "codex (model not recorded)"
+  # v0.2 cross-type triggers (7.3x) come from a non-Claude model, whose exact name and version are stored
+  # per fact in data/llm_outputs/7.3x_triggers/<fact>/meta.json (generator_model). Their blind check (7.4x)
+  # uses a Claude model, i.e. a family other than the generator's. Set the exact version here when it runs.
+  crosstype_checker_label: "claude (version to be recorded)"
+
+synthetic:
+  # triggers longer than this (tokens) stay in synthetic_events.jsonl but are left out of experiment_set/;
+  # added in v0.2 for two superseding edits of release-notes pages (~70k tokens each)
+  max_trigger_tokens: 30000
 
 annotation:
   n_events: 150

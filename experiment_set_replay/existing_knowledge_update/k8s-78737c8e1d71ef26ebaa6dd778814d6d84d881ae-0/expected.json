@@ -1,0 +1,20 @@
+{
+ "event_id": "k8s-78737c8e1d71ef26ebaa6dd778814d6d84d881ae-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 8ae5aaeb40ded81ce88931e085bb021643e8d13f (run `kmsdata materialize --sha 8ae5aaeb40ded81ce88931e085bb021643e8d13f`)",
+ "base_commit": "8ae5aaeb40ded81ce88931e085bb021643e8d13f",
+ "document_path_in_kb": "existing_knowledge_base/concepts/storage/persistent-volumes.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
+  "existing_knowledge_base/concepts/storage/ephemeral-volumes.md"
+ ],
+ "uncertain_documents": [],
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
+ "change_title": "Remove hyperlinks for obsolete PersistentVolume types (#42889)",
+ "base_kb": "8ae5aaeb40ded81ce88931e085bb021643e8d13f"
+}

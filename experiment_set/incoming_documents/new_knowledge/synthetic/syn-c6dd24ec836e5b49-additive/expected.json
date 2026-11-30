@@ -18,5 +18,8 @@
   "content/en/docs/tasks/configure-pod-container/security-context.md#discussion#l2",
   "content/en/docs/tutorials/stateful-application/zookeeper.md#ensuring-consistent-configuration/configuring-a-non-privileged-user#p12"
  ],
- "label_quality": "human-verified"
+ "label_quality": "human-verified",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

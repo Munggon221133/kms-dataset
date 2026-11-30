@@ -19,5 +19,8 @@
   "content/en/docs/tasks/configure-pod-container/assign-cpu-resource.md#before-you-begin#p2",
   "content/en/docs/tasks/configure-pod-container/assign-cpu-resource.md#specify-a-cpu-request-and-a-cpu-limit#p18"
  ],
- "label_quality": "LLM-generated, checked by an independent model"
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

@@ -17,5 +17,8 @@
   "content/en/docs/reference/setup-tools/kubeadm/kubeadm-upgrade-phase.md#_intro#p1",
   "content/en/docs/reference/setup-tools/kubeadm/kubeadm-upgrade.md#kubeadm-upgrade-guidance#p4"
  ],
- "label_quality": "human-verified"
+ "label_quality": "human-verified",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

@@ -20,5 +20,8 @@
   "content/en/docs/tasks/service-catalog/install-service-catalog-using-sc.md#before-you-begin#l1"
  ],
  "related_units_not_to_change": [],
- "label_quality": "LLM-generated, checked by an independent model"
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

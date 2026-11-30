@@ -1,0 +1,28 @@
+{
+ "event_id": "k8s-01a801ef0e36cf664d916bb89ef59ce805a25ff1-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit ec5cf72f0c573a4a333acf2a610973e2ca39f2aa (run `kmsdata materialize --sha ec5cf72f0c573a4a333acf2a610973e2ca39f2aa`)",
+ "base_commit": "ec5cf72f0c573a4a333acf2a610973e2ca39f2aa",
+ "document_path_in_kb": "existing_knowledge_base/concepts/services-networking/ingress.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/concepts/services-networking/ingress-controllers.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/concepts/services-networking/ingress-controllers.md#_intro",
+  "content/en/docs/concepts/services-networking/ingress-controllers.md#_intro#p1",
+  "content/en/docs/concepts/services-networking/ingress-controllers.md#_intro#p2",
+  "content/en/docs/concepts/services-networking/ingress-controllers.md#_intro#p3",
+  "content/en/docs/concepts/services-networking/ingress-controllers.md#additional-controllers",
+  "content/en/docs/concepts/services-networking/ingress-controllers.md#_intro",
+  "content/en/docs/concepts/services-networking/ingress-controllers.md"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "More clearly recommend Gateway API",
+ "base_kb": "ec5cf72f0c573a4a333acf2a610973e2ca39f2aa"
+}

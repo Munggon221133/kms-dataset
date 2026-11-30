@@ -17,5 +17,8 @@
   "content/en/docs/reference/access-authn-authz/rbac.md#serviceaccount-permissions#l4",
   "content/en/docs/reference/access-authn-authz/service-accounts-admin.md#service-account-automation/serviceaccount-admission-controller/bound-service-account-token-volume#l4"
  ],
- "label_quality": "human-verified"
+ "label_quality": "human-verified",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

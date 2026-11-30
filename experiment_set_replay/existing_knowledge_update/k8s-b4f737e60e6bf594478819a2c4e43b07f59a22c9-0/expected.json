@@ -1,0 +1,27 @@
+{
+ "event_id": "k8s-b4f737e60e6bf594478819a2c4e43b07f59a22c9-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit a8454fde721dcee2fbf12322b22b824b7a0bd4ec (run `kmsdata materialize --sha a8454fde721dcee2fbf12322b22b824b7a0bd4ec`)",
+ "base_commit": "a8454fde721dcee2fbf12322b22b824b7a0bd4ec",
+ "document_path_in_kb": "existing_knowledge_base/tutorials/security/ns-level-pss.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tutorials/security/cluster-level-pss.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tutorials/security/cluster-level-pss.md#before-you-begin",
+  "content/en/docs/tutorials/security/cluster-level-pss.md#choose-the-right-pod-security-standard-to-apply",
+  "content/en/docs/tutorials/security/cluster-level-pss.md#choose-the-right-pod-security-standard-to-apply#l3",
+  "content/en/docs/tutorials/security/cluster-level-pss.md#set-modes-versions-and-standards",
+  "content/en/docs/tutorials/security/cluster-level-pss.md#set-modes-versions-and-standards#l6",
+  "content/en/docs/tutorials/security/cluster-level-pss.md#before-you-begin"
+ ],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "gold",
+ "change_title": "Revise tutorials for Pod Security Admission",
+ "base_kb": "a8454fde721dcee2fbf12322b22b824b7a0bd4ec"
+}

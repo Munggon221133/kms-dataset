@@ -29,9 +29,22 @@ def triggers_dir(cfg) -> Path:
     return cfg.path("llm_outputs") / "7.3_triggers"
 
 
-def check_dir(cfg) -> Path:
-    """Stored 7.4 blind-check items, key and the independent checker's answers."""
-    return cfg.path("llm_outputs") / "7.4_blind_check"
+def check_dir(cfg, variant: str = "standard") -> Path:
+    """Stored 7.4 blind-check items, key and the independent checker's answers (7.4x for cross-type)."""
+    return cfg.path("llm_outputs") / ("7.4_blind_check" if variant == "standard" else "7.4x_blind_check")
+
+
+# v0.2 cross-type events: break the link between label and declared document type (review finding 3).
+CROSSTYPE_PROMPT_VERSION = "trigger_generate_crosstype_v1"
+CROSSTYPE_PROMPT_PATH = PROMPT_PATH.parent / f"{CROSSTYPE_PROMPT_VERSION}.md"
+# file in the work folder -> (change_label, declared_type)
+CROSSTYPE_FILES = {"conflicting_edit.md": ("conflicting", "existing_knowledge_update"),
+                   "superseding_new.md": ("superseding", "new_knowledge")}
+
+
+def crosstype_dir(cfg) -> Path:
+    """Stored cross-type work folders (one per fact), written by a non-Claude generator."""
+    return cfg.path("llm_outputs") / "7.3x_triggers"
 
 
 def _refuse_overwrite(path: Path, force: bool, what: str) -> None:
@@ -218,6 +231,164 @@ def to_events(cfg) -> tuple[list[dict], list[dict]]:
             if lab == "superseding":
                 ev["target_fact"]["effective"] = meta["superseding"].get("effective", "")
             events.append(ev)
+    x_events, x_skipped = crosstype_events(cfg, facts, t0_units, enc, i18n)
+    return events + x_events, skipped + x_skipped
+
+
+# ------------------------------------------------------------------ 7.3x cross-type triggers (v0.2)
+
+def export_crosstype(cfg, force: bool = False) -> dict:
+    """One-off: a work folder per fact that has kept synthetic events, for a generator from a non-Claude
+    family. It reuses the fact's 7.3 source page and new values, so the cross-type events state the same
+    change as the standard ones; only the form (new page vs edited page) differs.
+    Refuses to touch stored outputs unless force=True."""
+    root = cfg["explore"]["docs_root"]
+    t0 = cfg["sources"]["k8s"]["t0_sha"]
+    kept = {e["target_fact"]["fact_id"] for e in _read(cfg.path("processed") / "k8s" / "synthetic_events.jsonl")
+            if e.get("variant", "standard") == "standard"}
+    facts = {f["fact_id"]: f for f in _read(cfg.path("interim") / "target_facts.jsonl")}
+    plan_std = [p for p in _read(triggers_dir(cfg) / "plan.jsonl") if p["fact_id"] in kept]
+    template = CROSSTYPE_PROMPT_PATH.read_text(encoding="utf-8")
+    base = crosstype_dir(cfg)
+    _refuse_overwrite(base, force, "the stored 7.3x generator outputs")
+    if base.exists():
+        shutil.rmtree(base)
+    base.mkdir(parents=True)
+    plan = []
+    for p in plan_std:
+        f = facts[p["fact_id"]]
+        meta = json.loads((triggers_dir(cfg) / p["fact_id"] / "meta.json").read_text(encoding="utf-8"))
+        src = p["source_doc"]
+        need = [src] + p["examples"]
+        texts = read_blobs(cfg.raw_dir("k8s"), t0, need)
+        wd = base / p["fact_id"]
+        wd.mkdir()
+        (wd / "conflicting_edit.md").write_text(texts[src], encoding="utf-8", newline="\n")
+        fact_lines = [f"- Fact: {f['fact_statement']}", f"- Current value (old value): `{f['current_value']}`",
+                      f"- Pages that state it ({f['n_docs']}): " + ", ".join(f"`{d[len(root):]}`" for d in f["doc_ids"]),
+                      "- Sentences that state it:"]
+        fact_lines += [f"  - ({m['doc_id'][len(root):]}) {m['sentence']}" for m in f["mentions"]]
+        ex_block = []
+        for e in p["examples"]:
+            t = texts[e]
+            ex_block += [f"### Example: `{e[len(root):]}`", "", "````markdown",
+                         t[:6000] + ("\n…(truncated)" if len(t) > 6000 else ""), "````", ""]
+        values = {"conflicting_new_value": meta["conflicting"]["new_value"],
+                  "superseding_new_value": meta["superseding"]["new_value"],
+                  "superseding_effective": meta["superseding"].get("effective", "")}
+        prompt = template
+        for k, v in values.items():
+            prompt = prompt.replace("{" + k + "}", v).replace("{" + k + "_json}", json.dumps(v)[1:-1])
+        prompt = (prompt.replace("{fact_block}", "\n".join(fact_lines)).replace("{work_dir}", str(wd))
+                  .replace("{folder}", p["folder"]).replace("{source_doc}", src[len(root):])
+                  .replace("{old_value_json}", json.dumps(f["current_value"])[1:-1])
+                  .replace("{old_value}", f["current_value"]).replace("{fact_id}", f["fact_id"])
+                  .replace("{examples}", "\n".join(ex_block) or "(no example pages found in this section)"))
+        (wd / "brief.md").write_text(prompt, encoding="utf-8", newline="\n")
+        plan.append({**p, **values})
+    (base / "plan.jsonl").write_text("".join(json.dumps(p) + "\n" for p in plan), encoding="utf-8", newline="\n")
+    return {"facts": len(plan), "dir": str(base)}
+
+
+def crosstype_status(cfg) -> dict:
+    """Which cross-type work folders are complete (both files, the edit really made, meta with the model)."""
+    base = crosstype_dir(cfg)
+    if not (base / "plan.jsonl").exists():
+        return {"status": {}, "problems": []}
+    t0 = cfg["sources"]["k8s"]["t0_sha"]
+    status, problems = Counter(), []
+    for p in _read(base / "plan.jsonl"):
+        reason = _crosstype_incomplete(cfg, base / p["fact_id"], p, t0)
+        status["incomplete" if reason else "complete"] += 1
+        if reason:
+            problems.append({"fact_id": p["fact_id"], "reason": reason})
+    return {"status": dict(status), "problems": problems[:30]}
+
+
+def _crosstype_incomplete(cfg, wd: Path, p: dict, t0: str) -> str:
+    if not (wd / "superseding_new.md").exists():
+        return "superseding_new.md missing"
+    if not (wd / "meta.json").exists():
+        return "meta.json missing"
+    try:
+        meta = json.loads((wd / "meta.json").read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return "meta.json is not JSON"
+    if not (meta.get("generator_model") or "").strip():
+        return "meta.json: generator_model (exact model and version) is empty"
+    if "claude" in meta["generator_model"].lower():
+        return "meta.json: cross-type documents must come from a non-Claude model"
+    orig = read_blobs(cfg.raw_dir("k8s"), t0, [p["source_doc"]])[p["source_doc"]]
+    if (wd / "conflicting_edit.md").read_text(encoding="utf-8") == orig:
+        return "conflicting_edit.md was not edited"
+    return ""
+
+
+def crosstype_events(cfg, facts: dict, t0_units: dict, enc, i18n) -> tuple[list[dict], list[dict]]:
+    """Cross-type events from complete 7.3x folders (none if the folder does not exist yet).
+
+    conflicting + existing_knowledge_update: edited source page; gold = mentions in other pages.
+    superseding + new_knowledge:             new page;          gold = all mentions.
+    """
+    from .events import match_units
+    from .parse import parse_document
+
+    base = crosstype_dir(cfg)
+    if not (base / "plan.jsonl").exists():
+        return [], []
+    root = cfg["explore"]["docs_root"]
+    t0 = cfg["sources"]["k8s"]["t0_sha"]
+    events, skipped = [], []
+    for p in _read(base / "plan.jsonl"):
+        wd = base / p["fact_id"]
+        reason = _crosstype_incomplete(cfg, wd, p, t0)
+        if reason:
+            skipped.append({"fact_id": p["fact_id"], "variant": "cross_type", "reason": reason})
+            continue
+        meta = json.loads((wd / "meta.json").read_text(encoding="utf-8"))
+        f = facts[p["fact_id"]]
+        mention_units = sorted({m["unit_id"] for m in f["mentions"]})
+        src = p["source_doc"]
+        short = p["fact_id"].removeprefix("fact-")
+        for fname, (lab, declared) in CROSSTYPE_FILES.items():
+            text = (wd / fname).read_text(encoding="utf-8")
+            if declared == "existing_knowledge_update":
+                doc_id = src
+                units = parse_document(doc_id, text, "synthetic", enc, i18n)[1]
+                m = match_units(t0_units.get(src, []), units, src, src)
+                changed = m["modified_new"] + m["added"]
+                impact_units = [u for u in mention_units if not u.startswith(src + "#")]
+                impact_docs = sorted({u.split("#", 1)[0] for u in impact_units})
+                new_value = p["conflicting_new_value"]
+            else:
+                doc_id = f"{root}{p['folder']}/synthetic-{short}-{lab}-x.md"
+                units = parse_document(doc_id, text, "synthetic", enc, i18n)[1]
+                changed = [u["unit_id"] for u in units if u["unit_type"] != "document"]
+                impact_units, impact_docs = mention_units, list(f["doc_ids"])
+                new_value = p["superseding_new_value"]
+            ev = {
+                "event_id": f"syn-{short}-{lab}-x",
+                "source": "synthetic",
+                "variant": "cross_type",
+                "commit_sha": None,
+                "parent_sha": t0,
+                "timestamp": cfg["sources"]["k8s"]["t0_date"],
+                "declared_type": declared,
+                "trigger": {"doc_id": doc_id, "new_content": text, "changed_unit_ids": changed,
+                            "status": "M" if declared == "existing_knowledge_update" else "A"},
+                "gold_impact": {"doc_ids": impact_docs, "unit_ids": impact_units, "quality": "silver"},
+                "commit_meta": {},
+                "filters_passed": [],
+                "change_label": lab,
+                "target_fact": {"description": f["fact_statement"], "old_value": f["current_value"],
+                                "new_value": new_value, "fact_id": f["fact_id"]},
+                "generator": {"model": meta["generator_model"], "prompt_version": CROSSTYPE_PROMPT_VERSION,
+                              "seed": cfg.seed},
+                "human_verified": False,
+            }
+            if lab == "superseding":
+                ev["target_fact"]["effective"] = p["superseding_effective"]
+            events.append(ev)
     return events, skipped
 
 
@@ -226,17 +397,21 @@ def to_events(cfg) -> tuple[list[dict], list[dict]]:
 # 7.4 lives in check_dir(cfg)
 
 
-def export_check(cfg, chunk_size: int = 25, force: bool = False) -> dict:
+def export_check(cfg, chunk_size: int = 25, force: bool = False, variant: str = "standard") -> dict:
     """Pair each synthetic trigger with ONE existing unit that states the old fact, hide the label,
-    and write chunk files for an external checker. The key goes to a separate folder."""
+    and write chunk files for an external checker. The key goes to a separate folder.
+
+    variant="cross_type" checks only the 7.3x events, in 7.4x_blind_check/; use a checker from a family
+    other than the generator's."""
     import hashlib
 
     events, _ = to_events(cfg)
+    events = [e for e in events if e.get("variant", "standard") == variant]
     units = {u["unit_id"]: u for u in _read(cfg.path("processed") / "k8s" / "units.jsonl")}
     facts = {f["fact_id"]: f for f in _read(cfg.path("interim") / "target_facts.jsonl")}
     root = cfg["explore"]["docs_root"]
-    base = check_dir(cfg)
-    _refuse_overwrite(base, force, "the stored 7.4 items, key and Codex answers")
+    base = check_dir(cfg, variant)
+    _refuse_overwrite(base, force, "the stored 7.4 items, key and checker answers")
     if base.exists():
         shutil.rmtree(base)
     (base / "items").mkdir(parents=True)
@@ -356,8 +531,12 @@ EXCLUDED_DUPLICATE_FACTS = {
 
 
 def write_synthetic_events(cfg) -> dict:
+    import tiktoken
+
     from .parse import write_jsonl
 
+    enc = tiktoken.get_encoding(cfg["tokenizer"]["encoding"])
+    max_tok = cfg["synthetic"]["max_trigger_tokens"]
     events, skipped = to_events(cfg)
     checks = {r["event_id"]: r["flags"] for r in auto_checks(cfg)["per_event"]}
     kept, excluded = [], []
@@ -367,6 +546,10 @@ def write_synthetic_events(cfg) -> dict:
             excluded.append({"event_id": e["event_id"], "reason": EXCLUDED_DUPLICATE_FACTS[fid]})
             continue
         e["auto_check_flags"] = checks.get(e["event_id"], [])
+        # kept in the data (stored human checks refer to them) but left out of experiment_set/
+        n_tok = len(enc.encode(e["trigger"]["new_content"], disallowed_special=()))
+        if n_tok > max_tok:
+            e["auto_check_flags"].append(f"oversized_trigger:{n_tok}")
         kept.append(e)
     out = cfg.path("processed") / "k8s" / "synthetic_events.jsonl"
     write_jsonl(out, kept)
@@ -423,6 +606,18 @@ def import_check(cfg, checker: str, out_dir: Path | None = None, write: bool = T
            "per_label": per_label,
            "confusion_intended_x_blind": {f"{t}|{b}": v for (t, b), v in sorted(conf.items())},
            "low_confidence": sum(1 for a in ans.values() if a["confidence"] == "low")}
+    # cross-type events (v0.2) are checked in their own folder, by a checker of another family
+    x_base = check_dir(cfg, "cross_type")
+    if (x_base / "key" / "key.jsonl").exists():
+        x_checker = cfg["llm"]["crosstype_checker_label"]
+        xkey = {k["item_id"]: k for k in _read(x_base / "key" / "key.jsonl")}
+        xans, xprob = read_check_answers(x_base / "out", set(xkey))
+        for i in xans:
+            by_event[xkey[i]["event_id"]] = {**xans[i], "item_id": i, "unit_id": xkey[i]["unit_id"], "checker": x_checker}
+        xconf = Counter((xkey[i]["label"], xans[i]["label"]) for i in xans)
+        res["cross_type"] = {"checker": x_checker, "answered": len(xans), "expected": len(xkey),
+                             "problems": {k: len(v) for k, v in xprob.items()},
+                             "confusion_intended_x_blind": {f"{t}|{b}": v for (t, b), v in sorted(xconf.items())}}
     if not write:
         return res
     events = _read(cfg.path("processed") / "k8s" / "synthetic_events.jsonl") if not (
@@ -430,7 +625,7 @@ def import_check(cfg, checker: str, out_dir: Path | None = None, write: bool = T
     kept, all_rows = [], []
     for e in events:
         b = by_event.get(e["event_id"])
-        e["blind_check"] = ({"checker": checker, "label": b["label"], "confidence": b["confidence"],
+        e["blind_check"] = ({"checker": b.get("checker", checker), "label": b["label"], "confidence": b["confidence"],
                              "reason": b["reason"], "against_unit_id": b["unit_id"],
                              "matched": b["label"] == e["change_label"]} if b else None)
         all_rows.append(e)

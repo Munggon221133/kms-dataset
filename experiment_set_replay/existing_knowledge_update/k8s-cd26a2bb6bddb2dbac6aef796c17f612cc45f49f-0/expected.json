@@ -1,0 +1,26 @@
+{
+ "event_id": "k8s-cd26a2bb6bddb2dbac6aef796c17f612cc45f49f-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 093f9758dbe0331264f221cf3f3ddf3fa686244c (run `kmsdata materialize --sha 093f9758dbe0331264f221cf3f3ddf3fa686244c`)",
+ "base_commit": "093f9758dbe0331264f221cf3f3ddf3fa686244c",
+ "document_path_in_kb": "existing_knowledge_base/tasks/tools/install-kubectl-linux.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tasks/tools/install-kubectl-macos.md",
+  "existing_knowledge_base/tasks/tools/install-kubectl-windows.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tasks/tools/install-kubectl-macos.md#install-kubectl-on-macos/install-kubectl-binary-with-curl-on-macos",
+  "content/en/docs/tasks/tools/install-kubectl-macos.md#install-kubectl-on-macos/install-kubectl-binary-with-curl-on-macos#l1",
+  "content/en/docs/tasks/tools/install-kubectl-windows.md#install-kubectl-on-windows/install-kubectl-binary-with-curl-on-windows",
+  "content/en/docs/tasks/tools/install-kubectl-windows.md#install-kubectl-on-windows/install-kubectl-binary-with-curl-on-windows#l1"
+ ],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "gold",
+ "change_title": "Updated files install-kubectl-linux.md , install-kubectl-macos.md , install-kubectl-windows.md  (#31916)",
+ "base_kb": "093f9758dbe0331264f221cf3f3ddf3fa686244c"
+}

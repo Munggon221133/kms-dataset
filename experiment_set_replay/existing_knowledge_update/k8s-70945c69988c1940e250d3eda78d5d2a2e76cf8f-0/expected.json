@@ -1,0 +1,27 @@
+{
+ "event_id": "k8s-70945c69988c1940e250d3eda78d5d2a2e76cf8f-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 57a92d25a67e8dd04b7e9c9e3628c79465d344e3 (run `kmsdata materialize --sha 57a92d25a67e8dd04b7e9c9e3628c79465d344e3`)",
+ "base_commit": "57a92d25a67e8dd04b7e9c9e3628c79465d344e3",
+ "document_path_in_kb": "existing_knowledge_base/reference/using-api/cel.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/reference/access-authn-authz/validating-admission-policy.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/reference/access-authn-authz/validating-admission-policy.md#getting-started-with-validating-admission-policy/parameter-resources/optional-parameters",
+  "content/en/docs/reference/access-authn-authz/validating-admission-policy.md#getting-started-with-validating-admission-policy/parameter-resources/optional-parameters#p1",
+  "content/en/docs/reference/access-authn-authz/validating-admission-policy.md#getting-started-with-validating-admission-policy/parameter-resources/optional-parameters#p4",
+  "content/en/docs/reference/access-authn-authz/validating-admission-policy.md#getting-started-with-validating-admission-policy/validation-expression/validation-expression-examples",
+  "content/en/docs/reference/access-authn-authz/validating-admission-policy.md#getting-started-with-validating-admission-policy/validation-expression/validation-expression-examples#t1",
+  "content/en/docs/reference/access-authn-authz/validating-admission-policy.md#getting-started-with-validating-admission-policy/parameter-resources/optional-parameters"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Clarify CEL field and map key checks",
+ "base_kb": "57a92d25a67e8dd04b7e9c9e3628c79465d344e3"
+}

@@ -18,5 +18,8 @@
   "content/en/docs/tasks/administer-cluster/dns-custom-nameservers.md#introduction#p3",
   "content/en/docs/tasks/administer-cluster/dns-debugging-resolution.md#before-you-begin/is-dns-service-up#p4"
  ],
- "label_quality": "LLM-generated, checked by an independent model"
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

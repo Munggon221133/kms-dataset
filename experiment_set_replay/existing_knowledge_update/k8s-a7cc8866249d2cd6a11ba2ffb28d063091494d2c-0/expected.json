@@ -1,0 +1,23 @@
+{
+ "event_id": "k8s-a7cc8866249d2cd6a11ba2ffb28d063091494d2c-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit bee1907dbea813868580ed2add8510c8e762c59c (run `kmsdata materialize --sha bee1907dbea813868580ed2add8510c8e762c59c`)",
+ "base_commit": "bee1907dbea813868580ed2add8510c8e762c59c",
+ "document_path_in_kb": "existing_knowledge_base/tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/concepts/workloads/pods/pod-lifecycle.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/concepts/workloads/pods/pod-lifecycle.md#container-probes/check-mechanisms",
+  "content/en/docs/concepts/workloads/pods/pod-lifecycle.md#container-probes/check-mechanisms#p4"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "document http to https redirects are allowed in http probes",
+ "base_kb": "bee1907dbea813868580ed2add8510c8e762c59c"
+}

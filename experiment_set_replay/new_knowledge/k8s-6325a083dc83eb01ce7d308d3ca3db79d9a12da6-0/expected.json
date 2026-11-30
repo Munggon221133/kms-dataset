@@ -1,0 +1,23 @@
+{
+ "event_id": "k8s-6325a083dc83eb01ce7d308d3ca3db79d9a12da6-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "commit 0b5fbbe8cbdb3022fd4ec89cf42ee150a4270b1a (run `kmsdata materialize --sha 0b5fbbe8cbdb3022fd4ec89cf42ee150a4270b1a`)",
+ "base_commit": "0b5fbbe8cbdb3022fd4ec89cf42ee150a4270b1a",
+ "document_path_in_kb": "existing_knowledge_base/tasks/administer-cluster/node-overprovisioning.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/concepts/cluster-administration/cluster-autoscaling.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/concepts/cluster-administration/cluster-autoscaling.md#whats-next",
+  "content/en/docs/concepts/cluster-administration/cluster-autoscaling.md#whats-next#l1"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Document overprovisioning for node autoscaling (#46635)",
+ "base_kb": "0b5fbbe8cbdb3022fd4ec89cf42ee150a4270b1a"
+}

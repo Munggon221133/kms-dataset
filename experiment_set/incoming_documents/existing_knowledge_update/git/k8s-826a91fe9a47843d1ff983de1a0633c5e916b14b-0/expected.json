@@ -18,5 +18,6 @@
  ],
  "label_source": "silver (co-edited in the same commit; not reviewed)",
  "label_quality": "silver",
- "change_title": "upgrade cfssl installations"
+ "change_title": "upgrade cfssl installations",
+ "base_kb": "T0"
 }

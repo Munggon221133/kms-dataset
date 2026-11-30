@@ -1,0 +1,25 @@
+{
+ "event_id": "k8s-f9365c838da3de02f4fd01d1550a47bbbf03f399-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 7349a0f693cb1385ce4412d6f0c0d39fc6121933 (run `kmsdata materialize --sha 7349a0f693cb1385ce4412d6f0c0d39fc6121933`)",
+ "base_commit": "7349a0f693cb1385ce4412d6f0c0d39fc6121933",
+ "document_path_in_kb": "existing_knowledge_base/concepts/configuration/secret.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tasks/configmap-secret/managing-secret-using-config-file.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tasks/configmap-secret/managing-secret-using-config-file.md#create-the-secret/specify-unencoded-data-when-creating-a-secret",
+  "content/en/docs/tasks/configmap-secret/managing-secret-using-config-file.md#create-the-secret/specify-both-data-and-stringdata",
+  "content/en/docs/tasks/configmap-secret/managing-secret-using-config-file.md#create-the-secret/specify-unencoded-data-when-creating-a-secret",
+  "content/en/docs/tasks/configmap-secret/managing-secret-using-config-file.md#create-the-secret/specify-both-data-and-stringdata"
+ ],
+ "label_source": "human review",
+ "label_quality": "gold",
+ "change_title": "Document snag with stringData and server-side apply",
+ "base_kb": "7349a0f693cb1385ce4412d6f0c0d39fc6121933"
+}

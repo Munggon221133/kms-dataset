@@ -21,12 +21,15 @@ experiment_set/
         └── git/<event_id>/
 ```
 
+**Every document in this folder runs on the T0 knowledge base exactly as provided.** Git events that need a
+later state of the docs are in `../experiment_set_replay/` (see its README) and must not be run here.
+
 | Folder | Documents | Expected classification | dev / test |
 | --- | --- | --- | --- |
 | `incoming_documents/new_knowledge/synthetic/` | 218 | additive 116, conflicting 102 | 61 / 157 |
-| `incoming_documents/new_knowledge/git/` | 66 | — | 16 / 50 |
-| `incoming_documents/existing_knowledge_update/synthetic/` | 97 | superseding 97 | 27 / 70 |
-| `incoming_documents/existing_knowledge_update/git/` | 328 | — | 102 / 226 |
+| `incoming_documents/new_knowledge/git/` | 4 | — | 3 / 1 |
+| `incoming_documents/existing_knowledge_update/synthetic/` | 95 | superseding 95 | 26 / 69 |
+| `incoming_documents/existing_knowledge_update/git/` | 6 | — | 6 / 0 |
 
 ## How to run one test
 
@@ -36,21 +39,28 @@ experiment_set/
 3. Compare what the system reports with the folder's `README.md` / `expected.json`:
    - **classification**: `additive`, `superseding` or `conflicting` (synthetic documents only);
    - **affected documents and passages**: what must be flagged, what must not be flagged.
-4. Reset the knowledge base before the next document — every test starts from the same base, unless you are
-   replaying history on purpose.
+4. Reset the knowledge base to T0 before the next document. Every test in this folder starts from the same base.
 
 ## Two kinds of incoming documents
 
-- **synthetic** — written for this dataset around one fact of the knowledge base. All of them apply to the
-  T0 knowledge base exactly as provided. Labels were checked by an independent model; 48 also by a person.
-- **git** — real changes to the Kubernetes docs after T0. Most of them apply to the knowledge base **as it was
-  just before the change**, not to T0: each README says which. Build that state with
-  `uv run kmsdata materialize --sha <commit>`. Their expected impact comes from human review (30), two LLM reviewers
-  (120 more), or is unreviewed "silver" (the rest), as stated in each README.
+- **synthetic** — written for this dataset around one fact of the knowledge base, against the T0 knowledge
+  base. Labels were checked by an independent model; a sample also by a person.
+- **git** — only those real changes to the Kubernetes docs after T0 whose replaced page and expected impact all
+  exist unchanged at T0. The other Git events are in `../experiment_set_replay/` and need
+  `uv run kmsdata materialize --sha <commit>`. Expected impact comes from human review, two LLM reviewers,
+  or is unreviewed "silver", as each README states.
 
 ## Notes
 
 - Use the `dev` split to tune prompts and thresholds and report results on `test`.
+- Synthetic documents longer than 30,000 tokens are left out (two superseding
+  edits of release-notes pages); they stay in `data/processed/k8s/synthetic_events.jsonl` with the flag
+  `oversized_trigger`.
+- Most synthetic documents and LLM labels were written by Claude models. Test the system with models from at
+  least two families and report them separately. `generator_family` in `index.jsonl` gives the family that
+  wrote each synthetic document.
+- RQ2: report main results on reviewed events only (human or LLM-reviewed) with a bootstrap confidence
+  interval; report unreviewed "silver" events separately.
 - To test robustness to a wrong document type (RQ6), upload with the type from
   `data/processed/k8s/mislabel_variants/rate_*.jsonl` instead of the folder's type; the expected result stays the same.
 - Licences: Kubernetes documentation © The Kubernetes Authors, CC BY 4.0. Synthetic documents are derived from it

@@ -1,0 +1,20 @@
+{
+ "event_id": "k8s-5ccbcd89be8e37d28497d51def61350faa993960-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 1f3152031f5b5df7c3b07aaff582c17b72072935 (run `kmsdata materialize --sha 1f3152031f5b5df7c3b07aaff582c17b72072935`)",
+ "base_commit": "1f3152031f5b5df7c3b07aaff582c17b72072935",
+ "document_path_in_kb": "existing_knowledge_base/setup/production-environment/tools/kubeadm/high-availability.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
+  "existing_knowledge_base/setup/production-environment/tools/kubeadm/setup-ha-etcd-with-kubeadm.md"
+ ],
+ "uncertain_documents": [],
+ "must_flag_units": [],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "rejected",
+ "change_title": "Tidy kubeadm HA guide",
+ "base_kb": "1f3152031f5b5df7c3b07aaff582c17b72072935"
+}

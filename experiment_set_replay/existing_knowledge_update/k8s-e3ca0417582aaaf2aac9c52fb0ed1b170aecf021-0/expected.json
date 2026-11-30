@@ -1,0 +1,20 @@
+{
+ "event_id": "k8s-e3ca0417582aaaf2aac9c52fb0ed1b170aecf021-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit befdf8d7bca8d7a04bbdde219d809fe145c1457e (run `kmsdata materialize --sha befdf8d7bca8d7a04bbdde219d809fe145c1457e`)",
+ "base_commit": "befdf8d7bca8d7a04bbdde219d809fe145c1457e",
+ "document_path_in_kb": "existing_knowledge_base/reference/access-authn-authz/authorization.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
+  "existing_knowledge_base/concepts/security/security-checklist.md"
+ ],
+ "uncertain_documents": [],
+ "must_flag_units": [],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "rejected",
+ "change_title": "Revise authorization topic",
+ "base_kb": "befdf8d7bca8d7a04bbdde219d809fe145c1457e"
+}

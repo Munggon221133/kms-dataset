@@ -17,5 +17,8 @@
   "content/en/docs/reference/access-authn-authz/abac.md#policy-file-format#l4",
   "content/en/docs/reference/access-authn-authz/authentication.md#anonymous-requests#p1"
  ],
- "label_quality": "LLM-generated, checked by an independent model"
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

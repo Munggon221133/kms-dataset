@@ -1,0 +1,20 @@
+{
+ "event_id": "k8s-f80c848db3f30076ac5d316403ff1c5b0372a7bb-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit a7109292de586650285795f0d1d58da663af80a8 (run `kmsdata materialize --sha a7109292de586650285795f0d1d58da663af80a8`)",
+ "base_commit": "a7109292de586650285795f0d1d58da663af80a8",
+ "document_path_in_kb": "existing_knowledge_base/reference/labels-annotations-taints/_index.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
+  "existing_knowledge_base/concepts/architecture/nodes.md"
+ ],
+ "uncertain_documents": [],
+ "must_flag_units": [],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "rejected",
+ "change_title": "Updated node roles in docs",
+ "base_kb": "a7109292de586650285795f0d1d58da663af80a8"
+}

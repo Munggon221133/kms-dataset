@@ -197,44 +197,138 @@ def git_item(e: dict, paths: Paths, split: str) -> tuple[str, dict]:
 
 # ------------------------------------------------------------------ driver
 
+REPLAY_NAME = "experiment_set_replay"
+
+
+def generator_family(e: dict) -> str | None:
+    """Model family that wrote a synthetic document, so results can be reported per family (circularity)."""
+    model = ((e.get("generator") or {}).get("model") or "").lower()
+    if not model:
+        return None
+    if "claude" in model:
+        return "claude"
+    if any(k in model for k in ("codex", "gpt", "openai")):
+        return "openai"
+    return "other"
+
+
+def t0_problems(e: dict, kb_ids: set[str]) -> list[str]:
+    """Why an event cannot be tested on the T0 knowledge base (empty list = it can).
+
+    A new version of a page needs that page in the base, and every document in the expected impact must be in it.
+    """
+    trig = e["trigger"]
+    out = []
+    if e["declared_type"] == "existing_knowledge_update":
+        old = trig.get("old_doc_id") or trig["doc_id"]
+        if old not in kb_ids:
+            out.append(f"trigger page not in T0: {old}")
+    out += [f"impact document not in T0: {d}" for d in e["gold_impact"]["doc_ids"] if d not in kb_ids]
+    return out
+
+
+def runs_on_t0(e: dict, kb_ids: set[str]) -> bool:
+    """Synthetic events are written against T0; Git events only if nothing involved changed since T0."""
+    return e["source"] == "synthetic" or (bool(e.get("unchanged_since_t0")) and not t0_problems(e, kb_ids))
+
+
 def export(cfg) -> dict:
     proj = cfg.path("processed").parents[1]
-    out = proj / ROOT_NAME
-    if out.exists():
-        shutil.rmtree(out)
+    out, replay = proj / ROOT_NAME, proj / REPLAY_NAME
+    for d in (out, replay):
+        if d.exists():
+            shutil.rmtree(d)
     k8s = cfg.path("processed") / "k8s"
     root = cfg["explore"]["docs_root"]
     t0 = cfg["sources"]["k8s"]["t0_sha"]
     docs = _read(k8s / "documents.jsonl")
     kb_ids = sorted(d["doc_id"] for d in docs)
+    kb_set = set(kb_ids)
     texts = read_blobs(cfg.raw_dir("k8s"), t0, kb_ids)
     for d in kb_ids:
         _write(out / "existing_knowledge_base" / d[len(root):], texts[d])
-    paths = Paths(root, set(kb_ids))
+    paths = Paths(root, kb_set)
     lists = json.loads((k8s / "splits.json").read_text(encoding="utf-8"))
     split = {}
     for name in ("k8s_events", "k8s_synthetic_events"):
         split.update({i: "dev" for i in lists[name]["dev"]} | {i: "test" for i in lists[name]["test"]})
 
     counts: Counter = Counter()
-    index = []
+    replay_counts: Counter = Counter()
+    index, replay_index, left_out = [], [], []
     for kind, rows, fn in (("synthetic", _read(k8s / "synthetic_events.jsonl"), synthetic_item),
                            ("git", _read(k8s / "events.jsonl"), git_item)):
         for e in sorted(rows, key=lambda e: e["event_id"]):
+            if any(f.startswith("oversized_trigger") for f in e.get("auto_check_flags", [])):
+                left_out.append(e["event_id"])
+                continue
+            on_t0 = runs_on_t0(e, kb_set)
+            if on_t0 and t0_problems(e, kb_set):
+                raise ValueError(f"{e['event_id']} would go in {ROOT_NAME}/ but cannot run on T0: "
+                                 f"{t0_problems(e, kb_set)}")
             readme, exp = fn(e, paths, split[e["event_id"]])
-            d = out / "incoming_documents" / e["declared_type"] / kind / e["event_id"]
+            exp["base_kb"] = "T0" if on_t0 else e["parent_sha"]
+            if kind == "synthetic":
+                exp["generator_family"] = generator_family(e)
+                exp["variant"] = e.get("variant", "standard")
+            if on_t0:
+                d, idx, cnt, rel = out / "incoming_documents" / e["declared_type"] / kind / e["event_id"], index, counts, out
+            else:
+                d, idx, cnt, rel = replay / e["declared_type"] / e["event_id"], replay_index, replay_counts, replay
             _write(d / "document.md", e["trigger"]["new_content"])
             _write(d / "README.md", readme)
             _write(d / "expected.json", json.dumps(exp, indent=1, ensure_ascii=False) + "\n")
-            counts[(e["declared_type"], kind, exp.get("expected_classification") or "-", exp["split"])] += 1
-            index.append({k: exp.get(k) for k in ("event_id", "source", "upload_as", "expected_classification",
-                                                  "split", "base_commit", "label_quality")}
-                         | {"folder": d.relative_to(out).as_posix()})
+            cnt[(e["declared_type"], kind, exp.get("expected_classification") or "-", exp["split"])] += 1
+            idx.append({k: exp.get(k) for k in ("event_id", "source", "upload_as", "expected_classification",
+                                                "split", "base_kb", "label_quality", "generator_family", "variant")}
+                       | {"folder": d.relative_to(rel).as_posix()})
     _write(out / "incoming_documents" / "index.jsonl", "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in index))
     _write(out / "README.md", top_readme(cfg, len(kb_ids), counts))
-    return {"knowledge_base_files": len(kb_ids), "incoming": len(index),
-            "by_folder": {f"{a}/{b}": sum(v for (x, y, _, _), v in counts.items() if (x, y) == (a, b))
-                          for a, b in sorted({(k[0], k[1]) for k in counts})}}
+    _write(replay / "index.jsonl", "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in replay_index))
+    _write(replay / "README.md", replay_readme(replay_counts))
+
+    def by_folder(c: Counter) -> dict:
+        return {f"{a}/{b}": sum(v for (x, y, _, _), v in c.items() if (x, y) == (a, b))
+                for a, b in sorted({(k[0], k[1]) for k in c})}
+
+    return {"knowledge_base_files": len(kb_ids), "incoming_on_t0": len(index), "replay": len(replay_index),
+            "left_out_oversized": left_out,
+            "by_folder": by_folder(counts), "replay_by_folder": by_folder(replay_counts)}
+
+
+def replay_readme(counts: Counter) -> str:
+    def c(dt: str, sp: str | None = None) -> int:
+        return sum(v for (d, _, _, s), v in counts.items() if d == dt and (sp is None or s == sp))
+
+    rows = "\n".join(f"| `{dt}/` | {c(dt)} | {c(dt, 'dev')} / {c(dt, 'test')} |"
+                     for dt in ("new_knowledge", "existing_knowledge_update"))
+    return f"""# Replay events: run each on the knowledge base at its own base commit
+
+Real Kubernetes documentation changes made after T0. **Do not run them on
+`../{ROOT_NAME}/existing_knowledge_base/`.** The pages they replace or affect were added, renamed or edited
+between T0 and the change, so a system tested on T0 would be scored on pages it could not see.
+Generated by `uv run kmsdata export-experiment` (deterministic, no LLM).
+
+| Folder | Documents | dev / test |
+| --- | --- | --- |
+{rows}
+
+## How to run one test
+
+1. Read `base_kb` in the event's `expected.json` (a commit SHA).
+2. Build that knowledge base with `uv run kmsdata materialize --sha <base_kb>` (needs `data/raw/`, see the main
+   README), then build the knowledge graph from it.
+3. Upload `document.md` with the document type of its top folder.
+4. Compare with `README.md` / `expected.json`. Score `must_flag_documents` and `must_not_flag_documents`;
+   ignore `uncertain_documents`.
+
+## Which expectations to trust
+
+`label_source` in `expected.json` says where the expected impact comes from: human review, two LLM
+reviewers, or unreviewed "silver" (pages co-edited in the same commit). In reviewed samples only about
+30–50% of co-edited pages really needed the change. Report main RQ2 results on reviewed events only, with a
+bootstrap confidence interval, and report the silver set separately as a noisy upper bound.
+"""
 
 
 def top_readme(cfg, n_kb: int, counts: Counter) -> str:
@@ -272,6 +366,9 @@ experiment_set/
         └── git/<event_id>/
 ```
 
+**Every document in this folder runs on the T0 knowledge base exactly as provided.** Git events that need a
+later state of the docs are in `../{REPLAY_NAME}/` (see its README) and must not be run here.
+
 | Folder | Documents | Expected classification | dev / test |
 | --- | --- | --- | --- |
 {chr(10).join(rows)}
@@ -284,21 +381,28 @@ experiment_set/
 3. Compare what the system reports with the folder's `README.md` / `expected.json`:
    - **classification**: `additive`, `superseding` or `conflicting` (synthetic documents only);
    - **affected documents and passages**: what must be flagged, what must not be flagged.
-4. Reset the knowledge base before the next document — every test starts from the same base, unless you are
-   replaying history on purpose.
+4. Reset the knowledge base to T0 before the next document. Every test in this folder starts from the same base.
 
 ## Two kinds of incoming documents
 
-- **synthetic** — written for this dataset around one fact of the knowledge base. All of them apply to the
-  T0 knowledge base exactly as provided. Labels were checked by an independent model; 48 also by a person.
-- **git** — real changes to the Kubernetes docs after T0. Most of them apply to the knowledge base **as it was
-  just before the change**, not to T0: each README says which. Build that state with
-  `uv run kmsdata materialize --sha <commit>`. Their expected impact comes from human review (30), two LLM reviewers
-  (120 more), or is unreviewed "silver" (the rest), as stated in each README.
+- **synthetic** — written for this dataset around one fact of the knowledge base, against the T0 knowledge
+  base. Labels were checked by an independent model; a sample also by a person.
+- **git** — only those real changes to the Kubernetes docs after T0 whose replaced page and expected impact all
+  exist unchanged at T0. The other Git events are in `../{REPLAY_NAME}/` and need
+  `uv run kmsdata materialize --sha <commit>`. Expected impact comes from human review, two LLM reviewers,
+  or is unreviewed "silver", as each README states.
 
 ## Notes
 
 - Use the `dev` split to tune prompts and thresholds and report results on `test`.
+- Synthetic documents longer than {cfg['synthetic']['max_trigger_tokens']:,} tokens are left out (two superseding
+  edits of release-notes pages); they stay in `data/processed/k8s/synthetic_events.jsonl` with the flag
+  `oversized_trigger`.
+- Most synthetic documents and LLM labels were written by Claude models. Test the system with models from at
+  least two families and report them separately. `generator_family` in `index.jsonl` gives the family that
+  wrote each synthetic document.
+- RQ2: report main results on reviewed events only (human or LLM-reviewed) with a bootstrap confidence
+  interval; report unreviewed "silver" events separately.
 - To test robustness to a wrong document type (RQ6), upload with the type from
   `data/processed/k8s/mislabel_variants/rate_*.jsonl` instead of the folder's type; the expected result stays the same.
 - Licences: Kubernetes documentation © The Kubernetes Authors, CC BY 4.0. Synthetic documents are derived from it

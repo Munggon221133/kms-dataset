@@ -18,5 +18,6 @@
  ],
  "label_source": "two LLM reviewers (agreement required)",
  "label_quality": "gold",
- "change_title": "add Antrea as network policy provider"
+ "change_title": "add Antrea as network policy provider",
+ "base_kb": "T0"
 }

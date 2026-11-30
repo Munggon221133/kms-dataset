@@ -17,5 +17,8 @@
   "content/en/docs/concepts/overview/kubernetes-api.md#openapi-specification#p2",
   "content/en/docs/reference/access-authn-authz/abac.md#kubectl#p1"
  ],
- "label_quality": "LLM-generated, checked by an independent model"
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

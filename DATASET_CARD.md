@@ -1,4 +1,4 @@
-# Dataset card: Agentic KMS evaluation data (v0.1)
+# Dataset card: Agentic KMS evaluation data (v0.2)
 
 ## Summary
 
@@ -11,8 +11,8 @@ collection with full Git history, and it is used to build:
 | Research question | Data |
 | --- | --- |
 | RQ1: cross-document dependency edges | rule-based graph (`CONTAINS`, `REFERENCES`) and 388 hidden links, in two variants (anchor kept / anchor neutralised) |
-| RQ2: impact of a new document | 394 multi-file change events from Git, with impact sets reviewed by 2 LLMs (all) and 1 person (30 events) |
-| RQ3: additive / superseding / conflicting | 315 synthetic events (125 facts), filtered by an independent model; 48 checked by a person |
+| RQ2: impact of a new document | 394 multi-file change events from Git. Impact sets reviewed by LLMs for 150 events and by 1 person for 30 of them; the other 244 are unreviewed (silver). 10 events run on T0, the other 384 need the corpus at their base commit |
+| RQ3: additive / superseding / conflicting | 315 synthetic events (125 facts), filtered by an independent model; 48 checked by a person. 2 oversized events are left out of `experiment_set/` |
 | RQ4: incremental vs full rebuild | 2,647-commit replay sequence, 54 checkpoints, and `materialize` for any commit |
 | RQ6: wrong declared document type | nested 10 / 25 / 50 % flips of `declared_type` |
 | RQ3 (supporting) | WikiContradict pairs, Text2KGBench sample; CLARK-News (local only) |
@@ -88,19 +88,38 @@ See `reports/final_stats.md` (records per file and split) and the per-phase repo
 - **Silver impact sets are noisy.** Co-edited files are often unrelated clean-ups. Use
   `gold_impact.quality` (human, 30 events) or `llm_labels` / `llm_quality` (150 events). Unreviewed
   events remain `silver`.
+- **Few reviewed RQ2 events.** The human check gave 11 gold and 16 rejected impact sets; the LLM review
+  55 gold, 55 rejected and 40 uncertain. 220 events have a one-document impact set. Report main RQ2
+  results on reviewed events only, with a 95% bootstrap confidence interval, and report silver events
+  separately as a noisy upper bound. More human review is being prepared (`annotation/batch_03`,
+  `annotation/batch_01h2`).
 - **LLM-based labels.**
   - **Shared model family:** most LLM labels come from Claude models, which may share errors.
   - **Circularity:** if the system under test also uses Claude, Claude-made labels and texts give a
-    circular evaluation. The 7.4 filter used a model from another family (Codex), but its version was
-    not recorded.
-- **Only one person per human check,** so human–human agreement is unknown.
+    circular evaluation. Test with models from at least two families and report them separately;
+    `generator_family` in `experiment_set/incoming_documents/index.jsonl` gives the family that wrote
+    each synthetic document. The 7.4 filter used a model from another family (Codex); its exact model
+    version was not recorded.
+- **Only one person per human check,** so human–human agreement is unknown. A second reviewer batch
+  over the same 30 events (`annotation/batch_01h2`) is prepared for this.
 - **Synthetic surface cues.**
+  - **Label follows document type.** All 97 superseding events are `existing_knowledge_update` and all
+    additive and conflicting events are `new_knowledge`, so the declared type alone identifies
+    superseding. Until cross-type events are added (planned for a later version: conflicting edits of
+    existing pages and superseding new pages, written by a non-Claude model), report RQ3 as additive vs
+    conflicting, and report superseding separately with this caveat.
   - **Superseding** triggers are edited real pages with explicit recency words, so they can be told
     apart from the new pages without reading the content.
+  - **Small impact sets.** With the fact minimum lowered from 3 to 2 documents, most synthetic impact
+    sets have 1–2 documents (59 with one, 96 with two). Report results by impact-set size.
+  - **Oversized triggers.** Two superseding events edit release-notes pages (~70k tokens each). They are
+    flagged `oversized_trigger` and left out of `experiment_set/` (`synthetic.max_trigger_tokens`).
   - **Label balance:** after filtering the labels are unbalanced (116 / 97 / 102); report per-label or
     macro scores.
-- **Few events can be scored on the T0 graph alone.** Most events touch files changed after T0. Build the
-  corpus at `parent_sha` with `kmsdata materialize`.
+- **Few Git events can be scored on the T0 graph alone.** Only 10 of 394 touch nothing that changed
+  after T0; those are in `experiment_set/`. The other 384 are in `experiment_set_replay/` and must be
+  scored on the corpus at `parent_sha` (`kmsdata materialize`). `kmsdata validate` fails if an event
+  in `experiment_set/` needs a page that is not in its T0 knowledge base.
 - **Scope choices.** Narrative pages only; links into excluded pages (mostly the glossary) produce no
   edges. Facts were limited to strings repeated across pages, which favours flags and field names.
 - **Numbers that are estimates.** All thresholds (filters, 3→2 document minimum, mask rate, split

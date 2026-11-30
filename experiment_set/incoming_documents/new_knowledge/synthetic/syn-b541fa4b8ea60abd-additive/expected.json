@@ -25,5 +25,8 @@
   "content/en/docs/contribute/new-content/overview.md#before-you-begin/choose-which-git-branch-to-use#p3",
   "content/en/docs/contribute/review/for-approvers.md#triage-and-categorize-issues/triaging-an-issue#p6"
  ],
- "label_quality": "LLM-generated, checked by an independent model"
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

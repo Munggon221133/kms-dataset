@@ -1,0 +1,39 @@
+{
+ "event_id": "k8s-7315ec828fc0ffd71036c7c7a4c88d88de99d875-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit aa36cd50e11992f853810799c1e3f337859304bb (run `kmsdata materialize --sha aa36cd50e11992f853810799c1e3f337859304bb`)",
+ "base_commit": "aa36cd50e11992f853810799c1e3f337859304bb",
+ "document_path_in_kb": "existing_knowledge_base/concepts/workloads/controllers/deployment.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/concepts/workloads/controllers/cron-jobs.md",
+  "existing_knowledge_base/concepts/workloads/controllers/job.md",
+  "existing_knowledge_base/concepts/workloads/controllers/replicaset.md",
+  "existing_knowledge_base/concepts/workloads/controllers/replicationcontroller.md",
+  "existing_knowledge_base/concepts/workloads/controllers/statefulset.md"
+ ],
+ "must_not_flag_documents": [
+  "existing_knowledge_base/concepts/workloads/pods/_index.md"
+ ],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/concepts/workloads/controllers/cron-jobs.md#_intro",
+  "content/en/docs/concepts/workloads/controllers/cron-jobs.md#_intro#p8",
+  "content/en/docs/concepts/workloads/controllers/job.md#writing-a-job-spec",
+  "content/en/docs/concepts/workloads/controllers/job.md#writing-a-job-spec#p1",
+  "content/en/docs/concepts/workloads/controllers/job.md#writing-a-job-spec",
+  "content/en/docs/concepts/workloads/controllers/replicaset.md#writing-a-replicaset-manifest",
+  "content/en/docs/concepts/workloads/controllers/replicaset.md#writing-a-replicaset-manifest#p2",
+  "content/en/docs/concepts/workloads/controllers/replicationcontroller.md#writing-a-replicationcontroller-spec",
+  "content/en/docs/concepts/workloads/controllers/replicationcontroller.md#writing-a-replicationcontroller-spec#p1",
+  "content/en/docs/concepts/workloads/controllers/replicationcontroller.md",
+  "content/en/docs/concepts/workloads/controllers/statefulset.md#components",
+  "content/en/docs/concepts/workloads/controllers/statefulset.md#components#p5"
+ ],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "silver",
+ "change_title": "Recommend DNS Labels for workload controller names",
+ "base_kb": "aa36cd50e11992f853810799c1e3f337859304bb"
+}

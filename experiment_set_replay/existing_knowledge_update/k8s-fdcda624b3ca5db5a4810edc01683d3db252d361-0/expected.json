@@ -1,0 +1,31 @@
+{
+ "event_id": "k8s-fdcda624b3ca5db5a4810edc01683d3db252d361-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit a4d3e33105ad5f17c4715dbf15e2b85e8d91b16c (run `kmsdata materialize --sha a4d3e33105ad5f17c4715dbf15e2b85e8d91b16c`)",
+ "base_commit": "a4d3e33105ad5f17c4715dbf15e2b85e8d91b16c",
+ "document_path_in_kb": "existing_knowledge_base/reference/using-api/api-concepts.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/concepts/security/controlling-access.md",
+  "existing_knowledge_base/reference/access-authn-authz/authentication.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/concepts/security/controlling-access.md#transport-security",
+  "content/en/docs/concepts/security/controlling-access.md#transport-security#p2",
+  "content/en/docs/concepts/security/controlling-access.md#api-server-ports-and-ips",
+  "content/en/docs/concepts/security/controlling-access.md#api-server-ports-and-ips#p2",
+  "content/en/docs/reference/access-authn-authz/authentication.md#authentication-strategies/service-account-tokens",
+  "content/en/docs/reference/access-authn-authz/authentication.md#authentication-strategies/service-account-tokens#p6",
+  "content/en/docs/reference/access-authn-authz/authentication.md#user-impersonation",
+  "content/en/docs/reference/access-authn-authz/authentication.md#user-impersonation#l5",
+  "content/en/docs/reference/access-authn-authz/authentication.md#authentication-strategies/service-account-tokens"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "fixed some typos and grammatical mistakes",
+ "base_kb": "a4d3e33105ad5f17c4715dbf15e2b85e8d91b16c"
+}

@@ -1,0 +1,23 @@
+{
+ "event_id": "k8s-065cbfb9d02e8d73fdbf081a202435fc162dc621-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 710115899297f9c3ffa2d0ac054f16fe9abb5811 (run `kmsdata materialize --sha 710115899297f9c3ffa2d0ac054f16fe9abb5811`)",
+ "base_commit": "710115899297f9c3ffa2d0ac054f16fe9abb5811",
+ "document_path_in_kb": "existing_knowledge_base/concepts/scheduling-eviction/scheduler-perf-tuning.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
+  "existing_knowledge_base/concepts/scheduling-eviction/kube-scheduler.md",
+  "existing_knowledge_base/reference/_index.md",
+  "existing_knowledge_base/reference/scheduling/config.md",
+  "existing_knowledge_base/reference/scheduling/policies.md"
+ ],
+ "uncertain_documents": [],
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
+ "change_title": "Kube scheduler config",
+ "base_kb": "710115899297f9c3ffa2d0ac054f16fe9abb5811"
+}

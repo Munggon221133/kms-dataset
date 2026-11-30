@@ -37,28 +37,32 @@ kms-dataset/
 │       └── wikicontradict/, text2kgbench/, clark/   external sets (CLARK local only)
 │
 ├── annotation/                 human and LLM review work
-│   ├── batch_01/, batch_01_key/      30 events, LLM reviewers A/B/C
-│   ├── batch_01h/, batch_01h_key/    the same events, reviewer H1
+│   ├── batch_01/, batch_01_key/      150 events, LLM reviewers A/B/C
+│   ├── batch_01h/, batch_01h_key/    30 of those events, reviewer H1
 │   └── batch_02/                     48 items, reviewer H2 (review.html)
 │
 ├── reports/                    statistics and notes per phase, figs/ (mostly written by `build-all`)
 │
-└── experiment_set/             the dataset as plain markdown folders
-    ├── README.md
-    ├── existing_knowledge_base/      419 pages: the knowledge base at T0
-    └── incoming_documents/           709 events, each with document.md, README.md, expected.json
-        ├── new_knowledge/{git,synthetic}/              66 + 218
-        └── existing_knowledge_update/{git,synthetic}/  328 + 97
+├── experiment_set/             events that run on the T0 knowledge base, as plain markdown folders
+│   ├── README.md
+│   ├── existing_knowledge_base/      419 pages: the knowledge base at T0
+│   └── incoming_documents/           323 events, each with document.md, README.md, expected.json
+│       ├── new_knowledge/{git,synthetic}/              4 + 218
+│       └── existing_knowledge_update/{git,synthetic}/  6 + 95
+│
+└── experiment_set_replay/      384 Git events that need the knowledge base at their own base commit
+                               (`kmsdata materialize --sha <base_kb>`); never run them on T0
 ```
 
 | Part | In Git | Can be rebuilt |
 | --- | --- | --- |
 | `data/raw/` | no | yes, `kmsdata acquire` |
 | `data/interim/` | no | yes, `build-all` |
-| `data/processed/`, `reports/`, `experiment_set/` | yes (large files excepted, see below) | yes, `build-all`, byte-identical |
+| `data/processed/`, `reports/`, `experiment_set/`, `experiment_set_replay/` | yes (large files excepted, see below) | yes, `build-all`, byte-identical |
 | `data/llm_outputs/`, `annotation/` | yes | no: LLM and human work |
 
-To run experiments against a knowledge-base system, `experiment_set/` is enough. The code and
+To run experiments on the T0 knowledge base, `experiment_set/` is enough. Git events in
+`experiment_set_replay/` also need `data/raw/` and `kmsdata materialize`. The code and
 `data/processed/` are for checking or rebuilding the data.
 
 ## Rebuild everything
@@ -83,16 +87,38 @@ uv run kmsdata materialize --sha <commit-sha>
 ```
 
 Commands that are **not** part of `build-all`, because they need people or LLMs or would overwrite
-stored work: `annotate-build`, `annotate-import`, `annotate-human-check`, `annotate-compare`,
-`review-page`, `import-batch02`. One-off generators that would overwrite stored work refuse to run
-unless given `--force`.
+stored work: `annotate-build`, `annotate-import`, `annotate-human-check`, `annotate-second-reviewer`,
+`annotate-compare`, `review-page`, `import-batch02`, `crosstype-export`, `check-export`. One-off generators
+that would overwrite stored work refuse to run unless given `--force`.
+
+## Work in progress for v0.2 (needs people or a non-Claude model)
+
+- **More RQ2 review.** `annotation/batch_03/` holds 100 events that nobody has reviewed yet, and
+  `annotation/batch_01h2/` holds the 30 batch_01h events for a second, independent reviewer. Each folder's
+  README gives the import command.
+- **Cross-type RQ3 events** (conflicting edits of existing pages, superseding new pages), so that the
+  declared document type no longer gives away the label:
+  1. `uv run kmsdata crosstype-export` writes one work folder per fact to `data/llm_outputs/7.3x_triggers/`,
+     each with `brief.md` (prompt `prompts/trigger_generate_crosstype_v1.md`).
+  2. A model from a family other than Claude (e.g. Codex) carries out each brief and writes the exact
+     model version into `meta.json`. `uv run kmsdata crosstype-status` lists folders that are not usable yet.
+  3. `uv run kmsdata check-export --variant cross_type` writes label-hidden items to
+     `data/llm_outputs/7.4x_blind_check/`. A Claude model answers them into `out/chunk_NN.csv`; set
+     `llm.crosstype_checker_label` in the config to its exact version.
+  4. `uv run kmsdata build-all` keeps the cross-type events whose blind label matches. Check about 15% by
+     hand before reporting them.
 
 ## Experiment set as plain folders
 
-`experiment_set/` holds the same data as markdown files, ready to feed to a knowledge-base system:
-`existing_knowledge_base/` (419 pages at T0) and `incoming_documents/{new_knowledge,existing_knowledge_update}/{synthetic,git}/<event_id>/`,
-each with `document.md`, a `README.md` stating the expected result after upload, and `expected.json`.
-Start with [experiment_set/README.md](experiment_set/README.md). Rebuild with `uv run kmsdata export-experiment`
+`experiment_set/` holds every event that can be tested on the T0 knowledge base, as markdown files ready to
+feed to a knowledge-base system: `existing_knowledge_base/` (419 pages at T0) and
+`incoming_documents/{new_knowledge,existing_knowledge_update}/{synthetic,git}/<event_id>/`, each with
+`document.md`, a `README.md` stating the expected result after upload, and `expected.json`.
+Git events that need a later corpus state are in `experiment_set_replay/<type>/<event_id>/`; run each on
+`kmsdata materialize --sha <base_kb>`, never on T0. `kmsdata validate` fails if an event in
+`experiment_set/` needs a page missing from its T0 knowledge base.
+Start with [experiment_set/README.md](experiment_set/README.md) and
+[experiment_set_replay/README.md](experiment_set_replay/README.md). Rebuild with `uv run kmsdata export-experiment`
 (also run by `build-all`).
 
 ## Files
@@ -129,7 +155,8 @@ splits = json.loads((K8S / "splits.json").read_text(encoding="utf-8"))
 test_ids = set(splits["k8s_events"]["test"])
 
 events = [e for e in read_jsonl(K8S / "events.jsonl") if e["event_id"] in test_ids]
-# Impact labels from people where they exist, otherwise from the LLM reviewers:
+# Impact labels from people where they exist, otherwise from the LLM reviewers. Report main RQ2 results on
+# these only (with a bootstrap CI); unreviewed silver events are a noisy upper bound.
 reviewed = [e for e in events if e["gold_impact"]["quality"] != "silver" or "llm_quality" in e["gold_impact"]]
 
 synthetic = [e for e in read_jsonl(K8S / "synthetic_events.jsonl")
@@ -138,5 +165,5 @@ noisy = {r["event_id"]: r["declared_type_noisy"] for r in read_jsonl(K8S / "misl
 ```
 
 An event's `parent_sha` is the corpus state the event applies to. Build that state with
-`kmsdata materialize --sha <parent_sha>`. Only events marked `unchanged_since_t0` can be scored on the
-T0 graph directly.
+`kmsdata materialize --sha <parent_sha>`. Only events marked `unchanged_since_t0` (10 of 394) can be scored
+on the T0 graph directly.

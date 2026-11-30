@@ -30,5 +30,6 @@
  ],
  "label_source": "silver (co-edited in the same commit; not reviewed)",
  "label_quality": "silver",
- "change_title": "Fix some spell checking"
+ "change_title": "Fix some spell checking",
+ "base_kb": "T0"
 }

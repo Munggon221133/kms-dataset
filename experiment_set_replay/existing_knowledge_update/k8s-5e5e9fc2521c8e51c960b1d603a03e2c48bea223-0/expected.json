@@ -1,0 +1,23 @@
+{
+ "event_id": "k8s-5e5e9fc2521c8e51c960b1d603a03e2c48bea223-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 66f627baaa96fcf8bac5589b97d72386be7c591a (run `kmsdata materialize --sha 66f627baaa96fcf8bac5589b97d72386be7c591a`)",
+ "base_commit": "66f627baaa96fcf8bac5589b97d72386be7c591a",
+ "document_path_in_kb": "existing_knowledge_base/concepts/security/pod-security-standards.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tasks/administer-cluster/sysctl-cluster.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tasks/administer-cluster/sysctl-cluster.md#safe-and-unsafe-sysctls",
+  "content/en/docs/tasks/administer-cluster/sysctl-cluster.md#safe-and-unsafe-sysctls#l4"
+ ],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "gold",
+ "change_title": "update safe sysctls",
+ "base_kb": "66f627baaa96fcf8bac5589b97d72386be7c591a"
+}

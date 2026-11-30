@@ -18,5 +18,8 @@
   "content/en/docs/concepts/storage/persistent-volumes.md#persistentvolumeclaims/class#l3",
   "content/en/docs/tasks/administer-cluster/change-default-storage-class.md#changing-the-default-storageclass#l1"
  ],
- "label_quality": "LLM-generated, checked by an independent model"
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }

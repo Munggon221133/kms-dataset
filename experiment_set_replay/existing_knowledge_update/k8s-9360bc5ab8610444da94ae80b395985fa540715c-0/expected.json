@@ -1,0 +1,25 @@
+{
+ "event_id": "k8s-9360bc5ab8610444da94ae80b395985fa540715c-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 7adcbc42d6658f2f2cbd9bc78df2aba4129fd5be (run `kmsdata materialize --sha 7adcbc42d6658f2f2cbd9bc78df2aba4129fd5be`)",
+ "base_commit": "7adcbc42d6658f2f2cbd9bc78df2aba4129fd5be",
+ "document_path_in_kb": "existing_knowledge_base/tasks/configure-pod-container/user-namespaces.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/concepts/workloads/pods/user-namespaces.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/concepts/workloads/pods/user-namespaces.md#before-you-begin",
+  "content/en/docs/concepts/workloads/pods/user-namespaces.md#before-you-begin#p1",
+  "content/en/docs/concepts/workloads/pods/user-namespaces.md#before-you-begin#l3",
+  "content/en/docs/concepts/workloads/pods/user-namespaces.md#before-you-begin#p4"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "content: Mention containerd 1.7 supports user namespaces",
+ "base_kb": "7adcbc42d6658f2f2cbd9bc78df2aba4129fd5be"
+}

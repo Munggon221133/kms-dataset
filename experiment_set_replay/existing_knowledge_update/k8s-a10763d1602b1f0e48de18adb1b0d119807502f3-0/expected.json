@@ -1,0 +1,24 @@
+{
+ "event_id": "k8s-a10763d1602b1f0e48de18adb1b0d119807502f3-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 38418fbc9f11524a832aa2f1fd03f696e7f5594a (run `kmsdata materialize --sha 38418fbc9f11524a832aa2f1fd03f696e7f5594a`)",
+ "base_commit": "38418fbc9f11524a832aa2f1fd03f696e7f5594a",
+ "document_path_in_kb": "existing_knowledge_base/tutorials/security/cluster-level-pss.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tutorials/security/ns-level-pss.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tutorials/security/ns-level-pss.md#clean-up",
+  "content/en/docs/tutorials/security/ns-level-pss.md#clean-up#p1",
+  "content/en/docs/tutorials/security/ns-level-pss.md#clean-up"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Improvement: Added shell code block snippet to the commands.",
+ "base_kb": "38418fbc9f11524a832aa2f1fd03f696e7f5594a"
+}

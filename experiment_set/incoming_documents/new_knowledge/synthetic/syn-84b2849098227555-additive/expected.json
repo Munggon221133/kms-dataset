@@ -18,5 +18,8 @@
   "content/en/docs/concepts/configuration/overview.md#using-kubectl#l1",
   "content/en/docs/reference/kubectl/cheatsheet.md#creating-objects#p1"
  ],
- "label_quality": "LLM-generated, checked by an independent model"
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
 }
