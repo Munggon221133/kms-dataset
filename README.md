@@ -13,6 +13,54 @@ Needs Python 3.11+, Git and [uv](https://docs.astral.sh/uv/).
 uv sync
 ```
 
+## Repository layout
+
+```
+kms-dataset/
+├── README.md, DATASET_CARD.md, DATA_LICENSES.md   start here
+├── pyproject.toml, uv.lock     Python dependencies
+├── config/                     default.yaml (all settings, seed 13); sources.lock.json (source pins)
+├── src/kmsdata/                code; Typer CLI `kmsdata`
+├── tests/                      pytest
+├── prompts/                    prompts given to the LLM sub-agents and Codex (kept as a record)
+│
+├── data/
+│   ├── raw/                    downloaded sources (not in Git; `kmsdata acquire`)
+│   ├── interim/                scratch (not in Git; recreated by `build-all`)
+│   ├── llm_outputs/            LLM, agent and Codex outputs; cannot be regenerated
+│   │   ├── 7.2_fact_confirm/   input chunks and Sonnet answers (out/)
+│   │   ├── 7.3_triggers/       one folder per fact: brief, additive, superseding, conflicting
+│   │   └── 7.4_blind_check/    items/, key/ (answer key), out/ (Codex answers)
+│   └── processed/              final dataset
+│       ├── MANIFEST.json       sha256 of every file
+│       ├── k8s/                corpus, events, synthetic events, masks, splits, replay, mislabel variants
+│       └── wikicontradict/, text2kgbench/, clark/   external sets (CLARK local only)
+│
+├── annotation/                 human and LLM review work
+│   ├── batch_01/, batch_01_key/      30 events, LLM reviewers A/B/C
+│   ├── batch_01h/, batch_01h_key/    the same events, reviewer H1
+│   └── batch_02/                     48 items, reviewer H2 (review.html)
+│
+├── reports/                    statistics and notes per phase, figs/ (mostly written by `build-all`)
+│
+└── experiment_set/             the dataset as plain markdown folders
+    ├── README.md
+    ├── existing_knowledge_base/      419 pages: the knowledge base at T0
+    └── incoming_documents/           709 events, each with document.md, README.md, expected.json
+        ├── new_knowledge/{git,synthetic}/              66 + 218
+        └── existing_knowledge_update/{git,synthetic}/  328 + 97
+```
+
+| Part | In Git | Can be rebuilt |
+| --- | --- | --- |
+| `data/raw/` | no | yes, `kmsdata acquire` |
+| `data/interim/` | no | yes, `build-all` |
+| `data/processed/`, `reports/`, `experiment_set/` | yes (large files excepted, see below) | yes, `build-all`, byte-identical |
+| `data/llm_outputs/`, `annotation/` | yes | no: LLM and human work |
+
+To run experiments against a knowledge-base system, `experiment_set/` is enough. The code and
+`data/processed/` are for checking or rebuilding the data.
+
 ## Rebuild everything
 
 ```powershell
@@ -24,7 +72,8 @@ uv run pytest               # tests
 
 `build-all` makes no LLM calls and asks no reviewers. The LLM, Codex and human answers it needs are stored
 in the repository (`data/llm_outputs/`, `annotation/`), and the steps that used them are rebuilt from
-those files. `data/interim/` is local scratch that `build-all` recreates; it is not tracked. Running it twice gives byte-identical files; checksums are in `data/processed/MANIFEST.json`.
+those files. `data/interim/` is local scratch that `build-all` recreates; it is not tracked. Running it
+twice gives byte-identical files; checksums are in `data/processed/MANIFEST.json`.
 
 Single phases: `explore`, `parse`, `graph`, `events`, `facts`, `mislabel`, `external`, `splits`.
 To get the corpus graph at any commit, for example a replay checkpoint:
