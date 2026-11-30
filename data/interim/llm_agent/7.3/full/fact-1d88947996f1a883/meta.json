@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-1d88947996f1a883",
+  "old_value": "/var/log",
+  "superseding": {"new_value": "/var/log/k8s", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "/var/lib/kubernetes/logs"},
+  "additive": {"new_information": "Log rotation with logrotate rules, kubelet containerLogMaxSize/containerLogMaxFiles settings, disk sizing, and rotation checks for node logs."},
+  "notes": "Only system-logs.md is edited in superseding.md; logging.md also states the fact but is not in this folder. In superseding.md the new value /var/log/k8s is a subdirectory of the old one."
+}

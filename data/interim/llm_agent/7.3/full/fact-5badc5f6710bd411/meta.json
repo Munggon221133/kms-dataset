@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-5badc5f6710bd411",
+  "old_value": "$(VAR_NAME)",
+  "superseding": {"new_value": "${VAR_NAME}", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "$[VAR_NAME]"},
+  "additive": {"new_information": "Ordering rules for references, escaping a literal reference with a doubled dollar sign, use in command/args, and the distinction from shell expansion."},
+  "notes": "The second source page (configure-pod-configmap.md) is not part of superseding.md; only the Dashboard page was edited."
+}

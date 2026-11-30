@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-748c4defd21d291c",
+  "old_value": "Always",
+  "superseding": {"new_value": "IfNotPresent", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "Never"},
+  "additive": {"new_information": "The defaulted pull policy is stored on the Pod object at creation and is immutable on running Pods, so it must be changed via the owning controller's template; plus digest, credential and event-observation notes."},
+  "notes": "Superseding page: two bullets in the 'force a pull' list now say IfNotPresent is applied, which sits awkwardly in that list; left minimal per brief."
+}

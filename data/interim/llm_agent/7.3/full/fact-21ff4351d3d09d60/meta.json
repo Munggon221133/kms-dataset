@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-21ff4351d3d09d60",
+  "old_value": "1.17",
+  "superseding": {"new_value": "1.21", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "1.19"},
+  "additive": {"new_information": "Preparation and troubleshooting guidance for the reference docs build: checking that the release branch exists, scripting the environment variables, verifying clean trees and reviewing generated output."},
+  "notes": "The fact is an example value. In superseding.md the example version in the K8S_RELEASE sentence, the export line, and the api-index.md example front matter and link were all changed from 1.17/v1.17 to 1.21/v1.21."
+}

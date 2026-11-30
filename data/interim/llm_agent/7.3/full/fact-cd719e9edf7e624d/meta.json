@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-cd719e9edf7e624d",
+  "old_value": "`kubernetes.io/` and `k8s.io/`",
+  "superseding": {"new_value": "`kubernetes.dev/` and `k8s.dev/`", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "`kubernetes.org/` and `k8s.org/`"},
+  "additive": {"new_information": "Guidance on choosing between labels and annotations, designing own-prefix keys, and auditing keys with kubectl, while restating the reserved prefixes unchanged."},
+  "notes": "Only annotations.md is the superseding file; labels.md states the same fact but is not edited."
+}

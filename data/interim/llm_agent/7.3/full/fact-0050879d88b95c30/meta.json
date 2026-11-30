@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-0050879d88b95c30",
+  "old_value": "--kubernetes-version",
+  "superseding": {"new_value": "--k8s-release", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "--k8s-release"},
+  "additive": {"new_information": "Lists the accepted version formats (exact, stable, stable-1.x, latest, ci/latest), shows pinning examples and image listing, and gives version skew rules."},
+  "notes": "Only one place in superseding.md states the flag; the kubeadm-init flag table is generated and not present in the file."
+}

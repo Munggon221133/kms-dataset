@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-0048d4ce31621d82",
+  "old_value": "kube-public",
+  "superseding": {"new_value": "kube-discovery", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "kube-discovery"},
+  "additive": {"new_information": "Explains the jws-kubeconfig signature keys in cluster-info, the anonymous-access Role and RoleBinding checks, CA hash computation, and the --discovery-file alternative."},
+  "notes": "Superseding.md is a copy of implementation-details.md; both statements of the fact in it were changed. The other two pages that state the fact (bootstrap-tokens.md, manual-rotation-of-ca-certificates.md) are not part of this folder."
+}

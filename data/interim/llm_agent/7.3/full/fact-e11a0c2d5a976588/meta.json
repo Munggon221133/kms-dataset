@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-e11a0c2d5a976588",
+  "old_value": "default-scheduler",
+  "superseding": {"new_value": "kube-default-scheduler", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "kube-scheduler"},
+  "additive": {"new_information": "Shows how to find which scheduler a pod requests and which one bound it (spec.schedulerName, Scheduled events), and how to diagnose Pending pods whose scheduler name matches no running scheduler."},
+  "notes": "superseding.md: three occurrences of the name edited; one explicit v1.21 statement added."
+}

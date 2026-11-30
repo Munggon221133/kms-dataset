@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-56c58affa5f0fbc2",
+  "old_value": "-v",
+  "superseding": {"new_value": "--log-level", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "--verbosity"},
+  "additive": {"new_information": "The --vmodule flag sets verbosity per source file, with a level-selection guide, flag placement for static Pods, kubelet and add-ons, and log-volume habits."},
+  "notes": ""
+}

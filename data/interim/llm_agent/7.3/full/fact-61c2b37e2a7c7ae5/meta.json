@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-61c2b37e2a7c7ae5",
+  "old_value": "--config",
+  "superseding": {"new_value": "--config-file", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "--kubeadm-config"},
+  "additive": {"new_information": "How to structure, generate (config print), migrate, dry-run and share kubeadm configuration files across init and join, including a control-plane JoinConfiguration example."},
+  "notes": "Superseding edited kubeadm-join.md only: the config-file paragraph and the --skip-phases example that used --config."
+}

@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-3f74b8297f156a41",
+  "old_value": "storageclass.kubernetes.io/is-default-class",
+  "superseding": {"new_value": "storageclass.kubernetes.io/default", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "storageclass.kubernetes.io/default-class"},
+  "additive": {"new_information": "Explains how the default is applied at claim creation (empty storageClassName opts out), how to audit for multiple default classes with jq, and operational advice for default classes."},
+  "notes": "Superseding replaces all four occurrences in change-default-storage-class.md including the kubectl patch commands."
+}

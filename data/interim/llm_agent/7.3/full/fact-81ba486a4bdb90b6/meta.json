@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-81ba486a4bdb90b6",
+  "old_value": "v1.7",
+  "superseding": {"new_value": "v1.16", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "v1.16"},
+  "additive": {"new_information": "Explains how to verify a Service Catalog installation: component Deployments, aggregated APIService, broker readiness, instances/bindings and log collection."},
+  "notes": ""
+}

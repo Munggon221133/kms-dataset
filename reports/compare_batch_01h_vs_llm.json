@@ -1,0 +1,29 @@
+{
+  "items_compared": 119,
+  "confusion_human_x_llm": {
+    "no|disputed": 12,
+    "no|no": 85,
+    "no|yes": 2,
+    "yes|disputed": 3,
+    "yes|no": 2,
+    "yes|yes": 15
+  },
+  "n_both_decided": 104,
+  "raw_agreement_decided": 0.9615384615384616,
+  "kappa_decided": 0.8593644354293443,
+  "agreement_impact": 0.9454545454545454,
+  "n_impact": 55,
+  "agreement_decoy": 0.9795918367346939,
+  "n_decoy": 49,
+  "event_verdict_human_x_llm": {
+    "gold|gold": 8,
+    "gold|rejected": 1,
+    "gold|silver": 2,
+    "rejected|gold": 1,
+    "rejected|rejected": 9,
+    "rejected|silver": 6,
+    "silver|gold": 1,
+    "silver|silver": 2
+  },
+  "event_verdict_agreement": 0.6333333333333333
+}

@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-344107629c7ed196",
+  "old_value": "v1.15.0",
+  "superseding": {"new_value": "v1.20.0", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "v1.17.0"},
+  "additive": {"new_information": "Describes planning certificate maintenance: check-expiration, certs renew all and single certificates, restarting static Pods after renewal, external CA caveats and a suggested routine."},
+  "notes": "Only the kubeadm-upgrade.md reference page was edited for superseding; the opt-out flag sentence lives in the other page and is unchanged. Conflicting page necessarily contains a version number because the fact value is a version."
+}

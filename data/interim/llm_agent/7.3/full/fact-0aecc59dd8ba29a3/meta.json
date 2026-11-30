@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-0aecc59dd8ba29a3",
+  "old_value": "first configured `service-cluster-ip-range`",
+  "superseding": {"new_value": "last configured `service-cluster-ip-range`", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "secondary configured `service-cluster-ip-range`"},
+  "additive": {"new_information": "How to read the Service address fields, request a specific clusterIP, troubleshoot allocation errors, and patch ipFamilyPolicy on an existing Service."},
+  "notes": "Superseding also edited the validation output sentence that restated the first configured range."
+}

@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-d25ed455b066e07b",
+  "old_value": "/approve",
+  "superseding": {"new_value": "/approve-merge", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "/merge"},
+  "additive": {"new_information": "Practical guidance on combining /lgtm, /approve and /hold, ordering of review steps, label filtering and troubleshooting unresponsive commands."},
+  "notes": "superseding.md is roles-and-responsibilities.md; all four /approve mentions were replaced and the explicit statement was added at the first mention."
+}

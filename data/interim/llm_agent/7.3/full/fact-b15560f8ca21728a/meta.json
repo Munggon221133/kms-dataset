@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-b15560f8ca21728a",
+  "old_value": "$GOPATH/src/github.com/kubernetes-sigs/reference-docs.",
+  "superseding": {"new_value": "$GOPATH/src/k8s.io/reference-docs.", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "$HOME/src/reference-docs"},
+  "additive": {"new_information": "Describes workspace preparation for reference doc generation: required tools, environment variables, repository separation, release selection and cleanup of generated files."},
+  "notes": "Brief lists three pages stating the fact; superseding.md is the kubernetes-api page and its single occurrence was edited. The old value in the brief ends with a trailing period, kept verbatim."
+}

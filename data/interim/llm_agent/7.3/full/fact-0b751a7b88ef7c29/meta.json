@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-0b751a7b88ef7c29",
+  "old_value": "--system-reserved",
+  "superseding": {"new_value": "--system-reservations", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "--reserved-resources"},
+  "additive": {"new_information": "How reservations and hard eviction thresholds combine to produce allocatable resources, with a worked example and cgroup enforcement via enforceNodeAllocatable."},
+  "notes": "Only --system-reserved was renamed; --kube-reserved is left unchanged in superseding. Conflicting page uses a single option for both groups."
+}

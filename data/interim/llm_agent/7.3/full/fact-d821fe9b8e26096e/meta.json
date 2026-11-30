@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-d821fe9b8e26096e",
+  "old_value": "The `host` should not refer to a service running in the cluster",
+  "superseding": {"new_value": "The `host` may refer to a service running in the cluster (resolved via in-cluster DNS); it must be a DNS name, IP addresses are not accepted, and localhost or 127.0.0.1 are rejected", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "The `host` may refer to a service running in the cluster (resolved via cluster DNS); IP addresses are not accepted; localhost or 127.0.0.1 are safe to use"},
+  "additive": {"new_information": "Explains that the webhook serving certificate must list the host in its subject alternative names and shows how to check the chain with openssl, test with curl and read apiserver logs."},
+  "notes": "superseding.md edited via a Python string replace rather than the Edit tool (shell route)."
+}

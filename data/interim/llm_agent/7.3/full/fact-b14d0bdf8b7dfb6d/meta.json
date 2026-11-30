@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-b14d0bdf8b7dfb6d",
+  "old_value": "--cluster-signing-cert-file",
+  "superseding": {"new_value": "--cluster-signing-ca-cert-file", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "--cluster-signing-ca-file"},
+  "additive": {"new_information": "Explains the CertificateSigningRequest lifecycle, signer names, certificate lifetime control via --cluster-signing-duration and expirationSeconds, and CSR retention."},
+  "notes": "Superseding renames both the cert and key flags (cert flag to --cluster-signing-ca-cert-file, key flag to --cluster-signing-ca-key-file); conflicting renames the key flag to --cluster-signing-ca-key."
+}

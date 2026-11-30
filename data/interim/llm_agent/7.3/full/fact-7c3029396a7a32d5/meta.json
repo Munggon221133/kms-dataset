@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-7c3029396a7a32d5",
+  "old_value": "v0.4.0",
+  "superseding": {"new_value": "v1.0.0", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "v0.3.1"},
+  "additive": {"new_information": "How a CNI configuration list is structured and chained, including the cniVersion field, capabilities, reverse-order teardown, file ordering, and how to test a configuration on one node."},
+  "notes": "Only network-plugins.md states the fact in the page copied as superseding; the Windows page is not part of this edit."
+}

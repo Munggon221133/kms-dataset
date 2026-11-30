@@ -1,0 +1,52 @@
+{
+  "checker": "codex (model not recorded)",
+  "answered": 375,
+  "expected": 375,
+  "missing": 0,
+  "problems": {
+    "unknown": 0,
+    "invalid": 0,
+    "duplicate": 0
+  },
+  "examples": {
+    "unknown": [],
+    "invalid": [],
+    "duplicate": []
+  },
+  "per_label": {
+    "additive": {
+      "n": 125,
+      "matched": 116,
+      "mismatch_rate": 0.072
+    },
+    "superseding": {
+      "n": 125,
+      "matched": 97,
+      "mismatch_rate": 0.224
+    },
+    "conflicting": {
+      "n": 125,
+      "matched": 102,
+      "mismatch_rate": 0.184
+    }
+  },
+  "confusion_intended_x_blind": {
+    "additive|additive": 116,
+    "additive|conflicting": 3,
+    "additive|unrelated": 6,
+    "conflicting|additive": 19,
+    "conflicting|conflicting": 102,
+    "conflicting|unrelated": 4,
+    "superseding|additive": 12,
+    "superseding|conflicting": 1,
+    "superseding|superseding": 97,
+    "superseding|unrelated": 15
+  },
+  "low_confidence": 1,
+  "kept": 315,
+  "kept_by_label": {
+    "additive": 116,
+    "superseding": 97,
+    "conflicting": 102
+  }
+}

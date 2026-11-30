@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-2942479a8a6ccbc2",
+  "old_value": "externalIPs field is managed independently from the configuration",
+  "superseding": {"new_value": "externalIPs field is managed through the configuration file", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "externalIPs field is managed through the configuration file; the cluster never modifies it"},
+  "additive": {"new_information": "Shows how to compare a configuration file with the live object (kubectl diff), export live state, read single fields with JSONPath and patch instead of replace."},
+  "notes": "Additive page quotes the old value verbatim."
+}

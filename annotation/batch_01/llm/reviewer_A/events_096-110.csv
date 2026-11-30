@@ -1,0 +1,54 @@
+item_id,event_no,doc_id,answer,note
+3c47a3ff61,096,tasks/tools/_index.md,no,"Only links to ""Install kubectl on Linux""; nothing about zypper or distro repositories becomes wrong."
+41bf6669fc,096,reference/using-api/deprecation-guide.md,no,Deprecated API guide is unrelated to adding a zypper install path for kubectl.
+f46c967a28,096,tasks/administer-cluster/kubeadm/change-package-repository.md,yes,"Trigger's zypper note points here for bumping the version in ""/etc/zypp/repos.d/kubernetes.repo"" but the page only covers apt and yum files."
+67dacb7389,097,concepts/storage/windows-storage.md,no,"No mention of ""stringData"" or server-side apply."
+fbfbc9ea13,097,tasks/configmap-secret/managing-secret-using-config-file.md,yes,"Describes creating Secrets with ""stringData"" and mentions ""kubectl apply --server-side"" without the same snag warning."
+40aa9da0c1,097,concepts/storage/volumes.md,no,"No use of Secret ""stringData""; only unrelated ""server-side"" NFS mount options."
+b6f44a0fdb,098,concepts/storage/volumes.md,no,"Trigger only rewords the pod affinity/""topologyKey"" explanation; nothing here about that becomes wrong."
+e6877c0370,098,reference/node/node-labels.md,no,"Lists ""topology.kubernetes.io/zone"" label only; trigger's affinity rewording does not change it."
+9ffebccd75,098,tasks/administer-cluster/safely-drain-node.md,no,No mention of pod affinity or topologyKey.
+e2c10537c0,099,tasks/tools/_index.md,no,Trigger is line rewrapping/formatting of the kubectl index only.
+58bdad5647,099,reference/issues-security/security.md,no,Trigger is formatting-only; nothing in this page depends on it.
+da237a534e,099,tasks/access-application-cluster/access-cluster.md,no,Trigger is formatting-only; no facts changed.
+d78f581aab,100,concepts/policy/_index.md,no,"Trigger fixes typo ""liveleness""; this index has no dependency on it."
+c19cb1a5ef,100,concepts/configuration/manage-resources-containers.md,no,Independent typo fix; nothing becomes wrong.
+28c24b0f0e,100,concepts/security/multi-tenancy.md,no,Independent typo fix; nothing becomes wrong.
+fe8e52f98e,101,tasks/administer-cluster/decrypt-data.md,no,"No mention of ""gcePersistentDisk"" or in-tree storage drivers."
+48cbdf8144,101,concepts/storage/windows-storage.md,yes,"Lists ""gcePersistentDisk"" as a supported in-tree plugin on Windows, but it was removed in v1.28."
+80dddd045f,101,concepts/storage/persistent-volumes.md,yes,"Lists ""gcePersistentDisk"" as deprecated but still supported and in access-mode tables; trigger says it was removed in v1.28."
+9e4317eb0d,101,concepts/storage/storage-classes.md,yes,"Documents ""provisioner: kubernetes.io/gce-pd"" and links to the removed ""#gce-csi-migration"" section."
+425c6ff4d9,101,concepts/workloads/pods/init-containers.md,no,No mention of gcePersistentDisk.
+5c00d71820,102,tasks/administer-cluster/sysctl-cluster.md,yes,"Safe sysctl list lacks ""net.ipv4.ip_local_reserved_ports"" (since 1.27) that the trigger adds."
+375971a20c,102,tutorials/security/cluster-level-pss.md,no,Does not enumerate the safe sysctl list.
+622cfad97d,102,tasks/configure-pod-container/enforce-standards-admission-controller.md,no,Does not enumerate the safe sysctl list.
+0f4d34642b,103,contribute/generate-ref-docs/contribute-upstream.md,no,"Trigger only rewords headings like ""Setting build variables"" in the kubectl page; links here target the page, not changed anchors."
+13184d60df,103,contribute/generate-ref-docs/kubernetes-components.md,no,Links only to the kubectl page; its title is unchanged.
+f8eb4fccab,103,home/_index.md,no,Unrelated to the kubectl ref-docs heading cleanup.
+14741b8996,103,contribute/generate-ref-docs/kubernetes-api.md,no,Similar gerund headings exist but changing them would be independent stylistic cleanup.
+9946e02bfd,104,tasks/debug/debug-cluster/resource-metrics-pipeline.md,no,"Contains no ""landscape.cncf.io"" card-mode links."
+d905fc4682,104,tasks/debug/debug-cluster/crictl.md,no,"Contains no ""landscape.cncf.io"" links."
+a97f6d23fb,104,setup/production-environment/turnkey-solutions.md,no,"Uses the ""[[cncf-landscape]]"" shortcode, which is content from elsewhere."
+e17d876d2b,105,reference/node/topics-on-dockershim-and-cri-compatible-runtimes.md,no,"Links ""Mirantis/cri-dockerd Git repository (on GitHub)"" explicitly as the repo, which stays accurate."
+7651ea925d,105,tasks/administer-cluster/migrating-from-dockershim/migrate-dockershim-dockerd.md,yes,"Prereq points install to ""github.com/mirantis/cri-dockerd#build-and-install"", the same install pointer the trigger moved to the official install docs."
+a8a2af1765,105,tasks/administer-cluster/kubelet-config-file.md,no,No cri-dockerd link.
+2d5ab61800,105,tasks/configure-pod-container/create-hostprocess-pod.md,no,No cri-dockerd link.
+b9d3c1c1ac,105,setup/production-environment/tools/kubeadm/install-kubeadm.md,yes,"Says ""cri-dockerd has to be installed"" linking the GitHub repo, the same link the trigger replaced with the official docs."
+d8b936fe34,106,tasks/administer-cluster/kubeadm/configure-cgroup-driver.md,no,"No mention of ""10-kubeadm.conf"" or kubelet.service.d paths."
+53101bc953,106,reference/setup-tools/kubeadm/kubeadm-init.md,no,"No mention of the ""10-kubeadm.conf"" drop-in path."
+1bdd31449d,106,setup/production-environment/tools/kubeadm/install-kubeadm.md,unsure,"Manual install writes ""/etc/systemd/system/kubelet.service.d/10-kubeadm.conf"" while trigger says the package uses /usr/lib and /etc is for overrides; unclear if the manual path is wrong."
+b96f83fdbc,107,concepts/workloads/autoscaling.md,yes,"""Autoscaling based on cluster size"" duplicates the Cluster Proportional Autoscaler text now in the new page, and ""Scaling cluster infrastructure"" covers the same node autoscaling."
+bb1a10f7e0,107,concepts/architecture/nodes.md,no,Covers node registration and management but nothing about node autoscaling becomes wrong.
+7bc98cb266,107,tasks/run-application/horizontal-pod-autoscale.md,no,"Only an optional mention of ""Cluster Autoscaler"" in What's next; not misleading."
+4dcd9daeb5,107,concepts/cluster-administration/_index.md,unsure,"Section overview ""Managing a cluster"" could list the new cluster autoscaling page, but the overview is not an exhaustive page list."
+68505981e9,107,setup/best-practices/cluster-large.md,no,"Mentions ""cluster autoscaler"" only as an optional What's next link; nothing becomes wrong."
+bd6552c484,107,setup/production-environment/_index.md,yes,"""Autoscale nodes"" item covers the same topic and only names Cluster Autoscaler, now incomplete versus the new node autoscaling page."
+110cf8a965,108,setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md,no,"Does not use the ""task-tutorial-prereqs.md"" node-upgrade prerequisite."
+a4d6a96bc9,108,tasks/administer-cluster/kubeadm/upgrading-windows-nodes.md,yes,"Uses the same ""task-tutorial-prereqs.md"" include that the trigger replaced with the node-upgrade (shell access) variant."
+de57d45cd7,108,tasks/administer-cluster/kubeadm/change-package-repository.md,no,Prereqs are about package repositories; not the node upgrade prereq.
+3db6fec1be,109,concepts/workloads/_index.md,no,"Brief StatefulSet/""PersistentVolume"" mention stays accurate."
+86fa8bee05,109,concepts/storage/dynamic-provisioning.md,no,"Describes dynamic provisioning; nothing about StatefulSet ""volumeClaimTemplates"" becomes wrong."
+5559b26784,109,concepts/workloads/pods/disruptions.md,no,"StatefulSet mentions concern disruptions, not storage provisioning."
+cc4abf1301,110,concepts/security/security-checklist.md,no,Generic authz checklist items; no links to changed authorization anchors or contradicted facts.
+786d97a198,110,concepts/architecture/controller.md,no,Trigger only changes link text pointing to this page; its content is unaffected.
+079f639613,110,reference/access-authn-authz/abac.md,no,"ABAC usage with ""--authorization-mode=ABAC"" remains consistent with the revised authorization page."

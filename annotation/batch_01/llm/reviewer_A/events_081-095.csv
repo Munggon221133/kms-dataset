@@ -1,0 +1,48 @@
+item_id,event_no,doc_id,answer,note
+4d86e4647c,081,concepts/services-networking/ingress.md,no,Trigger only rewraps lines in controlling-access.md; nothing in this page becomes wrong.
+8e339ef4c4,081,concepts/security/overview.md,no,Trigger is a pure line-wrapping change; no fact or value changed.
+3d5a33ee73,081,concepts/extend-kubernetes/_index.md,no,Trigger is a pure line-wrapping change; no fact or value changed.
+03150c4a61,081,concepts/services-networking/service-topology.md,no,Trigger is a pure line-wrapping change; no fact or value changed.
+bc12e63ad6,082,concepts/architecture/garbage-collection.md,no,Trigger only drops a redundant '#kubelet-config-k8s-io-v1beta1-KubeletConfiguration' anchor and rewraps lines; link formatting is cosmetic.
+ec2771b19b,082,tasks/administer-cluster/kubeadm/kubeadm-certs.md,no,Trigger is link-anchor cleanup and line wrapping; nothing here becomes wrong.
+376c3d88fe,082,concepts/cluster-administration/system-logs.md,no,Same redundant KubeletConfiguration anchor may appear but link formatting is cosmetic per guidelines.
+9a0402b636,082,concepts/cluster-administration/system-traces.md,no,Trigger is link-anchor cleanup and line wrapping; nothing here becomes wrong.
+f82f53c5c4,082,concepts/architecture/nodes.md,no,Page uses the '#kubelet-config-k8s-io-v1beta1-KubeletConfiguration' anchor but that is only link formatting.
+b4a69a0863,083,concepts/services-networking/service.md,yes,"Holds the AWS annotation details (e.g. 'aws-load-balancer-access-log-enabled', 'Other ELB annotations') that the trigger moves to the reference page (rule 4)."
+57b2af7d28,083,concepts/security/pod-security-admission.md,no,No AWS 'service.beta.kubernetes.io/aws-load-balancer-*' content; only related by being in the annotations area.
+274155272d,083,concepts/storage/persistent-volumes.md,no,Only mentions 'AWS EBS' volumes; no Service load balancer annotations.
+989abc95f9,084,tasks/debug/debug-application/determine-reason-pod-failure.md,no,Trigger only rewraps the 'customise the termination message' link to this page; nothing here changes.
+2df40b1f2a,084,tasks/debug/debug-cluster/resource-usage-monitoring.md,no,No mention of '--log-dir' or log rotation settings touched by the trigger.
+51e38809b7,084,concepts/cluster-administration/system-logs.md,yes,"Trigger drops the deprecated '--log-dir' option as no longer usable; this page still lists '--log-dir' as merely deprecated and 'will be removed in a future release' (rule 2)."
+b82cf16d84,085,tasks/tools/_index.md,no,Index of install pages; trigger only changes code-block highlighting from bash to console.
+65520abb6f,085,tasks/tools/install-kubectl-macos.md,no,"Has the same '```bash' fence on 'kubectl: FAILED' output, but highlighting is a cosmetic fix independent of the trigger's knowledge."
+083b9d969c,086,concepts/overview/working-with-objects/_index.md,no,"Describes '.yaml' manifests generally but states nothing about booleans that the YAML 1.1/1.2 note makes wrong; related by topic only."
+6f98e60c5a,086,concepts/workloads/pods/pod-lifecycle.md,no,No discussion of YAML boolean values; unrelated to the YAML compatibility note.
+7a69c6f312,086,concepts/workloads/controllers/replicaset.md,no,Uses YAML manifests but nothing about 'yes'/'no' booleans becomes wrong.
+2a4825862a,087,contribute/style/hugo-shortcodes/index.md,yes,"Instructs authors to use '{{< codenew file=... >}}', which the trigger replaces with '{{% codenew ... %}}' (rule 1)."
+930a29f32e,087,tasks/run-application/run-single-instance-stateful-application.md,no,Only uses the shortcode (shown as '[[codenew ...]]'); build-time shortcodes are not judged and the page text is not wrong.
+64e94439f6,087,contribute/new-content/open-a-pr.md,no,No mention of the 'codenew' shortcode or its syntax.
+0c88dec7bb,088,reference/node/_index.md,yes,Index lists reference/node topics and must list the new 'node-status' page (rule 3).
+aa88246949,088,concepts/architecture/nodes.md,yes,"Contains the full '## Node status' section (Addresses, Conditions, Capacity, Info) now moved to the new node-status page (rule 4)."
+993ac38b0a,089,concepts/architecture/mixed-version-proxy.md,no,Trigger only rewraps lines and fixes punctuation in nodes.md; no facts changed.
+1884060755,089,reference/node/node-status.md,no,Trigger edits are line wrapping and punctuation only; nothing here becomes wrong.
+a271e117ab,089,concepts/services-networking/_index.md,no,Trigger edits are cosmetic; no relation to this index.
+914ee964b2,090,concepts/overview/working-with-objects/labels.md,yes,"Links to '/manage-deployment/#using-labels-effectively', a section the trigger removes; and it is the concept page that should now hold that labels material."
+3cb62abac7,090,tasks/manage-kubernetes-objects/update-api-object-kubectl-patch.md,no,No link to manage-deployment labels sections or the removed 'kubectl label' examples.
+b43413ff78,090,concepts/configuration/overview.md,yes,"Links to 'using labels effectively' at '/manage-deployment/#using-labels-effectively', a section the trigger removes (broken pointer)."
+db2b49550f,090,tutorials/stateless-application/guestbook.md,yes,"What's next links 'Managing Resources' to '/manage-deployment/#using-labels-effectively', which the trigger removes."
+82ea52e10b,090,tasks/run-application/horizontal-pod-autoscale.md,no,No reference to the removed labels sections of manage-deployment.
+c8f393794c,091,reference/labels-annotations-taints/audit-annotations.md,no,Trigger only adds an optional 'CEL Playground' tip; nothing here becomes wrong.
+b9b5729af0,091,tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md,no,"Uses CEL validation, but adding a 'CEL Playground' link elsewhere is an optional see-also."
+44d0952d8a,091,reference/access-authn-authz/admission-controllers.md,no,Optional 'CEL Playground' tip does not make this page wrong or stale.
+95affbf675,092,concepts/workloads/_index.md,no,"No mention of 'scaleIO', 'flocker', 'quobyte' or 'storageos'."
+090d8018ac,092,tasks/run-application/run-single-instance-stateful-application.md,no,No links to obsolete volume types removed by the trigger.
+749e9d6732,092,concepts/storage/ephemeral-volumes.md,no,No mention of the obsolete PersistentVolume types whose links were removed.
+9c3f8c6540,093,tasks/administer-cluster/encrypt-data.md,yes,Contains the '## Decrypting all data' section now split out into the new decrypt-data.md page (rule 4).
+cc1531d217,094,tasks/run-application/horizontal-pod-autoscale.md,no,"Describes 'metrics.k8s.io'/'custom.metrics.k8s.io' APIs correctly; linking the new generated references would be an optional see-also."
+b223a13cfb,094,reference/using-api/_index.md,no,Not an index of reference/_index sections; nothing about metrics APIs becomes wrong.
+fe5ee6b6f8,094,reference/access-authn-authz/_index.md,no,Lists authn/authz reference pages only; unrelated to the new 'External APIs' list.
+616576d505,095,concepts/security/overview.md,no,No 'jq' link present.
+8d85014540,095,reference/kubectl/cheatsheet.md,yes,"Still points to the outdated 'https://stedolan.github.io/jq/' URL that the trigger replaces with jqlang.github.io (rule 1)."
+201cd1d8fa,095,tasks/administer-cluster/verify-signed-artifacts.md,yes,"Lists 'download jq' at the outdated 'https://stedolan.github.io/jq/download/' URL (rule 1)."
+f79d86d967,095,tasks/configure-pod-container/configure-pod-configmap.md,no,No 'jq' or stedolan link present.

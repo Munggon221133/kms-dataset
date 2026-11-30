@@ -1,0 +1,1165 @@
+# Phase 3 sample: unit split of 20 random files
+
+Seed 13. Indentation follows CONTAINS. Text truncated to 90 characters.
+
+## `content/en/docs/concepts/cluster-administration/proxies.md`
+
+- **section** `_intro` (8 tok): This page explains proxies used with Kubernetes.
+  - **paragraph** `_intro#p1` (8 tok): This page explains proxies used with Kubernetes.
+- **section** `proxies` (471 tok): ## Proxies  There are several different proxies you may encounter when using Kubernetes:  
+  - **paragraph** `proxies#p1` (12 tok): There are several different proxies you may encounter when using Kubernetes:
+  - **list** `proxies#l2` (422 tok): 1. The [kubectl proxy](/docs/tasks/access-application-cluster/access-cluster/#directly-acc
+  - **paragraph** `proxies#p3` (33 tok): Kubernetes users will typically not need to worry about anything other than the first two 
+- **section** `requesting-redirects` (18 tok): ## Requesting redirects  Proxies have replaced redirect capabilities. Redirects have been 
+  - **paragraph** `requesting-redirects#p1` (13 tok): Proxies have replaced redirect capabilities. Redirects have been deprecated.
+
+## `content/en/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins.md`
+
+- **section** `_intro` (113 tok): Network plugins in Kubernetes come in a few flavors:  * CNI plugins: adhere to the [Contai
+  - **paragraph** `_intro#p1` (10 tok): Network plugins in Kubernetes come in a few flavors:
+  - **list** `_intro#l2` (103 tok): * CNI plugins: adhere to the [Container Network Interface](https://github.com/containernet
+- **section** `installation` (147 tok): ## Installation  The kubelet has a single default network plugin, and a default network co
+  - **paragraph** `installation#p1` (81 tok): The kubelet has a single default network plugin, and a default network common to the entir
+  - **list** `installation#l2` (63 tok): * `cni-bin-dir`: Kubelet probes this directory for plugins on startup * `network-plugin`: 
+- **section** `network-plugin-requirements` (224 tok): ## Network Plugin Requirements  Besides providing the [`NetworkPlugin` interface](https://
+  - **paragraph** `network-plugin-requirements#p1` (165 tok): Besides providing the [`NetworkPlugin` interface](https://github.com/kubernetes/kubernetes
+  - **paragraph** `network-plugin-requirements#p2` (54 tok): By default if no kubelet network plugin is specified, the `noop` plugin is used, which set
+  - **section** `network-plugin-requirements/cni` (216 tok): ### CNI  The CNI plugin is selected by passing Kubelet the `--network-plugin=cni` command-
+    - **paragraph** `network-plugin-requirements/cni#p1` (126 tok): The CNI plugin is selected by passing Kubelet the `--network-plugin=cni` command-line opti
+    - **paragraph** `network-plugin-requirements/cni#p2` (30 tok): If there are multiple CNI configuration files in the directory, the kubelet uses the confi
+    - **paragraph** `network-plugin-requirements/cni#p3` (55 tok): In addition to the CNI plugin specified by the configuration file, Kubernetes requires the
+    - **section** `network-plugin-requirements/cni/support-hostport` (264 tok): #### Support hostPort  The CNI networking plugin supports `hostPort`. You can use the offi
+      - **paragraph** `network-plugin-requirements/cni/support-hostport#p1` (55 tok): The CNI networking plugin supports `hostPort`. You can use the official [portmap](https://
+      - **paragraph** `network-plugin-requirements/cni/support-hostport#p2` (30 tok): If you want to enable `hostPort` support, you must specify `portMappings capability` in yo
+      - **code_block** `network-plugin-requirements/cni/support-hostport#c3` (174 tok): ```json {   "name": "k8s-pod-network",   "cniVersion": "0.3.0",   "plugins": [     {      
+    - **section** `network-plugin-requirements/cni/support-traffic-shaping` (383 tok): #### Support traffic shaping  **Experimental Feature**  The CNI networking plugin also sup
+      - **paragraph** `network-plugin-requirements/cni/support-traffic-shaping#p1` (4 tok): **Experimental Feature**
+      - **paragraph** `network-plugin-requirements/cni/support-traffic-shaping#p2` (60 tok): The CNI networking plugin also supports pod ingress and egress traffic shaping. You can us
+      - **paragraph** `network-plugin-requirements/cni/support-traffic-shaping#p3` (54 tok): If you want to enable traffic shaping support, you must add the `bandwidth` plugin to your
+      - **code_block** `network-plugin-requirements/cni/support-traffic-shaping#c4` (174 tok): ```json {   "name": "k8s-pod-network",   "cniVersion": "0.3.0",   "plugins": [     {      
+      - **paragraph** `network-plugin-requirements/cni/support-traffic-shaping#p5` (34 tok): Now you can add the `kubernetes.io/ingress-bandwidth` and `kubernetes.io/egress-bandwidth`
+      - **code_block** `network-plugin-requirements/cni/support-traffic-shaping#c6` (50 tok): ```yaml apiVersion: v1 kind: Pod metadata:   annotations:     kubernetes.io/ingress-bandwi
+  - **section** `network-plugin-requirements/kubenet` (334 tok): ### kubenet  Kubenet is a very basic, simple network plugin, on Linux only. It does not, o
+    - **paragraph** `network-plugin-requirements/kubenet#p1` (60 tok): Kubenet is a very basic, simple network plugin, on Linux only. It does not, of itself, imp
+    - **paragraph** `network-plugin-requirements/kubenet#p2` (88 tok): Kubenet creates a Linux bridge named `cbr0` and creates a veth pair for each pod with the 
+    - **paragraph** `network-plugin-requirements/kubenet#p3` (7 tok): The plugin requires a few things:
+    - **list** `network-plugin-requirements/kubenet#l4` (175 tok): * The standard CNI `bridge`, `lo` and `host-local` plugins are required, at minimum versio
+  - **section** `network-plugin-requirements/customizing-the-mtu-with-kubenet` (217 tok): ### Customizing the MTU (with kubenet)  The MTU should always be configured correctly to g
+    - **paragraph** `network-plugin-requirements/customizing-the-mtu-with-kubenet#p1` (99 tok): The MTU should always be configured correctly to get the best networking performance. Netw
+    - **paragraph** `network-plugin-requirements/customizing-the-mtu-with-kubenet#p2` (84 tok): Where needed, you can specify the MTU explicitly with the `network-plugin-mtu` kubelet opt
+    - **paragraph** `network-plugin-requirements/customizing-the-mtu-with-kubenet#p3` (23 tok): This option is provided to the network-plugin; currently **only kubenet supports `network-
+- **section** `usage-summary` (149 tok): ## Usage Summary  * `--network-plugin=cni` specifies that we use the `cni` network plugin 
+  - **list** `usage-summary#l1` (145 tok): * `--network-plugin=cni` specifies that we use the `cni` network plugin with actual CNI pl
+- **section** `whats-next` (3 tok): ## What's next
+
+## `content/en/docs/concepts/scheduling-eviction/taint-and-toleration.md`
+
+- **section** `_intro` (153 tok): [_Node affinity_](/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-af
+  - **paragraph** `_intro#p1` (75 tok): [_Node affinity_](/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-af
+  - **paragraph** `_intro#p2` (29 tok): _Tolerations_ are applied to pods, and allow (but do not require) the pods to schedule ont
+  - **paragraph** `_intro#p3` (49 tok): Taints and tolerations work together to ensure that pods are not scheduled onto inappropri
+- **section** `concepts` (1133 tok): ## Concepts  You add a taint to a node using [kubectl taint](/docs/reference/generated/kub
+  - **paragraph** `concepts#p1` (34 tok): You add a taint to a node using [kubectl taint](/docs/reference/generated/kubectl/kubectl-
+  - **code_block** `concepts#c2` (19 tok): ```shell kubectl taint nodes node1 key1=value1:NoSchedule ```
+  - **paragraph** `concepts#p3` (55 tok): places a taint on node `node1`. The taint has key `key1`, value `value1`, and taint effect
+  - **paragraph** `concepts#p4` (15 tok): To remove the taint added by the command above, you can run:
+  - **code_block** `concepts#c5` (19 tok): ```shell kubectl taint nodes node1 key1=value1:NoSchedule- ```
+  - **paragraph** `concepts#p6` (57 tok): You specify a toleration for a pod in the PodSpec. Both of the following tolerations "matc
+  - **code_block** `concepts#c7` (35 tok): ```yaml tolerations: - key: "key1"   operator: "Equal"   value: "value1"   effect: "NoSche
+  - **code_block** `concepts#c8` (28 tok): ```yaml tolerations: - key: "key1"   operator: "Exists"   effect: "NoSchedule" ```
+  - **paragraph** `concepts#p9` (11 tok): Here's an example of a pod that uses tolerations:
+  - **paragraph** `concepts#p10` (15 tok): [[codenew file="pods/pod-with-toleration.yaml"]]
+  - **paragraph** `concepts#p11` (11 tok): The default value for `operator` is `Equal`.
+  - **paragraph** `concepts#p12` (24 tok): A toleration "matches" a taint if the keys are the same and the effects are the same, and:
+  - **list** `concepts#l13` (40 tok): * the `operator` is `Exists` (in which case no `value` should be specified), or * the `ope
+  - **paragraph** `concepts#p14` (8 tok): Note:  There are two special cases:
+  - **paragraph** `concepts#p15` (25 tok): An empty `key` with operator `Exists` matches all keys, values and effects which means thi
+  - **paragraph** `concepts#p16` (14 tok): An empty `effect` matches all effects with key `key1`.
+  - **paragraph** `concepts#p17` (89 tok): The above example used `effect` of `NoSchedule`. Alternatively, you can use `effect` of `P
+  - **paragraph** `concepts#p18` (78 tok): You can put multiple taints on the same node and multiple tolerations on the same pod. The
+  - **list** `concepts#l19` (139 tok): * if there is at least one un-ignored taint with effect `NoSchedule` then Kubernetes will 
+  - **paragraph** `concepts#p20` (11 tok): For example, imagine you taint a node like this
+  - **code_block** `concepts#c21` (49 tok): ```shell kubectl taint nodes node1 key1=value1:NoSchedule kubectl taint nodes node1 key1=v
+  - **paragraph** `concepts#p22` (8 tok): And a pod has two tolerations:
+  - **code_block** `concepts#c23` (62 tok): ```yaml tolerations: - key: "key1"   operator: "Equal"   value: "value1"   effect: "NoSche
+  - **paragraph** `concepts#p24` (75 tok): In this case, the pod will not be able to schedule onto the node, because there is no tole
+  - **paragraph** `concepts#p25` (96 tok): Normally, if a taint with effect `NoExecute` is added to a node, then any pods that do not
+  - **code_block** `concepts#c26` (44 tok): ```yaml tolerations: - key: "key1"   operator: "Equal"   value: "value1"   effect: "NoExec
+  - **paragraph** `concepts#p27` (59 tok): means that if this pod is running and a matching taint is added to the node, then the pod 
+- **section** `example-use-cases` (635 tok): ## Example Use Cases  Taints and tolerations are a flexible way to steer pods *away* from 
+  - **paragraph** `example-use-cases#p1` (34 tok): Taints and tolerations are a flexible way to steer pods *away* from nodes or evict pods th
+  - **list** `example-use-cases#l2` (595 tok): * **Dedicated Nodes**: If you want to dedicate a set of nodes for exclusive use by a parti
+- **section** `taint-based-evictions` (733 tok): ## Taint based Evictions  [[feature-state for_k8s_version="v1.18" state="stable"]]  The `N
+  - **paragraph** `taint-based-evictions#p1` (18 tok): [[feature-state for_k8s_version="v1.18" state="stable"]]
+  - **paragraph** `taint-based-evictions#p2` (24 tok): The `NoExecute` taint effect, mentioned above, affects pods that are already running on th
+  - **list** `taint-based-evictions#l3` (66 tok): * pods that do not tolerate the taint are evicted immediately  * pods that tolerate the ta
+  - **paragraph** `taint-based-evictions#p4` (23 tok): The node controller automatically taints a Node when certain conditions are true. The foll
+  - **list** `taint-based-evictions#l5` (210 tok): * `node.kubernetes.io/not-ready`: Node is not ready. This corresponds to    the NodeCondit
+  - **paragraph** `taint-based-evictions#p6` (51 tok): In case a node is to be evicted, the node controller or the kubelet adds relevant taints w
+  - **paragraph** `taint-based-evictions#p7` (50 tok): Note: The control plane limits the rate of adding node new taints to nodes. This rate limi
+  - **paragraph** `taint-based-evictions#p8` (29 tok): You can specify `tolerationSeconds` for a Pod to define how long that Pod stays bound to a
+  - **paragraph** `taint-based-evictions#p9` (59 tok): For example, you might want to keep an application with a lot of local state bound to node
+  - **code_block** `taint-based-evictions#c10` (41 tok): ```yaml tolerations: - key: "node.kubernetes.io/unreachable"   operator: "Exists"   effect
+  - **paragraph** `taint-based-evictions#p11` (50 tok): Note: Kubernetes automatically adds a toleration for `node.kubernetes.io/not-ready` and `n
+  - **paragraph** `taint-based-evictions#p12` (25 tok): These automatically-added tolerations mean that Pods remain bound to Nodes for 5 minutes a
+  - **paragraph** `taint-based-evictions#p13` (39 tok): [DaemonSet](/docs/concepts/workloads/controllers/daemonset/) pods are created with `NoExec
+  - **list** `taint-based-evictions#l14` (19 tok): * `node.kubernetes.io/unreachable`   * `node.kubernetes.io/not-ready`
+  - **paragraph** `taint-based-evictions#p15` (16 tok): This ensures that DaemonSet pods are never evicted due to these problems.
+- **section** `taint-nodes-by-condition` (208 tok): ## Taint Nodes by Condition  The node lifecycle controller automatically creates taints co
+  - **paragraph** `taint-nodes-by-condition#p1` (74 tok): The node lifecycle controller automatically creates taints corresponding to Node condition
+  - **paragraph** `taint-nodes-by-condition#p2` (29 tok): The DaemonSet controller automatically adds the following `NoSchedule` tolerations to all 
+  - **list** `taint-nodes-by-condition#l3` (75 tok): * `node.kubernetes.io/memory-pressure`   * `node.kubernetes.io/disk-pressure`   * `node.ku
+  - **paragraph** `taint-nodes-by-condition#p4` (22 tok): Adding these tolerations ensures backward compatibility. You can also add arbitrary tolera
+- **section** `whats-next` (51 tok): ## What's next  * Read about [out of resource handling](/docs/tasks/administer-cluster/out
+  - **list** `whats-next#l1` (47 tok): * Read about [out of resource handling](/docs/tasks/administer-cluster/out-of-resource/) a
+
+## `content/en/docs/concepts/services-networking/dual-stack.md`
+
+- **section** `_intro` (74 tok): [[feature-state for_k8s_version="v1.16" state="alpha"]]   IPv4/IPv6 dual-stack enables the
+  - **paragraph** `_intro#p1` (18 tok): [[feature-state for_k8s_version="v1.16" state="alpha"]]
+  - **paragraph** `_intro#p2` (23 tok): IPv4/IPv6 dual-stack enables the allocation of both IPv4 and IPv6 addresses to Pods and Se
+  - **paragraph** `_intro#p3` (32 tok): If you enable IPv4/IPv6 dual-stack networking for your Kubernetes cluster, the cluster wil
+- **section** `supported-features` (74 tok): ## Supported Features  Enabling IPv4/IPv6 dual-stack on your Kubernetes cluster provides t
+  - **paragraph** `supported-features#p1` (18 tok): Enabling IPv4/IPv6 dual-stack on your Kubernetes cluster provides the following features:
+  - **list** `supported-features#l2` (51 tok): * Dual-stack Pod networking (a single IPv4 and IPv6 address assignment per Pod)    * IPv4 
+- **section** `prerequisites` (110 tok): ## Prerequisites  The following prerequisites are needed in order to utilize IPv4/IPv6 dua
+  - **paragraph** `prerequisites#p1` (19 tok): The following prerequisites are needed in order to utilize IPv4/IPv6 dual-stack Kubernetes
+  - **list** `prerequisites#l2` (85 tok): * Kubernetes 1.20 or later      For information about using dual-stack services with earli
+- **section** `enable-ipv4ipv6-dual-stack` (345 tok): ## Enable IPv4/IPv6 dual-stack  To enable IPv4/IPv6 dual-stack, enable the `IPv6DualStack`
+  - **paragraph** `enable-ipv4ipv6-dual-stack#p1` (51 tok): To enable IPv4/IPv6 dual-stack, enable the `IPv6DualStack` [feature gate](/docs/reference/
+  - **list** `enable-ipv4ipv6-dual-stack#l2` (196 tok): * kube-apiserver:       * `--feature-gates="IPv6DualStack=true"`       * `--service-cluste
+  - **paragraph** `enable-ipv4ipv6-dual-stack#p3` (32 tok): Note: An example of an IPv4 CIDR: `10.244.0.0/16` (though you would supply your own addres
+  - **paragraph** `enable-ipv4ipv6-dual-stack#p4` (55 tok): An example of an IPv6 CIDR: `fdXY:IJKL:MNOP:15::/64` (this shows the format but is not a v
+- **section** `services` (427 tok): ## Services  If your cluster has dual-stack enabled, you can create Services which can use
+  - **paragraph** `services#p1` (24 tok): If your cluster has dual-stack enabled, you can create Services which can use IPv4, IPv6, 
+  - **paragraph** `services#p2` (37 tok): The address family of a Service defaults to the address family of the first service cluste
+  - **paragraph** `services#p3` (39 tok): When you define a Service you can optionally configure it as dual stack. To specify the be
+  - **list** `services#l4` (158 tok): * `SingleStack`: Single-stack service. The control plane allocates a cluster IP for the Se
+  - **paragraph** `services#p5` (46 tok): If you would like to define which IP family to use for single stack or define the order of
+  - **paragraph** `services#p6` (45 tok): Note: The `.spec.ipFamilies` field is immutable because the `.spec.ClusterIP` cannot be re
+  - **paragraph** `services#p7` (16 tok): You can set `.spec.ipFamilies` to any of the following array values:
+  - **list** `services#l8` (42 tok): - `["IPv4"]` - `["IPv6"]` - `["IPv4","IPv6"]` (dual stack) - `["IPv6","IPv4"]` (dual stack
+  - **paragraph** `services#p9` (17 tok): The first family you list is used for the legacy `.spec.ClusterIP` field.
+  - **section** `services/dual-stack-service-configuration-scenarios` (20 tok): ### Dual-stack Service configuration scenarios  These examples demonstrate the behavior of
+    - **paragraph** `services/dual-stack-service-configuration-scenarios#p1` (13 tok): These examples demonstrate the behavior of various dual-stack Service configuration scenar
+    - **section** `services/dual-stack-service-configuration-scenarios/dual-stack-options-on-new-services` (444 tok): #### Dual-stack options on new Services  1. This Service specification does not explicitly
+      - **list** `services/dual-stack-service-configuration-scenarios/dual-stack-options-on-new-services#l1` (102 tok): 1. This Service specification does not explicitly define `.spec.ipFamilyPolicy`. When you 
+      - **paragraph** `services/dual-stack-service-configuration-scenarios/dual-stack-options-on-new-services#p2` (17 tok): [[codenew file="service/networking/dual-stack-default-svc.yaml"]]
+      - **list** `services/dual-stack-service-configuration-scenarios/dual-stack-options-on-new-services#l3` (191 tok): 1. This Service specification explicitly defines `PreferDualStack` in `.spec.ipFamilyPolic
+      - **paragraph** `services/dual-stack-service-configuration-scenarios/dual-stack-options-on-new-services#p4` (18 tok): [[codenew file="service/networking/dual-stack-preferred-svc.yaml"]]
+      - **list** `services/dual-stack-service-configuration-scenarios/dual-stack-options-on-new-services#l5` (85 tok): 1. This Service specification explicitly defines `IPv6` and `IPv4` in `.spec.ipFamilies` a
+      - **paragraph** `services/dual-stack-service-configuration-scenarios/dual-stack-options-on-new-services#p6` (21 tok): [[codenew file="service/networking/dual-stack-preferred-ipfamilies-svc.yaml"]]
+    - **section** `services/dual-stack-service-configuration-scenarios/dual-stack-defaults-on-existing-services` (522 tok): #### Dual-stack defaults on existing Services  These examples demonstrate the default beha
+      - **paragraph** `services/dual-stack-service-configuration-scenarios/dual-stack-defaults-on-existing-services#p1` (20 tok): These examples demonstrate the default behavior when dual-stack is newly enabled on a clus
+      - **list** `services/dual-stack-service-configuration-scenarios/dual-stack-defaults-on-existing-services#l2` (73 tok): 1. When dual-stack is enabled on a cluster, existing Services (whether `IPv4` or `IPv6`) a
+      - **paragraph** `services/dual-stack-service-configuration-scenarios/dual-stack-defaults-on-existing-services#p3` (17 tok): [[codenew file="service/networking/dual-stack-default-svc.yaml"]]
+      - **paragraph** `services/dual-stack-service-configuration-scenarios/dual-stack-defaults-on-existing-services#p4` (15 tok): You can validate this behavior by using kubectl to inspect an existing service.
+      - **code_block** `services/dual-stack-service-configuration-scenarios/dual-stack-defaults-on-existing-services#c5` (14 tok): ```shell kubectl get svc my-service -o yaml ```
+      - **code_block** `services/dual-stack-service-configuration-scenarios/dual-stack-defaults-on-existing-services#c6` (122 tok): ```yaml apiVersion: v1 kind: Service metadata:   labels:     app: MyApp   name: my-service
+      - **list** `services/dual-stack-service-configuration-scenarios/dual-stack-defaults-on-existing-services#l7` (101 tok): 1. When dual-stack is enabled on a cluster, existing [headless Services](/docs/concepts/se
+      - **paragraph** `services/dual-stack-service-configuration-scenarios/dual-stack-defaults-on-existing-services#p8` (17 tok): [[codenew file="service/networking/dual-stack-default-svc.yaml"]]
+      - **paragraph** `services/dual-stack-service-configuration-scenarios/dual-stack-defaults-on-existing-services#p9` (19 tok): You can validate this behavior by using kubectl to inspect an existing headless service wi
+      - **code_block** `services/dual-stack-service-configuration-scenarios/dual-stack-defaults-on-existing-services#c10` (14 tok): ```shell kubectl get svc my-service -o yaml ```
+      - **code_block** `services/dual-stack-service-configuration-scenarios/dual-stack-defaults-on-existing-services#c11` (95 tok): ```yaml apiVersion: v1 kind: Service metadata:   labels:     app: MyApp   name: my-service
+    - **section** `services/dual-stack-service-configuration-scenarios/switching-services-between-single-stack-and-dual-stack` (250 tok): #### Switching Services between single-stack and dual-stack  Services can be changed from 
+      - **paragraph** `services/dual-stack-service-configuration-scenarios/switching-services-between-single-stack-and-dual-stack#p1` (18 tok): Services can be changed from single-stack to dual-stack and from dual-stack to single-stac
+      - **list** `services/dual-stack-service-configuration-scenarios/switching-services-between-single-stack-and-dual-stack#l2` (95 tok): 1. To change a Service from single-stack to dual-stack, change `.spec.ipFamilyPolicy` from
+      - **paragraph** `services/dual-stack-service-configuration-scenarios/switching-services-between-single-stack-and-dual-stack#p3` (2 tok): Before:
+      - **code_block** `services/dual-stack-service-configuration-scenarios/switching-services-between-single-stack-and-dual-stack#c4` (14 tok): ```yaml spec:   ipFamilyPolicy: SingleStack ```
+      - **paragraph** `services/dual-stack-service-configuration-scenarios/switching-services-between-single-stack-and-dual-stack#p5` (2 tok): After:
+      - **code_block** `services/dual-stack-service-configuration-scenarios/switching-services-between-single-stack-and-dual-stack#c6` (15 tok): ```yaml spec:   ipFamilyPolicy: PreferDualStack ```
+      - **list** `services/dual-stack-service-configuration-scenarios/switching-services-between-single-stack-and-dual-stack#l7` (92 tok): 1. To change a Service from dual-stack to single-stack, change `.spec.ipFamilyPolicy` from
+  - **section** `services/headless-services-without-selector` (54 tok): ### Headless Services without selector  For [Headless Services without selectors](/docs/co
+    - **paragraph** `services/headless-services-without-selector#p1` (47 tok): For [Headless Services without selectors](/docs/concepts/services-networking/service/#with
+  - **section** `services/service-type-loadbalancer` (82 tok): ### Service type LoadBalancer  To provision a dual-stack load balancer for your Service:  
+    - **paragraph** `services/service-type-loadbalancer#p1` (12 tok): To provision a dual-stack load balancer for your Service:
+    - **list** `services/service-type-loadbalancer#l2` (35 tok): * Set the `.spec.type` field to `LoadBalancer`    * Set `.spec.ipFamilyPolicy` field to `P
+    - **paragraph** `services/service-type-loadbalancer#p3` (28 tok): Note: To use a dual-stack `LoadBalancer` type Service, your cloud provider must support IP
+- **section** `egress-traffic` (112 tok): ## Egress traffic  If you want to enable egress traffic in order to reach off-cluster dest
+  - **paragraph** `egress-traffic#p1` (96 tok): If you want to enable egress traffic in order to reach off-cluster destinations (eg. the p
+  - **paragraph** `egress-traffic#p2` (11 tok): Note: Ensure your CNI provider supports IPv6.
+- **section** `whats-next` (26 tok): ## What's next  * [Validate IPv4/IPv6 dual-stack](/docs/tasks/network/validate-dual-stack)
+  - **list** `whats-next#l1` (22 tok): * [Validate IPv4/IPv6 dual-stack](/docs/tasks/network/validate-dual-stack) networking
+
+## `content/en/docs/concepts/workloads/controllers/cron-jobs.md`
+
+- **section** `_intro` (238 tok): [[feature-state for_k8s_version="v1.8" state="beta"]]  A _CronJob_ creates Jobs on a repea
+  - **paragraph** `_intro#p1` (18 tok): [[feature-state for_k8s_version="v1.8" state="beta"]]
+  - **paragraph** `_intro#p2` (12 tok): A _CronJob_ creates Jobs on a repeating schedule.
+  - **paragraph** `_intro#p3` (48 tok): One CronJob object is like one line of a _crontab_ (cron table) file. It runs a job period
+  - **paragraph** `_intro#p4` (25 tok): Caution: All **CronJob** `schedule:` times are based on the timezone of the kube-controlle
+  - **paragraph** `_intro#p5` (36 tok): If your control plane runs the kube-controller-manager in Pods or bare containers, the tim
+  - **paragraph** `_intro#p6` (98 tok): When creating the manifest for a CronJob resource, make sure the name you provide is a val
+- **section** `cronjob` (52 tok): ## CronJob  CronJobs are useful for creating periodic and recurring tasks, like running ba
+  - **paragraph** `cronjob#p1` (48 tok): CronJobs are useful for creating periodic and recurring tasks, like running backups or sen
+  - **section** `cronjob/example` (66 tok): ### Example  This example CronJob manifest prints the current time and a hello message eve
+    - **paragraph** `cronjob/example#p1` (16 tok): This example CronJob manifest prints the current time and a hello message every minute:
+    - **paragraph** `cronjob/example#p2` (13 tok): [[codenew file="application/job/cronjob.yaml"]]
+    - **paragraph** `cronjob/example#p3` (33 tok): ([Running Automated Tasks with a CronJob](/docs/tasks/job/automated-tasks-with-cron-jobs/)
+  - **section** `cronjob/cron-schedule-syntax` (350 tok): ### Cron schedule syntax  ``` # ┌───────────── minute (0 - 59) # │ ┌───────────── hour (0 
+    - **code_block** `cronjob/cron-schedule-syntax#c1` (125 tok): ``` # ┌───────────── minute (0 - 59) # │ ┌───────────── hour (0 - 23) # │ │ ┌─────────────
+    - **table** `cronjob/cron-schedule-syntax#t2` (148 tok): \| Entry \| Description \| Equivalent to \| \| ------------- \| ------------- \|------------- \| \|
+    - **paragraph** `cronjob/cron-schedule-syntax#p3` (32 tok): For example, the line below states that the task must be started every Friday at midnight,
+    - **paragraph** `cronjob/cron-schedule-syntax#p4` (10 tok): `0 0 13 * 5`
+    - **paragraph** `cronjob/cron-schedule-syntax#p5` (30 tok): To generate CronJob schedule expressions, you can also use web tools like [crontab.guru](h
+- **section** `cronjob-limitations` (589 tok): ## CronJob limitations {#cron-job-limitations}  A cron job creates a job object _about_ on
+  - **paragraph** `cronjob-limitations#p1` (67 tok): A cron job creates a job object _about_ once per execution time of its schedule. We say "a
+  - **paragraph** `cronjob-limitations#p2` (42 tok): If `startingDeadlineSeconds` is set to a large value or left unset (the default) and if `c
+  - **paragraph** `cronjob-limitations#p3` (47 tok): For every CronJob, the CronJob controller checks how many schedules it missed in the durat
+  - **code_block** `cronjob-limitations#c4` (36 tok): ```` Cannot determine if job needs to be started. Too many missed start time (> 100). Set 
+  - **paragraph** `cronjob-limitations#p5` (79 tok): It is important to note that if the `startingDeadlineSeconds` field is set (not `nil`), th
+  - **paragraph** `cronjob-limitations#p6` (60 tok): A CronJob is counted as missed if it has failed to be created at its scheduled time. For e
+  - **paragraph** `cronjob-limitations#p7` (86 tok): For example, suppose a CronJob is set to schedule a new Job every one minute beginning at 
+  - **paragraph** `cronjob-limitations#p8` (127 tok): To illustrate this concept further, suppose a CronJob is set to schedule a new Job every o
+  - **paragraph** `cronjob-limitations#p9` (31 tok): The CronJob is only responsible for creating Jobs that match its schedule, and the Job in 
+- **section** `new-controller` (79 tok): ## New controller  There's an alternative implementation of the CronJob controller, availa
+  - **paragraph** `new-controller#p1` (60 tok): There's an alternative implementation of the CronJob controller, available as an alpha fea
+  - **code_block** `new-controller#c2` (15 tok): ``` --feature-gates="CronJobControllerV2=true" ```
+- **section** `whats-next` (73 tok): ## What's next  [Cron expression format](https://en.wikipedia.org/wiki/Cron) documents the
+  - **paragraph** `whats-next#p1` (25 tok): [Cron expression format](https://en.wikipedia.org/wiki/Cron) documents the format of CronJ
+  - **paragraph** `whats-next#p2` (44 tok): For instructions on creating and working with cron jobs, and for an example of CronJob man
+
+## `content/en/docs/concepts/workloads/pods/pod-topology-spread-constraints.md`
+
+- **section** `_intro` (155 tok): [[feature-state for_k8s_version="v1.19" state="stable"]]  You can use _topology spread con
+  - **paragraph** `_intro#p1` (18 tok): [[feature-state for_k8s_version="v1.19" state="stable"]]
+  - **paragraph** `_intro#p2` (51 tok): You can use _topology spread constraints_ to control how Pods are spread across your clust
+  - **paragraph** `_intro#p3` (85 tok): Note: In versions of Kubernetes before v1.19, you must enable the `EvenPodsSpread` [featur
+- **section** `prerequisites` (4 tok): ## Prerequisites
+  - **section** `prerequisites/node-labels` (371 tok): ### Node Labels  Topology spread constraints rely on node labels to identify the topology 
+    - **paragraph** `prerequisites/node-labels#p1` (49 tok): Topology spread constraints rely on node labels to identify the topology domain(s) that ea
+    - **paragraph** `prerequisites/node-labels#p2` (14 tok): Suppose you have a 4-node cluster with the following labels:
+    - **code_block** `prerequisites/node-labels#c3` (141 tok): ``` NAME    STATUS   ROLES    AGE     VERSION   LABELS node1   Ready    <none>   4m26s   v
+    - **paragraph** `prerequisites/node-labels#p4` (9 tok): Then the cluster is logically viewed as below:
+    - **paragraph** `prerequisites/node-labels#p5` (46 tok): graph TB     subgraph "zoneB"         n3(Node3)         n4(Node4)     end     subgraph "zo
+    - **code_block** `prerequisites/node-labels#c6` (92 tok):     classDef plain fill:#ddd,stroke:#fff,stroke-width:4px,color:#000;     classDef k8s fil
+    - **paragraph** `prerequisites/node-labels#p7` (39 tok): Instead of manually applying labels, you can also reuse the [well-known labels](/docs/refe
+- **section** `spread-constraints-for-pods` (5 tok): ## Spread Constraints for Pods
+  - **section** `spread-constraints-for-pods/api` (460 tok): ### API  The API field `pod.spec.topologySpreadConstraints` is defined as below:  ```yaml 
+    - **paragraph** `spread-constraints-for-pods/api#p1` (16 tok): The API field `pod.spec.topologySpreadConstraints` is defined as below:
+    - **code_block** `spread-constraints-for-pods/api#c2` (61 tok): ```yaml apiVersion: v1 kind: Pod metadata:   name: mypod spec:   topologySpreadConstraints
+    - **paragraph** `spread-constraints-for-pods/api#p3` (38 tok): You can define one or multiple `topologySpreadConstraint` to instruct the kube-scheduler h
+    - **list** `spread-constraints-for-pods/api#l4` (321 tok): - **maxSkew** describes the degree to which Pods may be unevenly distributed.   It's the m
+    - **paragraph** `spread-constraints-for-pods/api#p5` (20 tok): You can read more about this field by running `kubectl explain Pod.spec.topologySpreadCons
+  - **section** `spread-constraints-for-pods/example-one-topologyspreadconstraint` (904 tok): ### Example: One TopologySpreadConstraint  Suppose you have a 4-node cluster where 3 Pods 
+    - **paragraph** `spread-constraints-for-pods/example-one-topologyspreadconstraint#p1` (32 tok): Suppose you have a 4-node cluster where 3 Pods labeled `foo:bar` are located in node1, nod
+    - **paragraph** `spread-constraints-for-pods/example-one-topologyspreadconstraint#p2` (64 tok): graph BT     subgraph "zoneB"         p3(Pod) --> n3(Node3)         n4(Node4)     end     
+    - **code_block** `spread-constraints-for-pods/example-one-topologyspreadconstraint#c3` (98 tok):     classDef plain fill:#ddd,stroke:#fff,stroke-width:4px,color:#000;     classDef k8s fil
+    - **paragraph** `spread-constraints-for-pods/example-one-topologyspreadconstraint#p4` (23 tok): If we want an incoming Pod to be evenly spread with existing Pods across zones, the spec c
+    - **paragraph** `spread-constraints-for-pods/example-one-topologyspreadconstraint#p5` (19 tok): [[codenew file="pods/topology-spread-constraints/one-constraint.yaml"]]
+    - **paragraph** `spread-constraints-for-pods/example-one-topologyspreadconstraint#p6` (60 tok): `topologyKey: zone` implies the even distribution will only be applied to the nodes which 
+    - **paragraph** `spread-constraints-for-pods/example-one-topologyspreadconstraint#p7` (63 tok): If the scheduler placed this incoming Pod into "zoneA", the Pods distribution would become
+    - **paragraph** `spread-constraints-for-pods/example-one-topologyspreadconstraint#p8` (71 tok): graph BT     subgraph "zoneB"         p3(Pod) --> n3(Node3)         p4(mypod) --> n4(Node4
+    - **code_block** `spread-constraints-for-pods/example-one-topologyspreadconstraint#c9` (104 tok):     classDef plain fill:#ddd,stroke:#fff,stroke-width:4px,color:#000;     classDef k8s fil
+    - **paragraph** `spread-constraints-for-pods/example-one-topologyspreadconstraint#p10` (1 tok): OR
+    - **paragraph** `spread-constraints-for-pods/example-one-topologyspreadconstraint#p11` (75 tok): graph BT     subgraph "zoneB"         p3(Pod) --> n3(Node3)         p4(mypod) --> n3      
+    - **code_block** `spread-constraints-for-pods/example-one-topologyspreadconstraint#c12` (104 tok):     classDef plain fill:#ddd,stroke:#fff,stroke-width:4px,color:#000;     classDef k8s fil
+    - **paragraph** `spread-constraints-for-pods/example-one-topologyspreadconstraint#p13` (13 tok): You can tweak the Pod spec to meet various kinds of requirements:
+    - **list** `spread-constraints-for-pods/example-one-topologyspreadconstraint#l14` (163 tok): - Change `maxSkew` to a bigger value like "2" so that the incoming Pod can be placed onto 
+  - **section** `spread-constraints-for-pods/example-multiple-topologyspreadconstraints` (642 tok): ### Example: Multiple TopologySpreadConstraints  This builds upon the previous example. Su
+    - **paragraph** `spread-constraints-for-pods/example-multiple-topologyspreadconstraints#p1` (38 tok): This builds upon the previous example. Suppose you have a 4-node cluster where 3 Pods labe
+    - **paragraph** `spread-constraints-for-pods/example-multiple-topologyspreadconstraints#p2` (64 tok): graph BT     subgraph "zoneB"         p3(Pod) --> n3(Node3)         n4(Node4)     end     
+    - **code_block** `spread-constraints-for-pods/example-multiple-topologyspreadconstraints#c3` (104 tok):     classDef plain fill:#ddd,stroke:#fff,stroke-width:4px,color:#000;     classDef k8s fil
+    - **paragraph** `spread-constraints-for-pods/example-multiple-topologyspreadconstraints#p4` (20 tok): You can use 2 TopologySpreadConstraints to control the Pods spreading on both zone and nod
+    - **paragraph** `spread-constraints-for-pods/example-multiple-topologyspreadconstraints#p5` (19 tok): [[codenew file="pods/topology-spread-constraints/two-constraints.yaml"]]
+    - **paragraph** `spread-constraints-for-pods/example-multiple-topologyspreadconstraints#p6` (66 tok): In this case, to match the first constraint, the incoming Pod can only be placed onto "zon
+    - **paragraph** `spread-constraints-for-pods/example-multiple-topologyspreadconstraints#p7` (20 tok): Multiple constraints can lead to conflicts. Suppose you have a 3-node cluster across 2 zon
+    - **paragraph** `spread-constraints-for-pods/example-multiple-topologyspreadconstraints#p8` (78 tok): graph BT     subgraph "zoneB"         p4(Pod) --> n3(Node3)         p5(Pod) --> n3     end
+    - **code_block** `spread-constraints-for-pods/example-multiple-topologyspreadconstraints#c9` (102 tok):     classDef plain fill:#ddd,stroke:#fff,stroke-width:4px,color:#000;     classDef k8s fil
+    - **paragraph** `spread-constraints-for-pods/example-multiple-topologyspreadconstraints#p10` (87 tok): If you apply "two-constraints.yaml" to this cluster, you will notice "mypod" stays in `Pen
+    - **paragraph** `spread-constraints-for-pods/example-multiple-topologyspreadconstraints#p11` (32 tok): To overcome this situation, you can either increase the `maxSkew` or modify one of the con
+  - **section** `spread-constraints-for-pods/conventions` (708 tok): ### Conventions  There are some implicit conventions worth noting here:  - Only the Pods h
+    - **paragraph** `spread-constraints-for-pods/conventions#p1` (9 tok): There are some implicit conventions worth noting here:
+    - **list** `spread-constraints-for-pods/conventions#l2` (695 tok): - Only the Pods holding the same namespace as the incoming Pod can be matching candidates.
+  - **section** `spread-constraints-for-pods/cluster-level-default-constraints` (304 tok): ### Cluster-level default constraints  It is possible to set default topology spread const
+    - **paragraph** `spread-constraints-for-pods/cluster-level-default-constraints#p1` (30 tok): It is possible to set default topology spread constraints for a cluster. Default topology 
+    - **list** `spread-constraints-for-pods/cluster-level-default-constraints#l2` (32 tok): - It doesn't define any constraints in its `.spec.topologySpreadConstraints`. - It belongs
+    - **paragraph** `spread-constraints-for-pods/cluster-level-default-constraints#p3` (82 tok): Default constraints can be set as part of the `PodTopologySpread` plugin args in a [schedu
+    - **paragraph** `spread-constraints-for-pods/cluster-level-default-constraints#p4` (8 tok): An example configuration might look like follows:
+    - **code_block** `spread-constraints-for-pods/cluster-level-default-constraints#c5` (85 tok): ```yaml apiVersion: kubescheduler.config.k8s.io/v1beta1 kind: KubeSchedulerConfiguration  
+    - **paragraph** `spread-constraints-for-pods/cluster-level-default-constraints#p6` (60 tok): Note: The score produced by default scheduling constraints might conflict with the score p
+    - **section** `spread-constraints-for-pods/cluster-level-default-constraints/internal-default-constraints` (335 tok): #### Internal default constraints  [[feature-state for_k8s_version="v1.20" state="beta"]] 
+      - **paragraph** `spread-constraints-for-pods/cluster-level-default-constraints/internal-default-constraints#p1` (18 tok): [[feature-state for_k8s_version="v1.20" state="beta"]]
+      - **paragraph** `spread-constraints-for-pods/cluster-level-default-constraints/internal-default-constraints#p2` (47 tok): With the `DefaultPodTopologySpread` feature gate, enabled by default, the legacy `Selector
+      - **code_block** `spread-constraints-for-pods/cluster-level-default-constraints/internal-default-constraints#c3` (67 tok): ```yaml defaultConstraints:   - maxSkew: 3     topologyKey: "kubernetes.io/hostname"     w
+      - **paragraph** `spread-constraints-for-pods/cluster-level-default-constraints/internal-default-constraints#p4` (19 tok): Also, the legacy `SelectorSpread` plugin, which provides an equivalent behavior, is disabl
+      - **paragraph** `spread-constraints-for-pods/cluster-level-default-constraints/internal-default-constraints#p5` (46 tok): Note: If your nodes are not expected to have **both** `kubernetes.io/hostname` and `topolo
+      - **paragraph** `spread-constraints-for-pods/cluster-level-default-constraints/internal-default-constraints#p6` (25 tok): The `PodTopologySpread` plugin does not score the nodes that don't have the topology keys 
+      - **paragraph** `spread-constraints-for-pods/cluster-level-default-constraints/internal-default-constraints#p7` (49 tok): If you don't want to use the default Pod spreading constraints for your cluster, you can d
+      - **code_block** `spread-constraints-for-pods/cluster-level-default-constraints/internal-default-constraints#c8` (57 tok): ```yaml apiVersion: kubescheduler.config.k8s.io/v1beta1 kind: KubeSchedulerConfiguration  
+- **section** `comparison-with-podaffinitypodantiaffinity` (161 tok): ## Comparison with PodAffinity/PodAntiAffinity  In Kubernetes, directives related to "Affi
+  - **paragraph** `comparison-with-podaffinitypodantiaffinity#p1` (22 tok): In Kubernetes, directives related to "Affinity" control how Pods are scheduled - more pack
+  - **list** `comparison-with-podaffinitypodantiaffinity#l2` (44 tok): - For `PodAffinity`, you can try to pack any number of Pods into qualifying   topology dom
+  - **paragraph** `comparison-with-podaffinitypodantiaffinity#p3` (85 tok): For finer control, you can specify topology spread constraints to distribute Pods across d
+- **section** `known-limitations` (48 tok): ## Known Limitations  - Scaling down a Deployment may result in imbalanced Pods distributi
+  - **list** `known-limitations#l1` (43 tok): - Scaling down a Deployment may result in imbalanced Pods distribution. - Pods matched on 
+- **section** `whats-next` (53 tok): ## What's next  - [Blog: Introducing PodTopologySpread](https://kubernetes.io/blog/2020/05
+  - **list** `whats-next#l1` (49 tok): - [Blog: Introducing PodTopologySpread](https://kubernetes.io/blog/2020/05/introducing-pod
+
+## `content/en/docs/contribute/generate-ref-docs/kubernetes-api.md`
+
+- **section** `_intro` (138 tok): This page shows how to update the Kubernetes API reference documentation.  The Kubernetes 
+  - **paragraph** `_intro#p1` (12 tok): This page shows how to update the Kubernetes API reference documentation.
+  - **paragraph** `_intro#p2` (59 tok): The Kubernetes API reference documentation is built from the [Kubernetes OpenAPI spec](htt
+  - **paragraph** `_intro#p3` (33 tok): If you find bugs in the generated documentation, you need to [fix them upstream](/docs/con
+  - **paragraph** `_intro#p4` (34 tok): If you need only to regenerate the reference documentation from the [OpenAPI](https://gith
+- **section** `before-you-begin` (16 tok): ## Before you begin  [[include "prerequisites-ref-docs.md"]]
+  - **paragraph** `before-you-begin#p1` (11 tok): [[include "prerequisites-ref-docs.md"]]
+- **section** `setting-up-the-local-repositories` (361 tok): ## Setting up the local repositories  Create a local workspace and set your `GOPATH`.  ```
+  - **paragraph** `setting-up-the-local-repositories#p1` (12 tok): Create a local workspace and set your `GOPATH`.
+  - **code_block** `setting-up-the-local-repositories#c2` (20 tok): ```shell mkdir -p $HOME/<workspace>  export GOPATH=$HOME/<workspace> ```
+  - **paragraph** `setting-up-the-local-repositories#p3` (9 tok): Get a local clone of the following repositories:
+  - **code_block** `setting-up-the-local-repositories#c4` (41 tok): ```shell go get -u github.com/kubernetes-sigs/reference-docs  go get -u github.com/go-open
+  - **paragraph** `setting-up-the-local-repositories#p5` (17 tok): If you don't already have the kubernetes/website repository, get it now:
+  - **code_block** `setting-up-the-local-repositories#c6` (30 tok): ```shell git clone https://github.com/<your-username>/website $GOPATH/src/github.com/<your
+  - **paragraph** `setting-up-the-local-repositories#p7` (19 tok): Get a clone of the kubernetes/kubernetes repository as k8s.io/kubernetes:
+  - **code_block** `setting-up-the-local-repositories#c8` (26 tok): ```shell git clone https://github.com/kubernetes/kubernetes $GOPATH/src/k8s.io/kubernetes 
+  - **list** `setting-up-the-local-repositories#l9` (176 tok): * The base directory of your clone of the [kubernetes/kubernetes](https://github.com/kuber
+- **section** `generating-the-api-reference-docs` (38 tok): ## Generating the API reference docs  This section shows how to generate the [published Ku
+  - **paragraph** `generating-the-api-reference-docs#p1` (30 tok): This section shows how to generate the [published Kubernetes API reference documentation](
+  - **section** `generating-the-api-reference-docs/setting-build-variables` (135 tok): ### Setting build variables  * Set `K8S_ROOT` to `<k8s-base>`. * Set `WEB_ROOT` to `<web-b
+    - **list** `generating-the-api-reference-docs/setting-build-variables#l1` (77 tok): * Set `K8S_ROOT` to `<k8s-base>`. * Set `WEB_ROOT` to `<web-base>`. * Set `K8S_RELEASE` to
+    - **paragraph** `generating-the-api-reference-docs/setting-build-variables#p2` (3 tok): For example:
+    - **code_block** `generating-the-api-reference-docs/setting-build-variables#c3` (50 tok): ```shell export WEB_ROOT=$(GOPATH)/src/github.com/<your-username>/website export K8S_ROOT=
+  - **section** `generating-the-api-reference-docs/creating-versioned-directory-and-fetching-open-api-spec` (119 tok): ### Creating versioned directory and fetching Open API spec  The `updateapispec` build tar
+    - **paragraph** `generating-the-api-reference-docs/creating-versioned-directory-and-fetching-open-api-spec#p1` (78 tok): The `updateapispec` build target creates the versioned build directory. After the director
+    - **paragraph** `generating-the-api-reference-docs/creating-versioned-directory-and-fetching-open-api-spec#p2` (15 tok): In the `<rdocs-base>` directory, run the following build target:
+    - **code_block** `generating-the-api-reference-docs/creating-versioned-directory-and-fetching-open-api-spec#c3` (15 tok): ```shell cd <rdocs-base> make updateapispec ```
+  - **section** `generating-the-api-reference-docs/building-the-api-reference-docs` (449 tok): ### Building the API reference docs  The `copyapi` target builds the API reference and cop
+    - **paragraph** `generating-the-api-reference-docs/building-the-api-reference-docs#p1` (35 tok): The `copyapi` target builds the API reference and copies the generated files to directorie
+    - **code_block** `generating-the-api-reference-docs/building-the-api-reference-docs#c2` (14 tok): ```shell cd <rdocs-base> make copyapi ```
+    - **paragraph** `generating-the-api-reference-docs/building-the-api-reference-docs#p3` (9 tok): Verify that these two files have been generated:
+    - **code_block** `generating-the-api-reference-docs/building-the-api-reference-docs#c4` (75 tok): ```shell [ -e "<rdocs-base>/gen-apidocs/generators/build/index.html" ] && echo "index.html
+    - **paragraph** `generating-the-api-reference-docs/building-the-api-reference-docs#p5` (21 tok): Go to the base of your local `<web-base>`, and view which files have been modified:
+    - **code_block** `generating-the-api-reference-docs/building-the-api-reference-docs#c6` (12 tok): ```shell cd <web-base> git status ```
+    - **paragraph** `generating-the-api-reference-docs/building-the-api-reference-docs#p7` (6 tok): The output is similar to:
+    - **code_block** `generating-the-api-reference-docs/building-the-api-reference-docs#c8` (267 tok): ``` static/docs/reference/generated/kubernetes-api/[[param "version"]]/css/bootstrap.min.c
+- **section** `updating-the-api-reference-index-pages` (166 tok): ## Updating the API reference index pages  When generating reference documentation for a n
+  - **paragraph** `updating-the-api-reference-index-pages#p1` (36 tok): When generating reference documentation for a new release, update the file, `<web-base>/co
+  - **list** `updating-the-api-reference-index-pages#l2` (122 tok): * Open `<web-base>/content/en/docs/reference/kubernetes-api/api-index.md` for editing,   a
+- **section** `locally-test-the-api-reference` (75 tok): ## Locally test the API reference  Publish a local version of the API reference. Verify th
+  - **paragraph** `locally-test-the-api-reference#p1` (35 tok): Publish a local version of the API reference. Verify the [local preview](http://localhost:
+  - **code_block** `locally-test-the-api-reference#c2` (32 tok): ```shell cd <web-base> git submodule update --init --recursive --depth 1 # if not already 
+- **section** `commit-the-changes` (90 tok): ## Commit the changes  In `<web-base>` run `git add` and `git commit` to commit the change
+  - **paragraph** `commit-the-changes#p1` (20 tok): In `<web-base>` run `git add` and `git commit` to commit the change.
+  - **paragraph** `commit-the-changes#p2` (65 tok): Submit your changes as a [pull request](/docs/contribute/new-content/open-a-pr/) to the [k
+- **section** `whats-next` (72 tok): ## What's next  * [Generating Reference Documentation Quickstart](/docs/contribute/generat
+  - **list** `whats-next#l1` (68 tok): * [Generating Reference Documentation Quickstart](/docs/contribute/generate-ref-docs/quick
+
+## `content/en/docs/contribute/generate-ref-docs/quickstart.md`
+
+- **section** `_intro` (40 tok): This page shows how to use the `update-imported-docs` script to generate the Kubernetes re
+  - **paragraph** `_intro#p1` (40 tok): This page shows how to use the `update-imported-docs` script to generate the Kubernetes re
+- **section** `before-you-begin` (16 tok): ## Before you begin  [[include "prerequisites-ref-docs.md"]]
+  - **paragraph** `before-you-begin#p1` (11 tok): [[include "prerequisites-ref-docs.md"]]
+- **section** `getting-the-docs-repository` (153 tok): ## Getting the docs repository  Make sure your `website` fork is up-to-date with the `kube
+  - **paragraph** `getting-the-docs-repository#p1` (29 tok): Make sure your `website` fork is up-to-date with the `kubernetes/website` master and clone
+  - **code_block** `getting-the-docs-repository#c2` (27 tok): ```shell mkdir github.com cd github.com git clone git@github.com:<your_github_username>/we
+  - **paragraph** `getting-the-docs-repository#p3` (51 tok): Determine the base directory of your clone. For example, if you followed the preceding ste
+  - **paragraph** `getting-the-docs-repository#p4` (39 tok): Note: If you want to change the content of the component tools and API reference, see the 
+- **section** `overview-of-update-imported-docs` (437 tok): ## Overview of update-imported-docs  The `update-imported-docs` script is located in the `
+  - **paragraph** `overview-of-update-imported-docs#p1` (26 tok): The `update-imported-docs` script is located in the `<web-base>/update-imported-docs/` dir
+  - **paragraph** `overview-of-update-imported-docs#p2` (7 tok): The script builds the following references:
+  - **list** `overview-of-update-imported-docs#l3` (21 tok): * Component and tool reference pages * The `kubectl` command reference * The Kubernetes AP
+  - **paragraph** `overview-of-update-imported-docs#p4` (83 tok): The `update-imported-docs` script generates the Kubernetes reference documentation from th
+  - **list** `overview-of-update-imported-docs#l5` (22 tok): * `K8S_RELEASE` * `K8S_ROOT` * `K8S_WEBROOT`
+  - **paragraph** `overview-of-update-imported-docs#p6` (9 tok): The script requires two arguments to run successfully:
+  - **list** `overview-of-update-imported-docs#l7` (21 tok): * A YAML configuration file (`reference.yml`) * A release version, for example:`1.17`
+  - **paragraph** `overview-of-update-imported-docs#p8` (54 tok): The configuration file contains a `generate-command` field. The `generate-command` field d
+  - **paragraph** `overview-of-update-imported-docs#p9` (14 tok): The `update-imported-docs` script performs the following steps:
+  - **list** `overview-of-update-imported-docs#l10` (127 tok): 1. Clones the related repositories specified in a configuration file. For the    purpose o
+  - **paragraph** `overview-of-update-imported-docs#p11` (43 tok): When the generated files are in your local clone of the `<web-base>` repository, you can s
+- **section** `configuration-file-format` (163 tok): ## Configuration file format  Each configuration file may contain multiple repos that will
+  - **paragraph** `configuration-file-format#p1` (53 tok): Each configuration file may contain multiple repos that will be imported together. When ne
+  - **code_block** `configuration-file-format#c2` (75 tok): ```yaml repos: - name: community   remote: https://github.com/kubernetes/community.git   b
+  - **paragraph** `configuration-file-format#p3` (29 tok): Single page Markdown documents, imported by the tool, must adhere to the [Documentation St
+- **section** `customizing-referenceyml` (390 tok): ## Customizing reference.yml  Open `<web-base>/update-imported-docs/reference.yml` for edi
+  - **paragraph** `customizing-referenceyml#p1` (116 tok): Open `<web-base>/update-imported-docs/reference.yml` for editing. Do not change the conten
+  - **paragraph** `customizing-referenceyml#p2` (35 tok): Note: The `generate-command` is an optional entry, which can be used to run a given comman
+  - **paragraph** `customizing-referenceyml#p3` (77 tok): In `reference.yml`, `files` contains a list of `src` and `dst` fields. The `src` field con
+  - **code_block** `customizing-referenceyml#c4` (68 tok): ```yaml repos: - name: reference-docs   remote: https://github.com/kubernetes-sigs/referen
+  - **paragraph** `customizing-referenceyml#p5` (52 tok): Note that when there are many files to be copied from the same source directory to the sam
+  - **code_block** `customizing-referenceyml#c6` (35 tok): ```yaml   files:   - src: gen-compdocs/build/kubeadm*.md     dst: content/en/docs/referenc
+- **section** `running-the-update-imported-docs-tool` (76 tok): ## Running the update-imported-docs tool  You can run the `update-imported-docs` tool as f
+  - **paragraph** `running-the-update-imported-docs-tool#p1` (15 tok): You can run the `update-imported-docs` tool as follows:
+  - **code_block** `running-the-update-imported-docs-tool#c2` (30 tok): ```shell cd <web-base>/update-imported-docs ./update-imported-docs <configuration-file.yml
+  - **paragraph** `running-the-update-imported-docs-tool#p3` (3 tok): For example:
+  - **code_block** `running-the-update-imported-docs-tool#c4` (17 tok): ```shell ./update-imported-docs reference.yml 1.17 ```
+- **section** `fixing-links` (73 tok): ## Fixing Links  The `release.yml` configuration file contains instructions to fix relativ
+  - **paragraph** `fixing-links#p1` (68 tok): The `release.yml` configuration file contains instructions to fix relative links. To fix r
+- **section** `adding-and-committing-changes-in-kuberneteswebsite` (63 tok): ## Adding and committing changes in kubernetes/website  List the files that were generated
+  - **paragraph** `adding-and-committing-changes-in-kuberneteswebsite#p1` (14 tok): List the files that were generated and copied to `<web-base>`:
+  - **code_block** `adding-and-committing-changes-in-kuberneteswebsite#c2` (12 tok): ```shell cd <web-base> git status ```
+  - **paragraph** `adding-and-committing-changes-in-kuberneteswebsite#p3` (24 tok): The output shows the new and modified files. The generated output varies depending upon ch
+  - **section** `adding-and-committing-changes-in-kuberneteswebsite/generated-component-tool-files` (111 tok): ### Generated component tool files  ``` content/en/docs/reference/command-line-tools-refer
+    - **code_block** `adding-and-committing-changes-in-kuberneteswebsite/generated-component-tool-files#c1` (105 tok): ``` content/en/docs/reference/command-line-tools-reference/cloud-controller-manager.md con
+  - **section** `adding-and-committing-changes-in-kuberneteswebsite/generated-kubectl-command-reference-files` (147 tok): ### Generated kubectl command reference files  ``` static/docs/reference/generated/kubectl
+    - **code_block** `adding-and-committing-changes-in-kuberneteswebsite/generated-kubectl-command-reference-files#c1` (139 tok): ``` static/docs/reference/generated/kubectl/kubectl-commands.html static/docs/reference/ge
+  - **section** `adding-and-committing-changes-in-kuberneteswebsite/generated-kubernetes-api-reference-directories-and-files` (292 tok): ### Generated Kubernetes API reference directories and files  ``` static/docs/reference/ge
+    - **code_block** `adding-and-committing-changes-in-kuberneteswebsite/generated-kubernetes-api-reference-directories-and-files#c1` (267 tok): ``` static/docs/reference/generated/kubernetes-api/[[param "version"]]/index.html static/d
+    - **paragraph** `adding-and-committing-changes-in-kuberneteswebsite/generated-kubernetes-api-reference-directories-and-files#p2` (15 tok): Run `git add` and `git commit` to commit the files.
+- **section** `creating-a-pull-request` (76 tok): ## Creating a pull request  Create a pull request to the `kubernetes/website` repository. 
+  - **paragraph** `creating-a-pull-request#p1` (40 tok): Create a pull request to the `kubernetes/website` repository. Monitor your pull request, a
+  - **paragraph** `creating-a-pull-request#p2` (30 tok): A few minutes after your pull request is merged, your updated reference topics will be vis
+- **section** `whats-next` (100 tok): ## What's next  To generate the individual reference documentation by manually setting up 
+  - **paragraph** `whats-next#p1` (26 tok): To generate the individual reference documentation by manually setting up the required bui
+  - **list** `whats-next#l2` (70 tok): * [Generating Reference Documentation for Kubernetes Components and Tools](/docs/contribut
+
+## `content/en/docs/contribute/style/content-guide.md`
+
+- **section** `_intro` (83 tok): This page contains guidelines for Kubernetes documentation.  If you have questions about w
+  - **paragraph** `_intro#p1` (8 tok): This page contains guidelines for Kubernetes documentation.
+  - **paragraph** `_intro#p2` (33 tok): If you have questions about what's allowed, join the #sig-docs channel in [Kubernetes Slac
+  - **paragraph** `_intro#p3` (16 tok): You can register for Kubernetes Slack at https://slack.k8s.io/.
+  - **paragraph** `_intro#p4` (26 tok): For information on creating new content for the Kubernetes docs, follow the [style guide](
+- **section** `overview` (76 tok): ## Overview  Source for the Kubernetes website, including the docs, resides in the [kubern
+  - **paragraph** `overview#p1` (30 tok): Source for the Kubernetes website, including the docs, resides in the [kubernetes/website]
+  - **paragraph** `overview#p2` (43 tok): Located in the `kubernetes/website/content/<language_code>/docs` folder, the majority of K
+- **section** `whats-allowed` (56 tok): ## What's allowed  Kubernetes docs allow content for third-party projects only when:  - Co
+  - **paragraph** `whats-allowed#p1` (12 tok): Kubernetes docs allow content for third-party projects only when:
+  - **list** `whats-allowed#l2` (40 tok): - Content documents software in the Kubernetes project - Content documents software that's
+  - **section** `whats-allowed/third-party-content` (178 tok): ### Third party content  Kubernetes documentation includes applied examples of projects in
+    - **paragraph** `whats-allowed/third-party-content#p1` (51 tok): Kubernetes documentation includes applied examples of projects in the Kubernetes project&m
+    - **paragraph** `whats-allowed/third-party-content#p2` (12 tok): Links to active content in the Kubernetes project are always allowed.
+    - **paragraph** `whats-allowed/third-party-content#p3` (85 tok): Kubernetes requires some third party content to function. Examples include container runti
+    - **paragraph** `whats-allowed/third-party-content#p4` (25 tok): Docs can link to third-party open source software (OSS) outside the Kubernetes project onl
+  - **section** `whats-allowed/dual-sourced-content` (95 tok): ### Dual sourced content  Wherever possible, Kubernetes docs link to canonical sources ins
+    - **paragraph** `whats-allowed/dual-sourced-content#p1` (19 tok): Wherever possible, Kubernetes docs link to canonical sources instead of hosting dual-sourc
+    - **paragraph** `whats-allowed/dual-sourced-content#p2` (21 tok): Dual-sourced content requires double the effort (or more!) to maintain and grows stale mor
+    - **paragraph** `whats-allowed/dual-sourced-content#p3` (50 tok): Note:  If you're a maintainer for a Kubernetes project and need help hosting your own docs
+  - **section** `whats-allowed/more-information` (36 tok): ### More information  If you have questions about allowed content, join the [Kubernetes Sl
+    - **paragraph** `whats-allowed/more-information#p1` (32 tok): If you have questions about allowed content, join the [Kubernetes Slack](https://slack.k8s
+- **section** `whats-next` (19 tok): ## What's next  * Read the [Style guide](/docs/contribute/style/style-guide).
+  - **list** `whats-next#l1` (15 tok): * Read the [Style guide](/docs/contribute/style/style-guide).
+
+## `content/en/docs/reference/access-authn-authz/authorization.md`
+
+- **section** `_intro` (112 tok): Learn more about Kubernetes authorization, including details about creating policies using
+  - **paragraph** `_intro#p1` (19 tok): Learn more about Kubernetes authorization, including details about creating policies using
+  - **paragraph** `_intro#p2` (51 tok): In Kubernetes, you must be authenticated (logged in) before your request can be authorized
+  - **paragraph** `_intro#p3` (42 tok): Kubernetes expects attributes that are common to REST API requests. This means that Kubern
+- **section** `determine-whether-a-request-is-allowed-or-denied` (162 tok): ## Determine Whether a Request is Allowed or Denied Kubernetes authorizes API requests usi
+  - **paragraph** `determine-whether-a-request-is-allowed-or-denied#p1` (57 tok): Kubernetes authorizes API requests using the API server. It evaluates all of the request a
+  - **paragraph** `determine-whether-a-request-is-allowed-or-denied#p2` (30 tok): (Although Kubernetes uses the API server, access controls and policies that depend on spec
+  - **paragraph** `determine-whether-a-request-is-allowed-or-denied#p3` (64 tok): When multiple authorization modules are configured, each is checked in sequence. If any au
+- **section** `review-your-request-attributes` (346 tok): ## Review Your Request Attributes Kubernetes reviews only the following API request attrib
+  - **paragraph** `review-your-request-attributes#p1` (10 tok): Kubernetes reviews only the following API request attributes:
+  - **list** `review-your-request-attributes#l2` (330 tok): * **user** - The `user` string provided during authentication.  * **group** - The list of 
+- **section** `determine-the-request-verb` (366 tok): ## Determine the Request Verb  **Non-resource requests** Requests to endpoints other than 
+  - **paragraph** `determine-the-request-verb#p1` (76 tok): **Non-resource requests** Requests to endpoints other than `/api/v1/...` or `/apis/<group>
+  - **paragraph** `determine-the-request-verb#p2` (39 tok): **Resource requests** To determine the request verb for a resource API endpoint, review th
+  - **table** `determine-the-request-verb#t3` (67 tok): HTTP verb \| request verb ----------\|--------------- POST \| create GET, HEAD \| get (for ind
+  - **paragraph** `determine-the-request-verb#p4` (15 tok): Kubernetes sometimes checks authorization for additional permissions using specialized ver
+  - **list** `determine-the-request-verb#l5` (163 tok): * [PodSecurityPolicy](/docs/concepts/policy/pod-security-policy/)   * `use` verb on `podse
+- **section** `authorization-modes` (404 tok): ## Authorization Modes {#authorization-modules}  The Kubernetes API server may authorize a
+  - **paragraph** `authorization-modes#p1` (15 tok): The Kubernetes API server may authorize a request using one of several authorization modes
+  - **list** `authorization-modes#l2` (380 tok): * **Node** - A special-purpose authorization mode that grants permissions to kubelets base
+  - **section** `authorization-modes/checking-api-access` (490 tok): #### Checking API Access  `kubectl` provides the `auth can-i` subcommand for quickly query
+    - **paragraph** `authorization-modes/checking-api-access#p1` (54 tok): `kubectl` provides the `auth can-i` subcommand for quickly querying the API authorization 
+    - **code_block** `authorization-modes/checking-api-access#c2` (15 tok): ```bash kubectl auth can-i create deployments --namespace dev ```
+    - **code_block** `authorization-modes/checking-api-access#c3` (5 tok): ``` yes ```
+    - **code_block** `authorization-modes/checking-api-access#c4` (15 tok): ```shell kubectl auth can-i create deployments --namespace prod ```
+    - **code_block** `authorization-modes/checking-api-access#c5` (5 tok): ``` no ```
+    - **paragraph** `authorization-modes/checking-api-access#p6` (37 tok): Administrators can combine this with [user impersonation](/docs/reference/access-authn-aut
+    - **code_block** `authorization-modes/checking-api-access#c7` (19 tok): ```bash kubectl auth can-i list secrets --namespace dev --as dave ```
+    - **code_block** `authorization-modes/checking-api-access#c8` (5 tok): ``` no ```
+    - **paragraph** `authorization-modes/checking-api-access#p9` (40 tok): `SelfSubjectAccessReview` is part of the `authorization.k8s.io` API group, which exposes t
+    - **list** `authorization-modes/checking-api-access#l10` (115 tok): * `SubjectAccessReview` - Access review for any user, not just the current one. Useful for
+    - **paragraph** `authorization-modes/checking-api-access#p11` (29 tok): These APIs can be queried by creating normal Kubernetes resources, where the response "sta
+    - **code_block** `authorization-modes/checking-api-access#c12` (62 tok): ```bash kubectl create -f - -o yaml << EOF apiVersion: authorization.k8s.io/v1 kind: SelfS
+    - **paragraph** `authorization-modes/checking-api-access#p13` (10 tok): The generated `SelfSubjectAccessReview` is:
+    - **code_block** `authorization-modes/checking-api-access#c14` (67 tok): ``` apiVersion: authorization.k8s.io/v1 kind: SelfSubjectAccessReview metadata:   creation
+- **section** `using-flags-for-your-authorization-module` (232 tok): ## Using Flags for Your Authorization Module  You must include a flag in your policy to in
+  - **paragraph** `using-flags-for-your-authorization-module#p1` (18 tok): You must include a flag in your policy to indicate which authorization module your policie
+  - **paragraph** `using-flags-for-your-authorization-module#p2` (7 tok): The following flags can be used:
+  - **list** `using-flags-for-your-authorization-module#l3` (169 tok): * `--authorization-mode=ABAC` Attribute-Based Access Control (ABAC) mode allows you to con
+  - **paragraph** `using-flags-for-your-authorization-module#p4` (29 tok): You can choose more than one authorization module. Modules are checked in order so an earl
+- **section** `privilege-escalation-via-pod-creation` (152 tok): ## Privilege escalation via pod creation  Users who have the ability to create pods in a n
+  - **paragraph** `privilege-escalation-via-pod-creation#p1` (65 tok): Users who have the ability to create pods in a namespace can potentially escalate their pr
+  - **paragraph** `privilege-escalation-via-pod-creation#p2` (79 tok): Caution: System administrators, use care when granting access to pod creation. A user gran
+- **section** `whats-next` (64 tok): ## What's next  * To learn more about Authentication, see **Authentication** in [Controlli
+  - **list** `whats-next#l1` (60 tok): * To learn more about Authentication, see **Authentication** in [Controlling Access to the
+
+## `content/en/docs/reference/access-authn-authz/certificate-signing-requests.md`
+
+- **section** `_intro` (115 tok): [[feature-state for_k8s_version="v1.19" state="stable"]]  The Certificates API enables aut
+  - **paragraph** `_intro#p1` (18 tok): [[feature-state for_k8s_version="v1.19" state="stable"]]
+  - **paragraph** `_intro#p2` (57 tok): The Certificates API enables automation of [X.509](https://www.itu.int/rec/T-REC-X.509) cr
+  - **paragraph** `_intro#p3` (39 tok): A CertificateSigningRequest (CSR) resource is used to request that a certificate be signed
+- **section** `request-signing-process` (430 tok): ## Request signing process  The CertificateSigningRequest resource type allows a client to
+  - **paragraph** `request-signing-process#p1` (106 tok): The CertificateSigningRequest resource type allows a client to ask for an X.509 certificat
+  - **paragraph** `request-signing-process#p2` (88 tok): Once created, a CertificateSigningRequest must be approved before it can be signed. Depend
+  - **paragraph** `request-signing-process#p3` (105 tok): For certificates that have been approved, the next step is signing. The relevant signing c
+  - **paragraph** `request-signing-process#p4` (51 tok): Once the `status.certificate` field has been populated, the request has been completed and
+  - **paragraph** `request-signing-process#p5` (42 tok): In order to reduce the number of old CertificateSigningRequest resources left in a cluster
+  - **list** `request-signing-process#l6` (33 tok): * Approved requests: automatically deleted after 1 hour * Denied requests: automatically d
+- **section** `signers` (426 tok): ## Signers  All signers should provide information about how they work so that clients can
+  - **paragraph** `signers#p1` (26 tok): All signers should provide information about how they work so that clients can predict wha
+  - **list** `signers#l2` (194 tok): 1. **Trust distribution**: how trust (CA bundles) are distributed. 1. **Permitted subjects
+  - **paragraph** `signers#p3` (89 tok): Commonly, the `status.certificate` field contains a single PEM-encoded X.509 certificate o
+  - **paragraph** `signers#p4` (113 tok): The PKCS#10 signing request format doesn't allow to specify a certificate expiration or li
+  - **section** `signers/kubernetes-signers` (1056 tok): ### Kubernetes signers  Kubernetes provides built-in signers that each have a well-known `
+    - **paragraph** `signers/kubernetes-signers#p1` (18 tok): Kubernetes provides built-in signers that each have a well-known `signerName`:
+    - **list** `signers/kubernetes-signers#l2` (904 tok): 1. `kubernetes.io/kube-apiserver-client`: signs certificates that will be honored as clien
+    - **paragraph** `signers/kubernetes-signers#p3` (16 tok): Note: Failures for all of these are only reported in kube-controller-manager logs.
+    - **paragraph** `signers/kubernetes-signers#p4` (112 tok): Distribution of trust happens out of band for these signers. Any trust outside of those de
+- **section** `authorization` (337 tok): ## Authorization  To allow creating a CertificateSigningRequest and retrieving any Certifi
+  - **paragraph** `authorization#p1` (14 tok): To allow creating a CertificateSigningRequest and retrieving any CertificateSigningRequest
+  - **list** `authorization#l2` (34 tok): * Verbs: `create`, `get`, `list`, `watch`, group: `certificates.k8s.io`, resource: `certif
+  - **paragraph** `authorization#p3` (3 tok): For example:
+  - **paragraph** `authorization#p4` (18 tok): [[codenew file="access/certificate-signing-request/clusterrole-create.yaml"]]
+  - **paragraph** `authorization#p5` (8 tok): To allow approving a CertificateSigningRequest:
+  - **list** `authorization#l6` (104 tok): * Verbs: `get`, `list`, `watch`, group: `certificates.k8s.io`, resource: `certificatesigni
+  - **paragraph** `authorization#p7` (3 tok): For example:
+  - **paragraph** `authorization#p8` (19 tok): [[codenew file="access/certificate-signing-request/clusterrole-approve.yaml"]]
+  - **paragraph** `authorization#p9` (8 tok): To allow signing a CertificateSigningRequest:
+  - **list** `authorization#l10` (103 tok): * Verbs: `get`, `list`, `watch`, group: `certificates.k8s.io`, resource: `certificatesigni
+  - **paragraph** `authorization#p11` (18 tok): [[codenew file="access/certificate-signing-request/clusterrole-sign.yaml"]]
+- **section** `normal-user` (61 tok): ## Normal user  A few steps are required in order to get a normal user to be able to authe
+  - **paragraph** `normal-user#p1` (57 tok): A few steps are required in order to get a normal user to be able to authenticate and invo
+  - **section** `normal-user/create-private-key` (106 tok): ### Create private key  The following scripts show how to generate PKI private key and CSR
+    - **paragraph** `normal-user/create-private-key#p1` (72 tok): The following scripts show how to generate PKI private key and CSR. It is important to set
+    - **code_block** `normal-user/create-private-key#c2` (29 tok): ```shell openssl genrsa -out john.key 2048 openssl req -new -key john.key -out john.csr ``
+  - **section** `normal-user/create-certificatesigningrequest` (973 tok): ### Create CertificateSigningRequest  Create a CertificateSigningRequest and submit it to 
+    - **paragraph** `normal-user/create-certificatesigningrequest#p1` (27 tok): Create a CertificateSigningRequest and submit it to a Kubernetes Cluster via kubectl. Belo
+    - **code_block** `normal-user/create-certificatesigningrequest#c2` (879 tok): ```shell cat <<EOF \| kubectl apply -f - apiVersion: certificates.k8s.io/v1 kind: Certifica
+    - **paragraph** `normal-user/create-certificatesigningrequest#p3` (5 tok): Some points to note:
+    - **list** `normal-user/create-certificatesigningrequest#l4` (55 tok): - `usages` has to be '`client auth`' - `request` is the base64 encoded value of the CSR fi
+  - **section** `normal-user/approve-certificate-signing-request` (49 tok): ### Approve certificate signing request  Use kubectl to create a CSR and approve it.  Get 
+    - **paragraph** `normal-user/approve-certificate-signing-request#p1` (11 tok): Use kubectl to create a CSR and approve it.
+    - **paragraph** `normal-user/approve-certificate-signing-request#p2` (7 tok): Get the list of CSRs:
+    - **code_block** `normal-user/approve-certificate-signing-request#c3` (9 tok): ```shell kubectl get csr ```
+    - **paragraph** `normal-user/approve-certificate-signing-request#p4` (4 tok): Approve the CSR:
+    - **code_block** `normal-user/approve-certificate-signing-request#c5` (10 tok): ```shell kubectl certificate approve john ```
+  - **section** `normal-user/get-the-certificate` (43 tok): ### Get the certificate  Retrieve the certificate from the CSR:  ```shell kubectl get csr/
+    - **paragraph** `normal-user/get-the-certificate#p1` (7 tok): Retrieve the certificate from the CSR:
+    - **code_block** `normal-user/get-the-certificate#c2` (14 tok): ```shell kubectl get csr/john -o yaml ```
+    - **paragraph** `normal-user/get-the-certificate#p3` (16 tok): The certificate value is in Base64-encoded format under `status.certificate`.
+  - **section** `normal-user/create-role-and-rolebinding` (115 tok): ### Create Role and RoleBinding  With the certificate created. it is time to define the Ro
+    - **paragraph** `normal-user/create-role-and-rolebinding#p1` (25 tok): With the certificate created. it is time to define the Role and RoleBinding for this user 
+    - **paragraph** `normal-user/create-role-and-rolebinding#p2` (14 tok): This is a sample script to create a Role for this new user:
+    - **code_block** `normal-user/create-role-and-rolebinding#c3` (31 tok): ```shell kubectl create role developer --verb=create --verb=get --verb=list --verb=update 
+    - **paragraph** `normal-user/create-role-and-rolebinding#p4` (15 tok): This is a sample command to create a RoleBinding for this new user:
+    - **code_block** `normal-user/create-role-and-rolebinding#c5` (22 tok): ```shell kubectl create rolebinding developer-binding-john --role=developer --user=john ``
+  - **section** `normal-user/add-to-kubeconfig` (138 tok): ### Add to kubeconfig  The last step is to add this user into the kubeconfig file. This ex
+    - **paragraph** `normal-user/add-to-kubeconfig#p1` (32 tok): The last step is to add this user into the kubeconfig file. This example assumes the key a
+    - **paragraph** `normal-user/add-to-kubeconfig#p2` (9 tok): First, you need to add new credentials:
+    - **code_block** `normal-user/add-to-kubeconfig#c3` (40 tok): ``` kubectl config set-credentials john --client-key=/home/vagrant/work/john.key --client-
+    - **paragraph** `normal-user/add-to-kubeconfig#p4` (9 tok): Then, you need to add the context:
+    - **code_block** `normal-user/add-to-kubeconfig#c5` (18 tok): ``` kubectl config set-context john --cluster=kubernetes --user=john ```
+    - **paragraph** `normal-user/add-to-kubeconfig#p6` (11 tok): To test it, change the context to `john`:
+    - **code_block** `normal-user/add-to-kubeconfig#c7` (10 tok): ``` kubectl config use-context john ```
+- **section** `approval-or-rejection` (10 tok): ## Approval or rejection {#approval-rejection}
+  - **section** `approval-or-rejection/control-plane-automated-approval` (84 tok): ### Control plane automated approval {#approval-rejection-control-plane}  The kube-control
+    - **paragraph** `approval-or-rejection/control-plane-automated-approval#p1` (71 tok): The kube-controller-manager ships with a built-in approver for certificates with a signerN
+  - **section** `approval-or-rejection/approval-or-rejection-using-kubectl` (102 tok): ### Approval or rejection using `kubectl` {#approval-rejection-kubectl}  A Kubernetes admi
+    - **paragraph** `approval-or-rejection/approval-or-rejection-using-kubectl#p1` (37 tok): A Kubernetes administrator (with appropriate permissions) can manually approve (or deny) C
+    - **paragraph** `approval-or-rejection/approval-or-rejection-using-kubectl#p2` (8 tok): To approve a CSR with kubectl:
+    - **code_block** `approval-or-rejection/approval-or-rejection-using-kubectl#c3` (15 tok): ```shell kubectl certificate approve <certificate-signing-request-name> ```
+    - **paragraph** `approval-or-rejection/approval-or-rejection-using-kubectl#p4` (8 tok): Likewise, to deny a CSR:
+    - **code_block** `approval-or-rejection/approval-or-rejection-using-kubectl#c5` (15 tok): ```shell kubectl certificate deny <certificate-signing-request-name> ```
+  - **section** `approval-or-rejection/approval-or-rejection-using-the-kubernetes-api` (375 tok): ### Approval or rejection using the Kubernetes API {#approval-rejection-api-client}  Users
+    - **paragraph** `approval-or-rejection/approval-or-rejection-using-the-kubernetes-api#p1` (55 tok): Users of the REST API can approve CSRs by submitting an UPDATE request to the `approval` s
+    - **paragraph** `approval-or-rejection/approval-or-rejection-using-the-kubernetes-api#p2` (28 tok): When you make an approval or rejection request, set either the `Approved` or `Denied` stat
+    - **paragraph** `approval-or-rejection/approval-or-rejection-using-the-kubernetes-api#p3` (7 tok): For `Approved` CSRs:
+    - **code_block** `approval-or-rejection/approval-or-rejection-using-the-kubernetes-api#c4` (100 tok): ```yaml apiVersion: certificates.k8s.io/v1 kind: CertificateSigningRequest ... status:   c
+    - **paragraph** `approval-or-rejection/approval-or-rejection-using-the-kubernetes-api#p5` (7 tok): For `Denied` CSRs:
+    - **code_block** `approval-or-rejection/approval-or-rejection-using-the-kubernetes-api#c6` (103 tok): ```yaml apiVersion: certificates.k8s.io/v1 kind: CertificateSigningRequest ... status:   c
+    - **paragraph** `approval-or-rejection/approval-or-rejection-using-the-kubernetes-api#p7` (57 tok): It's usual to set `status.conditions.reason` to a machine-friendly reason code using Title
+- **section** `signing` (2 tok): ## Signing
+  - **section** `signing/control-plane-signer` (79 tok): ### Control plane signer {#signer-control-plane}  The Kubernetes control plane implements 
+    - **paragraph** `signing/control-plane-signer#p1` (42 tok): The Kubernetes control plane implements each of the [Kubernetes signers](/docs/reference/a
+    - **paragraph** `signing/control-plane-signer#p2` (26 tok): Note: Prior to Kubernetes v1.18, the kube-controller-manager would sign any CSRs that were
+  - **section** `signing/api-based-signers` (1084 tok): ### API-based signers {#signer-api}  Users of the REST API can sign CSRs by submitting an 
+    - **paragraph** `signing/api-based-signers#p1` (28 tok): Users of the REST API can sign CSRs by submitting an UPDATE request to the `status` subres
+    - **paragraph** `signing/api-based-signers#p2` (34 tok): As part of this request, the `status.certificate` field should be set to contain the signe
+    - **paragraph** `signing/api-based-signers#p3` (62 tok): All PEM blocks must have the "CERTIFICATE" label, contain no headers, and the encoded data
+    - **paragraph** `signing/api-based-signers#p4` (4 tok): Example certificate content:
+    - **code_block** `signing/api-based-signers#c5` (820 tok): ``` -----BEGIN CERTIFICATE----- MIIDgjCCAmqgAwIBAgIUC1N1EJ4Qnsd322BhDPRwmg3b/oAwDQYJKoZIhv
+    - **paragraph** `signing/api-based-signers#p6` (38 tok): Non-PEM content may appear before or after the CERTIFICATE PEM blocks and is unvalidated, 
+    - **paragraph** `signing/api-based-signers#p7` (29 tok): When encoded in JSON or YAML, this field is base-64 encoded. A CertificateSigningRequest c
+    - **code_block** `signing/api-based-signers#c8` (57 tok): ```yaml apiVersion: certificates.k8s.io/v1 kind: CertificateSigningRequest ... status:   c
+- **section** `whats-next` (229 tok): ## What's next  * Read [Manage TLS Certificates in a Cluster](/docs/tasks/tls/managing-tls
+  - **list** `whats-next#l1` (225 tok): * Read [Manage TLS Certificates in a Cluster](/docs/tasks/tls/managing-tls-in-a-cluster/) 
+
+## `content/en/docs/setup/release/notes.md`
+
+- **section** `v1200` (19 tok): # v1.20.0  [Documentation](https://docs.k8s.io)
+  - **paragraph** `v1200#p1` (7 tok): # v1.20.0
+  - **paragraph** `v1200#p2` (11 tok): [Documentation](https://docs.k8s.io)
+  - **section** `v1200/downloads-for-v1200` (212 tok): ## Downloads for v1.20.0  filename \| sha512 hash -------- \| ----------- [kubernetes.tar.gz
+    - **table** `v1200/downloads-for-v1200#t1` (202 tok): filename \| sha512 hash -------- \| ----------- [kubernetes.tar.gz](https://dl.k8s.io/v1.20.
+    - **section** `v1200/downloads-for-v1200/client-binaries` (996 tok): ### Client Binaries  filename \| sha512 hash -------- \| ----------- [kubernetes-client-darw
+      - **table** `v1200/downloads-for-v1200/client-binaries#t1` (991 tok): filename \| sha512 hash -------- \| ----------- [kubernetes-client-darwin-amd64.tar.gz](http
+    - **section** `v1200/downloads-for-v1200/server-binaries` (554 tok): ### Server Binaries  filename \| sha512 hash -------- \| ----------- [kubernetes-server-linu
+      - **table** `v1200/downloads-for-v1200/server-binaries#t1` (549 tok): filename \| sha512 hash -------- \| ----------- [kubernetes-server-linux-amd64.tar.gz](https
+    - **section** `v1200/downloads-for-v1200/node-binaries` (675 tok): ### Node Binaries  filename \| sha512 hash -------- \| ----------- [kubernetes-node-linux-am
+      - **table** `v1200/downloads-for-v1200/node-binaries#t1` (670 tok): filename \| sha512 hash -------- \| ----------- [kubernetes-node-linux-amd64.tar.gz](https:/
+  - **section** `v1200/changelog-since-v1190` (10 tok): ## Changelog since v1.19.0
+  - **section** `v1200/whats-new-major-themes` (7 tok): ## What's New (Major Themes)
+    - **section** `v1200/whats-new-major-themes/dockershim-deprecation` (105 tok): ### Dockershim deprecation  Docker as an underlying runtime is being deprecated. Docker-pr
+      - **paragraph** `v1200/whats-new-major-themes/dockershim-deprecation#p1` (98 tok): Docker as an underlying runtime is being deprecated. Docker-produced images will continue 
+    - **section** `v1200/whats-new-major-themes/external-credential-provider-for-client-go` (72 tok): ### External credential provider for client-go  The client-go credential plugins can now b
+      - **paragraph** `v1200/whats-new-major-themes/external-credential-provider-for-client-go#p1` (64 tok): The client-go credential plugins can now be passed in the current cluster information via 
+    - **section** `v1200/whats-new-major-themes/cronjob-controller-v2-is-available-through-feature-gate` (87 tok): ### CronJob controller v2 is available through feature gate  An alternative implementation
+      - **paragraph** `v1200/whats-new-major-themes/cronjob-controller-v2-is-available-through-feature-gate#p1` (75 tok): An alternative implementation of `CronJob` controller is now available as an alpha feature
+    - **section** `v1200/whats-new-major-themes/pid-limits-graduates-to-general-availability` (61 tok): ### PID Limits graduates to General Availability  PID Limits features are now generally av
+      - **paragraph** `v1200/whats-new-major-themes/pid-limits-graduates-to-general-availability#p1` (53 tok): PID Limits features are now generally available on both `SupportNodePidsLimit` (node-to-po
+    - **section** `v1200/whats-new-major-themes/api-priority-and-fairness-graduates-to-beta` (74 tok): ### API Priority and Fairness graduates to Beta  Initially introduced in 1.18, Kubernetes 
+      - **paragraph** `v1200/whats-new-major-themes/api-priority-and-fairness-graduates-to-beta#p1` (64 tok): Initially introduced in 1.18, Kubernetes 1.20 now enables API Priority and Fairness (APF) 
+    - **section** `v1200/whats-new-major-themes/ipv4ipv6-run` (183 tok): ### IPv4/IPv6 run  IPv4/IPv6 dual-stack has been reimplemented for 1.20 to support dual-st
+      - **paragraph** `v1200/whats-new-major-themes/ipv4ipv6-run#p1` (103 tok): IPv4/IPv6 dual-stack has been reimplemented for 1.20 to support dual-stack Services, based
+      - **paragraph** `v1200/whats-new-major-themes/ipv4ipv6-run#p2` (72 tok): We expect this implementation to progress from alpha to beta and GA in coming releases, so
+    - **section** `v1200/whats-new-major-themes/go1155` (51 tok): ### go1.15.5  go1.15.5 has been integrated to Kubernets project as of this release, [inclu
+      - **paragraph** `v1200/whats-new-major-themes/go1155#p1` (43 tok): go1.15.5 has been integrated to Kubernets project as of this release, [including other inf
+    - **section** `v1200/whats-new-major-themes/csi-volume-snapshot-graduates-to-general-availability` (135 tok): ### CSI Volume Snapshot graduates to General Availability  CSI Volume Snapshot moves to GA
+      - **paragraph** `v1200/whats-new-major-themes/csi-volume-snapshot-graduates-to-general-availability#p1` (126 tok): CSI Volume Snapshot moves to GA in the 1.20 release. This feature provides a standard way 
+    - **section** `v1200/whats-new-major-themes/non-recursive-volume-ownership-fsgroup-graduates-to-beta` (103 tok): ### Non-recursive Volume Ownership (FSGroup) graduates to Beta  By default, the `fsgroup` 
+      - **paragraph** `v1200/whats-new-major-themes/non-recursive-volume-ownership-fsgroup-graduates-to-beta#p1` (89 tok): By default, the `fsgroup` setting, if specified, recursively updates permissions for every
+    - **section** `v1200/whats-new-major-themes/csidriver-policy-for-fsgroup-graduates-to-beta` (56 tok): ### CSIDriver policy for FSGroup graduates to Beta  The FSGroup's CSIDriver Policy is now 
+      - **paragraph** `v1200/whats-new-major-themes/csidriver-policy-for-fsgroup-graduates-to-beta#p1` (44 tok): The FSGroup's CSIDriver Policy is now beta in 1.20. This allows CSIDrivers to explicitly i
+    - **section** `v1200/whats-new-major-themes/security-improvements-for-csi-drivers-alpha` (149 tok): ### Security Improvements for CSI Drivers (Alpha)  In 1.20, we introduce a new alpha featu
+      - **paragraph** `v1200/whats-new-major-themes/security-improvements-for-csi-drivers-alpha#p1` (140 tok): In 1.20, we introduce a new alpha feature `CSIServiceAccountToken`. This feature allows CS
+    - **section** `v1200/whats-new-major-themes/introducing-graceful-node-shutdown-alpha` (76 tok): ### Introducing Graceful Node Shutdown (Alpha)  The `GracefulNodeShutdown` feature is now 
+      - **paragraph** `v1200/whats-new-major-themes/introducing-graceful-node-shutdown-alpha#p1` (67 tok): The `GracefulNodeShutdown` feature is now in Alpha. This allows kubelet to be aware of nod
+    - **section** `v1200/whats-new-major-themes/runtime-log-sanitation` (52 tok): ### Runtime log sanitation  Logs can now be configured to use runtime protection from leak
+      - **paragraph** `v1200/whats-new-major-themes/runtime-log-sanitation#p1` (47 tok): Logs can now be configured to use runtime protection from leaking sensitive data. [Details
+    - **section** `v1200/whats-new-major-themes/pod-resource-metrics` (62 tok): ### Pod resource metrics  On-demand metrics calculation is now available through `/metrics
+      - **paragraph** `v1200/whats-new-major-themes/pod-resource-metrics#p1` (57 tok): On-demand metrics calculation is now available through `/metrics/resources`. [When enabled
+    - **section** `v1200/whats-new-major-themes/introducing-rootcaconfigmap` (63 tok): ### Introducing `RootCAConfigMap`  `RootCAConfigMap` graduates to Beta, seperating from `B
+      - **paragraph** `v1200/whats-new-major-themes/introducing-rootcaconfigmap#p1` (55 tok): `RootCAConfigMap` graduates to Beta, seperating from `BoundServiceAccountTokenVolume`. The
+    - **section** `v1200/whats-new-major-themes/kubectl-debug-graduates-to-beta` (286 tok): ### `kubectl debug` graduates to Beta  `kubectl alpha debug` graduates from alpha to beta 
+      - **paragraph** `v1200/whats-new-major-themes/kubectl-debug-graduates-to-beta#p1` (276 tok): `kubectl alpha debug` graduates from alpha to beta in 1.20, becoming `kubectl debug`. `kub
+    - **section** `v1200/whats-new-major-themes/removing-deprecated-flags-in-kubeadm` (48 tok): ### Removing deprecated flags in kubeadm  `kubeadm` applies a number of deprecations and r
+      - **paragraph** `v1200/whats-new-major-themes/removing-deprecated-flags-in-kubeadm#p1` (40 tok): `kubeadm` applies a number of deprecations and removals of deprecated features in this rel
+    - **section** `v1200/whats-new-major-themes/pod-hostname-as-fqdn-graduates-to-beta` (81 tok): ### Pod Hostname as FQDN graduates to Beta  Previously introduced in 1.19 behind a feature
+      - **paragraph** `v1200/whats-new-major-themes/pod-hostname-as-fqdn-graduates-to-beta#p1` (69 tok): Previously introduced in 1.19 behind a feature gate, `SetHostnameAsFQDN` is now enabled by
+    - **section** `v1200/whats-new-major-themes/tokenrequest-tokenrequestprojection-graduates-to-general-availability` (55 tok): ### `TokenRequest` / `TokenRequestProjection` graduates to General Availability  Service a
+      - **paragraph** `v1200/whats-new-major-themes/tokenrequest-tokenrequestprojection-graduates-to-general-availability#p1` (39 tok): Service account tokens bound to pod is now a stable feature. The feature gates will be rem
+    - **section** `v1200/whats-new-major-themes/runtimeclass-feature-graduates-to-general-availability` (110 tok): ### RuntimeClass feature graduates to General Availability.  The `node.k8s.io` API groups 
+      - **paragraph** `v1200/whats-new-major-themes/runtimeclass-feature-graduates-to-general-availability#p1` (101 tok): The `node.k8s.io` API groups are promoted from `v1beta1` to `v1`. `v1beta1` is now depreca
+    - **section** `v1200/whats-new-major-themes/cloud-controller-manager-now-exclusively-shipped-by-cloud-provider` (137 tok): ### Cloud Controller Manager now exclusively shipped by Cloud Provider  Kubernetes will no
+      - **paragraph** `v1200/whats-new-major-themes/cloud-controller-manager-now-exclusively-shipped-by-cloud-provider#p1` (126 tok): Kubernetes will no longer ship an instance of the Cloud Controller Manager binary. Each Cl
+  - **section** `v1200/known-issues` (3 tok): ## Known Issues
+    - **section** `v1200/known-issues/summary-api-in-kubelet-doesnt-have-accelerator-metrics` (74 tok): ### Summary API in kubelet doesn't have accelerator metrics Currently, cadvisor_stats_prov
+      - **paragraph** `v1200/known-issues/summary-api-in-kubelet-doesnt-have-accelerator-metrics#p1` (63 tok): Currently, cadvisor_stats_provider provides AcceleratorStats but cri_stats_provider does n
+  - **section** `v1200/urgent-upgrade-notes` (5 tok): ## Urgent Upgrade Notes
+    - **section** `v1200/urgent-upgrade-notes/no-really-you-must-read-this-before-you-upgrade` (1988 tok): ### (No, really, you MUST read this before you upgrade)  - A bug was fixed in kubelet wher
+      - **list** `v1200/urgent-upgrade-notes/no-really-you-must-read-this-before-you-upgrade#l1` (1974 tok): - A bug was fixed in kubelet where exec probe timeouts were not respected. This may result
+  - **section** `v1200/changes-by-kind` (4 tok): ## Changes by Kind
+    - **section** `v1200/changes-by-kind/deprecation` (912 tok): ### Deprecation  - Docker support in the kubelet is now deprecated and will be removed in 
+      - **list** `v1200/changes-by-kind/deprecation#l1` (907 tok): - Docker support in the kubelet is now deprecated and will be removed in a future release.
+    - **section** `v1200/changes-by-kind/api-change` (3104 tok): ### API Change  - `TokenRequest` and `TokenRequestProjection` features have been promoted 
+      - **list** `v1200/changes-by-kind/api-change#l1` (3100 tok): - `TokenRequest` and `TokenRequestProjection` features have been promoted to GA. This feat
+    - **section** `v1200/changes-by-kind/feature` (5223 tok): ### Feature  - **Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), u
+      - **list** `v1200/changes-by-kind/feature#l1` (5220 tok): - **Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, et
+    - **section** `v1200/changes-by-kind/documentation` (213 tok): ### Documentation  - Fake dynamic client: document that List does not preserve TypeMeta in
+      - **list** `v1200/changes-by-kind/documentation#l1` (210 tok): - Fake dynamic client: document that List does not preserve TypeMeta in UnstructuredList (
+    - **section** `v1200/changes-by-kind/failing-test` (155 tok): ### Failing Test  - Resolves an issue running Ingress conformance tests on clusters which 
+      - **list** `v1200/changes-by-kind/failing-test#l1` (150 tok): - Resolves an issue running Ingress conformance tests on clusters which use finalizers on 
+    - **section** `v1200/changes-by-kind/bug-or-regression` (8396 tok): ### Bug or Regression  - Add kubectl wait --ignore-not-found flag ([#90969](https://github
+      - **list** `v1200/changes-by-kind/bug-or-regression#l1` (8391 tok): - Add kubectl wait --ignore-not-found flag ([#90969](https://github.com/kubernetes/kuberne
+    - **section** `v1200/changes-by-kind/other-cleanup-or-flake` (2870 tok): ### Other (Cleanup or Flake)  - **Additional documentation e.g., KEPs (Kubernetes Enhancem
+      - **list** `v1200/changes-by-kind/other-cleanup-or-flake#l1` (2862 tok): - **Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, et
+  - **section** `v1200/dependencies` (2 tok): ## Dependencies
+    - **section** `v1200/dependencies/added` (1206 tok): ### Added - cloud.google.com/go/firestore: v1.1.0 - github.com/Azure/go-autorest: [v14.2.0
+      - **list** `v1200/dependencies/added#l1` (1203 tok): - cloud.google.com/go/firestore: v1.1.0 - github.com/Azure/go-autorest: [v14.2.0+incompati
+    - **section** `v1200/dependencies/changed` (2476 tok): ### Changed - cloud.google.com/go/bigquery: v1.0.1 → v1.4.0 - cloud.google.com/go/datastor
+      - **list** `v1200/dependencies/changed#l1` (2473 tok): - cloud.google.com/go/bigquery: v1.0.1 → v1.4.0 - cloud.google.com/go/datastore: v1.0.0 → 
+    - **section** `v1200/dependencies/removed` (186 tok): ### Removed - github.com/armon/consul-api: [eb2c6b5](https://github.com/armon/consul-api/t
+      - **list** `v1200/dependencies/removed#l1` (183 tok): - github.com/armon/consul-api: [eb2c6b5](https://github.com/armon/consul-api/tree/eb2c6b5)
+  - **section** `v1200/dependencies~2` (2 tok): ## Dependencies
+    - **section** `v1200/dependencies/added~2` (1206 tok): ### Added - cloud.google.com/go/firestore: v1.1.0 - github.com/Azure/go-autorest: [v14.2.0
+      - **list** `v1200/dependencies/added~2#l1` (1203 tok): - cloud.google.com/go/firestore: v1.1.0 - github.com/Azure/go-autorest: [v14.2.0+incompati
+    - **section** `v1200/dependencies/changed~2` (2476 tok): ### Changed - cloud.google.com/go/bigquery: v1.0.1 → v1.4.0 - cloud.google.com/go/datastor
+      - **list** `v1200/dependencies/changed~2#l1` (2473 tok): - cloud.google.com/go/bigquery: v1.0.1 → v1.4.0 - cloud.google.com/go/datastore: v1.0.0 → 
+    - **section** `v1200/dependencies/removed~2` (186 tok): ### Removed - github.com/armon/consul-api: [eb2c6b5](https://github.com/armon/consul-api/t
+      - **list** `v1200/dependencies/removed~2#l1` (183 tok): - github.com/armon/consul-api: [eb2c6b5](https://github.com/armon/consul-api/tree/eb2c6b5)
+- **section** `v1200-rc0` (11 tok): # v1.20.0-rc.0
+  - **section** `v1200-rc0/downloads-for-v1200-rc0` (13 tok): ## Downloads for v1.20.0-rc.0
+    - **section** `v1200-rc0/downloads-for-v1200-rc0/source-code` (216 tok): ### Source Code  filename \| sha512 hash -------- \| ----------- [kubernetes.tar.gz](https:/
+      - **table** `v1200-rc0/downloads-for-v1200-rc0/source-code#t1` (212 tok): filename \| sha512 hash -------- \| ----------- [kubernetes.tar.gz](https://dl.k8s.io/v1.20.
+    - **section** `v1200-rc0/downloads-for-v1200-rc0/client-binaries` (1033 tok): ### Client binaries  filename \| sha512 hash -------- \| ----------- [kubernetes-client-darw
+      - **table** `v1200-rc0/downloads-for-v1200-rc0/client-binaries#t1` (1029 tok): filename \| sha512 hash -------- \| ----------- [kubernetes-client-darwin-amd64.tar.gz](http
+    - **section** `v1200-rc0/downloads-for-v1200-rc0/server-binaries` (571 tok): ### Server binaries  filename \| sha512 hash -------- \| ----------- [kubernetes-server-linu
+      - **table** `v1200-rc0/downloads-for-v1200-rc0/server-binaries#t1` (567 tok): filename \| sha512 hash -------- \| ----------- [kubernetes-server-linux-amd64.tar.gz](https
+    - **section** `v1200-rc0/downloads-for-v1200-rc0/node-binaries` (672 tok): ### Node binaries  filename \| sha512 hash -------- \| ----------- [kubernetes-node-linux-am
+      - **table** `v1200-rc0/downloads-for-v1200-rc0/node-binaries#t1` (668 tok): filename \| sha512 hash -------- \| ----------- [kubernetes-node-linux-amd64.tar.gz](https:/
+  - **section** `v1200-rc0/changelog-since-v1200-beta2` (13 tok): ## Changelog since v1.20.0-beta.2
+  - **section** `v1200-rc0/changes-by-kind` (4 tok): ## Changes by Kind
+    - **section** `v1200-rc0/changes-by-kind/feature` (89 tok): ### Feature  - Kubernetes is now built using go1.15.5   - build: Update to k/repo-infra@v0
+      - **list** `v1200-rc0/changes-by-kind/feature#l1` (86 tok): - Kubernetes is now built using go1.15.5   - build: Update to k/repo-infra@v0.1.2 (support
+    - **section** `v1200-rc0/changes-by-kind/failing-test` (155 tok): ### Failing Test  - Resolves an issue running Ingress conformance tests on clusters which 
+      - **list** `v1200-rc0/changes-by-kind/failing-test#l1` (150 tok): - Resolves an issue running Ingress conformance tests on clusters which use finalizers on 
+    - **section** `v1200-rc0/changes-by-kind/bug-or-regression` (723 tok): ### Bug or Regression  - Bump node-problem-detector version to v0.8.5 to fix OOM detection
+      - **list** `v1200-rc0/changes-by-kind/bug-or-regression#l1` (718 tok): - Bump node-problem-detector version to v0.8.5 to fix OOM detection in with Linux kernels 
+  - **section** `v1200-rc0/dependencies` (2 tok): ## Dependencies
+    - **section** `v1200-rc0/dependencies/added` (8 tok): ### Added _Nothing has changed._
+      - **paragraph** `v1200-rc0/dependencies/added#p1` (5 tok): _Nothing has changed._
+    - **section** `v1200-rc0/dependencies/changed` (48 tok): ### Changed - github.com/google/cadvisor: [v0.38.4 → v0.38.5](https://github.com/google/ca
+      - **list** `v1200-rc0/dependencies/changed#l1` (45 tok): - github.com/google/cadvisor: [v0.38.4 → v0.38.5](https://github.com/google/cadvisor/compa
+    - **section** `v1200-rc0/dependencies/removed` (8 tok): ### Removed _Nothing has changed._
+      - **paragraph** `v1200-rc0/dependencies/removed#p1` (5 tok): _Nothing has changed._
+- **section** `v1200-beta2` (10 tok): # v1.20.0-beta.2
+  - **section** `v1200-beta2/downloads-for-v1200-beta2` (12 tok): ## Downloads for v1.20.0-beta.2
+    - **section** `v1200-beta2/downloads-for-v1200-beta2/source-code` (208 tok): ### Source Code  filename \| sha512 hash -------- \| ----------- [kubernetes.tar.gz](https:/
+      - **table** `v1200-beta2/downloads-for-v1200-beta2/source-code#t1` (204 tok): filename \| sha512 hash -------- \| ----------- [kubernetes.tar.gz](https://dl.k8s.io/v1.20.
+    - **section** `v1200-beta2/downloads-for-v1200-beta2/client-binaries` (1046 tok): ### Client binaries  filename \| sha512 hash -------- \| ----------- [kubernetes-client-darw
+      - **table** `v1200-beta2/downloads-for-v1200-beta2/client-binaries#t1` (1042 tok): filename \| sha512 hash -------- \| ----------- [kubernetes-client-darwin-amd64.tar.gz](http
+    - **section** `v1200-beta2/downloads-for-v1200-beta2/server-binaries` (563 tok): ### Server binaries  filename \| sha512 hash -------- \| ----------- [kubernetes-server-linu
+      - **table** `v1200-beta2/downloads-for-v1200-beta2/server-binaries#t1` (559 tok): filename \| sha512 hash -------- \| ----------- [kubernetes-server-linux-amd64.tar.gz](https
+    - **section** `v1200-beta2/downloads-for-v1200-beta2/node-binaries` (683 tok): ### Node binaries  filename \| sha512 hash -------- \| ----------- [kubernetes-node-linux-am
+      - **table** `v1200-beta2/downloads-for-v1200-beta2/node-binaries#t1` (679 tok): filename \| sha512 hash -------- \| ----------- [kubernetes-node-linux-amd64.tar.gz](https:/
+  - **section** `v1200-beta2/changelog-since-v1200-beta1` (13 tok): ## Changelog since v1.20.0-beta.1
+  - **section** `v1200-beta2/urgent-upgrade-notes` (5 tok): ## Urgent Upgrade Notes
+    - **section** `v1200-beta2/urgent-upgrade-notes/no-really-you-must-read-this-before-you-upgrade` (572 tok): ### (No, really, you MUST read this before you upgrade)   - A bug was fixed in kubelet whe
+      - **list** `v1200-beta2/urgent-upgrade-notes/no-really-you-must-read-this-before-you-upgrade#l1` (33 tok): - A bug was fixed in kubelet where exec probe timeouts were not respected. Ensure that pod
+      - **paragraph** `v1200-beta2/urgent-upgrade-notes/no-really-you-must-read-this-before-you-upgrade#p2` (86 tok): This change in behavior may be unexpected for some clusters and can be disabled by turning
+      - **list** `v1200-beta2/urgent-upgrade-notes/no-really-you-must-read-this-before-you-upgrade#l3` (359 tok): - For CSI drivers, kubelet no longer creates the target_path for NodePublishVolume in acco
+      - **paragraph** `v1200-beta2/urgent-upgrade-notes/no-really-you-must-read-this-before-you-upgrade#p4` (77 tok): For more details see: http://git.k8s.io/enhancements/keps/sig-cluster-lifecycle/kubeadm/20
+  - **section** `v1200-beta2/changes-by-kind` (4 tok): ## Changes by Kind
+    - **section** `v1200-beta2/changes-by-kind/deprecation` (177 tok): ### Deprecation  - Docker support in the kubelet is now deprecated and will be removed in 
+      - **list** `v1200-beta2/changes-by-kind/deprecation#l1` (172 tok): - Docker support in the kubelet is now deprecated and will be removed in a future release.
+    - **section** `v1200-beta2/changes-by-kind/api-change` (1801 tok): ### API Change  - API priority and fairness graduated to beta   1.19 servers with APF turn
+      - **list** `v1200-beta2/changes-by-kind/api-change#l1` (1797 tok): - API priority and fairness graduated to beta   1.19 servers with APF turned on should not
+    - **section** `v1200-beta2/changes-by-kind/feature` (1905 tok): ### Feature  - **Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), u
+      - **list** `v1200-beta2/changes-by-kind/feature#l1` (1902 tok): - **Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, et
+    - **section** `v1200-beta2/changes-by-kind/documentation` (100 tok): ### Documentation  - Updates docs and guidance on cloud provider InstancesV2 and Zones int
+      - **list** `v1200-beta2/changes-by-kind/documentation#l1` (97 tok): - Updates docs and guidance on cloud provider InstancesV2 and Zones interface for external
+    - **section** `v1200-beta2/changes-by-kind/bug-or-regression` (1864 tok): ### Bug or Regression  - Change plugin name in fsgroupapplymetrics of csi and flexvolume t
+      - **list** `v1200-beta2/changes-by-kind/bug-or-regression#l1` (1859 tok): - Change plugin name in fsgroupapplymetrics of csi and flexvolume to distinguish different
+    - **section** `v1200-beta2/changes-by-kind/other-cleanup-or-flake` (649 tok): ### Other (Cleanup or Flake)  - Handle slow cronjob lister in cronjob controller v2 and im
+      - **list** `v1200-beta2/changes-by-kind/other-cleanup-or-flake#l1` (641 tok): - Handle slow cronjob lister in cronjob controller v2 and improve memory footprint. ([#964
+  - **section** `v1200-beta2/dependencies` (2 tok): ## Dependencies
+    - **section** `v1200-beta2/dependencies/added` (1046 tok): ### Added - cloud.google.com/go/firestore: v1.1.0 - github.com/armon/go-metrics: [f0300d1]
+      - **list** `v1200-beta2/dependencies/added#l1` (1043 tok): - cloud.google.com/go/firestore: v1.1.0 - github.com/armon/go-metrics: [f0300d1](https://g
+    - **section** `v1200-beta2/dependencies/changed` (1931 tok): ### Changed - cloud.google.com/go/bigquery: v1.0.1 → v1.4.0 - cloud.google.com/go/datastor
+      - **list** `v1200-beta2/dependencies/changed#l1` (1928 tok): - cloud.google.com/go/bigquery: v1.0.1 → v1.4.0 - cloud.google.com/go/datastore: v1.0.0 → 
+    - **section** `v1200-beta2/dependencies/removed` (142 tok): ### Removed - github.com/armon/consul-api: [eb2c6b5](https://github.com/armon/consul-api/t
+      - **list** `v1200-beta2/dependencies/removed#l1` (139 tok): - github.com/armon/consul-api: [eb2c6b5](https://github.com/armon/consul-api/tree/eb2c6b5)
+- **section** `v1200-beta1` (10 tok): # v1.20.0-beta.1
+  - **section** `v1200-beta1/downloads-for-v1200-beta1` (12 tok): ## Downloads for v1.20.0-beta.1
+    - **section** `v1200-beta1/downloads-for-v1200-beta1/source-code` (218 tok): ### Source Code  filename \| sha512 hash -------- \| ----------- [kubernetes.tar.gz](https:/
+      - **table** `v1200-beta1/downloads-for-v1200-beta1/source-code#t1` (214 tok): filename \| sha512 hash -------- \| ----------- [kubernetes.tar.gz](https://dl.k8s.io/v1.20.
+    - **section** `v1200-beta1/downloads-for-v1200-beta1/client-binaries` (1039 tok): ### Client binaries  filename \| sha512 hash -------- \| ----------- [kubernetes-client-darw
+      - **table** `v1200-beta1/downloads-for-v1200-beta1/client-binaries#t1` (1035 tok): filename \| sha512 hash -------- \| ----------- [kubernetes-client-darwin-amd64.tar.gz](http
+    - **section** `v1200-beta1/downloads-for-v1200-beta1/server-binaries` (561 tok): ### Server binaries  filename \| sha512 hash -------- \| ----------- [kubernetes-server-linu
+      - **table** `v1200-beta1/downloads-for-v1200-beta1/server-binaries#t1` (557 tok): filename \| sha512 hash -------- \| ----------- [kubernetes-server-linux-amd64.tar.gz](https
+    - **section** `v1200-beta1/downloads-for-v1200-beta1/node-binaries` (686 tok): ### Node binaries  filename \| sha512 hash -------- \| ----------- [kubernetes-node-linux-am
+      - **table** `v1200-beta1/downloads-for-v1200-beta1/node-binaries#t1` (682 tok): filename \| sha512 hash -------- \| ----------- [kubernetes-node-linux-amd64.tar.gz](https:/
+  - **section** `v1200-beta1/changelog-since-v1200-beta0` (13 tok): ## Changelog since v1.20.0-beta.0
+  - **section** `v1200-beta1/changes-by-kind` (4 tok): ## Changes by Kind
+    - **section** `v1200-beta1/changes-by-kind/deprecation` (142 tok): ### Deprecation  - ACTION REQUIRED: The kube-apiserver ability to serve on an insecure por
+      - **list** `v1200-beta1/changes-by-kind/deprecation#l1` (137 tok): - ACTION REQUIRED: The kube-apiserver ability to serve on an insecure port, deprecated sin
+    - **section** `v1200-beta1/changes-by-kind/api-change` (374 tok): ### API Change  - + `TokenRequest` and `TokenRequestProjection` features have been promote
+      - **list** `v1200-beta1/changes-by-kind/api-change#l1` (370 tok): - + `TokenRequest` and `TokenRequestProjection` features have been promoted to GA. This fe
+    - **section** `v1200-beta1/changes-by-kind/feature` (376 tok): ### Feature  - A new metric `apiserver_request_filter_duration_seconds` has been introduce
+      - **list** `v1200-beta1/changes-by-kind/feature#l1` (373 tok): - A new metric `apiserver_request_filter_duration_seconds` has been introduced that   meas
+    - **section** `v1200-beta1/changes-by-kind/documentation` (61 tok): ### Documentation  - Fake dynamic client: document that List does not preserve TypeMeta in
+      - **list** `v1200-beta1/changes-by-kind/documentation#l1` (58 tok): - Fake dynamic client: document that List does not preserve TypeMeta in UnstructuredList (
+    - **section** `v1200-beta1/changes-by-kind/bug-or-regression` (510 tok): ### Bug or Regression  - Added support to kube-proxy for externalTrafficPolicy=Local setti
+      - **list** `v1200-beta1/changes-by-kind/bug-or-regression#l1` (505 tok): - Added support to kube-proxy for externalTrafficPolicy=Local setting via Direct Server Re
+    - **section** `v1200-beta1/changes-by-kind/other-cleanup-or-flake` (196 tok): ### Other (Cleanup or Flake)  - Kubectl: the `generator` flag of `kubectl autoscale` has b
+      - **list** `v1200-beta1/changes-by-kind/other-cleanup-or-flake#l1` (188 tok): - Kubectl: the `generator` flag of `kubectl autoscale` has been deprecated and has no effe
+  - **section** `v1200-beta1/dependencies` (2 tok): ## Dependencies
+    - **section** `v1200-beta1/dependencies/added` (8 tok): ### Added _Nothing has changed._
+      - **paragraph** `v1200-beta1/dependencies/added#p1` (5 tok): _Nothing has changed._
+    - **section** `v1200-beta1/dependencies/changed` (8 tok): ### Changed _Nothing has changed._
+      - **paragraph** `v1200-beta1/dependencies/changed#p1` (5 tok): _Nothing has changed._
+    - **section** `v1200-beta1/dependencies/removed` (8 tok): ### Removed _Nothing has changed._
+      - **paragraph** `v1200-beta1/dependencies/removed#p1` (5 tok): _Nothing has changed._
+- **section** `v1200-beta0` (10 tok): # v1.20.0-beta.0
+  - **section** `v1200-beta0/downloads-for-v1200-beta0` (12 tok): ## Downloads for v1.20.0-beta.0
+    - **section** `v1200-beta0/downloads-for-v1200-beta0/source-code` (211 tok): ### Source Code  filename \| sha512 hash -------- \| ----------- [kubernetes.tar.gz](https:/
+      - **table** `v1200-beta0/downloads-for-v1200-beta0/source-code#t1` (207 tok): filename \| sha512 hash -------- \| ----------- [kubernetes.tar.gz](https://dl.k8s.io/v1.20.
+    - **section** `v1200-beta0/downloads-for-v1200-beta0/client-binaries` (1021 tok): ### Client binaries  filename \| sha512 hash -------- \| ----------- [kubernetes-client-darw
+      - **table** `v1200-beta0/downloads-for-v1200-beta0/client-binaries#t1` (1017 tok): filename \| sha512 hash -------- \| ----------- [kubernetes-client-darwin-amd64.tar.gz](http
+    - **section** `v1200-beta0/downloads-for-v1200-beta0/server-binaries` (566 tok): ### Server binaries  filename \| sha512 hash -------- \| ----------- [kubernetes-server-linu
+      - **table** `v1200-beta0/downloads-for-v1200-beta0/server-binaries#t1` (562 tok): filename \| sha512 hash -------- \| ----------- [kubernetes-server-linux-amd64.tar.gz](https
+    - **section** `v1200-beta0/downloads-for-v1200-beta0/node-binaries` (690 tok): ### Node binaries  filename \| sha512 hash -------- \| ----------- [kubernetes-node-linux-am
+      - **table** `v1200-beta0/downloads-for-v1200-beta0/node-binaries#t1` (686 tok): filename \| sha512 hash -------- \| ----------- [kubernetes-node-linux-amd64.tar.gz](https:/
+  - **section** `v1200-beta0/changelog-since-v1200-alpha3` (13 tok): ## Changelog since v1.20.0-alpha.3
+  - **section** `v1200-beta0/urgent-upgrade-notes` (5 tok): ## Urgent Upgrade Notes
+    - **section** `v1200-beta0/urgent-upgrade-notes/no-really-you-must-read-this-before-you-upgrade` (274 tok): ### (No, really, you MUST read this before you upgrade)   - Kubeadm: improve the validatio
+      - **list** `v1200-beta0/urgent-upgrade-notes/no-really-you-must-read-this-before-you-upgrade#l1` (260 tok): - Kubeadm: improve the validation of serviceSubnet and podSubnet.   ServiceSubnet has to b
+  - **section** `v1200-beta0/changes-by-kind` (4 tok): ## Changes by Kind
+    - **section** `v1200-beta0/changes-by-kind/deprecation` (82 tok): ### Deprecation  - Support 'controlplane' as a valid EgressSelection type in the EgressSel
+      - **list** `v1200-beta0/changes-by-kind/deprecation#l1` (77 tok): - Support 'controlplane' as a valid EgressSelection type in the EgressSelectorConfiguratio
+    - **section** `v1200-beta0/changes-by-kind/api-change` (245 tok): ### API Change  - Add dual-stack Services (alpha). This is a BREAKING CHANGE to an alpha A
+      - **list** `v1200-beta0/changes-by-kind/api-change#l1` (241 tok): - Add dual-stack Services (alpha). This is a BREAKING CHANGE to an alpha API.   It changes
+    - **section** `v1200-beta0/changes-by-kind/feature` (387 tok): ### Feature  - Add a metric for time taken to perform recursive permission change ([#95866
+      - **list** `v1200-beta0/changes-by-kind/feature#l1` (384 tok): - Add a metric for time taken to perform recursive permission change ([#95866](https://git
+    - **section** `v1200-beta0/changes-by-kind/documentation` (61 tok): ### Documentation  - Fake dynamic client: document that List does not preserve TypeMeta in
+      - **list** `v1200-beta0/changes-by-kind/documentation#l1` (58 tok): - Fake dynamic client: document that List does not preserve TypeMeta in UnstructuredList (
+    - **section** `v1200-beta0/changes-by-kind/bug-or-regression` (580 tok): ### Bug or Regression  - Exposes and sets a default timeout for the SubjectAccessReview cl
+      - **list** `v1200-beta0/changes-by-kind/bug-or-regression#l1` (575 tok): - Exposes and sets a default timeout for the SubjectAccessReview client for DelegatingAuth
+    - **section** `v1200-beta0/changes-by-kind/other-cleanup-or-flake` (48 tok): ### Other (Cleanup or Flake)  - NO ([#95690](https://github.com/kubernetes/kubernetes/pull
+      - **list** `v1200-beta0/changes-by-kind/other-cleanup-or-flake#l1` (40 tok): - NO ([#95690](https://github.com/kubernetes/kubernetes/pull/95690), [@nikhita](https://gi
+  - **section** `v1200-beta0/dependencies` (2 tok): ## Dependencies
+    - **section** `v1200-beta0/dependencies/added` (46 tok): ### Added - github.com/form3tech-oss/jwt-go: [v3.2.2+incompatible](https://github.com/form
+      - **list** `v1200-beta0/dependencies/added#l1` (43 tok): - github.com/form3tech-oss/jwt-go: [v3.2.2+incompatible](https://github.com/form3tech-oss/
+    - **section** `v1200-beta0/dependencies/changed` (137 tok): ### Changed - github.com/Azure/go-autorest/autorest/adal: [v0.9.0 → v0.9.5](https://github
+      - **list** `v1200-beta0/dependencies/changed#l1` (134 tok): - github.com/Azure/go-autorest/autorest/adal: [v0.9.0 → v0.9.5](https://github.com/Azure/g
+    - **section** `v1200-beta0/dependencies/removed` (8 tok): ### Removed _Nothing has changed._
+      - **paragraph** `v1200-beta0/dependencies/removed#p1` (5 tok): _Nothing has changed._
+- **section** `v1200-alpha3` (10 tok): # v1.20.0-alpha.3
+  - **section** `v1200-alpha3/downloads-for-v1200-alpha3` (12 tok): ## Downloads for v1.20.0-alpha.3
+    - **section** `v1200-alpha3/downloads-for-v1200-alpha3/source-code` (221 tok): ### Source Code  filename \| sha512 hash -------- \| ----------- [kubernetes.tar.gz](https:/
+      - **table** `v1200-alpha3/downloads-for-v1200-alpha3/source-code#t1` (217 tok): filename \| sha512 hash -------- \| ----------- [kubernetes.tar.gz](https://dl.k8s.io/v1.20.
+    - **section** `v1200-alpha3/downloads-for-v1200-alpha3/client-binaries` (1055 tok): ### Client binaries  filename \| sha512 hash -------- \| ----------- [kubernetes-client-darw
+      - **table** `v1200-alpha3/downloads-for-v1200-alpha3/client-binaries#t1` (1051 tok): filename \| sha512 hash -------- \| ----------- [kubernetes-client-darwin-amd64.tar.gz](http
+    - **section** `v1200-alpha3/downloads-for-v1200-alpha3/server-binaries` (551 tok): ### Server binaries  filename \| sha512 hash -------- \| ----------- [kubernetes-server-linu
+      - **table** `v1200-alpha3/downloads-for-v1200-alpha3/server-binaries#t1` (547 tok): filename \| sha512 hash -------- \| ----------- [kubernetes-server-linux-amd64.tar.gz](https
+    - **section** `v1200-alpha3/downloads-for-v1200-alpha3/node-binaries` (685 tok): ### Node binaries  filename \| sha512 hash -------- \| ----------- [kubernetes-node-linux-am
+      - **table** `v1200-alpha3/downloads-for-v1200-alpha3/node-binaries#t1` (681 tok): filename \| sha512 hash -------- \| ----------- [kubernetes-node-linux-amd64.tar.gz](https:/
+  - **section** `v1200-alpha3/changelog-since-v1200-alpha2` (13 tok): ## Changelog since v1.20.0-alpha.2
+  - **section** `v1200-alpha3/changes-by-kind` (4 tok): ## Changes by Kind
+    - **section** `v1200-alpha3/changes-by-kind/api-change` (74 tok): ### API Change  - New parameter `defaultingType` for `PodTopologySpread` plugin allows to 
+      - **list** `v1200-alpha3/changes-by-kind/api-change#l1` (70 tok): - New parameter `defaultingType` for `PodTopologySpread` plugin allows to use k8s defined 
+    - **section** `v1200-alpha3/changes-by-kind/feature` (507 tok): ### Feature  - Added new k8s.io/component-helpers repository providing shared helper code 
+      - **list** `v1200-alpha3/changes-by-kind/feature#l1` (504 tok): - Added new k8s.io/component-helpers repository providing shared helper code for (core) co
+    - **section** `v1200-alpha3/changes-by-kind/bug-or-regression` (658 tok): ### Bug or Regression  - An issues preventing volume expand controller to annotate the PVC
+      - **list** `v1200-alpha3/changes-by-kind/bug-or-regression#l1` (653 tok): - An issues preventing volume expand controller to annotate the PVC with `volume.kubernete
+    - **section** `v1200-alpha3/changes-by-kind/other-cleanup-or-flake` (420 tok): ### Other (Cleanup or Flake)  - Fix func name NewCreateCreateDeploymentOptions ([#91931](h
+      - **list** `v1200-alpha3/changes-by-kind/other-cleanup-or-flake#l1` (412 tok): - Fix func name NewCreateCreateDeploymentOptions ([#91931](https://github.com/kubernetes/k
+  - **section** `v1200-alpha3/dependencies` (2 tok): ## Dependencies
+    - **section** `v1200-alpha3/dependencies/added` (8 tok): ### Added _Nothing has changed._
+      - **paragraph** `v1200-alpha3/dependencies/added#p1` (5 tok): _Nothing has changed._
+    - **section** `v1200-alpha3/dependencies/changed` (8 tok): ### Changed _Nothing has changed._
+      - **paragraph** `v1200-alpha3/dependencies/changed#p1` (5 tok): _Nothing has changed._
+    - **section** `v1200-alpha3/dependencies/removed` (8 tok): ### Removed _Nothing has changed._
+      - **paragraph** `v1200-alpha3/dependencies/removed#p1` (5 tok): _Nothing has changed._
+- **section** `v1200-alpha2` (10 tok): # v1.20.0-alpha.2
+  - **section** `v1200-alpha2/downloads-for-v1200-alpha2` (12 tok): ## Downloads for v1.20.0-alpha.2
+    - **section** `v1200-alpha2/downloads-for-v1200-alpha2/source-code` (217 tok): ### Source Code  filename \| sha512 hash -------- \| ----------- [kubernetes.tar.gz](https:/
+      - **table** `v1200-alpha2/downloads-for-v1200-alpha2/source-code#t1` (213 tok): filename \| sha512 hash -------- \| ----------- [kubernetes.tar.gz](https://dl.k8s.io/v1.20.
+    - **section** `v1200-alpha2/downloads-for-v1200-alpha2/client-binaries` (1022 tok): ### Client binaries  filename \| sha512 hash -------- \| ----------- [kubernetes-client-darw
+      - **table** `v1200-alpha2/downloads-for-v1200-alpha2/client-binaries#t1` (1018 tok): filename \| sha512 hash -------- \| ----------- [kubernetes-client-darwin-amd64.tar.gz](http
+    - **section** `v1200-alpha2/downloads-for-v1200-alpha2/server-binaries` (579 tok): ### Server binaries  filename \| sha512 hash -------- \| ----------- [kubernetes-server-linu
+      - **table** `v1200-alpha2/downloads-for-v1200-alpha2/server-binaries#t1` (575 tok): filename \| sha512 hash -------- \| ----------- [kubernetes-server-linux-amd64.tar.gz](https
+    - **section** `v1200-alpha2/downloads-for-v1200-alpha2/node-binaries` (668 tok): ### Node binaries  filename \| sha512 hash -------- \| ----------- [kubernetes-node-linux-am
+      - **table** `v1200-alpha2/downloads-for-v1200-alpha2/node-binaries#t1` (664 tok): filename \| sha512 hash -------- \| ----------- [kubernetes-node-linux-amd64.tar.gz](https:/
+  - **section** `v1200-alpha2/changelog-since-v1200-alpha1` (13 tok): ## Changelog since v1.20.0-alpha.1
+  - **section** `v1200-alpha2/changes-by-kind` (4 tok): ## Changes by Kind
+    - **section** `v1200-alpha2/changes-by-kind/deprecation` (426 tok): ### Deprecation  - Action-required: kubeadm: graduate the "kubeadm alpha certs" command to
+      - **list** `v1200-alpha2/changes-by-kind/deprecation#l1` (421 tok): - Action-required: kubeadm: graduate the "kubeadm alpha certs" command to a parent command
+    - **section** `v1200-alpha2/changes-by-kind/api-change` (303 tok): ### API Change  - GPU metrics provided by kubelet are now disabled by default ([#95184](ht
+      - **list** `v1200-alpha2/changes-by-kind/api-change#l1` (299 tok): - GPU metrics provided by kubelet are now disabled by default ([#95184](https://github.com
+    - **section** `v1200-alpha2/changes-by-kind/feature` (1065 tok): ### Feature  - Added `get-users` and `delete-user` to the `kubectl config` subcommand ([#8
+      - **list** `v1200-alpha2/changes-by-kind/feature#l1` (1062 tok): - Added `get-users` and `delete-user` to the `kubectl config` subcommand ([#89840](https:/
+    - **section** `v1200-alpha2/changes-by-kind/bug-or-regression` (997 tok): ### Bug or Regression  - Change the mount way from systemd to normal mount except ceph and
+      - **list** `v1200-alpha2/changes-by-kind/bug-or-regression#l1` (992 tok): - Change the mount way from systemd to normal mount except ceph and glusterfs intree-volum
+    - **section** `v1200-alpha2/changes-by-kind/other-cleanup-or-flake` (809 tok): ### Other (Cleanup or Flake)  - Added fine grained debugging to the intra-pod conformance 
+      - **list** `v1200-alpha2/changes-by-kind/other-cleanup-or-flake#l1` (801 tok): - Added fine grained debugging to the intra-pod conformance test for helping easily resolv
+  - **section** `v1200-alpha2/dependencies` (2 tok): ## Dependencies
+    - **section** `v1200-alpha2/dependencies/added` (45 tok): ### Added - github.com/jmespath/go-jmespath/internal/testify: [v1.5.1](https://github.com/
+      - **list** `v1200-alpha2/dependencies/added#l1` (42 tok): - github.com/jmespath/go-jmespath/internal/testify: [v1.5.1](https://github.com/jmespath/g
+    - **section** `v1200-alpha2/dependencies/changed` (187 tok): ### Changed - github.com/aws/aws-sdk-go: [v1.28.2 → v1.35.5](https://github.com/aws/aws-sd
+      - **list** `v1200-alpha2/dependencies/changed#l1` (184 tok): - github.com/aws/aws-sdk-go: [v1.28.2 → v1.35.5](https://github.com/aws/aws-sdk-go/compare
+    - **section** `v1200-alpha2/dependencies/removed` (8 tok): ### Removed _Nothing has changed._
+      - **paragraph** `v1200-alpha2/dependencies/removed#p1` (5 tok): _Nothing has changed._
+- **section** `v1200-alpha1` (10 tok): # v1.20.0-alpha.1
+  - **section** `v1200-alpha1/downloads-for-v1200-alpha1` (12 tok): ## Downloads for v1.20.0-alpha.1
+    - **section** `v1200-alpha1/downloads-for-v1200-alpha1/source-code` (219 tok): ### Source Code  filename \| sha512 hash -------- \| ----------- [kubernetes.tar.gz](https:/
+      - **table** `v1200-alpha1/downloads-for-v1200-alpha1/source-code#t1` (215 tok): filename \| sha512 hash -------- \| ----------- [kubernetes.tar.gz](https://dl.k8s.io/v1.20.
+    - **section** `v1200-alpha1/downloads-for-v1200-alpha1/client-binaries` (1053 tok): ### Client binaries  filename \| sha512 hash -------- \| ----------- [kubernetes-client-darw
+      - **table** `v1200-alpha1/downloads-for-v1200-alpha1/client-binaries#t1` (1049 tok): filename \| sha512 hash -------- \| ----------- [kubernetes-client-darwin-amd64.tar.gz](http
+    - **section** `v1200-alpha1/downloads-for-v1200-alpha1/server-binaries` (563 tok): ### Server binaries  filename \| sha512 hash -------- \| ----------- [kubernetes-server-linu
+      - **table** `v1200-alpha1/downloads-for-v1200-alpha1/server-binaries#t1` (559 tok): filename \| sha512 hash -------- \| ----------- [kubernetes-server-linux-amd64.tar.gz](https
+    - **section** `v1200-alpha1/downloads-for-v1200-alpha1/node-binaries` (691 tok): ### Node binaries  filename \| sha512 hash -------- \| ----------- [kubernetes-node-linux-am
+      - **table** `v1200-alpha1/downloads-for-v1200-alpha1/node-binaries#t1` (687 tok): filename \| sha512 hash -------- \| ----------- [kubernetes-node-linux-amd64.tar.gz](https:/
+  - **section** `v1200-alpha1/changelog-since-v1200-alpha0` (13 tok): ## Changelog since v1.20.0-alpha.0
+  - **section** `v1200-alpha1/urgent-upgrade-notes` (5 tok): ## Urgent Upgrade Notes
+    - **section** `v1200-alpha1/urgent-upgrade-notes/no-really-you-must-read-this-before-you-upgrade` (218 tok): ### (No, really, you MUST read this before you upgrade)   - Azure blob disk feature(`kind`
+      - **list** `v1200-alpha1/urgent-upgrade-notes/no-really-you-must-read-this-before-you-upgrade#l1` (204 tok): - Azure blob disk feature(`kind`: `Shared`, `Dedicated`) has been deprecated, you should u
+  - **section** `v1200-alpha1/changes-by-kind` (4 tok): ## Changes by Kind
+    - **section** `v1200-alpha1/changes-by-kind/deprecation` (561 tok): ### Deprecation  - Kube-apiserver: the componentstatus API is deprecated. This API provide
+      - **list** `v1200-alpha1/changes-by-kind/deprecation#l1` (556 tok): - Kube-apiserver: the componentstatus API is deprecated. This API provided status of etcd,
+    - **section** `v1200-alpha1/changes-by-kind/api-change` (1362 tok): ### API Change  - A new `nofuzz` go build tag now disables gofuzz support. Release binarie
+      - **list** `v1200-alpha1/changes-by-kind/api-change#l1` (1358 tok): - A new `nofuzz` go build tag now disables gofuzz support. Release binaries enable this. (
+    - **section** `v1200-alpha1/changes-by-kind/feature` (2351 tok): ### Feature  - ACTION REQUIRED : In CoreDNS v1.7.0, [metrics names have been changed](http
+      - **list** `v1200-alpha1/changes-by-kind/feature#l1` (2348 tok): - ACTION REQUIRED : In CoreDNS v1.7.0, [metrics names have been changed](https://github.co
+    - **section** `v1200-alpha1/changes-by-kind/documentation` (58 tok): ### Documentation  - Kubelet: remove alpha warnings for CNI flags. ([#94508](https://githu
+      - **list** `v1200-alpha1/changes-by-kind/documentation#l1` (55 tok): - Kubelet: remove alpha warnings for CNI flags. ([#94508](https://github.com/kubernetes/ku
+    - **section** `v1200-alpha1/changes-by-kind/failing-test` (66 tok): ### Failing Test  - Kube-proxy iptables min-sync-period defaults to 1 sec. Previously, it 
+      - **list** `v1200-alpha1/changes-by-kind/failing-test#l1` (61 tok): - Kube-proxy iptables min-sync-period defaults to 1 sec. Previously, it was 0. ([#92836](h
+    - **section** `v1200-alpha1/changes-by-kind/bug-or-regression` (6198 tok): ### Bug or Regression  - A panic in the apiserver caused by the `informer-sync` health che
+      - **list** `v1200-alpha1/changes-by-kind/bug-or-regression#l1` (6193 tok): - A panic in the apiserver caused by the `informer-sync` health checker is now fixed. ([#9
+    - **section** `v1200-alpha1/changes-by-kind/other-cleanup-or-flake` (1995 tok): ### Other (Cleanup or Flake)  - --cache-dir sets cache directory for both http and discove
+      - **list** `v1200-alpha1/changes-by-kind/other-cleanup-or-flake#l1` (1987 tok): - --cache-dir sets cache directory for both http and discovery, defaults to $HOME/.kube/ca
+  - **section** `v1200-alpha1/dependencies` (2 tok): ## Dependencies
+    - **section** `v1200-alpha1/dependencies/added` (136 tok): ### Added - github.com/Azure/go-autorest: [v14.2.0+incompatible](https://github.com/Azure/
+      - **list** `v1200-alpha1/dependencies/added#l1` (133 tok): - github.com/Azure/go-autorest: [v14.2.0+incompatible](https://github.com/Azure/go-autores
+    - **section** `v1200-alpha1/dependencies/changed` (1211 tok): ### Changed - github.com/Azure/go-autorest/autorest/adal: [v0.8.2 → v0.9.0](https://github
+      - **list** `v1200-alpha1/dependencies/changed#l1` (1208 tok): - github.com/Azure/go-autorest/autorest/adal: [v0.8.2 → v0.9.0](https://github.com/Azure/g
+    - **section** `v1200-alpha1/dependencies/removed` (99 tok): ### Removed - github.com/godbus/dbus: [ade71ed](https://github.com/godbus/dbus/tree/ade71e
+      - **list** `v1200-alpha1/dependencies/removed#l1` (96 tok): - github.com/godbus/dbus: [ade71ed](https://github.com/godbus/dbus/tree/ade71ed) - github.
+
+## `content/en/docs/tasks/administer-cluster/namespaces-walkthrough.md`
+
+- **section** `_intro` (86 tok): Kubernetes namespaces help different projects, teams, or customers to share a Kubernetes c
+  - **paragraph** `_intro#p1` (18 tok): Kubernetes namespaces help different projects, teams, or customers to share a Kubernetes c
+  - **paragraph** `_intro#p2` (8 tok): It does this by providing the following:
+  - **list** `_intro#l3` (39 tok): 1. A scope for [Names](/docs/concepts/overview/working-with-objects/names/). 2. A mechanis
+  - **paragraph** `_intro#p4` (7 tok): Use of multiple namespaces is optional.
+  - **paragraph** `_intro#p5` (14 tok): This example demonstrates how to use Kubernetes namespaces to subdivide your cluster.
+- **section** `before-you-begin` (20 tok): ## Before you begin  [[include "task-tutorial-prereqs.md"]] [[version-check]]
+  - **paragraph** `before-you-begin#p1` (15 tok): [[include "task-tutorial-prereqs.md"]] [[version-check]]
+- **section** `prerequisites` (43 tok): ## Prerequisites  This example assumes the following:  1. You have an [existing Kubernetes
+  - **paragraph** `prerequisites#p1` (6 tok): This example assumes the following:
+  - **list** `prerequisites#l2` (32 tok): 1. You have an [existing Kubernetes cluster](/docs/setup/). 2. You have a basic understand
+- **section** `understand-the-default-namespace` (81 tok): ## Understand the default namespace  By default, a Kubernetes cluster will instantiate a d
+  - **paragraph** `understand-the-default-namespace#p1` (33 tok): By default, a Kubernetes cluster will instantiate a default namespace when provisioning th
+  - **paragraph** `understand-the-default-namespace#p2` (19 tok): Assuming you have a fresh cluster, you can inspect the available namespaces by doing the f
+  - **code_block** `understand-the-default-namespace#c3` (9 tok): ```shell kubectl get namespaces ```
+  - **code_block** `understand-the-default-namespace#c4` (17 tok): ``` NAME      STATUS    AGE default   Active    13m ```
+- **section** `create-new-namespaces` (402 tok): ## Create new namespaces  For this exercise, we will create two additional Kubernetes name
+  - **paragraph** `create-new-namespaces#p1` (16 tok): For this exercise, we will create two additional Kubernetes namespaces to hold our content
+  - **paragraph** `create-new-namespaces#p2` (20 tok): Let's imagine a scenario where an organization is using a shared Kubernetes cluster for de
+  - **paragraph** `create-new-namespaces#p3` (67 tok): The development team would like to maintain a space in the cluster where they can get a vi
+  - **paragraph** `create-new-namespaces#p4` (41 tok): The operations team would like to maintain a space in the cluster where they can enforce s
+  - **paragraph** `create-new-namespaces#p5` (23 tok): One pattern this organization could follow is to partition the Kubernetes cluster into two
+  - **paragraph** `create-new-namespaces#p6` (10 tok): Let's create two new namespaces to hold our work.
+  - **paragraph** `create-new-namespaces#p7` (24 tok): Use the file [`namespace-dev.json`](/examples/admin/namespace-dev.json) which describes a 
+  - **paragraph** `create-new-namespaces#p8` (16 tok): [[codenew file="admin/namespace-dev.json" language="json"]]
+  - **paragraph** `create-new-namespaces#p9` (10 tok): Create the `development` namespace using kubectl.
+  - **code_block** `create-new-namespaces#c10` (22 tok): ```shell kubectl create -f https://k8s.io/examples/admin/namespace-dev.json ```
+  - **paragraph** `create-new-namespaces#p11` (27 tok): Save the following contents into file [`namespace-prod.json`](/examples/admin/namespace-pr
+  - **paragraph** `create-new-namespaces#p12` (16 tok): [[codenew file="admin/namespace-prod.json" language="json"]]
+  - **paragraph** `create-new-namespaces#p13` (13 tok): And then let's create the `production` namespace using kubectl.
+  - **code_block** `create-new-namespaces#c14` (22 tok): ```shell kubectl create -f https://k8s.io/examples/admin/namespace-prod.json ```
+  - **paragraph** `create-new-namespaces#p15` (17 tok): To be sure things are right, let's list all of the namespaces in our cluster.
+  - **code_block** `create-new-namespaces#c16` (13 tok): ```shell kubectl get namespaces --show-labels ```
+  - **code_block** `create-new-namespaces#c17` (47 tok): ``` NAME          STATUS    AGE       LABELS default       Active    32m       <none> deve
+- **section** `create-pods-in-each-namespace` (1422 tok): ## Create pods in each namespace  A Kubernetes namespace provides the scope for Pods, Serv
+  - **paragraph** `create-pods-in-each-namespace#p1` (18 tok): A Kubernetes namespace provides the scope for Pods, Services, and Deployments in the clust
+  - **paragraph** `create-pods-in-each-namespace#p2` (14 tok): Users interacting with one namespace do not see the content in another namespace.
+  - **paragraph** `create-pods-in-each-namespace#p3` (19 tok): To demonstrate this, let's spin up a simple Deployment and Pods in the `development` names
+  - **paragraph** `create-pods-in-each-namespace#p4` (9 tok): We first check what is the current context:
+  - **code_block** `create-pods-in-each-namespace#c5` (9 tok): ```shell kubectl config view ```
+  - **code_block** `create-pods-in-each-namespace#c6` (218 tok): ```yaml apiVersion: v1 clusters: - cluster:     certificate-authority-data: REDACTED     s
+  - **code_block** `create-pods-in-each-namespace#c7` (10 tok): ```shell kubectl config current-context ```
+  - **code_block** `create-pods-in-each-namespace#c8` (13 tok): ``` lithe-cocoa-92103_kubernetes ```
+  - **paragraph** `create-pods-in-each-namespace#p9` (37 tok): The next step is to define a context for the kubectl client to work in each namespace. The
+  - **code_block** `create-pods-in-each-namespace#c10` (78 tok): ```shell kubectl config set-context dev --namespace=development \   --cluster=lithe-cocoa-
+  - **paragraph** `create-pods-in-each-namespace#p11` (45 tok): By default, the above commands adds two contexts that are saved into file `.kube/config`. 
+  - **paragraph** `create-pods-in-each-namespace#p12` (6 tok): To view the new contexts:
+  - **code_block** `create-pods-in-each-namespace#c13` (9 tok): ```shell kubectl config view ```
+  - **code_block** `create-pods-in-each-namespace#c14` (296 tok): ```yaml apiVersion: v1 clusters: - cluster:     certificate-authority-data: REDACTED     s
+  - **paragraph** `create-pods-in-each-namespace#p15` (11 tok): Let's switch to operate in the `development` namespace.
+  - **code_block** `create-pods-in-each-namespace#c16` (11 tok): ```shell kubectl config use-context dev ```
+  - **paragraph** `create-pods-in-each-namespace#p17` (11 tok): You can verify your current context by doing the following:
+  - **code_block** `create-pods-in-each-namespace#c18` (10 tok): ```shell kubectl config current-context ```
+  - **code_block** `create-pods-in-each-namespace#c19` (5 tok): ``` dev ```
+  - **paragraph** `create-pods-in-each-namespace#p20` (25 tok): At this point, all requests we make to the Kubernetes cluster from the command line are sc
+  - **paragraph** `create-pods-in-each-namespace#p21` (5 tok): Let's create some contents.
+  - **paragraph** `create-pods-in-each-namespace#p22` (14 tok): [[codenew file="admin/snowflake-deployment.yaml"]]
+  - **paragraph** `create-pods-in-each-namespace#p23` (7 tok): Apply the manifest to create a Deployment
+  - **code_block** `create-pods-in-each-namespace#c24` (24 tok): ```shell kubectl apply -f https://k8s.io/examples/admin/snowflake-deployment.yaml ```
+  - **paragraph** `create-pods-in-each-namespace#p25` (32 tok): We have just created a deployment whose replica size is 2 that is running the pod called `
+  - **code_block** `create-pods-in-each-namespace#c26` (9 tok): ```shell kubectl get deployment ```
+  - **code_block** `create-pods-in-each-namespace#c27` (35 tok): ``` NAME         READY   UP-TO-DATE   AVAILABLE   AGE snowflake    2/2     2            2 
+  - **code_block** `create-pods-in-each-namespace#c28` (15 tok): ```shell kubectl get pods -l app=snowflake ```
+  - **code_block** `create-pods-in-each-namespace#c29` (68 tok): ``` NAME                         READY     STATUS    RESTARTS   AGE snowflake-3968820950-9
+  - **paragraph** `create-pods-in-each-namespace#p30` (31 tok): And this is great, developers are able to do what they want, and they do not have to worry
+  - **paragraph** `create-pods-in-each-namespace#p31` (21 tok): Let's switch to the `production` namespace and show how resources in one namespace are hid
+  - **code_block** `create-pods-in-each-namespace#c32` (11 tok): ```shell kubectl config use-context prod ```
+  - **paragraph** `create-pods-in-each-namespace#p33` (17 tok): The `production` namespace should be empty, and the following commands should return nothi
+  - **code_block** `create-pods-in-each-namespace#c34` (14 tok): ```shell kubectl get deployment kubectl get pods ```
+  - **paragraph** `create-pods-in-each-namespace#p35` (13 tok): Production likes to run cattle, so let's create some cattle pods.
+  - **code_block** `create-pods-in-each-namespace#c36` (31 tok): ```shell kubectl create deployment cattle --image=k8s.gcr.io/serve_hostname --replicas=5  
+  - **code_block** `create-pods-in-each-namespace#c37` (35 tok): ``` NAME         READY   UP-TO-DATE   AVAILABLE   AGE cattle       5/5     5            5 
+  - **code_block** `create-pods-in-each-namespace#c38` (14 tok): ```shell kubectl get pods -l app=cattle ```
+  - **code_block** `create-pods-in-each-namespace#c39` (144 tok): ``` NAME                      READY     STATUS    RESTARTS   AGE cattle-2263376956-41xy6  
+  - **paragraph** `create-pods-in-each-namespace#p40` (23 tok): At this point, it should be clear that the resources users create in one namespace are hid
+  - **paragraph** `create-pods-in-each-namespace#p41` (27 tok): As the policy support in Kubernetes evolves, we will extend this scenario to show how you 
+
+## `content/en/docs/tasks/debug-application-cluster/events-stackdriver.md`
+
+- **section** `_intro` (278 tok): Kubernetes events are objects that provide insight into what is happening inside a cluster
+  - **paragraph** `_intro#p1` (76 tok): Kubernetes events are objects that provide insight into what is happening inside a cluster
+  - **paragraph** `_intro#p2` (63 tok): Since events are API objects, they are stored in the apiserver on master. To avoid filling
+  - **paragraph** `_intro#p3` (23 tok): This article describes a solution that exports Kubernetes events to Stackdriver Logging, w
+  - **paragraph** `_intro#p4` (116 tok): Note: It is not guaranteed that all events happening in a cluster will be exported to Stac
+- **section** `deployment` (2 tok): ## Deployment
+  - **section** `deployment/google-kubernetes-engine` (131 tok): ### Google Kubernetes Engine  In Google Kubernetes Engine, if cloud logging is enabled, ev
+    - **paragraph** `deployment/google-kubernetes-engine#p1` (126 tok): In Google Kubernetes Engine, if cloud logging is enabled, event exporter is deployed by de
+  - **section** `deployment/deploying-to-the-existing-cluster` (146 tok): ### Deploying to the Existing Cluster  Deploy event exporter to your cluster using the fol
+    - **paragraph** `deployment/deploying-to-the-existing-cluster#p1` (11 tok): Deploy event exporter to your cluster using the following command:
+    - **code_block** `deployment/deploying-to-the-existing-cluster#c2` (22 tok): ```shell kubectl apply -f https://k8s.io/examples/debug/event-exporter.yaml ```
+    - **paragraph** `deployment/deploying-to-the-existing-cluster#p3` (92 tok): Since event exporter accesses the Kubernetes API, it requires permissions to do so. The fo
+    - **paragraph** `deployment/deploying-to-the-existing-cluster#p4` (12 tok): [[codenew file="debug/event-exporter.yaml"]]
+- **section** `user-guide` (192 tok): ## User Guide  Events are exported to the `GKE Cluster` resource in Stackdriver Logging. Y
+  - **paragraph** `user-guide#p1` (35 tok): Events are exported to the `GKE Cluster` resource in Stackdriver Logging. You can find the
+  - **paragraph** `user-guide#p2` (29 tok): <img src="/images/docs/stackdriver-event-exporter-resource.png" alt="Events location in th
+  - **paragraph** `user-guide#p3` (55 tok): You can filter based on the event object fields using Stackdriver Logging [filtering mecha
+  - **code_block** `user-guide#c4` (37 tok): ``` resource.type="gke_cluster" jsonPayload.kind="Event" jsonPayload.source.component="def
+  - **paragraph** `user-guide#p5` (30 tok): [[figure alt="Filtered events in the Stackdriver Logging interface" src="/images/docs/stac
+
+## `content/en/docs/tasks/debug-application-cluster/monitor-node-health.md`
+
+- **section** `_intro` (161 tok): *Node problem detector* is a [DaemonSet](/docs/concepts/workloads/controllers/daemonset/) 
+  - **paragraph** `_intro#p1` (85 tok): *Node problem detector* is a [DaemonSet](/docs/concepts/workloads/controllers/daemonset/) 
+  - **paragraph** `_intro#p2` (21 tok): It supports some known kernel issue detection now, and will detect more and more node prob
+  - **paragraph** `_intro#p3` (36 tok): Currently Kubernetes won't take any action on the node conditions and events generated by 
+  - **paragraph** `_intro#p4` (19 tok): See more information [here](https://github.com/kubernetes/node-problem-detector).
+- **section** `before-you-begin` (20 tok): ## Before you begin  [[include "task-tutorial-prereqs.md"]] [[version-check]]
+  - **paragraph** `before-you-begin#p1` (15 tok): [[include "task-tutorial-prereqs.md"]] [[version-check]]
+- **section** `limitations` (92 tok): ## Limitations  * The kernel issue detection of node problem detector only supports file b
+  - **list** `limitations#l1` (88 tok): * The kernel issue detection of node problem detector only supports file based kernel log 
+- **section** `enabledisable-in-gce-cluster` (76 tok): ## Enable/Disable in GCE cluster  Node problem detector is [running as a cluster addon](/d
+  - **paragraph** `enabledisable-in-gce-cluster#p1` (37 tok): Node problem detector is [running as a cluster addon](/docs/setup/best-practices/cluster-l
+  - **paragraph** `enabledisable-in-gce-cluster#p2` (30 tok): You can enable/disable it by setting the environment variable `KUBE_ENABLE_NODE_PROBLEM_DE
+- **section** `use-in-other-environment` (32 tok): ## Use in Other Environment  To enable node problem detector in other environment outside 
+  - **paragraph** `use-in-other-environment#p1` (26 tok): To enable node problem detector in other environment outside of GCE, you can use either `k
+  - **section** `use-in-other-environment/kubectl` (139 tok): ### Kubectl  This is the recommended way to start node problem detector outside of GCE. It
+    - **paragraph** `use-in-other-environment/kubectl#p1` (45 tok): This is the recommended way to start node problem detector outside of GCE. It provides mor
+    - **list** `use-in-other-environment/kubectl#l2` (14 tok): * **Step 1:** `node-problem-detector.yaml`:
+    - **paragraph** `use-in-other-environment/kubectl#p3` (14 tok): [[codenew file="debug/node-problem-detector.yaml"]]
+    - **paragraph** `use-in-other-environment/kubectl#p4` (20 tok): ***Notice that you should make sure the system log directory is right for your OS distro.*
+    - **list** `use-in-other-environment/kubectl#l5` (15 tok): * **Step 2:** Start node problem detector with `kubectl`:
+    - **code_block** `use-in-other-environment/kubectl#c6` (24 tok): ```shell  kubectl apply -f https://k8s.io/examples/debug/node-problem-detector.yaml ```
+  - **section** `use-in-other-environment/addon-pod` (77 tok): ### Addon Pod  This is for those who have their own cluster bootstrap solution, and don't 
+    - **paragraph** `use-in-other-environment/addon-pod#p1` (36 tok): This is for those who have their own cluster bootstrap solution, and don't need to overwri
+    - **paragraph** `use-in-other-environment/addon-pod#p2` (36 tok): Just create `node-problem-detector.yaml`, and put it under the addon pods directory `/etc/
+- **section** `overwrite-the-configuration` (285 tok): ## Overwrite the Configuration  The [default configuration](https://github.com/kubernetes/
+  - **paragraph** `overwrite-the-configuration#p1` (35 tok): The [default configuration](https://github.com/kubernetes/node-problem-detector/tree/v0.1/
+  - **paragraph** `overwrite-the-configuration#p2` (32 tok): However, you can use [ConfigMap](/docs/tasks/configure-pod-container/configure-pod-configm
+  - **list** `overwrite-the-configuration#l3` (75 tok): * **Step 1:** Change the config files in `config/`. * **Step 2:** Create the ConfigMap `no
+  - **paragraph** `overwrite-the-configuration#p4` (16 tok): [[codenew file="debug/node-problem-detector-configmap.yaml"]]
+  - **list** `overwrite-the-configuration#l5` (18 tok): * **Step 4:** Re-create the node problem detector with the new yaml file:
+  - **code_block** `overwrite-the-configuration#c6` (57 tok): ```shell  kubectl delete -f https://k8s.io/examples/debug/node-problem-detector.yaml # If 
+  - **paragraph** `overwrite-the-configuration#p7` (18 tok): ***Notice that this approach only applies to node problem detector started with `kubectl`.
+  - **paragraph** `overwrite-the-configuration#p8` (26 tok): For node problem detector running as cluster addon, because addon manager doesn't support 
+- **section** `kernel-monitor` (94 tok): ## Kernel Monitor  *Kernel Monitor* is a problem daemon in node problem detector. It monit
+  - **paragraph** `kernel-monitor#p1` (27 tok): *Kernel Monitor* is a problem daemon in node problem detector. It monitors kernel log and 
+  - **paragraph** `kernel-monitor#p2` (63 tok): The Kernel Monitor matches kernel issues according to a set of predefined rule list in [`c
+  - **section** `kernel-monitor/add-new-nodeconditions` (72 tok): ### Add New NodeConditions  To support new node conditions, you can extend the `conditions
+    - **paragraph** `kernel-monitor/add-new-nodeconditions#p1` (27 tok): To support new node conditions, you can extend the `conditions` field in `config/kernel-mo
+    - **code_block** `kernel-monitor/add-new-nodeconditions#c2` (39 tok): ```json {   "type": "NodeConditionType",   "reason": "CamelCaseDefaultNodeConditionReason"
+  - **section** `kernel-monitor/detect-new-problems` (80 tok): ### Detect New Problems  To detect new problems, you can extend the `rules` field in `conf
+    - **paragraph** `kernel-monitor/detect-new-problems#p1` (25 tok): To detect new problems, you can extend the `rules` field in `config/kernel-monitor.json` w
+    - **code_block** `kernel-monitor/detect-new-problems#c2` (50 tok): ```json {   "type": "temporary/permanent",   "condition": "NodeConditionOfPermanentIssue",
+  - **section** `kernel-monitor/change-log-path` (49 tok): ### Change Log Path  Kernel log in different OS distros may locate in different path. The 
+    - **paragraph** `kernel-monitor/change-log-path#p1` (44 tok): Kernel log in different OS distros may locate in different path. The `log` field in `confi
+  - **section** `kernel-monitor/support-other-log-format` (62 tok): ### Support Other Log Format  Kernel monitor uses [`Translator`](https://github.com/kubern
+    - **paragraph** `kernel-monitor/support-other-log-format#p1` (56 tok): Kernel monitor uses [`Translator`](https://github.com/kubernetes/node-problem-detector/blo
+- **section** `caveats` (107 tok): ## Caveats  It is recommended to run the node problem detector in your cluster to monitor 
+  - **paragraph** `caveats#p1` (44 tok): It is recommended to run the node problem detector in your cluster to monitor the node hea
+  - **list** `caveats#l2` (59 tok): * The kernel log is generated relatively slowly. * Resource limit is set for node problem 
+
+## `content/en/docs/tasks/extend-kubernetes/custom-resources/_index.md`
+
+- **section** `_intro` (3 tok): Use Custom Resources
+
+## `content/en/docs/tasks/inject-data-application/define-interdependent-environment-variables.md`
+
+- **section** `_intro` (18 tok): This page shows how to define dependent environment variables for a container in a Kuberne
+  - **paragraph** `_intro#p1` (18 tok): This page shows how to define dependent environment variables for a container in a Kuberne
+- **section** `before-you-begin` (16 tok): ## Before you begin  [[include "task-tutorial-prereqs.md"]]
+  - **paragraph** `before-you-begin#p1` (11 tok): [[include "task-tutorial-prereqs.md"]]
+- **section** `define-an-environment-dependent-variable-for-a-container` (480 tok): ## Define an environment dependent variable for a container  When you create a Pod, you ca
+  - **paragraph** `define-an-environment-dependent-variable-for-a-container#p1` (48 tok): When you create a Pod, you can set dependent environment variables for the containers that
+  - **paragraph** `define-an-environment-dependent-variable-for-a-container#p2` (40 tok): In this exercise, you create a Pod that runs one container. The configuration file for the
+  - **paragraph** `define-an-environment-dependent-variable-for-a-container#p3` (15 tok): [[codenew file="pods/inject/dependent-envars.yaml"]]
+  - **list** `define-an-environment-dependent-variable-for-a-container#l4` (196 tok): 1. Create a Pod based on that manifest:      ```shell     kubectl apply -f https://k8s.io/
+  - **paragraph** `define-an-environment-dependent-variable-for-a-container#p5` (36 tok): As shown above, you have defined the correct dependency reference of `SERVICE_ADDRESS`, ba
+  - **paragraph** `define-an-environment-dependent-variable-for-a-container#p6` (28 tok): When an environment variable is already defined when being referenced, the reference can b
+  - **paragraph** `define-an-environment-dependent-variable-for-a-container#p7` (48 tok): When the environment variable is undefined or only includes some variables, the undefined 
+  - **paragraph** `define-an-environment-dependent-variable-for-a-container#p8` (57 tok): The `$(VAR_NAME)` syntax can be escaped with a double `$`, ie: `$$(VAR_NAME)`. Escaped ref
+- **section** `whats-next` (58 tok): ## What's next  * Learn more about [environment variables](/docs/tasks/inject-data-applica
+  - **list** `whats-next#l1` (54 tok): * Learn more about [environment variables](/docs/tasks/inject-data-application/environment
+
+## `content/en/docs/tasks/run-application/configure-pdb.md`
+
+- **section** `_intro` (53 tok): [[feature-state for_k8s_version="v1.5" state="beta"]]  This page shows how to limit the nu
+  - **paragraph** `_intro#p1` (18 tok): [[feature-state for_k8s_version="v1.5" state="beta"]]
+  - **paragraph** `_intro#p2` (34 tok): This page shows how to limit the number of concurrent disruptions that your application ex
+- **section** `before-you-begin` (124 tok): ## Before you begin  * You are the owner of an application running on a Kubernetes cluster
+  - **list** `before-you-begin#l1` (119 tok): * You are the owner of an application running on a Kubernetes cluster that requires   high
+- **section** `protecting-an-application-with-a-poddisruptionbudget` (66 tok): ## Protecting an Application with a PodDisruptionBudget  1. Identify what application you 
+  - **list** `protecting-an-application-with-a-poddisruptionbudget#l1` (54 tok): 1. Identify what application you want to protect with a PodDisruptionBudget (PDB). 1. Thin
+- **section** `identify-an-application-to-protect` (169 tok): ## Identify an Application to Protect  The most common use case when you want to protect a
+  - **paragraph** `identify-an-application-to-protect#p1` (23 tok): The most common use case when you want to protect an application specified by one of the b
+  - **list** `identify-an-application-to-protect#l2` (15 tok): - Deployment - ReplicationController - ReplicaSet - StatefulSet
+  - **paragraph** `identify-an-application-to-protect#p3` (29 tok): In this case, make a note of the controller's `.spec.selector`; the same selector goes int
+  - **paragraph** `identify-an-application-to-protect#p4` (41 tok): From version 1.15 PDBs support custom controllers where the [scale subresource](/docs/task
+  - **paragraph** `identify-an-application-to-protect#p5` (53 tok): You can also use PDBs with pods which are not controlled by one of the above controllers, 
+- **section** `think-about-how-your-application-reacts-to-disruptions` (301 tok): ## Think about how your application reacts to disruptions  Decide how many instances can b
+  - **paragraph** `think-about-how-your-application-reacts-to-disruptions#p1` (23 tok): Decide how many instances can be down at the same time for a short period due to a volunta
+  - **list** `think-about-how-your-application-reacts-to-disruptions#l2` (268 tok): - Stateless frontends:   - Concern: don't reduce serving capacity by more than 10%.     - 
+  - **section** `think-about-how-your-application-reacts-to-disruptions/rounding-logic-when-specifying-percentages` (276 tok): ### Rounding logic when specifying percentages  Values for `minAvailable` or `maxUnavailab
+    - **paragraph** `think-about-how-your-application-reacts-to-disruptions/rounding-logic-when-specifying-percentages#p1` (21 tok): Values for `minAvailable` or `maxUnavailable` can be expressed as integers or as a percent
+    - **list** `think-about-how-your-application-reacts-to-disruptions/rounding-logic-when-specifying-percentages#l2` (111 tok): - When you specify an integer, it represents a number of Pods. For instance, if you set `m
+    - **paragraph** `think-about-how-your-application-reacts-to-disruptions/rounding-logic-when-specifying-percentages#p3` (136 tok): When you specify the value as a percentage, it may not map to an exact number of Pods. For
+- **section** `specifying-a-poddisruptionbudget` (810 tok): ## Specifying a PodDisruptionBudget  A `PodDisruptionBudget` has three fields:  * A label 
+  - **paragraph** `specifying-a-poddisruptionbudget#p1` (11 tok): A `PodDisruptionBudget` has three fields:
+  - **list** `specifying-a-poddisruptionbudget#l2` (127 tok): * A label selector `.spec.selector` to specify the set of pods to which it applies. This f
+  - **paragraph** `specifying-a-poddisruptionbudget#p3` (59 tok): Note: For versions 1.8 and earlier: When creating a `PodDisruptionBudget` object using the
+  - **paragraph** `specifying-a-poddisruptionbudget#p4` (78 tok): You can specify only one of `maxUnavailable` and `minAvailable` in a single `PodDisruption
+  - **paragraph** `specifying-a-poddisruptionbudget#p5` (43 tok): Example 1: With a `minAvailable` of 5, evictions are allowed as long as they leave behind 
+  - **paragraph** `specifying-a-poddisruptionbudget#p6` (35 tok): Example 2: With a `minAvailable` of 30%, evictions are allowed as long as at least 30% of 
+  - **paragraph** `specifying-a-poddisruptionbudget#p7` (39 tok): Example 3: With a `maxUnavailable` of 5, evictions are allowed as long as there are at mos
+  - **paragraph** `specifying-a-poddisruptionbudget#p8` (34 tok): Example 4: With a `maxUnavailable` of 30%, evictions are allowed as long as no more than 3
+  - **paragraph** `specifying-a-poddisruptionbudget#p9` (34 tok): In typical usage, a single budget would be used for a collection of pods managed by a cont
+  - **paragraph** `specifying-a-poddisruptionbudget#p10` (87 tok): Note: A disruption budget does not truly guarantee that the specified number/percentage of
+  - **paragraph** `specifying-a-poddisruptionbudget#p11` (107 tok): If you set `maxUnavailable` to 0% or 0, or you set `minAvailable` to 100% or the number of
+  - **paragraph** `specifying-a-poddisruptionbudget#p12` (24 tok): You can find examples of pod disruption budgets defined below. They match pods with the la
+  - **paragraph** `specifying-a-poddisruptionbudget#p13` (7 tok): Example PDB Using minAvailable:
+  - **paragraph** `specifying-a-poddisruptionbudget#p14` (18 tok): [[codenew file="policy/zookeeper-pod-disruption-budget-minavailable.yaml"]]
+  - **paragraph** `specifying-a-poddisruptionbudget#p15` (16 tok): Example PDB Using maxUnavailable (Kubernetes 1.7 or higher):
+  - **paragraph** `specifying-a-poddisruptionbudget#p16` (19 tok): [[codenew file="policy/zookeeper-pod-disruption-budget-maxunavailable.yaml"]]
+  - **paragraph** `specifying-a-poddisruptionbudget#p17` (61 tok): For example, if the above `zk-pdb` object selects the pods of a StatefulSet of size 3, bot
+- **section** `create-the-pdb-object` (31 tok): ## Create the PDB object  You can create or update the PDB object with a command like `kub
+  - **paragraph** `create-the-pdb-object#p1` (24 tok): You can create or update the PDB object with a command like `kubectl apply -f mypdb.yaml`.
+- **section** `check-the-status-of-the-pdb` (328 tok): ## Check the status of the PDB  Use kubectl to check that your PDB is created.  Assuming y
+  - **paragraph** `check-the-status-of-the-pdb#p1` (12 tok): Use kubectl to check that your PDB is created.
+  - **paragraph** `check-the-status-of-the-pdb#p2` (25 tok): Assuming you don't actually have pods matching `app: zookeeper` in your namespace, then yo
+  - **code_block** `check-the-status-of-the-pdb#c3` (13 tok): ```shell kubectl get poddisruptionbudgets ```
+  - **code_block** `check-the-status-of-the-pdb#c4` (39 tok): ``` NAME     MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE zk-pdb   2       
+  - **paragraph** `check-the-status-of-the-pdb#p5` (19 tok): If there are matching pods (say, 3), then you would see something like this:
+  - **code_block** `check-the-status-of-the-pdb#c6` (13 tok): ```shell kubectl get poddisruptionbudgets ```
+  - **code_block** `check-the-status-of-the-pdb#c7` (39 tok): ``` NAME     MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE zk-pdb   2       
+  - **paragraph** `check-the-status-of-the-pdb#p8` (39 tok): The non-zero value for `ALLOWED DISRUPTIONS` means that the disruption controller has seen
+  - **paragraph** `check-the-status-of-the-pdb#p9` (16 tok): You can get more information about the status of a PDB with this command:
+  - **code_block** `check-the-status-of-the-pdb#c10` (19 tok): ```shell kubectl get poddisruptionbudgets zk-pdb -o yaml ```
+  - **code_block** `check-the-status-of-the-pdb#c11` (96 tok): ```yaml apiVersion: policy/v1beta1 kind: PodDisruptionBudget metadata:   annotations: …   
+- **section** `arbitrary-controllers-and-selectors` (189 tok): ## Arbitrary Controllers and Selectors  You can skip this section if you only use PDBs wit
+  - **paragraph** `arbitrary-controllers-and-selectors#p1` (44 tok): You can skip this section if you only use PDBs with the built-in application controllers (
+  - **paragraph** `arbitrary-controllers-and-selectors#p2` (30 tok): You can use a PDB with pods controlled by another type of controller, by an "operator", or
+  - **list** `arbitrary-controllers-and-selectors#l3` (35 tok): - only `.spec.minAvailable` can be used, not `.spec.maxUnavailable`. - only an integer val
+  - **paragraph** `arbitrary-controllers-and-selectors#p4` (72 tok): You can use a selector which selects a subset or superset of the pods belonging to a built
+
+## `content/en/docs/tasks/run-application/run-single-instance-stateful-application.md`
+
+- **section** `_intro` (31 tok): This page shows you how to run a single-instance stateful application in Kubernetes using 
+  - **paragraph** `_intro#p1` (31 tok): This page shows you how to run a single-instance stateful application in Kubernetes using 
+- **section** `objectives` (39 tok): ## Objectives  * Create a PersistentVolume referencing a disk in your environment. * Creat
+  - **list** `objectives#l1` (36 tok): * Create a PersistentVolume referencing a disk in your environment. * Create a MySQL Deplo
+- **section** `before-you-begin` (33 tok): ## Before you begin  * [[include "task-tutorial-prereqs.md"]] [[version-check]]  * [[inclu
+  - **list** `before-you-begin#l1` (28 tok): * [[include "task-tutorial-prereqs.md"]] [[version-check]]  * [[include "default-storage-c
+- **section** `deploy-mysql` (714 tok): ## Deploy MySQL  You can run a stateful application by creating a Kubernetes Deployment an
+  - **paragraph** `deploy-mysql#p1` (101 tok): You can run a stateful application by creating a Kubernetes Deployment and connecting it t
+  - **paragraph** `deploy-mysql#p2` (36 tok): Note: The password is defined in the config yaml, and this is insecure. See [Kubernetes Se
+  - **paragraph** `deploy-mysql#p3` (27 tok): [[codenew file="application/mysql/mysql-deployment.yaml"]] [[codenew file="application/mys
+  - **list** `deploy-mysql#l4` (544 tok): 1. Deploy the PV and PVC of the YAML file:          kubectl apply -f https://k8s.io/exampl
+- **section** `accessing-the-mysql-instance` (208 tok): ## Accessing the MySQL instance  The preceding YAML file creates a service that allows oth
+  - **paragraph** `accessing-the-mysql-instance#p1` (69 tok): The preceding YAML file creates a service that allows other Pods in the cluster to access 
+  - **paragraph** `accessing-the-mysql-instance#p2` (11 tok): Run a MySQL client to connect to the server:
+  - **code_block** `accessing-the-mysql-instance#c3` (32 tok): ``` kubectl run -it --rm --image=mysql:5.6 --restart=Never mysql-client -- mysql -h mysql 
+  - **paragraph** `accessing-the-mysql-instance#p4` (43 tok): This command creates a new Pod in the cluster running a MySQL client and connects it to th
+  - **code_block** `accessing-the-mysql-instance#c5` (44 tok): ``` Waiting for pod default/mysql-client-274442439-zyp6i to be running, status is Pending,
+- **section** `updating` (177 tok): ## Updating  The image or any other part of the Deployment can be updated as usual with th
+  - **paragraph** `updating#p1` (37 tok): The image or any other part of the Deployment can be updated as usual with the `kubectl ap
+  - **list** `updating#l2` (137 tok): * Don't scale the app. This setup is for single-instance apps   only. The underlying Persi
+- **section** `deleting-a-deployment` (123 tok): ## Deleting a deployment  Delete the deployed objects by name:  ``` kubectl delete deploym
+  - **paragraph** `deleting-a-deployment#p1` (7 tok): Delete the deployed objects by name:
+  - **code_block** `deleting-a-deployment#c2` (30 tok): ``` kubectl delete deployment,svc mysql kubectl delete pvc mysql-pv-claim kubectl delete p
+  - **paragraph** `deleting-a-deployment#p3` (79 tok): If you manually provisioned a PersistentVolume, you also need to manually delete it, as we
+- **section** `whats-next` (98 tok): ## What's next  * Learn more about [Deployment objects](/docs/concepts/workloads/controlle
+  - **list** `whats-next#l1` (94 tok): * Learn more about [Deployment objects](/docs/concepts/workloads/controllers/deployment/).
+
+## `content/en/docs/tutorials/stateful-application/_index.md`
+
+- **section** `_intro` (3 tok): Stateful Applications
+

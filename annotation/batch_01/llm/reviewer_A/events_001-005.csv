@@ -1,0 +1,15 @@
+item_id,event_no,doc_id,answer,note
+2f77d71650,001,concepts/workloads/_index.md,no,Only links to the garbage collection page; it never mentions `--cascade` or its values.
+bcf79c53aa,001,tasks/job/automated-tasks-with-cron-jobs.md,no,Uses plain `kubectl delete cronjob hello` with no `--cascade` flag; nothing becomes wrong.
+01eecb06db,001,concepts/workloads/controllers/replicaset.md,yes,"Still tells readers to use `--cascade=false` to orphan Pods, the deprecated value the trigger replaces with `--cascade=orphan`."
+f00a69e303,002,concepts/workloads/pods/_index.md,no,"Only uses `[[param ""version""]]` in API links, which the trigger documents as correct; nothing about shortcodes becomes wrong."
+34332a5a48,002,contribute/advanced.md,no,Mentions Hugo only as tooling; contains nothing about feature-state or version shortcodes.
+5f88b2f40e,002,concepts/architecture/nodes.md,unsure,"Links the Lease API via `[[latest-version]]`, which the trigger says does not match `version` in released doc sets; unclear if that pre-existing link choice counts as made wrong by the trigger."
+f9aaa04b16,002,concepts/configuration/secret.md,unsure,"Links PodSpec API via `[[latest-version]]` while other links use `[[param ""version""]]`; the trigger note implies a mismatch in older doc sets but the page states no fact about shortcodes."
+5d97a608ee,002,reference/using-api/server-side-apply.md,unsure,"Links ObjectMeta API via `[[latest-version]]`; the trigger says `latest` differs from `version` in released docs, but whether that makes the link wrong is a judgment call."
+0c255cb3ff,002,contribute/new-content/open-a-pr.md,no,Only links to the Hugo shortcodes page for debugging; nothing it says changes.
+e0aebd6572,003,reference/_index.md,yes,"Index of the reference section; the new page `reference/labels-annotations-taints.md` (well-known labels such as `kubernetes.io/arch`) is not listed."
+7bc8347c82,004,setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md,no,Has no `DOWNLOAD_DIR` or Flatcar text; the trigger only adds backticks.
+34ee3953a6,004,setup/production-environment/container-runtimes.md,no,Has no `DOWNLOAD_DIR` or Flatcar text; the trigger change is cosmetic backticks.
+c1bd26451e,004,setup/production-environment/tools/kubeadm/troubleshooting-kubeadm.md,no,"Mentions read-only `/usr` on Fedora CoreOS for flex-volume, unrelated to `DOWNLOAD_DIR`; the trigger is formatting only."
+c79355abb0,005,contribute/style/style-guide.md,no,Writing style rules only; no mention of deprecated API versions such as `v1beta1` or `kubectl-convert`.

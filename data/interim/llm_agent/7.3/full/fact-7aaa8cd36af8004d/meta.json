@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-7aaa8cd36af8004d",
+  "old_value": "--enable-admission-plugins",
+  "superseding": {"new_value": "--enable-admission-controllers", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "--admission-plugins-list"},
+  "additive": {"new_information": "Operational guidance for applying the admission flag via static Pod manifests, kubeadm extraArgs and systemd, rolling out changes across HA replicas, webhook failure policy, and diagnosing rejected requests."},
+  "notes": "Also updated the sentence about --admission-control being replaced, appending the v1.21 statement; the historical --admission-control references were left alone."
+}

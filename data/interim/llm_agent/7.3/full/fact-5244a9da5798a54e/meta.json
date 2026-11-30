@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-5244a9da5798a54e",
+  "old_value": "v1.6",
+  "superseding": {"new_value": "v1.9", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "v1.3"},
+  "additive": {"new_information": "Environment variables from Secrets are fixed at container start while mounted Secret volumes are refreshed by the kubelet, plus immutable Secrets and versioned-name rotation."},
+  "notes": "Superseding page also changed the min-kubernetes-server-version front matter from v1.6 to v1.9."
+}

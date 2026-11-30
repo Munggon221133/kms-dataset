@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-a46edfa228e7b95b",
+  "old_value": "Always",
+  "superseding": {"new_value": "OnFailure", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "OnFailure"},
+  "additive": {"new_information": "Describes the kubelet's exponential restart back-off (10s doubling to a 5 minute cap, reset after 10 minutes) and how to observe restarts with kubectl."},
+  "notes": "superseding.md only edits daemonset.md; the other three pages stating the fact are not part of this folder."
+}

@@ -1,0 +1,56 @@
+item_id,event_no,doc_id,answer,note
+ec6d1ee2db,111,concepts/services-networking/service.md,no,"No ""node-hello"" image or sample ""Hostname:"" output; only topically related."
+a3257e0290,111,tasks/manage-kubernetes-objects/update-api-object-kubectl-patch.md,unsure,"Uses ""gcr.io/google-samples/node-hello:1.0"" which the PR replaces with hello-app, but the trigger diff only changes sample hostname output so it is unclear the old image is broken."
+bc9fc283f4,111,tasks/tools/_index.md,no,Tool index page has nothing about the sample hello image or its output.
+3886c4ddfd,111,tasks/extend-kubernetes/http-proxy-access-api.md,unsure,"Starts a sample app with ""--image=gcr.io/google-samples/node-hello:1.0""; PR replaces node-hello with hello-app but the diff does not show the old image is unusable."
+2a92fe75c1,112,tasks/debug/debug-cluster/kubectl-node-debug.md,yes,"Has the same sentence ""If you need a privileged pod, create it manually."" which the trigger extends with ""--profile=sysadmin""."
+c401fd94ca,112,tutorials/stateful-application/mysql-wordpress-persistent-volume.md,no,Only links to debugging pages; nothing about kubectl debug profiles.
+aa6c8ec47b,112,concepts/architecture/control-plane-node-communication.md,no,No mention of kubectl debug or debugging profiles.
+4cbfb8c2f7,113,tasks/configure-pod-container/assign-memory-resource.md,no,"Covers container memory requests/limits but not memory-backed ""emptyDir"" volumes."
+c6cd321954,113,concepts/storage/volumes.md,yes,"Describes ""emptyDir.medium"" set to ""Memory"" (tmpfs) and its sizing without the new caution about unbounded memory use and ""sizeLimit""."
+8896564fe7,113,tasks/run-application/horizontal-pod-autoscale.md,no,Autoscaling page has nothing about memory-backed emptyDir volumes.
+dbd00dd519,114,concepts/containers/images.md,no,No discussion of ServiceAccount credential revocation on Pod deletion.
+0d794f7b96,114,reference/access-authn-authz/service-accounts-admin.md,yes,"States a token ""expires either when the pod is deleted"" without the finalizer / 60s past ""deletionTimestamp"" clarification."
+9ab1444868,114,concepts/security/rbac-good-practices.md,no,Only topically related; no statement about token expiry on Pod deletion.
+f376732590,115,reference/setup-tools/kubeadm/kubeadm-init.md,unsure,"Uses flat ""generated/kubeadm_init.md"" include while the trigger moves generated files into per-command subfolders; cannot tell if kubeadm_init files moved too."
+3c33c85579,115,reference/setup-tools/kubeadm/kubeadm-init-phase.md,no,No generated include paths appear in the document as shown.
+5236eb2e87,115,reference/setup-tools/kubeadm/kubeadm-upgrade.md,unsure,"Uses flat ""generated/kubeadm_upgrade_plan.md"" style includes; the trigger relocates only kubeadm_config files so impact is unclear."
+5822c58ce0,115,reference/setup-tools/kubeadm/kubeadm-token.md,unsure,"Uses flat ""generated/kubeadm_token_create.md"" style includes; unclear whether those were relocated like kubeadm_config."
+d715582b13,115,setup/production-environment/tools/kubeadm/control-plane-flags.md,no,"Mentions the ""kubeadm config print init-defaults"" command only; no include paths affected."
+db46ad8430,115,reference/setup-tools/kubeadm/kubeadm-join.md,unsure,"Uses flat ""generated/kubeadm_join.md"" include; unclear whether the new subfolder layout applies to it."
+b296c559f3,115,reference/setup-tools/kubeadm/kubeadm-version.md,unsure,"Uses flat ""generated/kubeadm_version.md"" include; unclear whether the new subfolder layout applies to it."
+ab27901499,115,reference/setup-tools/kubeadm/kubeadm-reset.md,unsure,"Uses flat ""generated/kubeadm_reset.md"" include; unclear whether the new subfolder layout applies to it."
+3c2b62424a,116,concepts/scheduling-eviction/taint-and-toleration.md,no,"Trigger only fixes the typo ""muximum""; nothing here depends on it."
+332c454cf7,116,concepts/extend-kubernetes/compute-storage-net/device-plugins.md,no,"Trigger only fixes the typo ""muximum""; nothing here depends on it."
+0ccd74d7e4,116,contribute/new-content/open-a-pr.md,no,"Trigger only fixes the typo ""muximum""; nothing here depends on it."
+eed6762411,117,tutorials/_index.md,yes,"Tutorial index lists Configuration tutorials and must list the new ""pod-sidecar-containers"" tutorial."
+6cd623cd48,117,concepts/workloads/pods/sidecar-containers.md,no,Concept page is not wrong; a link to the new tutorial would only be an optional see-also.
+80cd63074a,118,concepts/overview/components.md,no,Trigger only rewraps long lines; no knowledge change.
+b989d85c56,118,concepts/architecture/control-plane-node-communication.md,no,Trigger only rewraps long lines; no knowledge change.
+617d534fc7,118,concepts/cluster-administration/logging.md,no,Trigger only rewraps long lines; no knowledge change.
+c8b2357432,119,reference/networking/virtual-ips.md,no,"No link to ""cluster-administration/manage-deployment""."
+72c966cb14,119,tasks/administer-cluster/kubelet-config-file.md,no,"No link to ""cluster-administration/manage-deployment""."
+d00ca5d3e2,119,tasks/configure-pod-container/configure-pod-configmap.md,no,"No link to ""cluster-administration/manage-deployment""."
+e0022efd9b,119,concepts/workloads/controllers/deployment.md,yes,"Links to ""/docs/concepts/cluster-administration/manage-deployment/#canary-deployments"", the old target the trigger repoints to ""workloads/management""."
+fd156f0a8d,119,concepts/windows/intro.md,no,"No link to ""cluster-administration/manage-deployment""."
+f2adb88910,119,tasks/administer-cluster/encrypt-data.md,no,"No link to ""cluster-administration/manage-deployment""."
+7bc3ba7c79,119,tasks/administer-cluster/decrypt-data.md,no,"No link to ""cluster-administration/manage-deployment""."
+6b2a32549f,119,tasks/administer-cluster/kms-provider.md,no,"No link to ""cluster-administration/manage-deployment""."
+2d300fa47c,120,reference/node/_index.md,yes,"Node reference index lists its pages and must add the new ""kubelet-files"" page."
+f4ec8f2c0a,121,setup/production-environment/tools/kubeadm/install-kubeadm.md,no,Trigger only rewraps lines and fixes grammar; nothing here becomes wrong.
+1d22b2ec7a,121,setup/production-environment/tools/kubeadm/high-availability.md,no,Trigger only rewraps lines and fixes grammar; nothing here becomes wrong.
+f943a69108,121,reference/setup-tools/kubeadm/kubeadm-init.md,no,"Trigger is cosmetic; no link to the removed ""#whats-next"" anchor."
+084696ba2b,121,concepts/cluster-administration/addons.md,no,Trigger only rewraps lines and fixes grammar; nothing here becomes wrong.
+9a8bb37860,121,setup/production-environment/tools/kubeadm/ha-topology.md,no,Trigger only rewraps lines and fixes grammar; nothing here becomes wrong.
+2d43619043,122,concepts/containers/images.md,no,"Says ""create one secret for each registry"" which stays consistent; it does not repeat the removed ""kubelet checks"" claim."
+620c9d34f5,122,tasks/configure-pod-container/configure-service-account.md,no,"Only covers adding ""imagePullSecrets"" to a ServiceAccount; nothing contradicted."
+eac5e8ca58,122,concepts/configuration/secret.md,no,"Describes ""imagePullSecrets"" generally; nothing becomes wrong."
+46483d613d,123,tutorials/security/apparmor.md,no,"No ""OpenAPIV3"" or feature-state shortcode involved."
+2b9eccabea,123,concepts/architecture/control-plane-node-communication.md,no,"Its Konnectivity ""feature-state for_k8s_version"" is unrelated to the OpenAPIV3 gate."
+fc93c21e60,123,concepts/architecture/controller.md,no,No OpenAPI v3 or feature gate content.
+ca6f59665f,124,concepts/architecture/nodes.md,no,"Mentions node labels generally but nothing about ""node-role.kubernetes.io/*""."
+512c26cbcb,124,concepts/overview/working-with-objects/annotations.md,no,No mention of node role labels.
+e48326a550,124,tasks/manage-kubernetes-objects/declarative-config.md,no,No mention of node role labels.
+bced873a4b,125,contribute/style/page-content-types.md,yes,"Refers to ""i18n/en.toml"" and ""i18n/ko.toml"" while strings now live in ""i18n/<lang>/<lang>.toml"" with no symlink."
+b11fcfde79,125,contribute/style/style-guide.md,no,"No ""i18n"" paths or hugo language config."
+e7d59e1172,125,home/_index.md,no,"No ""i18n"" paths or localization setup."

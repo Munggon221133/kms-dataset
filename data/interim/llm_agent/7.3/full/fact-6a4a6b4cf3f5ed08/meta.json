@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-6a4a6b4cf3f5ed08",
+  "old_value": "10s, 20s, 40s",
+  "superseding": {"new_value": "5s, 10s, 20s", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "30s, 60s, 120s"},
+  "additive": {"new_information": "Explains how to diagnose restart loops using Last State, exit codes, kubectl logs --previous, probe-caused restarts and events."},
+  "notes": "Additive page quotes the old back-off sequence unchanged."
+}

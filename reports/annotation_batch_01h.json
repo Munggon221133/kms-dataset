@@ -1,0 +1,23 @@
+{
+  "annotator_kind": "human",
+  "annotators": 1,
+  "items": 119,
+  "answer_files": [
+    "annotation\\batch_01h\\answers_Mark.csv"
+  ],
+  "impact_labels": {
+    "yes": 19,
+    "no": 50
+  },
+  "decoy_labels": {
+    "no": 49,
+    "yes": 1
+  },
+  "decoy_should_change_rate": 0.02,
+  "impact_confirmed_rate": 0.2753623188405797,
+  "event_quality": {
+    "gold": 11,
+    "silver": 367,
+    "rejected": 16
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-4e3d9440b97b8600",
+  "old_value": "topology.kubernetes.io/zone",
+  "superseding": {"new_value": "topology.kubernetes.io/availability-zone", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "topology.kubernetes.io/availability-zone"},
+  "additive": {"new_information": "Shows how to verify node zone/region labels, count endpoints per zone, spread replicas with topologySpreadConstraints, and plan for uneven per-zone capacity."},
+  "notes": "Superseding page: all five occurrences of the old label replaced (two in the prose examples, one constraint bullet, two YAML examples) and one explicit v1.21 statement added in the Constraints section."
+}

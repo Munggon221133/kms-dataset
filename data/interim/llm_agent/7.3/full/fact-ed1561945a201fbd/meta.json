@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-ed1561945a201fbd",
+  "old_value": "`automountServiceAccountToken`",
+  "superseding": {"new_value": "`mountServiceAccountToken`", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "`automountApiToken`"},
+  "additive": {"new_information": "Hardening guidance: classify workloads by need for an API token, use one service account per workload, audit Pods and permissions, and use projected tokens with limited lifetime."},
+  "notes": "The additive page states the field name automountServiceAccountToken unchanged, which is the old value used exactly as the corpus does."
+}

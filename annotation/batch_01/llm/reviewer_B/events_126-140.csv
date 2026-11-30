@@ -1,0 +1,66 @@
+item_id,event_no,doc_id,answer,note
+28d0e98b5e,126,tasks/administer-cluster/safely-drain-node.md,no,Trigger only rewraps lines and fixes list formatting; nothing in the drain page depends on it.
+f40621fd07,126,concepts/extend-kubernetes/compute-storage-net/network-plugins.md,no,Trigger is formatting only; nothing here becomes wrong.
+eb8f7fccff,126,tasks/administer-cluster/migrating-from-dockershim/migrate-dockershim-dockerd.md,no,Only links to the CNI troubleshooting page; the trigger changes line wrapping only.
+6de2bd3cd3,126,tasks/administer-cluster/migrating-from-dockershim/_index.md,no,No page added/removed/moved; trigger is cosmetic.
+b0b24c1f63,127,concepts/cluster-administration/node-autoscaling.md,no,No mention of azureFile or vsphereVolume or the removed in-tree plugins.
+2bc755008d,127,concepts/storage/persistent-volumes.md,yes,Still lists `azureFile` and `vsphereVolume` as expandable/mount-option/raw-block/migrating in-tree types though trigger says both were removed in v1.30.
+693e737bd1,127,concepts/workloads/pods/downward-api.md,no,No reference to removed volume types.
+a51f1df150,128,concepts/scheduling-eviction/pod-priority-preemption.md,no,No mention of HNC or hierarchical namespaces.
+41df1b4a20,128,concepts/policy/resource-quotas.md,no,No mention of HNC or hierarchical namespaces.
+c30ae1e102,128,setup/production-environment/_index.md,yes,"Still recommends ""Hierarchical Namespaces"" (HNC blog link) for inheriting limits; trigger removes references to the archived HNC project."
+b38c7d3f0f,129,tasks/tools/install-kubectl-macos.md,no,Install page; nothing becomes wrong because kuberc was added.
+8a7f4e14bd,129,reference/kubectl/quick-reference.md,no,Shell `alias k=kubectl` tips remain valid; a kuberc link would be optional see-also only.
+163ec280b9,129,tasks/tools/install-kubectl-linux.md,no,Install page; unaffected by the new kuberc page.
+2d6342be31,129,tasks/tools/install-kubectl-windows.md,no,Install page; unaffected by the new kuberc page.
+2593fa61a2,130,reference/using-api/_index.md,no,Trigger only adds a tag reference to an existing page; no page added or moved in this index.
+165168976e,130,concepts/workloads/controllers/replicationcontroller.md,no,Unrelated to declarative validation tags.
+d8f43d11e2,130,concepts/extend-kubernetes/api-extension/apiserver-aggregation.md,no,Already links to declarative-validation page; nothing wrong.
+8f40f138d4,130,reference/using-api/api-concepts.md,no,"Field validation here covers fieldValidation levels, a different mechanism from declarative validation tags."
+9ec4b7e263,131,tutorials/stateful-application/basic-stateful-set.md,unsure,Links kubernetes/examples staging/persistent-volume-provisioning; cannot tell if broken like the removed vSphere example link.
+7623c9ccfb,131,concepts/storage/volume-snapshot-classes.md,no,No kubernetes/examples or vSphere examples link.
+93fbc1836a,131,tasks/administer-cluster/dns-debugging-resolution.md,unsure,Links kubernetes/examples staging/cluster-dns; cannot tell if broken like the removed vSphere example link.
+26bfdda35c,131,reference/labels-annotations-taints/_index.md,no,No example links of the removed kind.
+3a7babebac,131,tutorials/stateful-application/zookeeper.md,unsure,Links kubernetes/examples staging/persistent-volume-provisioning; cannot tell if broken like the removed vSphere example link.
+17850b33b6,131,tasks/access-application-cluster/configure-dns-cluster.md,unsure,Links kubernetes/examples staging/cluster-dns; cannot tell if broken like the removed vSphere example link.
+4a5a3ee909,132,reference/kubectl/_index.md,no,Trigger only swaps one link target in conventions page; nothing here wrong.
+b50b39e50e,132,concepts/configuration/overview.md,no,Is the old link target; its content is unchanged and not made wrong.
+aaf6302f35,132,concepts/overview/working-with-objects/_index.md,no,Unrelated to the link swap.
+3535740a1b,132,reference/kubectl/quick-reference.md,no,Unrelated to the link swap.
+7d51a7d6d0,133,concepts/workloads/pods/_index.md,yes,"Holds ""Pod security settings"" securityContext and RuntimeClass content that the new advanced-pod-config page now covers (moved/duplicated)."
+8eba366d9f,134,tasks/administer-cluster/manage-resources/quota-memory-cpu-namespace.md,no,No mention of Pod resize.
+b84eea91ae,134,tutorials/kubernetes-basics/expose/expose-intro.md,no,No mention of Pod resize.
+fa3e319cdc,134,concepts/configuration/manage-resources-containers.md,no,No statement about resizing that becomes wrong.
+426093b5dc,134,tasks/configure-pod-container/assign-pod-level-resources.md,no,Says in-place resize unsupported for pod-level resources; consistent with trigger's container-level resize.
+021ad270e8,134,concepts/workloads/autoscaling/horizontal-pod-autoscale.md,no,No resize statement that becomes wrong.
+0576a9589e,134,tasks/administer-cluster/manage-resources/memory-constraint-namespace.md,no,No mention of Pod resize.
+4c15f1b4a5,134,tasks/configure-pod-container/quality-service-pod.md,no,No mention of Pod resize.
+5024641ce7,134,concepts/workloads/pods/pod-qos.md,no,No resize statement that becomes wrong.
+725ce02e8f,134,tasks/administer-cluster/manage-resources/cpu-constraint-namespace.md,no,No mention of Pod resize.
+f16c9c3bbf,135,reference/access-authn-authz/kubelet-authn-authz.md,yes,Maps HTTP GET to the `get` verb and all other paths to `nodes/proxy`; without the warning readers would treat get on nodes/proxy as read-only.
+804db43dbf,135,concepts/security/rbac-good-practices.md,yes,"Section ""Access to proxy subresource of Nodes"" does not say that even the get verb allows command execution."
+3cdba366cc,135,reference/access-authn-authz/rbac.md,no,No nodes/proxy content; only generic read-only roles.
+e00887d00a,135,tasks/configure-pod-container/static-pod.md,no,No nodes/proxy content.
+d0b3483c15,136,concepts/windows/intro.md,yes,"States Windows nodes supported on ""Windows Server 2019 or Windows Server 2022"" and lists 2019 in compatibility list; trigger drops 2019 and adds 2025."
+ac578d58fe,136,concepts/scheduling-eviction/assign-pod-node.md,no,No Windows build values or Server versions.
+b8c740b32d,136,tasks/configure-pod-container/configure-gmsa.md,unsure,Example image uses windowsservercore-ltsc2019 though trigger drops Server 2019 from the version table; unclear if it must change.
+8f0d9fae65,137,tasks/configure-pod-container/assign-pod-level-resources.md,no,Trigger only adds hl_lines highlight options to code samples; presentation only.
+ffc2a297e3,137,tasks/configure-pod-container/quality-service-pod.md,no,Trigger is highlight formatting only.
+c2f57a1f19,137,tasks/configure-pod-container/assign-cpu-resource.md,no,Trigger is highlight formatting only.
+66863a306e,138,tutorials/kubernetes-basics/update/update-intro.md,yes,"Uses `export NODE_PORT=""$(...)""` POSIX syntax that the trigger says fails in PowerShell/cmd; same prerequisite needed."
+88f5a30cb7,138,tutorials/kubernetes-basics/expose/expose-intro.md,yes,"Uses `export` and `$()` commands, the same POSIX-only limitation the trigger documents."
+0d6cc09932,138,concepts/architecture/_index.md,no,Concept page with no shell commands.
+ab5f0155ca,138,tutorials/kubernetes-basics/explore/explore-intro.md,yes,"Uses `export POD_NAME=""$(...)""` POSIX syntax, same limitation as the trigger."
+4a5201f3e0,138,concepts/overview/kubernetes-api.md,no,Concept page with no shell commands.
+03be09cc13,138,tutorials/kubernetes-basics/scale/scale-intro.md,yes,"Uses `export NODE_PORT=""$(...)""` POSIX syntax, same limitation as the trigger."
+4fc1d29126,138,tutorials/kubernetes-basics/deploy-app/deploy-intro.md,yes,"Uses `export POD_NAME=$(...)` POSIX syntax, same limitation as the trigger."
+587bafbe14,139,tasks/run-application/horizontal-pod-autoscale-walkthrough.md,yes,Runs `kubectl autoscale deployment php-apache --cpu-percent=50`; the flag is replaced by `--cpu`.
+8e510dbc0a,139,reference/kubectl/_index.md,yes,Syntax table for autoscale still shows `[--cpu-percent=CPU]`.
+b279f41adc,139,concepts/workloads/controllers/deployment.md,yes,Example `kubectl autoscale ... --cpu-percent=80` uses the replaced flag.
+6b74d740a3,139,concepts/workloads/pods/pod-lifecycle.md,no,No kubectl autoscale or --cpu-percent usage.
+6752cec07f,139,reference/using-api/server-side-apply.md,yes,Example `kubectl autoscale deployment nginx-deployment --cpu-percent=50` uses the replaced flag.
+065bbdfdd1,139,tasks/extend-kubernetes/configure-aggregation-layer.md,no,No kubectl autoscale usage.
+16491b18da,140,concepts/overview/working-with-objects/storage-version.md,no,"Trigger is a single typo fix (""limtations""); not present here."
+2b03eb9fbd,140,concepts/workloads/pods/pod-lifecycle.md,no,Typo-only trigger; nothing depends on it.
+489600ede9,140,concepts/windows/user-guide.md,no,Typo-only trigger; nothing depends on it.
+da5ff67a2d,140,concepts/windows/_index.md,no,Typo-only trigger; nothing depends on it.

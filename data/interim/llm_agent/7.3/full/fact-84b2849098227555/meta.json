@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-84b2849098227555",
+  "old_value": ".yaml, .yml, or .json",
+  "superseding": {"new_value": ".yaml and .json (.yml dropped)", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": ".yaml, .json, or .toml"},
+  "additive": {"new_information": "Describes repository layout patterns for manifest directories: one directory per app, recursive apply with -R, file ordering by name, and keeping non-manifest files out of the directory."},
+  "notes": "superseding.md edit covers the only sentence stating the fact (one place)."
+}

@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-ab365d70632a80e0",
+  "old_value": "cluster.local",
+  "superseding": {"new_value": "k8s.local", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "cluster.internal"},
+  "additive": {"new_information": "Explains that the cluster domain is set by both the kubelet clusterDomain setting and the CoreDNS zone, how the Pod resolv.conf search path and ndots:5 option work, and how to tune ndots with dnsConfig."},
+  "notes": "superseding.md replaces all six occurrences (three assumption sentences and three kubernetes.default.svc FQDNs) in certificates.md; the other three pages stating the fact are not in this folder."
+}

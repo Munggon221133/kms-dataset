@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-a12777d6a1d0e2a6",
+  "old_value": "rbac.authorization.k8s.io",
+  "superseding": {"new_value": "authz.k8s.io", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "policy.k8s.io"},
+  "additive": {"new_information": "Shows how to filter kubectl api-resources by API group, check permissions with kubectl auth can-i (including --list and --as), and generate roles with kubectl create role/clusterrole and --dry-run."},
+  "notes": "Superseding edit applies to the four RBAC rows (clusterroles, clusterrolebindings, roles, rolebindings) in the resource types table of kubectl overview."
+}

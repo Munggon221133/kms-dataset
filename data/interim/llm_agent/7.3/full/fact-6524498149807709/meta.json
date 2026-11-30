@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-6524498149807709",
+  "old_value": "system:authenticated",
+  "superseding": {"new_value": "system:all-authenticated", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "system:authorized"},
+  "additive": {"new_information": "Explains the other built-in groups, binding rules to groups in RBAC, testing group rules with kubectl auth can-i --as-group, and cautions about broad group bindings."},
+  "notes": ""
+}

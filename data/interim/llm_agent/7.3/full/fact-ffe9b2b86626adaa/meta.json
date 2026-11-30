@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-ffe9b2b86626adaa",
+  "old_value": "/etc/kubernetes/pki",
+  "superseding": {"new_value": "/etc/kubernetes/certs", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "/etc/kubernetes/certs"},
+  "additive": {"new_information": "Describes how to back up, verify and restore the kubeadm certificate directory and kubeconfig files, including what to do if a custom cert directory is used."},
+  "notes": "/etc/kubernetes/certs is fictional. Superseding edited only kubeadm-certs.md; /var/lib/kubelet/pki paths left unchanged since they are a different directory."
+}

@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-86def7428f6b197f",
+  "old_value": "24 hours",
+  "superseding": {"new_value": "8 hours", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "48 hours"},
+  "additive": {"new_information": "Describes how to list bootstrap tokens, create tokens with a custom description and usage, and delete tokens manually, including the token-ttl 0 option for tokens that never expire and its security caveat."},
+  "notes": ""
+}

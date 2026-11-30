@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-f879e8bd36ee1380",
+  "old_value": "cbr0",
+  "superseding": {"new_value": "kbr0", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "kbr0"},
+  "additive": {"new_information": "Gives troubleshooting steps for kubenet: inspecting bridge and veth pairs, checking pod CIDR and routes, MTU override flag, and the bridge-nf-call-iptables sysctl."},
+  "notes": "kbr0 is a fictional name. Additive page mentions cbr0 exactly as the corpus does."
+}

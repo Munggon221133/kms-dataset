@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-2a854cfa8c839c7e",
+  "old_value": "use verb",
+  "superseding": {"new_value": "admit verb", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "bind verb"},
+  "additive": {"new_information": "How to audit who can use a policy: impersonated kubectl auth can-i checks, finding roles and bindings that reference podsecuritypolicies, and resourceNames pitfalls."},
+  "notes": "Superseding edited via sed instead of the Edit tool in this folder; all five statements of the verb in concepts/policy/pod-security-policy.md were changed. The page's other mentions of 'use' as a plain English word were left."
+}

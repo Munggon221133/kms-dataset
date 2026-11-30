@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-0d508981eb9ae14b",
+  "old_value": "allowVolumeExpansion",
+  "superseding": {"new_value": "allowVolumeResize", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "volumeExpandable"},
+  "additive": {"new_information": "How PVC resize requests are checked at admission, the typical rejection message, the two-phase resize with the FileSystemResizePending condition, and how to verify the result."},
+  "notes": "Superseding edited the prose sentence and the YAML example field; additive page restates allowVolumeExpansion unchanged."
+}

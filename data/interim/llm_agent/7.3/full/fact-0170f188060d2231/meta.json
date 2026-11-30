@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-0170f188060d2231",
+  "old_value": "--eviction-hard or --eviction-soft",
+  "superseding": {"new_value": "--eviction-image-gc-signal", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "--image-gc-trigger-signal"},
+  "additive": {"new_information": "Gives guidance on sizing the high and low image GC thresholds per node type, a kubelet configuration file example, how to observe GC in logs and crictl, and caveats; it restates the eviction relationship unchanged."},
+  "notes": "Only one row in superseding.md states the fact; other rows mentioning --eviction-hard or eviction-soft (low-diskspace-threshold-mb) belong to different facts and were left unchanged. The page's section is concepts/cluster-administration."
+}

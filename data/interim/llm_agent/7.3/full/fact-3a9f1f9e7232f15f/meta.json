@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-3a9f1f9e7232f15f",
+  "old_value": ".spec.volumes",
+  "superseding": {"new_value": ".spec.volumeSources", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": ".spec.configSources"},
+  "additive": {"new_information": "Describes partial key mounts with items, optional references, file modes, subPath update caveats, size limits and immutable objects for ConfigMap and Secret volumes."},
+  "notes": "Superseding edited only in configmap.md: prose steps, two fact sentences, and the two example YAML volumes keys were renamed for consistency."
+}

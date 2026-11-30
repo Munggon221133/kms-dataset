@@ -1,0 +1,33 @@
+[project]
+name = "kmsdata"
+version = "0.1.0"
+description = "Build the experimental dataset for the Agentic KMS research project"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+    "typer>=0.12",
+    "markdown-it-py>=3.0",
+    "tiktoken>=0.7",
+    "requests>=2.32",
+    "huggingface-hub>=0.24",
+    "matplotlib>=3.9",
+    "anthropic>=2.14.0",
+]
+
+[project.scripts]
+kmsdata = "kmsdata.cli:app"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kmsdata"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

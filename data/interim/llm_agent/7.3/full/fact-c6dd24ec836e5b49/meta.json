@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-c6dd24ec836e5b49",
+  "old_value": "fsGroup",
+  "superseding": {"new_value": "volumeGroup", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "ownerGroup"},
+  "additive": {"new_information": "Explains the setgid bit behavior for fsGroup volumes, which volume types do not support ownership management, and workarounds such as init containers and supplementalGroups."},
+  "notes": "In superseding.md the prose mentions of fsGroup (ownership statements and example explanations) were renamed to volumeGroup, but the YAML example 'fsGroup: 2000', the fsGroupChangePolicy field names, and the explicit replacement sentence still mention fsGroup."
+}

@@ -1,0 +1,3 @@
+{"event_id": "syn-b2a8d188bd57e9d7-additive", "reason": "duplicate_of:fact-5fb105585b718383"}
+{"event_id": "syn-b2a8d188bd57e9d7-superseding", "reason": "duplicate_of:fact-5fb105585b718383"}
+{"event_id": "syn-b2a8d188bd57e9d7-conflicting", "reason": "duplicate_of:fact-5fb105585b718383"}

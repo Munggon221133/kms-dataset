@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-ab66d8da82575202",
+  "old_value": "1.17",
+  "superseding": {"new_value": "1.19", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "1.20"},
+  "additive": {"new_information": "Details when schema defaults are applied (on request decode, on etcd read, after mutating webhooks), that they are not persisted on read, and how nested defaults, null values and enum validation interact."},
+  "notes": "superseding.md edits the single place in custom-resources.md; the other page stating the fact is not in this folder. Additive page avoids stating any GA version."
+}

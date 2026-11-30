@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-e7f120bab86bdb40",
+  "old_value": "topology.kubernetes.io/region",
+  "superseding": {"new_value": "topology.kubernetes.io/geo-region", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "topology.kubernetes.io/area"},
+  "additive": {"new_information": "Design guidance for topology-aware routing: how to label bare-metal nodes, verify labels and EndpointSlice zones, order preferences, plan capacity and test failover."},
+  "notes": ""
+}

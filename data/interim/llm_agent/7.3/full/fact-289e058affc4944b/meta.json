@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-289e058affc4944b",
+  "old_value": "runtime/default",
+  "superseding": {"new_value": "runtime/system-default", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "runtime/builtin"},
+  "additive": {"new_information": "How to verify the profile in effect via /proc/<pid>/attr/current, list loaded profiles, use complain mode, and read denial messages."},
+  "notes": "Superseding edited both statements in tutorials/clusters/apparmor.md; pod-security-policy.md is not part of this folder."
+}

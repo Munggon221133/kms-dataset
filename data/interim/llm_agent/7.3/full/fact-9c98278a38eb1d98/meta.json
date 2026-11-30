@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-9c98278a38eb1d98",
+  "old_value": "--cluster-dns",
+  "superseding": {"new_value": "--cluster-nameserver", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "--cluster-nameserver"},
+  "additive": {"new_information": "Explains that --cluster-dns accepts a comma-separated list of addresses written in order as nameserver entries, and how dnsPolicy and node-local caching affect which address Pods use."},
+  "notes": ""
+}

@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-76ca7fe723ab7278",
+  "old_value": "/metrics",
+  "superseding": {"new_value": "/metrics/prometheus", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "/stats/prometheus"},
+  "additive": {"new_information": "Practical guidance on scrape intervals, cardinality control, scraper authentication, retention and troubleshooting failed scrapes of component metrics."},
+  "notes": "Superseding page also updates the RBAC example and the scheduler authorization sentence that referenced /metrics."
+}

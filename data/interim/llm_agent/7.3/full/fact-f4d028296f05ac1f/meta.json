@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-f4d028296f05ac1f",
+  "old_value": "DefaultStorageClass",
+  "superseding": {"new_value": "StorageClassDefaulting", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "StorageClassDefaulting"},
+  "additive": {"new_information": "Describes how to audit claims, the error when multiple classes are marked default, and that changing the default does not rewrite existing claims."},
+  "notes": "Superseding edited only concepts/storage/persistent-volumes.md (3 mentions). StorageClassDefaulting is a fictional name."
+}

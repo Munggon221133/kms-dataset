@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-77fb46b50ea90775",
+  "old_value": "--service-account-key-file",
+  "superseding": {"new_value": "--service-account-verify-key-file", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "--service-account-trusted-keys"},
+  "additive": {"new_information": "How to generate, distribute and rotate service account signing and verification key pairs, including multi-key files and troubleshooting rejected tokens."},
+  "notes": "The original sentence in authentication.md described the flag as for signing; kept as is apart from the flag name."
+}

@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-86a681c8352a0d56",
+  "old_value": "30 seconds",
+  "superseding": {"new_value": "60 seconds", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "90 seconds"},
+  "additive": {"new_information": "Explains that a Pod's terminationGracePeriodSeconds field sets a per-Pod grace period, that preStop hooks consume part of that budget, and that --grace-period=0 with --force skips graceful termination."},
+  "notes": ""
+}

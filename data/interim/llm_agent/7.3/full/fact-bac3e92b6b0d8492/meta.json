@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-bac3e92b6b0d8492",
+  "old_value": "1.18",
+  "superseding": {"new_value": "1.21", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "1.19"},
+  "additive": {"new_information": "Shows how to identify which DNS add-on runs by container image, read the CoreDNS Corefile plugins, add a stub domain, and scale the DNS Deployment."},
+  "notes": ""
+}

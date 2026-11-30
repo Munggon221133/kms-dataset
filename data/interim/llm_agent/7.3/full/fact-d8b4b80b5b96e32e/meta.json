@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-d8b4b80b5b96e32e",
+  "old_value": "ready, serving, and terminating",
+  "superseding": {"new_value": "ready, serving, and draining", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "ready and reachable"},
+  "additive": {"new_information": "Shows kubectl and jq commands to inspect EndpointSlice endpoint conditions, how to treat unset conditions, and how to observe them during a rollout."},
+  "notes": "Fact appears in release-notes entries (two places edited in superseding.md); the original text of those entries was rewritten with draining in place of terminating."
+}

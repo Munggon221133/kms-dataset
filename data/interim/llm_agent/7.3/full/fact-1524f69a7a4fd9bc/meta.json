@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-1524f69a7a4fd9bc",
+  "old_value": "v1.15.0",
+  "superseding": {"new_value": "v1.18.0", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "v1.17.0"},
+  "additive": {"new_information": "A step-by-step worked example of running kubeadm upgrade node phases individually on worker and secondary control-plane nodes, with verification and troubleshooting."},
+  "notes": ""
+}

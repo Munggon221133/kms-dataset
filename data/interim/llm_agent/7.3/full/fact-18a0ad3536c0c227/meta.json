@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-18a0ad3536c0c227",
+  "old_value": "ca.key",
+  "superseding": {"new_value": "ca-private.key", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "ca-key.pem"},
+  "additive": {"new_information": "Operational guidance for protecting, backing up, verifying and restoring the cluster CA private key and PKI directory, including permission settings and a certificate/key match check."},
+  "notes": "superseding.md changes the Kubernetes CA key file name only; front-proxy-ca.key and sa.key are left unchanged. Only implementation-details.md is edited here; the other pages that state the fact are not in this folder."
+}

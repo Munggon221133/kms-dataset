@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-3dd2376119c259a2",
+  "old_value": "0",
+  "superseding": {"new_value": "less than 5 (seconds)", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "less than 30 (seconds)"},
+  "additive": {"new_information": "Explains sizing the grace period around preStop hooks, per-deletion --grace-period overrides, observing termination, rolling-update ordering and PodDisruptionBudget interaction."},
+  "notes": "Fact is phrased as a lower bound; new values redefine the threshold. Superseding page edited in one paragraph that states the fact twice."
+}

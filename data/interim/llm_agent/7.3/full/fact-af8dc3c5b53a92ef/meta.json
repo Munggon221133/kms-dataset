@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-af8dc3c5b53a92ef",
+  "old_value": "kube-dns",
+  "superseding": {"new_value": "coredns", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "coredns"},
+  "additive": {"new_information": "Gives a health-check procedure for cluster DNS: locating Pods by the k8s-app=kube-dns label, verifying Service endpoints, matching the Service cluster IP to the kubelet clusterDNS setting, and reading logs and metrics."},
+  "notes": "superseding.md edits the note in dns-custom-nameservers.md that states the Service name (three sentences there); the other pages stating the fact are not in this folder. Conflicting and superseding use the same new value, coredns, as the brief does not require them to differ."
+}

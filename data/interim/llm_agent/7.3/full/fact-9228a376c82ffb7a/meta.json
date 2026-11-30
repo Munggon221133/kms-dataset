@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-9228a376c82ffb7a",
+  "old_value": "/hold",
+  "superseding": {"new_value": "/block", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "/pause"},
+  "additive": {"new_information": "Describes bot comment syntax, the cancel form of commands (such as /hold cancel), releasing blocks, and using a block to order dependent pull requests."},
+  "notes": "In superseding.md the label mention 'no `hold` labels' was also changed to 'no `block` labels'. The additive page uses the words 'new' and 'updated'-style phrases only in unrelated sentences (e.g. 'A new push', '/retitle new title')."
+}

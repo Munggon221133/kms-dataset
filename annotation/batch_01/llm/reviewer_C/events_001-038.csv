@@ -1,0 +1,128 @@
+item_id,event_no,doc_id,answer,note
+2f77d71650,001,concepts/workloads/_index.md,no,The workloads overview links to garbage collection without specifying any cascade values.
+bcf79c53aa,001,tasks/job/automated-tasks-with-cron-jobs.md,no,The CronJob cleanup instructions use ordinary deletion and do not pass a Boolean cascade flag.
+01eecb06db,001,concepts/workloads/controllers/replicaset.md,yes,The ReplicaSet orphaning procedure still tells readers to use the deprecated --cascade=false value.
+f00a69e303,002,concepts/workloads/pods/_index.md,no,The Pod reference links use the current-documentation version parameter without explaining shortcode behavior.
+34332a5a48,002,contribute/advanced.md,no,The advanced contribution guide does not teach how to choose a version shortcode.
+5f88b2f40e,002,concepts/architecture/nodes.md,no,The node guide uses versioned reference links without describing the authoring behavior of those shortcodes.
+f9aaa04b16,002,concepts/configuration/secret.md,no,The Secret documentation uses version parameters in links without making claims about their behavior.
+5d97a608ee,002,reference/using-api/server-side-apply.md,no,The apply reference uses version shortcodes in API links without teaching their syntax.
+0c255cb3ff,002,contribute/new-content/open-a-pr.md,no,The PR guide already links to the shortcode reference and its build instructions still apply.
+e0aebd6572,003,reference/_index.md,yes,The reference landing page needs to list the new well-known labels and annotations reference.
+7bc8347c82,004,setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md,no,The cluster setup guide delegates kubeadm installation and the Flatcar setting itself is unchanged.
+34ee3953a6,004,setup/production-environment/container-runtimes.md,no,The container runtime instructions do not depend on the Markdown styling of kubeadm's DOWNLOAD_DIR note.
+c1bd26451e,004,setup/production-environment/tools/kubeadm/troubleshooting-kubeadm.md,no,The troubleshooting guide needs no change for the code formatting of the Flatcar download path.
+c79355abb0,005,contribute/style/style-guide.md,no,The authoring style guide gives formatting rules and does not maintain API removal or migration guidance.
+ff3cf031d7,006,tasks/tls/manual-rotation-of-ca-certificates.md,yes,The rotation procedure links directly to the moved OpenSSL and cfssl sections at their old location.
+abcca2cf04,006,concepts/cluster-administration/_index.md,yes,The cluster administration index still lists certificate generation under its former concepts location.
+663a2cde12,006,concepts/cluster-administration/certificates.md,yes,The original certificate page duplicates the certificate-generation procedures moved to the new task page.
+f4a24d79d8,006,reference/access-authn-authz/authentication.md,yes,The X509 authentication section directs readers to the old location for the moved certificate-generation guidance.
+192a7e62bc,007,tasks/administer-cluster/access-cluster-api.md,yes,The cluster API guide contains the full in-Pod access procedure now housed in the dedicated task.
+1493b786bc,008,tasks/administer-cluster/namespaces.md,yes,The namespace guide says cross-namespace lookups require a fully qualified name even though the trigger demonstrates the shorter service.namespace form.
+619b8111e8,008,concepts/overview/components.md,no,The components overview correctly describes cluster DNS without teaching namespace-specific lookups.
+0e5fbbcb55,008,tasks/administer-cluster/dns-debugging-resolution.md,no,The troubleshooting guide already demonstrates reading the Pod resolver configuration and interpreting its search entries.
+ea97eed399,009,reference/scheduling/policies.md,no,The scheduler policy descriptions still apply after their navigation entry moves within the reference index.
+a3518337de,009,reference/tools.md,no,The tools overview descriptions remain accurate under the new reference navigation headings.
+e122673e02,009,reference/kubectl/_index.md,no,Reorganizing the top-level CLI links does not change the kubectl section landing page.
+3e7fd757dd,009,reference/using-api/_index.md,no,The API usage guide's versioning and persistence material does not depend on the reference index's navigation or library list.
+589ab2dc7e,009,reference/setup-tools/_index.md,no,The setup-tools landing page need not track the parent index's renamed CLI heading.
+4628983e5d,010,concepts/scheduling-eviction/kube-scheduler.md,no,The scheduler overview still describes scheduling correctly when the tuning task links to a configuration schema.
+57629aef1e,010,reference/scheduling/policies.md,no,The legacy Policy resource is distinct from the KubeSchedulerConfiguration schema used by the tuning task.
+da5242607a,010,reference/scheduling/config.md,no,The profile guide already identifies KubeSchedulerConfiguration v1beta1 and links to its type definition.
+42c49227b0,010,reference/_index.md,yes,The Config APIs index needs to include the newly referenced scheduler configuration schema.
+06d9f34bfe,011,reference/scheduling/policies.md,no,The policy guide already links to a valid definition of the Policy type for its examples.
+02d552ecc7,011,concepts/overview/kubernetes-api.md,no,The Kubernetes API overview does not document the legacy scheduler policy file.
+003d6eafc8,011,reference/_index.md,yes,The Config APIs index needs an entry for the new scheduler Policy v1 reference.
+4e0198ead7,011,tasks/administer-cluster/reserve-compute-resources.md,no,The compute reservation guide discusses resource accounting without teaching scheduler extender Policy configuration.
+a43880fbb8,012,concepts/extend-kubernetes/extend-cluster.md,no,The diagrams convey the same extension-point information after changing their hosting and embedding.
+971318e294,012,tasks/extend-kubectl/kubectl-plugins.md,no,The kubectl plugin guide does not use the relocated control-plane diagrams.
+45a1ee52d3,012,concepts/policy/pod-security-policy.md,no,PodSecurityPolicy guidance does not depend on how the cluster extension diagrams are embedded.
+fac9a834b6,013,reference/_index.md,no,The Config APIs index already links to the audit v1 reference that contains both resource types.
+3d4aae3d28,013,tasks/administer-cluster/securing-a-cluster.md,no,The security guide's recommendation to enable audit logging does not depend on the more precise resource links.
+e185667960,013,concepts/configuration/configmap.md,no,The ConfigMap guide does not describe audit policy or audit events.
+8b95809aa6,013,reference/access-authn-authz/extensible-admission-controllers.md,no,The webhook guide's descriptions of audit annotations remain accurate when the audit task refines its resource links.
+b212caf029,013,tasks/access-application-cluster/configure-access-multiple-clusters.md,no,Multiple-cluster credential configuration does not use the audit resource links.
+b8af1cd1d7,014,tasks/administer-cluster/declare-network-policy.md,yes,The network policy tutorial lists provider setup pages and needs to include the newly documented Antrea option.
+e0ddacdb9a,015,setup/production-environment/windows/intro-windows-in-kubernetes.md,yes,The Windows overview cites the removed GMSA limitations section and describes the superseded containerd network-share restriction.
+8a04d60ac3,015,tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md,no,CustomResourceDefinition setup does not depend on the containerd OS build or SMB behavior for Windows GMSA.
+71c1046279,015,setup/production-environment/windows/user-guide-windows-containers.md,yes,The Windows workload guide presents GMSA access to domain resources without the containerd prerequisite and SMB limitation.
+92af6160fb,016,tasks/administer-cluster/memory-manager.md,no,The Node Allocatable memory reservation explanation does not depend on the trigger's formatting and link cleanup.
+45f01fb6ed,016,tasks/access-application-cluster/configure-access-multiple-clusters.md,no,Cluster-context setup does not use the revised Node Allocatable terminology or eviction destination.
+0172eb565f,016,concepts/configuration/manage-resources-containers.md,no,The container resource guide's Node Allocatable link and description remain accurate after the wording edits.
+a223b7200f,016,tasks/manage-daemon/update-daemon-set.md,yes,The stuck DaemonSet rollout troubleshooting still points to the old out-of-resource page for node pressure.
+2317bf1686,017,setup/production-environment/windows/intro-windows-in-kubernetes.md,no,The Windows guide cites the policy's user and group settings without recommending the changed authorization practice.
+0657b1cd2f,017,concepts/security/pod-security-standards.md,yes,The Pod Security Standards page should identify the PodSecurity admission replacement where it discusses enforcement alternatives.
+9476e5a3c3,017,concepts/workloads/pods/_index.md,no,The Pod overview's privileged-container pointer does not teach PodSecurityPolicy authorization or migration.
+abba26b1a3,018,tasks/run-application/run-replicated-stateful-application.md,yes,The stateful application recovery test still passes the deprecated --delete-local-data flag to kubectl drain.
+e5d6dd8096,018,concepts/workloads/pods/disruptions.md,no,The disruptions guide describes eviction during a drain without using the renamed option.
+047994a3cc,018,concepts/services-networking/service.md,no,The Service guide does not instruct readers to drain nodes with the deprecated option.
+cbb6c8d460,018,setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md,yes,The kubeadm node removal procedure still uses --delete-local-data.
+eced26eee7,019,concepts/configuration/secret.md,yes,The Secret reference's Pod usage restrictions omit the static Pod exception.
+7166c0ff07,019,concepts/workloads/pods/_index.md,yes,The Static Pods section omits that their specs cannot reference Kubernetes API objects.
+58e9f647bb,019,concepts/configuration/configmap.md,yes,The ConfigMap reference explains Pod spec references without stating the static Pod restriction.
+f83b367cee,019,tasks/administer-cluster/kubeadm/kubeadm-certs.md,no,The kubeadm certificate guide uses static manifests to restart the control plane without referring to API objects.
+fe1a7a0abe,019,concepts/workloads/controllers/daemonset.md,no,The DaemonSet guide already explains that static Pods do not depend on the API server and does not teach API object references.
+15a8bd2a99,020,concepts/architecture/nodes.md,no,The node guide discusses cleaning up failed Pods without specifying owner-reference scope.
+e87afe0c3a,020,concepts/overview/working-with-objects/owners-dependents.md,yes,The owner-reference guide limits valid references to the same namespace and omits valid cluster-scoped owners and invalid-reference handling.
+896f0b899a,020,tasks/administer-cluster/use-cascading-deletion.md,no,The cascading deletion tutorial demonstrates valid references between resources in the same namespace.
+08c5e040b9,021,concepts/configuration/overview.md,yes,The configuration overview still contains the detailed image guidance consolidated into the images page.
+9d59b8fdda,021,tasks/access-application-cluster/web-ui-dashboard.md,no,Dashboard deployment through image URLs and credentials does not teach image pull defaulting.
+468ccba4ce,021,concepts/containers/_index.md,no,The containers landing page already points to the image guide for operational details.
+e422ac3f88,022,reference/setup-tools/kubeadm/_index.md,no,The kubeadm landing page would only repeat the presentation change to how the logo is embedded.
+ea730b9d09,022,setup/production-environment/tools/kubeadm/install-kubeadm.md,no,Reusing the local kubeadm logo would be an independent presentation change in the installation guide.
+6c8ea2a750,022,tasks/administer-cluster/kubeadm/adding-windows-nodes.md,no,Adding Windows nodes does not depend on how the kubeadm logo is hosted.
+053e0d30ee,022,setup/production-environment/tools/kubeadm/troubleshooting-kubeadm.md,no,The troubleshooting procedures do not depend on rendering the kubeadm logo.
+ffe508e32f,023,setup/production-environment/tools/kubeadm/install-kubeadm.md,yes,The install guide contains the port tables now centralized in the dedicated reference.
+1ea8080cb5,023,reference/_index.md,yes,The reference landing page needs a navigation entry for the new ports and protocols page.
+5a0f9576aa,024,reference/setup-tools/kubeadm/kubeadm-init-phase.md,no,The init-phase reference does not document pulling control-plane images into an offline or custom registry.
+c496c778e3,024,reference/setup-tools/kubeadm/kubeadm-alpha.md,no,The alpha command reference does not describe the image pre-pull workflow.
+e1845bf6ae,024,setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md,yes,The cluster setup guide treats pre-pulling as an optional connectivity check and omits its role as a requirement for offline setup.
+6f139700e1,025,concepts/architecture/garbage-collection.md,no,The garbage collection guide does not describe how Kubernetes interprets Docker registry credential keys.
+98b90fdd53,025,concepts/configuration/secret.md,yes,The Secret reference describes the same Docker format without explaining that Kubernetes accepts additional registry key patterns.
+b07fcdf831,025,tasks/configure-pod-container/pull-image-private-registry.md,no,The private-image task imports credentials produced by Docker and its exact registry examples remain valid.
+154db9221e,026,reference/access-authn-authz/authentication.md,no,The authentication reference does not reproduce the changed Windows file permission example.
+2c3fcd5d6c,026,concepts/storage/volumes.md,no,The general volume reference delegates projected volume details and does not describe Windows ACL inspection.
+e1a41b058a,027,contribute/review/for-approvers.md,yes,The approver guide's style-review instructions omit the clarified option of accepting correct content and tracking style fixes separately.
+9dd9f4810c,027,contribute/style/content-guide.md,no,The content guide defines writing standards and does not instruct approvers on filing style follow-up issues.
+31b3aa5e99,027,contribute/participate/roles-and-responsibilities.md,no,The roles guide describes approval permissions without defining how approvers should label style follow-ups.
+9956d7d4dd,027,contribute/advanced.md,no,The advanced contribution guide discusses process improvements without prescribing how to handle style issues during approval.
+d57da97aaf,028,tasks/extend-kubernetes/configure-multiple-schedulers.md,no,The multiple scheduler example targets v1beta2 which remains supported in the trigger.
+47e79bb2cc,028,reference/_index.md,yes,The Config APIs list needs to include the newly referenced v1beta3 scheduler configuration.
+39823fd4fd,028,concepts/scheduling-eviction/scheduler-perf-tuning.md,no,The performance guide's v1beta2 configuration reference remains valid for the version it describes.
+86b3fba505,028,reference/scheduling/policies.md,no,The legacy Policy guide's optional v1beta2 reference remains valid.
+1dd35ab464,028,concepts/scheduling-eviction/kube-scheduler.md,no,The scheduler overview's explicitly versioned v1beta2 link remains accurate.
+fa578be9d8,028,concepts/cluster-administration/system-traces.md,no,System tracing uses a separate component configuration API.
+e3aea600f3,028,concepts/scheduling-eviction/scheduling-framework.md,no,The framework guide describes extension points without limiting supported scheduler configuration API versions.
+dc530d5aa0,028,reference/labels-annotations-taints.md,no,The labels and taints reference does not advise which KubeSchedulerConfiguration version to use.
+a7aed1f453,029,tutorials/_index.md,yes,The tutorial index needs to list the new cluster-level Pod Security Standards tutorial under security.
+723dd6fa1b,030,reference/_index.md,yes,The configuration APIs index omits the kubelet v1alpha1 reference that covers CredentialProviderConfig.
+4f1d113bc0,031,tutorials/clusters/seccomp.md,yes,The old seccomp tutorial must move out of the retired Clusters section to match its new Security listing.
+144170417c,031,tutorials/hello-minikube.md,no,Hello Minikube does not direct readers to the relocated AppArmor or seccomp tutorials.
+acceacda55,031,tutorials/clusters/_index.md,yes,The Clusters landing page is obsolete after both of its tutorials move to Security.
+dace214ab9,032,tasks/administer-cluster/manage-resources/quota-pod-namespace.md,yes,The Pod quota walkthrough requires creating a namespace but omits the newly explicit permission prerequisite.
+7d64bc6d73,032,tasks/administer-cluster/manage-resources/memory-constraint-namespace.md,yes,The memory constraint walkthrough requires namespace creation and should state that prerequisite.
+a0abdde6a1,032,concepts/policy/limit-range.md,no,The LimitRange overview describes what administrators configure and does not teach the example namespace creation procedure.
+1c41762b27,032,tasks/administer-cluster/manage-resources/memory-default-namespace.md,yes,The memory default walkthrough omits the same namespace permission prerequisite and describes actual usage as the quota measure.
+7f9bdad199,032,tasks/administer-cluster/manage-resources/cpu-constraint-namespace.md,yes,The CPU constraint walkthrough requires creating a namespace but omits the permission prerequisite.
+ff7e3df6ae,032,tasks/configure-pod-container/quality-service-pod.md,yes,The QoS walkthrough requires creating its example namespace but omits the permission prerequisite.
+a6b4163e36,032,tasks/administer-cluster/manage-resources/quota-memory-cpu-namespace.md,yes,The resource quota walkthrough should state the namespace creation prerequisite and make clear that configured resource totals drive quota enforcement.
+d28953849e,033,tasks/debug-application-cluster/debug-cluster.md,no,The cluster debugging actions link to HA setup without relying on its changed topology prerequisites.
+492062cf07,033,concepts/overview/components.md,no,The components overview's pointer to kubeadm HA remains correct.
+8e2fb03120,033,setup/production-environment/tools/kubeadm/setup-ha-etcd-with-kubeadm.md,no,The external etcd task intentionally walks through a three-member example and already lists the per-host runtime prerequisite.
+d516f0c72d,034,setup/production-environment/tools/kubeadm/troubleshooting-kubeadm.md,no,The troubleshooting guide scopes Docker commands to Docker and its crictl link still leads to the applicable instructions.
+d0d902f9dd,034,reference/tools/_index.md,yes,The tools landing page should list the Docker-to-crictl mapping moved into its reference section.
+e1b30a03fb,034,tasks/debug-application-cluster/debug-application-introspection.md,no,The application debugging guide still points to the right page for using crictl.
+e550638f2c,035,reference/setup-tools/kubeadm/kubeadm-upgrade.md,no,The kubeadm upgrade reference does not tell administrators to share admin.conf with additional users.
+d5284bd552,035,reference/setup-tools/kubeadm/kubeadm-kubeconfig.md,no,The command reference can still describe the kubeconfig user command independently of the new worked examples.
+74e1ba0560,035,tasks/tls/certificate-rotation.md,no,Kubelet certificate rotation does not depend on generating credentials for additional human users.
+7506a576be,035,setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md,no,The kubeadm setup guide already warns against sharing admin.conf and recommends kubeadm kubeconfig user.
+6664429bac,036,reference/scheduling/config.md,no,The scheduler configuration guide does not index apiserver configuration API versions.
+988b5f76d3,036,concepts/cluster-administration/system-traces.md,no,The tracing example uses an explicitly different apiserver API version than the new index entry.
+b166ed439e,036,reference/ports-and-protocols.md,no,Network port requirements are independent of documenting the apiserver configuration v1alpha1 schema.
+80e8c1053f,037,tasks/access-application-cluster/access-cluster.md,yes,The access task still instructs readers to scrape an automatically generated default ServiceAccount Secret.
+7930a0306c,037,concepts/configuration/secret.md,yes,The Secret guide implies that a Pod automatically gets a Secret-backed token and needs to distinguish this from explicit token Secret creation.
+dccebf378b,037,tasks/administer-cluster/safely-drain-node.md,no,The drain task's link to the API client section still works and does not rely on auto-generated token Secrets.
+b6037057e0,037,setup/_index.md,no,The setup landing page contains no directions for obtaining a ServiceAccount token.
+15e6e5fa8f,038,tasks/tools/_index.md,no,The tools index links to platform install guides without prescribing verification output formats.
+ceb020bcfc,038,tasks/tools/install-kubectl-windows.md,no,The Windows verification command still works and YAML output is an optional display format.
+adb135a1cd,038,tasks/tools/install-kubectl-macos.md,no,The macOS verification command still checks the client version without the optional YAML output.

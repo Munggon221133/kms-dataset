@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-2ba4e675670cb67a",
+  "old_value": "63 characters or less",
+  "superseding": {"new_value": "253 characters or less", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "128 characters or less"},
+  "additive": {"new_information": "Gives guidance on designing key naming schemes plus client-side and server-side dry-run validation of keys, and contrasts key rules with value rules."},
+  "notes": "Only annotations.md was edited for superseding, as the brief specifies; labels.md states the fact too but is not part of this folder."
+}

@@ -1,0 +1,29 @@
+{
+  "erase": {
+    "head_sha": "b93f898780b3cf40fedd4e9a00c51af9a27688bc",
+    "kind": "git",
+    "retrieved": "2026-11-30T05:35:23Z",
+    "url": "https://github.com/belindal/ERASE.git"
+  },
+  "k8s": {
+    "head_sha": "1d3e64d31f7f2fa48cfef7be690bc5d0bfd7e44f",
+    "kind": "git",
+    "retrieved": "2026-11-30T05:35:21Z",
+    "url": "https://github.com/kubernetes/website.git"
+  },
+  "text2kgbench": {
+    "doi": "10.5281/zenodo.7916716",
+    "kind": "zenodo",
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "record": "7916716",
+    "retrieved": "2026-11-30T05:35:41Z"
+  },
+  "wikicontradict": {
+    "kind": "huggingface",
+    "repo": "ibm-research/Wikipedia_contradict_benchmark",
+    "retrieved": "2026-11-30T05:35:26Z",
+    "revision": "c20e361f985ed480a659b35d98b49f2311fcd174"
+  }
+}

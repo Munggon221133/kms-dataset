@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-40f9a50860e535f1",
+  "old_value": "--certificate-key",
+  "superseding": {"new_value": "--cert-decryption-key", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "--control-plane-key"},
+  "additive": {"new_information": "Describes key format (64 hex characters), generating the key with kubeadm certs certificate-key, safe handling, the two-hour Secret lifetime, early deletion of the kubeadm-certs Secret and troubleshooting of decryption failures."},
+  "notes": "Superseding replaces all five occurrences in kubeadm-init.md and adds one explicit v1.21 statement after the first paragraph."
+}

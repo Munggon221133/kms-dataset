@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-59b9f1568f93b279",
+  "old_value": "--runtime-config",
+  "superseding": {"new_value": "--api-enablement", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "--enable-api-groups"},
+  "additive": {"new_information": "Syntax details of --runtime-config: api/all and api/legacy, per-resource settings, left-to-right evaluation, single-occurrence behavior, and verification steps."},
+  "notes": "Superseding page: all three mentions of --runtime-config (one inline with flag value, two in the webhook disable notes) changed; explicit statement added after the first."
+}

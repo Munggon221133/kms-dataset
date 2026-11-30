@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-76ae39944736e1d9",
+  "old_value": "NEVER `true` when a Pod is terminating",
+  "superseding": {"new_value": "`ready` stays `true` for a terminating Pod while the Pod's Ready condition is True", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "`ready` is `true` for a terminating Pod as long as the Pod's Ready condition remains True"},
+  "additive": {"new_information": "A nil ready condition should be treated as true by consumers, with guidance on choosing between ready, serving and terminating, merging slices and debugging with kubectl."},
+  "notes": "Additive page restates the old rule verbatim once, in the 'Choosing between conditions' section."
+}

@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-714f303ca13944f7",
+  "old_value": "--certificate-renewal=false",
+  "superseding": {"new_value": "--renew-certificates=false", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "--skip-certificate-renewal"},
+  "additive": {"new_information": "Opting out of renewal is a per-node decision that must be repeated on every control-plane node, and results can be verified by comparing kubeadm certs check-expiration output before and after."},
+  "notes": ""
+}

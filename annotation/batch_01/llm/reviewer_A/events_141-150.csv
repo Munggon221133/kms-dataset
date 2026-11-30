@@ -1,0 +1,38 @@
+item_id,event_no,doc_id,answer,note
+51758448cc,141,tasks/run-application/run-stateless-application-deployment.md,no,"Its ""Scaling the application by increasing the replica count"" section stays correct; a link to the new scale task would only be an optional see-also."
+a89430562e,142,tasks/configure-pod-container/static-pod.md,yes,"Intro repeats the concept material (mirror Pod, ""should probably be using a DaemonSet"", ""cannot refer to other API objects"") that the new static-pods concept page now holds."
+fb9190cb44,142,concepts/workloads/pods/_index.md,yes,"Its ""## Static Pods"" section duplicates the new concept page and should become a short pointer to it."
+346ef14b4a,143,concepts/scheduling-eviction/kube-scheduler.md,no,"Trigger only fixes the typo ""exmaple""; nothing in this page depends on it."
+4f2555867a,143,concepts/cluster-administration/node-autoscaling.md,no,Trigger is a typo fix in storage-limits.md; this page has no related content.
+b841c81bcf,143,concepts/scheduling-eviction/podgroup-scheduling.md,no,Trigger is a typo fix in storage-limits.md; this page has no related content.
+f0ee8fd666,143,concepts/workloads/workload-api/disruption-and-priority.md,no,Trigger is a typo fix in storage-limits.md; this page has no related content.
+a585e1e13a,144,tasks/administer-cluster/network-policy-provider/weave-network-policy.md,yes,"Trigger drops the ""Weave Net"" provider link as unmaintained; this page is the removed provider page itself."
+6bfa72f93f,144,tasks/administer-cluster/securing-a-cluster.md,no,"Only links generally to ""Kubernetes networking providers""; it never mentions Weave Net or Romana."
+ed5483e90c,144,tasks/administer-cluster/network-policy-provider/cilium-network-policy.md,no,"Cilium stays in the provider list; the page does not mention Weave or Romana."
+50e0778024,144,tasks/administer-cluster/network-policy-provider/romana-network-policy.md,yes,"Trigger drops the ""Romana"" provider link as unmaintained; this page is the removed provider page itself."
+3125be43f4,145,setup/production-environment/tools/kubeadm/troubleshooting-kubeadm.md,no,"No yum/dnf install commands or RHEL install steps found."
+deed63106c,145,tasks/tools/install-kubectl-linux.md,unsure,"Uses ""sudo yum install -y kubectl"" and ""before running yum update"", the same wording the trigger changed to dnf, but yum still works as an alias and kubectl does not pull in iptables, so it may not be wrong."
+669211ac44,145,tasks/administer-cluster/kubeadm/upgrading-linux-nodes.md,yes,"Has the same ""For systems with DNF:"" / ""sudo yum install ... --disableexcludes=kubernetes"" blocks that the trigger rewrote to dnf with DNF4/DNF5/RHEL 10 variants."
+e6653ca00b,145,tasks/administer-cluster/migrating-from-dockershim/change-runtime-containerd.md,no,"Only ""sudo yum remove docker-ce"" for removing Docker, which is unrelated to installing the Kubernetes packages."
+4feaf0d712,145,concepts/windows/intro.md,no,No yum/dnf or Linux package install content.
+6d803827d9,145,tasks/extend-kubectl/kubectl-plugins.md,no,"Mentions ""apt or yum"" only generically; no Kubernetes package install commands."
+dafbcf33f1,145,concepts/workloads/pods/user-namespaces.md,no,"Mentions ""apt, yum"" only generically; no install commands."
+79163449d1,145,setup/production-environment/tools/kubeadm/dual-stack-support.md,no,No yum/dnf package install commands.
+894eea2b2e,145,tasks/administer-cluster/kubeadm/kubeadm-upgrade.md,yes,"Has the same ""For systems with DNF:"" / ""sudo yum install -y kubeadm-... --disableexcludes=kubernetes"" blocks that the trigger rewrote to dnf with DNF4/DNF5/RHEL 10 variants."
+aa04cc73e5,146,concepts/cluster-administration/system-metrics.md,no,"Covers component /metrics endpoints; nothing about the ""metrics.k8s.io"" Metrics API becomes wrong."
+e285a8b586,146,tasks/debug/debug-cluster/resource-usage-monitoring.md,no,"Its ""metrics.k8s.io"" and metrics-server description stays accurate; the trigger adds no contradicting fact."
+5737b1d0a5,146,concepts/extend-kubernetes/_index.md,no,"""API aggregation layer"" section is generic and is not affected by the Metrics API addition."
+18a7c5091e,147,tasks/extend-kubernetes/configure-multiple-schedulers.md,yes,"Runs ""my-scheduler"" alongside the default scheduler with no warning that separate instances ""might make conflicting scheduling decisions"" unless they target disjoint nodes, so it is incomplete on the same point."
+5ab3f33b02,147,concepts/scheduling-eviction/_index.md,yes,"The ""## Scheduling"" page list must include the new running-multiple-schedulers concept page."
+ec9b16fb53,148,reference/setup-tools/kubeadm/kubeadm-certs.md,no,"Trigger only fixes the typo ""ceritficates""; nothing here depends on it."
+8bcd046ba9,148,reference/using-api/cel.md,no,Trigger is a typo fix in the kubeadm-certs task; this page is unrelated.
+ae6133df19,148,concepts/cluster-administration/dra.md,no,Trigger is a typo fix in the kubeadm-certs task; this page is unrelated.
+a9a461db2b,148,tasks/administer-cluster/kubeadm/kubeadm-upgrade.md,no,"Trigger only fixes the typo ""ceritficates""; any typos here would be independent cleanup."
+e925f1acc4,148,concepts/resource-management/dynamic-resource-allocation/dra-features.md,no,Trigger is a typo fix in the kubeadm-certs task; this page is unrelated.
+5290fb9a76,148,tasks/administer-cluster/dns-horizontal-autoscaling.md,no,Trigger is a typo fix in the kubeadm-certs task; this page is unrelated.
+f13fe76255,148,contribute/style/diagram-guide.md,no,Trigger is a typo fix in the kubeadm-certs task; this page is unrelated.
+e6b2402004,148,concepts/cluster-administration/system-metrics.md,no,Trigger is a typo fix in the kubeadm-certs task; this page is unrelated.
+77ea1ea855,149,contribute/new-content/_index.md,yes,"States reference docs are ""automatically generated from scripts in the update-imported-docs/ directory"", the workflow that the trigger deprecates."
+b01be9c943,149,contribute/generate-ref-docs/config-api.md,yes,"""What's next"" points readers to the ""Generating Reference Documentation Quickstart"" that is now deprecated and planned for removal."
+28e7bf4fa4,149,home/_index.md,no,"Only contains the title ""Kubernetes Documentation""; nothing related."
+88ed35a0e4,150,concepts/cluster-administration/node-shutdown.md,no,"Covers graceful and non-graceful node shutdown only; no cluster shutdown or restart content becomes wrong, and a link would be an optional see-also."

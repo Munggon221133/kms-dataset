@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-8026f67bf4033f47",
+  "old_value": "--cluster-signing-key-file",
+  "superseding": {"new_value": "--cluster-signing-private-key-file", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "--cluster-signing-private-key-file"},
+  "additive": {"new_information": "Explains how to verify the signer setup, signer names handled by the built-in signer, cert/key mismatch checks, and the --cluster-signing-duration limit."},
+  "notes": ""
+}

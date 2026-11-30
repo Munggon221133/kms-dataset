@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-91b605a5c653d3cd",
+  "old_value": "k8s.gcr.io",
+  "superseding": {"new_value": "registry.k8s.io", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "docker.io/kubernetes"},
+  "additive": {"new_information": "Explains how to stage kubeadm images for offline installs: listing with kubeadm config images list, pre-pulling, saving to archives, mirroring to a private registry via imageRepository, and preflight verification."},
+  "notes": "The sentence 'k8s.gcr.io.' alone and the image-name list were also edited in superseding.md (3 edit sites)."
+}

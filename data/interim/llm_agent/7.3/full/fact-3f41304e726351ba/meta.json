@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-3f41304e726351ba",
+  "old_value": "targetPort",
+  "superseding": {"new_value": "backendPort", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "podPort"},
+  "additive": {"new_information": "Explains that targetPort may be a named container port resolved per Pod, defaults to port when omitted, and lists caveats such as the Service not verifying the container listens on that port."},
+  "notes": "Superseding also renames the targetPort keys in the example YAML output (two occurrences)."
+}

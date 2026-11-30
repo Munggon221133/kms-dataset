@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-b2a8d188bd57e9d7",
+  "old_value": "--cascade=false",
+  "superseding": {"new_value": "--cascade=orphan", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "--orphan-dependents=true"},
+  "additive": {"new_information": "Explains how to preview a delete with --dry-run=client/server, control waiting with --wait and --timeout, and verify remaining Pods via ownerReferences."},
+  "notes": ""
+}

@@ -1,0 +1,56 @@
+item_id,event_no,doc_id,answer,note
+ec6d1ee2db,111,concepts/services-networking/service.md,no,No node-hello image or hostname sample output in the Service concept page.
+a3257e0290,111,tasks/manage-kubernetes-objects/update-api-object-kubectl-patch.md,yes,"Uses image gcr.io/google-samples/node-hello:1.0 which the PR replaces with hello-app."
+bc9fc283f4,111,tasks/tools/_index.md,no,Tool index with no reference to the image or sample output.
+3886c4ddfd,111,tasks/extend-kubernetes/http-proxy-access-api.md,yes,"Creates a deployment with --image=gcr.io/google-samples/node-hello:1.0 that the PR renames to hello-app."
+2a92fe75c1,112,tasks/debug/debug-cluster/kubectl-node-debug.md,yes,"Says ""If you need a privileged pod, create it manually"" which the trigger changes to mention --profile=sysadmin."
+c401fd94ca,112,tutorials/stateful-application/mysql-wordpress-persistent-volume.md,no,Nothing about kubectl debug or profiles.
+aa6c8ec47b,112,concepts/architecture/control-plane-node-communication.md,no,Nothing about kubectl debug or debugging profiles.
+4cbfb8c2f7,113,tasks/configure-pod-container/assign-memory-resource.md,no,No emptyDir or memory-backed volume content.
+c6cd321954,113,concepts/storage/volumes.md,yes,"emptyDir section discusses medium Memory/tmpfs and size but lacks the new caution about unbounded memory use without sizeLimit."
+8896564fe7,113,tasks/run-application/horizontal-pod-autoscale.md,no,No emptyDir content.
+dbd00dd519,114,concepts/containers/images.md,no,Not about service account token expiry.
+0d794f7b96,114,reference/access-authn-authz/service-accounts-admin.md,yes,"States token expires ""when the pod is deleted"" and invalidated on deletion without the finalizer/60 seconds after deletionTimestamp clarification."
+9ab1444868,114,concepts/security/rbac-good-practices.md,no,No pod deletion or token expiry timing content.
+f376732590,115,reference/setup-tools/kubeadm/kubeadm-init.md,yes,"Includes ""generated/kubeadm_init.md"" using the old flat generated path that the PR moves into a subdirectory."
+3c33c85579,115,reference/setup-tools/kubeadm/kubeadm-init-phase.md,unsure,"Shown text has no visible generated include lines so cannot tell if the path change applies."
+5236eb2e87,115,reference/setup-tools/kubeadm/kubeadm-upgrade.md,yes,"Includes ""generated/kubeadm_upgrade_plan.md"" etc. with the old flat path."
+5822c58ce0,115,reference/setup-tools/kubeadm/kubeadm-token.md,yes,"Includes ""generated/kubeadm_token_create.md"" etc. with the old flat path."
+d715582b13,115,setup/production-environment/tools/kubeadm/control-plane-flags.md,no,No generated includes; only links to the config API reference.
+db46ad8430,115,reference/setup-tools/kubeadm/kubeadm-join.md,yes,"Includes ""generated/kubeadm_join.md"" with the old flat path."
+b296c559f3,115,reference/setup-tools/kubeadm/kubeadm-version.md,yes,"Includes ""generated/kubeadm_version.md"" with the old flat path."
+ab27901499,115,reference/setup-tools/kubeadm/kubeadm-reset.md,yes,"Includes ""generated/kubeadm_reset.md"" with the old flat path."
+3c2b62424a,116,concepts/scheduling-eviction/taint-and-toleration.md,no,Trigger is only a typo fix (muximum) and nothing here depends on it.
+332c454cf7,116,concepts/extend-kubernetes/compute-storage-net/device-plugins.md,no,Typo fix in another page; nothing affected here.
+0ccd74d7e4,116,contribute/new-content/open-a-pr.md,no,Typo fix in another page; nothing affected here.
+eed6762411,117,tutorials/_index.md,yes,"Lists tutorials by section and must list the new sidecar containers tutorial under Configuration."
+6cd623cd48,117,concepts/workloads/pods/sidecar-containers.md,no,Concept page is not wrong without an optional link to the new tutorial.
+80cd63074a,118,concepts/overview/components.md,no,Trigger only rewraps long lines; nothing becomes wrong.
+b989d85c56,118,concepts/architecture/control-plane-node-communication.md,no,Trigger only rewraps long lines; nothing becomes wrong.
+617d534fc7,118,concepts/cluster-administration/logging.md,no,Trigger only rewraps long lines; nothing becomes wrong.
+c8b2357432,119,reference/networking/virtual-ips.md,no,No use of the old manage-deployment link.
+72c966cb14,119,tasks/administer-cluster/kubelet-config-file.md,no,No use of the old manage-deployment link.
+d00ca5d3e2,119,tasks/configure-pod-container/configure-pod-configmap.md,no,No use of the old manage-deployment link.
+e0022efd9b,119,concepts/workloads/controllers/deployment.md,yes,"Links ""/docs/concepts/cluster-administration/manage-deployment/#canary-deployments"" which is the stale managing-resources link the trigger replaces with /docs/concepts/workloads/management/."
+fd156f0a8d,119,concepts/windows/intro.md,no,No use of the old manage-deployment link.
+f2adb88910,119,tasks/administer-cluster/encrypt-data.md,no,No use of the old manage-deployment link.
+7bc3ba7c79,119,tasks/administer-cluster/decrypt-data.md,no,No use of the old manage-deployment link.
+6b2a32549f,119,tasks/administer-cluster/kms-provider.md,no,No use of the old manage-deployment link.
+2d300fa47c,120,reference/node/_index.md,yes,"Index of node reference pages must list the new Kubelet files page (kubelet-files)."
+f4ec8f2c0a,121,setup/production-environment/tools/kubeadm/install-kubeadm.md,no,Trigger changes are line wrapping and small grammar fixes only.
+1d22b2ec7a,121,setup/production-environment/tools/kubeadm/high-availability.md,no,Trigger changes are line wrapping and small grammar fixes only.
+f943a69108,121,reference/setup-tools/kubeadm/kubeadm-init.md,no,Trigger changes are line wrapping and small grammar fixes only.
+084696ba2b,121,concepts/cluster-administration/addons.md,no,Trigger changes are line wrapping and small grammar fixes only.
+9a8bb37860,121,setup/production-environment/tools/kubeadm/ha-topology.md,no,Trigger changes are line wrapping and small grammar fixes only.
+2d43619043,122,concepts/containers/images.md,yes,"Says kubectl create secret docker-registry ""only works with a single private registry"" and lacks the new multiple imagePullSecrets/matching-credential behaviour."
+620c9d34f5,122,tasks/configure-pod-container/configure-service-account.md,no,Only covers adding imagePullSecrets to a ServiceAccount; nothing becomes wrong.
+eac5e8ca58,122,concepts/configuration/secret.md,no,Brief imagePullSecrets section that points to the images page; not wrong.
+46483d613d,123,tutorials/security/apparmor.md,no,No OpenAPI v3 content.
+2b9eccabea,123,concepts/architecture/control-plane-node-communication.md,no,No OpenAPI v3 content.
+fc93c21e60,123,concepts/architecture/controller.md,no,No OpenAPI v3 content.
+ca6f59665f,124,concepts/architecture/nodes.md,no,No mention of node-role labels.
+512c26cbcb,124,concepts/overview/working-with-objects/annotations.md,no,No mention of node-role labels.
+e48326a550,124,tasks/manage-kubernetes-objects/declarative-config.md,no,No mention of node-role labels.
+bced873a4b,125,contribute/style/page-content-types.md,yes,"Says heading strings live in ""i18n/<lang>.toml"" with i18n/en.toml; trigger moves to i18n/<lang>/<lang>.toml layout."
+b11fcfde79,125,contribute/style/style-guide.md,no,No i18n or hugo localization paths.
+e7d59e1172,125,home/_index.md,no,No i18n or hugo localization paths.

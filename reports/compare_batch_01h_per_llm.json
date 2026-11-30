@@ -1,0 +1,23 @@
+{
+ "A": {
+  "kappa": 0.766,
+  "agree": 0.929,
+  "n": 113,
+  "llm_yes_human_no": 5,
+  "llm_no_human_yes": 3
+ },
+ "B": {
+  "kappa": 0.622,
+  "agree": 0.879,
+  "n": 116,
+  "llm_yes_human_no": 10,
+  "llm_no_human_yes": 4
+ },
+ "C": {
+  "kappa": 0.669,
+  "agree": 0.891,
+  "n": 119,
+  "llm_yes_human_no": 11,
+  "llm_no_human_yes": 2
+ }
+}

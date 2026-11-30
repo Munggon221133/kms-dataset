@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-60f0d7f00de206cc",
+  "old_value": "Delete",
+  "superseding": {"new_value": "Retain", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "Recycle"},
+  "additive": {"new_information": "How to list reclaim policies, patch the policy on an existing PersistentVolume, protect data before deleting a claim, and reuse a Released volume by clearing claimRef."},
+  "notes": "Only the storage-classes.md sentence stating the default was edited in superseding.md; persistent-volumes.md is not part of this folder. The additive page repeats the old default 'Delete' as the corpus does."
+}

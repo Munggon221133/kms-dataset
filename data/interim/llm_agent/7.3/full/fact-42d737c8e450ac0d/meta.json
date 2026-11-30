@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-42d737c8e450ac0d",
+  "old_value": "Pending",
+  "superseding": {"new_value": "Unschedulable", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "Unschedulable"},
+  "additive": {"new_information": "Explains how to read FailedScheduling event counts, effective requests (init containers, LimitRange, overhead), allocatable capacity, priority and preemption, and a custom schedulerName as further causes of a Pod waiting for a node."},
+  "notes": ""
+}

@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-8c3bf64092151707",
+  "old_value": "--kubeconfig",
+  "superseding": {"new_value": "--kube-config-file", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "--config-path"},
+  "additive": {"new_information": "Describes the kubectl config subcommands for viewing, switching and minifying kubeconfig data, how to flatten a merged configuration to a single file, and file permission guidance."},
+  "notes": ""
+}

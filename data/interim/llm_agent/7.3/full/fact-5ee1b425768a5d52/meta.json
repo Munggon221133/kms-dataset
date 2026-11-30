@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-5ee1b425768a5d52",
+  "old_value": "more than one default StorageClass makes PVC without storageClassName fail",
+  "superseding": {"new_value": "with more than one default StorageClass, a PVC without storageClassName is created and uses the most recently created default StorageClass", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "with more than one default StorageClass, a PVC without storageClassName is still created and uses the most recently created default StorageClass"},
+  "additive": {"new_information": "A PVC with storageClassName set to an empty string opts out of the default class, plus kubectl commands to audit which claims and classes rely on the default."},
+  "notes": "Superseding and conflicting share the same alternative value by design; the conflicting page gives no version or recency signal."
+}

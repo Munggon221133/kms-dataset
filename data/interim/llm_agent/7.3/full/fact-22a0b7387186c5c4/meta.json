@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-22a0b7387186c5c4",
+  "old_value": "v1.18",
+  "superseding": {"new_value": "v1.21", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "kube-dns usage with kubeadm is supported with no planned removal (no deprecation)"},
+  "additive": {"new_information": "Documents the dns imageRepository/imageTag settings, re-running the addon phase alone, replica scaling and Corefile customization for kubeadm DNS addons."},
+  "notes": "Conflicting page states no version; it contradicts the deprecation itself."
+}

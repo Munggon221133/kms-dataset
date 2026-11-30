@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-a13307b750bbf101",
+  "old_value": "v1.15+",
+  "superseding": {"new_value": "v1.18+", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "v1.17+"},
+  "additive": {"new_information": "Gives a pre- and post-upgrade checklist for admission webhooks, including Exact versus Equivalent matchPolicy behavior, failurePolicy trade-offs, namespace selectors and monitoring signals."},
+  "notes": "The value is itself a version number, so the conflicting page necessarily states v1.17+; no other dates or version markers are tied to it."
+}

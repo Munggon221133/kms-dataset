@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-82ee80f697520b28",
+  "old_value": "envFrom",
+  "superseding": {"new_value": "envSource", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "envSource"},
+  "additive": {"new_information": "Describes precedence between env and envFrom entries, prefix and optional fields, and that environment variables are not refreshed after a ConfigMap or Secret edit."},
+  "notes": "superseding.md still contains envFrom in a file name (pod-configmap-envFrom.yaml) and in the statement naming the replaced value; the example YAML file is not part of the page."
+}

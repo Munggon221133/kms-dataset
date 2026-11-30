@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-5fb105585b718383",
+  "old_value": "--cascade=false",
+  "superseding": {"new_value": "--cascade=orphan", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "--cascade=detach"},
+  "additive": {"new_information": "How to find, inspect (owner references, retained PVCs) and re-adopt or clean up the Pods left behind after a StatefulSet is deleted with --cascade=false."},
+  "notes": "In superseding.md only the three places naming --cascade=false in delete-stateful-set.md were changed."
+}

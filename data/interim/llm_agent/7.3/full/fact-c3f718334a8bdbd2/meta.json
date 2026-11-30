@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-c3f718334a8bdbd2",
+  "old_value": "regardless of their terminating state",
+  "superseding": {"new_value": "only while they are not terminating (identical to ready)", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "only when they are not terminating (serving is identical to ready)"},
+  "additive": {"new_information": "Shows how to read EndpointSlice ready/serving/terminating conditions on a live cluster, a consumer fallback pattern for graceful draining, and how to observe conditions during a Pod deletion."},
+  "notes": "The same release-note sentence appears twice in notes.md (two changelog sections); both were edited. The additive page states the old value using the corpus's own wording."
+}

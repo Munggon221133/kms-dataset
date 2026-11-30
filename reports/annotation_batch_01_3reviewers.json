@@ -1,0 +1,20 @@
+{
+ "A-B": {
+  "kappa_3way": 0.789,
+  "kappa_yes_no": 0.908,
+  "raw_agree_yes_no": 0.967,
+  "n_yes_no": 509
+ },
+ "A-C": {
+  "kappa_3way": 0.728,
+  "kappa_yes_no": 0.783,
+  "raw_agree_yes_no": 0.914,
+  "n_yes_no": 522
+ },
+ "B-C": {
+  "kappa_3way": 0.708,
+  "kappa_yes_no": 0.763,
+  "raw_agree_yes_no": 0.908,
+  "n_yes_no": 524
+ }
+}

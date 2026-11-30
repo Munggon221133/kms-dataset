@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-b541fa4b8ea60abd",
+  "old_value": "#sig-docs",
+  "superseding": {"new_value": "#docs-help", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "#kubernetes-docs"},
+  "additive": {"new_information": "Gives guidance on how to write a good question in the docs Slack channel (what to include, threads, time zones, sensitive data) and when to use issues or PR comments instead."},
+  "notes": ""
+}

@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-43171730a3d71b85",
+  "old_value": "client-key-data",
+  "superseding": {"new_value": "client-private-key-data", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "client-private-key-data"},
+  "additive": {"new_information": "Shows how to compare embedded data fields with file-path fields, check certificate expiry, verify that key and certificate match, and convert between embedded and file-referenced credentials."},
+  "notes": ""
+}

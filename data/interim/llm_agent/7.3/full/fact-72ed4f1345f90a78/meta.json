@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-72ed4f1345f90a78",
+  "old_value": "2 CPUs",
+  "superseding": {"new_value": "4 CPUs", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "1 CPU"},
+  "additive": {"new_information": "The minimum is enforced by the NumCPU preflight check, which counts logical processors and can be skipped in labs with --ignore-preflight-errors=NumCPU, plus guidance on where CPU is consumed and kubelet reservations."},
+  "notes": ""
+}

@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-d02c19499ced17de",
+  "old_value": "at least 1 GiB of memory",
+  "superseding": {"new_value": "at least 2 GiB of memory", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "at least 4 GiB of memory"},
+  "additive": {"new_information": "Explains node capacity versus allocatable memory, kubelet reservations and how to size test requests, while restating the 1 GiB minimum."},
+  "notes": "In superseding.md the later example text about nodes with 1 GiB or 2 GiB of memory was left as is; only the stated requirement sentences were changed."
+}

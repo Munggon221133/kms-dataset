@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-88f8640ab1bae207",
+  "old_value": "system-cluster-critical and system-node-critical",
+  "superseding": {"new_value": "system-addon-critical and system-kubelet-critical", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "system-core-critical and system-infra-critical"},
+  "additive": {"new_information": "Explains how to verify the built-in priority classes with kubectl, that they live in the scheduling.k8s.io API group and are reserved for kube-system, and how to audit which Pods use critical priority."},
+  "notes": ""
+}

@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-eab8af6369f5d368",
+  "old_value": "nginx:1.16.1",
+  "superseding": {"new_value": "nginx:1.18.0", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "nginx:1.17.3"},
+  "additive": {"new_information": "How to verify and troubleshoot Deployment rollouts: kubectl rollout status with timeouts, minReadySeconds with maxSurge pacing, diagnosing stuck rollouts and inspecting a specific revision."},
+  "notes": "In superseding.md all occurrences of 1.16.1 were replaced with 1.18.0 by sed; the typo example nginx:1.161 became nginx:1.180. The explicit statement that names the old value 1.16.1 was added after the first update step. The additive page uses nginx:1.16.1 unchanged."
+}

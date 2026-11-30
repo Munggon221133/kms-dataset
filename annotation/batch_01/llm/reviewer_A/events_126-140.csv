@@ -1,0 +1,66 @@
+item_id,event_no,doc_id,answer,note
+28d0e98b5e,126,tasks/administer-cluster/safely-drain-node.md,no,Trigger only reformats list indentation and line wrapping; drain page content is unaffected.
+f40621fd07,126,concepts/extend-kubernetes/compute-storage-net/network-plugins.md,no,Only links to the troubleshooting page; trigger change is formatting only.
+eb8f7fccff,126,tasks/administer-cluster/migrating-from-dockershim/migrate-dockershim-dockerd.md,no,Any cleanup here would be independent formatting; no knowledge changed in trigger.
+6de2bd3cd3,126,tasks/administer-cluster/migrating-from-dockershim/_index.md,no,Index list unaffected; trigger is a whitespace/list-numbering cleanup.
+b0b24c1f63,127,concepts/cluster-administration/node-autoscaling.md,no,No mention of azureFile or vsphereVolume.
+2bc755008d,127,concepts/storage/persistent-volumes.md,yes,"Lists `azureFile` and `vsphereVolume` as ""deprecated but still available"" and in expansion/mount-option lists, but trigger says both were removed in v1.30."
+693e737bd1,127,concepts/workloads/pods/downward-api.md,no,Unrelated to in-tree volume types.
+a51f1df150,128,concepts/scheduling-eviction/pod-priority-preemption.md,no,No reference to HNC or hierarchical namespaces.
+41df1b4a20,128,concepts/policy/resource-quotas.md,no,No reference to HNC or hierarchical namespaces.
+c30ae1e102,128,setup/production-environment/_index.md,yes,"Still recommends ""Hierarchical Namespaces"" (the archived HNC project) for inheriting limits."
+b38c7d3f0f,129,tasks/tools/install-kubectl-macos.md,no,"""Optional kubectl configurations"" is not wrong without kuberc; adding it would be optional."
+8a7f4e14bd,129,reference/kubectl/quick-reference.md,no,Shell `alias k=kubectl` content remains correct; kuberc is a new optional alpha feature.
+163ec280b9,129,tasks/tools/install-kubectl-linux.md,no,"""Optional kubectl configurations"" is not wrong without kuberc; adding it would be optional."
+2d6342be31,129,tasks/tools/install-kubectl-windows.md,no,"""Optional kubectl configurations"" is not wrong without kuberc; adding it would be optional."
+2593fa61a2,130,reference/using-api/_index.md,no,Does not list declarative-validation; tag reference was added to an existing page so no index change is required.
+165168976e,130,concepts/workloads/controllers/replicationcontroller.md,no,No mention of declarative validation tags.
+d8f43d11e2,130,concepts/extend-kubernetes/api-extension/apiserver-aggregation.md,no,"Already links to ""Declarative Validation Concepts""; nothing becomes wrong."
+8f40f138d4,130,reference/using-api/api-concepts.md,no,"Its ""Field validation"" section is about fieldValidation levels, unrelated to declarative validation tags."
+9ec4b7e263,131,tutorials/stateful-application/basic-stateful-set.md,yes,"Has the same kind of broken link into `kubernetes/examples/tree/master/staging/persistent-volume-provisioning/`."
+7623c9ccfb,131,concepts/storage/volume-snapshot-classes.md,no,No links to kubernetes/examples.
+93fbc1836a,131,tasks/administer-cluster/dns-debugging-resolution.md,yes,"Links to ""cluster-dns examples"" at `kubernetes/examples/tree/master/staging/cluster-dns`, same broken examples path."
+26bfdda35c,131,reference/labels-annotations-taints/_index.md,no,No links to kubernetes/examples staging.
+3a7babebac,131,tutorials/stateful-application/zookeeper.md,yes,"Links to `kubernetes/examples/tree/master/staging/persistent-volume-provisioning/`, same broken examples path."
+17850b33b6,131,tasks/access-application-cluster/configure-dns-cluster.md,yes,"Links to ""Kubernetes DNS sample plugin"" at `kubernetes/examples/tree/master/staging/cluster-dns`, same broken path."
+4a5a3ee909,132,reference/kubectl/_index.md,no,"Its link to `configuration/overview/#general-configuration-tips` still resolves; trigger only repointed a missing `#container-images` anchor."
+b50b39e50e,132,concepts/configuration/overview.md,no,Page has no container-images section; trigger repoints a link to a blog post and does not make this page wrong.
+aaf6302f35,132,concepts/overview/working-with-objects/_index.md,no,"Link to ""Configuration Best Practices"" page still valid."
+3535740a1b,132,reference/kubectl/quick-reference.md,no,No reference to configuration best practices or image tag advice.
+7d51a7d6d0,133,concepts/workloads/pods/_index.md,yes,"Its ""Pod security settings"" section (securityContext, privileged mode, hostProcess) duplicates content now in the new advanced-pod-config page."
+8eba366d9f,134,tasks/administer-cluster/manage-resources/quota-memory-cpu-namespace.md,no,ResourceQuota task says nothing about changing Pod resources.
+b84eea91ae,134,tutorials/kubernetes-basics/expose/expose-intro.md,no,Services tutorial unrelated to Pod resize.
+fa3e319cdc,134,concepts/configuration/manage-resources-containers.md,no,Describes requests/limits but never claims they cannot be changed; a resize link would be optional.
+426093b5dc,134,tasks/configure-pod-container/assign-pod-level-resources.md,no,"States ""In-place resize of pod-level resources is not supported"", consistent with trigger's container-level resize."
+021ad270e8,134,concepts/workloads/autoscaling/horizontal-pod-autoscale.md,no,Already points to vertical Pod autoscaling; nothing becomes wrong.
+0576a9589e,134,tasks/administer-cluster/manage-resources/memory-constraint-namespace.md,no,LimitRange task unaffected by resize documentation.
+4c15f1b4a5,134,tasks/configure-pod-container/quality-service-pod.md,no,QoS task does not contradict the statement that QoS class is fixed at creation.
+5024641ce7,134,concepts/workloads/pods/pod-qos.md,no,QoS criteria remain correct; noting QoS cannot change on resize would be optional.
+725ce02e8f,134,tasks/administer-cluster/manage-resources/cpu-constraint-namespace.md,no,LimitRange task unaffected by resize documentation.
+f16c9c3bbf,135,reference/access-authn-authz/kubelet-authn-authz.md,unsure,"Verb table maps GET to `get` and ""all others"" to `nodes/proxy` without warning that get on nodes/proxy allows exec via Websocket; correct but arguably misleading."
+804db43dbf,135,concepts/security/rbac-good-practices.md,yes,"""Access to proxy subresource of Nodes"" warning is the same risk and should state that even the **get** verb allows command execution."
+3cdba366cc,135,reference/access-authn-authz/rbac.md,no,No discussion of nodes/proxy permissions; only lists system:kubelet-api-admin role.
+e00887d00a,135,tasks/configure-pod-container/static-pod.md,no,Unrelated to nodes/proxy RBAC permission.
+d0b3483c15,136,concepts/windows/intro.md,yes,"Says Windows nodes are supported on ""Windows Server 2019 or Windows Server 2022"" and lists only those LTSC releases; trigger drops 2019 and adds 2025."
+ac578d58fe,136,concepts/scheduling-eviction/assign-pod-node.md,no,No Windows build numbers or Windows Server versions.
+b8c740b32d,136,tasks/configure-pod-container/configure-gmsa.md,yes,"Examples use `windowsservercore-ltsc2019` images, which target Windows Server 2019 that is no longer in the supported list."
+8f0d9fae65,137,tasks/configure-pod-container/assign-pod-level-resources.md,no,Trigger only adds code highlighting options; presentation change.
+ffc2a297e3,137,tasks/configure-pod-container/quality-service-pod.md,no,Trigger only adds code highlighting options; presentation change.
+c2f57a1f19,137,tasks/configure-pod-container/assign-cpu-resource.md,no,Trigger only adds code highlighting options; presentation change.
+66863a306e,138,tutorials/kubernetes-basics/update/update-intro.md,yes,"Uses `export NODE_PORT=""$(...)""` commands that fail in PowerShell, with no POSIX shell note."
+88f5a30cb7,138,tutorials/kubernetes-basics/expose/expose-intro.md,yes,"Uses `export NODE_PORT=""$(...)""` and `export POD_NAME` commands that fail in PowerShell."
+0d6cc09932,138,concepts/architecture/_index.md,no,Concept page with no tutorial shell commands.
+ab5f0155ca,138,tutorials/kubernetes-basics/explore/explore-intro.md,yes,"Uses `export POD_NAME=""$(...)""`, a POSIX-only construct, with no shell requirement note."
+4a5201f3e0,138,concepts/overview/kubernetes-api.md,no,Not part of the tutorial; no POSIX shell commands.
+03be09cc13,138,tutorials/kubernetes-basics/scale/scale-intro.md,yes,"Uses `export NODE_PORT=""$(...)""`, a POSIX-only construct, with no shell requirement note."
+4fc1d29126,138,tutorials/kubernetes-basics/deploy-app/deploy-intro.md,yes,"Uses `export POD_NAME=$(...)`, a POSIX-only construct, with no shell requirement note."
+587bafbe14,139,tasks/run-application/horizontal-pod-autoscale-walkthrough.md,yes,"Uses `kubectl autoscale deployment php-apache --cpu-percent=50`, the deprecated flag."
+8e510dbc0a,139,reference/kubectl/_index.md,yes,"Autoscale syntax row shows `[--cpu-percent=CPU]`, the deprecated flag."
+b279f41adc,139,concepts/workloads/controllers/deployment.md,yes,"Uses `kubectl autoscale deployment/nginx-deployment ... --cpu-percent=80`, the deprecated flag."
+6b74d740a3,139,concepts/workloads/pods/pod-lifecycle.md,no,No kubectl autoscale or --cpu-percent usage.
+6752cec07f,139,reference/using-api/server-side-apply.md,yes,"Uses `kubectl autoscale deployment nginx-deployment --cpu-percent=50`, the deprecated flag."
+065bbdfdd1,139,tasks/extend-kubernetes/configure-aggregation-layer.md,no,No kubectl autoscale or --cpu-percent usage.
+16491b18da,140,concepts/overview/working-with-objects/storage-version.md,no,Trigger fixes a typo; any typo fixes here are independent.
+2b03eb9fbd,140,concepts/workloads/pods/pod-lifecycle.md,no,Trigger fixes a typo; any typo fixes here are independent.
+489600ede9,140,concepts/windows/user-guide.md,no,Trigger fixes a typo; any typo fixes here are independent.
+da5ff67a2d,140,concepts/windows/_index.md,no,Trigger fixes a typo; any typo fixes here are independent.

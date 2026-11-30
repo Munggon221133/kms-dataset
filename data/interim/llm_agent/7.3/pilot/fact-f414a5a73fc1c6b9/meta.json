@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-f414a5a73fc1c6b9",
+  "old_value": "1.14",
+  "superseding": {"new_value": "1.18", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "1.16"},
+  "additive": {"new_information": "Covers multi-source and env-file generators, key renaming, hash suffix control and generatorOptions labels, none of which the corpus describes for kustomization.yaml."},
+  "notes": "Superseding edit covers the two statements in configure-pod-configmap.md; the other two pages that state the fact (kustomization.md, mysql-wordpress tutorial) are separate files and were not part of this folder."
+}

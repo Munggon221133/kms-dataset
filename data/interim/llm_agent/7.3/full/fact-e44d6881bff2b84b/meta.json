@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-e44d6881bff2b84b",
+  "old_value": "system:bootstrappers",
+  "superseding": {"new_value": "system:bootstrap-tokens", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "system:bootstrap-users"},
+  "additive": {"new_information": "Guidance on choosing token lifetimes, splitting authentication and signing usage, scoping RBAC bindings to per-class extra groups, and auditing token use."},
+  "notes": "In superseding.md only the group statement for the token identity was changed; the auth-extra-groups prefix example (system:bootstrappers:) was left as is."
+}

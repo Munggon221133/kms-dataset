@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-38d85843dc98c8be",
+  "old_value": "1 hour",
+  "superseding": {"new_value": "2 hours", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "90 minutes"},
+  "additive": {"new_information": "Explains requesting bound tokens directly via the TokenRequest API, audience scoping, object bindings, kubelet file rotation handling and validation options."},
+  "notes": "concepts/storage/volumes.md not in folder; superseding edited only for service-accounts-admin lines (2 sentences)."
+}

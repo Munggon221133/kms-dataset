@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-e217f43e0193bfbc",
+  "old_value": "at least 1 CPU",
+  "superseding": {"new_value": "at least 2 CPUs", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "at least 4 CPUs"},
+  "additive": {"new_information": "Explains capacity versus allocatable CPU, how to read allocated requests on a Node, and how to recognize an Insufficient cpu scheduling error."},
+  "notes": "superseding.md: the prerequisite sentence and the later 'Recall that' sentence were edited; a remaining sentence about Nodes with 1 or 2 CPU in the page body was left untouched."
+}

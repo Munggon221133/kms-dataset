@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-f414a5a73fc1c6b9",
+  "old_value": "1.14",
+  "superseding": {"new_value": "1.16", "effective": "Kubernetes v1.21 documentation"},
+  "conflicting": {"new_value": "1.16"},
+  "additive": {"new_information": "Shows how to layer kustomize overlays over a base ConfigMap generator, including the merge/replace behavior field, name hash suffix handling, and generatorOptions."},
+  "notes": "Superseding page edited only in configure-pod-configmap.md; the other two pages that state the fact were not in this folder."
+}

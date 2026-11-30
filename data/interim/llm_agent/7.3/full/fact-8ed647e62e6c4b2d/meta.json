@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-8ed647e62e6c4b2d",
+  "old_value": "metrics.k8s.io",
+  "superseding": {"new_value": "resource-metrics.k8s.io", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "node-metrics.k8s.io"},
+  "additive": {"new_information": "Shows how to check APIService availability, query the raw metrics endpoint with kubectl get --raw, and diagnose missing-metrics failures such as absent container requests and sampling delay."},
+  "notes": ""
+}

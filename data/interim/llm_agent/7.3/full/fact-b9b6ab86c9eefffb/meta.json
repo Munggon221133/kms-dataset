@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-b9b6ab86c9eefffb",
+  "old_value": "--pod-network-cidr",
+  "superseding": {"new_value": "--pod-cidr", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "--cluster-pod-subnet"},
+  "additive": {"new_information": "Explains how the Pod range relates to Service and node ranges, what the controller manager does with it, default per-node /24 slices and cluster size, overlap checks, and dual-stack."},
+  "notes": ""
+}

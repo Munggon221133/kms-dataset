@@ -1,0 +1,31 @@
+{
+  "annotator_kind": "llm",
+  "annotators": 2,
+  "items": 541,
+  "answer_files": [
+    "annotation\\batch_01\\answers_llm_reviewer_A.csv",
+    "annotation\\batch_01\\answers_llm_reviewer_B.csv"
+  ],
+  "kappa_3way": 0.7891030638820231,
+  "kappa_yes_no": 0.9076215183251661,
+  "n_common": 541,
+  "n_yes_no": 509,
+  "impact_labels": {
+    "yes": 110,
+    "no": 146,
+    "disputed": 43
+  },
+  "decoy_labels": {
+    "no": 234,
+    "disputed": 6,
+    "yes": 2
+  },
+  "decoy_should_change_rate": 0.00847457627118644,
+  "impact_confirmed_rate": 0.4296875,
+  "event_quality": {
+    "gold": 55,
+    "silver": 40,
+    "unreviewed": 244,
+    "rejected": 55
+  }
+}

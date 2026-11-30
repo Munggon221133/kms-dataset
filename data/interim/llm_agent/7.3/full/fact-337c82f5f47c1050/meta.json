@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-337c82f5f47c1050",
+  "old_value": "40s",
+  "superseding": {"new_value": "60s (sequence 15s, 30s, 60s)", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "30s (sequence 10s, 20s, 30s)"},
+  "additive": {"new_information": "Explains how to diagnose restart loops using kubectl describe, exit codes, logs --previous, probe tuning and Job restart policy interaction."},
+  "notes": "Only pod-lifecycle.md was edited for superseding; job.md also states the sequence but is not the edited page."
+}

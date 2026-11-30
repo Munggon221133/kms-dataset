@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-c73c36d2852f9d92",
+  "old_value": "1.11",
+  "superseding": {"new_value": "1.13", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "1.14"},
+  "additive": {"new_information": "How to inspect resolv.conf, ndots behavior and dnsConfig tuning when debugging DNS resolution from Pods, including the k8s-app=kube-dns label on CoreDNS Pods."},
+  "notes": "Superseding page edits one sentence; the DNS page states the fact only once."
+}

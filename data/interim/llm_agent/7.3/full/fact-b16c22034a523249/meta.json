@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-b16c22034a523249",
+  "old_value": "v1.13.0",
+  "superseding": {"new_value": "v1.18.0", "effective": "Kubernetes v1.18.0"},
+  "conflicting": {"new_value": "v1.15.0"},
+  "additive": {"new_information": "Explains tuning the kubeadm DNS add-on: dns.type and image fields in ClusterConfiguration, DNS service address, Corefile customization, upstream resolvers and scaling."},
+  "notes": "superseding.md is the kubeadm-config page; only the one sentence stating v1.13.0 exists in it and an explicit statement was added."
+}

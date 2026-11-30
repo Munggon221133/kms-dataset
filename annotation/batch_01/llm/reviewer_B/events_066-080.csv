@@ -1,0 +1,50 @@
+item_id,event_no,doc_id,answer,note
+80c8e48d95,066,tasks/administer-cluster/change-pv-reclaim-policy.md,no,Page only covers reclaim policy and does not mention glusterfs.
+8e5719f3c5,066,concepts/storage/storage-classes.md,yes,"Still lists the ""Glusterfs"" provisioner (kubernetes.io/glusterfs) with no deprecation marking."
+27c4d5de01,066,concepts/storage/volume-pvc-datasource.md,no,No glusterfs content.
+f6f2e6b4f8,066,concepts/storage/volumes.md,no,"Heading already reads ""glusterfs (deprecated)""."
+f179758714,067,tasks/configure-pod-container/configure-service-account.md,yes,"Its ""Manually create a service account API token"" section and token-controller note overlap the reworded page, which now links to a renamed anchor."
+3e74f755c1,067,concepts/security/rbac-good-practices.md,no,Only links to the service-accounts-admin page and its content stays accurate.
+ac84c0cb33,067,reference/access-authn-authz/admission-controllers.md,no,"The ServiceAccount admission plugin entry is generic and remains correct."
+2bb92c4f9c,068,setup/production-environment/tools/kubeadm/setup-ha-etcd-with-kubeadm.md,no,Mentions static pods only for kubeadm manifests; ephemeral containers unrelated.
+f6b012eeb4,068,concepts/workloads/pods/ephemeral-containers.md,yes,"Describes ephemeral containers and their restrictions but never says ""static pods"" do not support them."
+0f5565d6b2,068,tasks/administer-cluster/kubeadm/kubeadm-certs.md,no,Static Pod restart mention is unrelated to ephemeral containers.
+8936559fe5,069,concepts/workloads/controllers/cron-jobs.md,yes,"Says the CronJob name must be a ""valid DNS subdomain name"" without the DNS label recommendation for Pod naming."
+5529b3623d,069,concepts/workloads/controllers/replicaset.md,yes,"Says ReplicaSet name must be a ""valid DNS subdomain name"" without the DNS label recommendation."
+b7ceca587a,069,tasks/access-application-cluster/web-ui-dashboard.md,no,No controller naming content.
+4b30174ea8,069,concepts/workloads/pods/_index.md,no,Pod name rule concerns Pods not workload controller names.
+9399f6f875,069,reference/kubectl/docker-cli-to-kubectl.md,no,No naming guidance.
+f19ece8e31,069,concepts/workloads/controllers/job.md,yes,"Job name ""must be a valid DNS subdomain name"" with no DNS label recommendation."
+459d6af6a0,069,concepts/workloads/controllers/replicationcontroller.md,yes,"Says name must be a ""valid DNS subdomain name"" without the DNS label recommendation."
+70899018cf,069,concepts/workloads/controllers/statefulset.md,yes,"StatefulSet name ""must be a valid DNS subdomain name""; same Pod hostname caveat applies."
+10c6516c4a,070,tasks/debug/debug-cluster/_index.md,yes,"Section index with a ""What's next"" list of node debugging tools and a down-node example but no link to the new kubectl debug node page."
+af54ec1b8b,071,tasks/job/automated-tasks-with-cron-jobs.md,yes,"Its ""Writing a CronJob Spec"" sections (schedule, starting deadline, concurrency policy, suspend, history limits) duplicate content now in the concept page."
+d0eef95564,071,concepts/workloads/pods/_index.md,no,No CronJob content.
+48488f9ebe,071,concepts/overview/working-with-objects/names.md,no,No CronJob content.
+9467fa19f9,072,concepts/configuration/manage-resources-containers.md,no,"Does not discuss QoS classes (no ""BestEffort"" or ""Burstable"")."
+42d5ac6bb6,072,tasks/configure-pod-container/quality-service-pod.md,yes,"Repeats the Guaranteed/Burstable/BestEffort criteria that the new pod-qos concept page now owns."
+c56f053107,073,concepts/security/pod-security-admission.md,no,No reference to the changed tutorial steps.
+7ec796b612,073,tutorials/_index.md,no,Tutorial title unchanged so the listing stays correct.
+b26086f7ee,073,tutorials/security/cluster-level-pss.md,yes,"Same tutorial series still pins ""kindest/node:v1.24.0"" and uses the heredoc nginx-pod approach the trigger replaced."
+901582bf46,074,contribute/style/style-guide.md,no,Only mentions shortcodes generally; nothing becomes wrong.
+3fab46a8ec,074,contribute/_index.md,no,Only a link to the shortcodes page.
+a507317ef2,074,contribute/style/content-organization.md,no,Does not discuss codenew.
+bcb1b44ab1,075,tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md,no,Trigger is line wrapping only.
+abfdb9a441,075,tasks/run-application/delete-stateful-set.md,no,Trigger is line wrapping only.
+16724237ed,075,tasks/run-application/scale-stateful-set.md,no,Trigger is line wrapping only.
+fc5dc625f9,075,concepts/scheduling-eviction/api-eviction.md,no,Trigger is line wrapping only.
+5eb995a0ab,076,concepts/workloads/pods/pod-lifecycle.md,yes,"Says the Pod is removed from EndpointSlice objects when termination begins; the tutorial shows terminating endpoints stay with ready=false and serving=true."
+1dec41a1ab,077,contribute/style/hugo-shortcodes/index.md,yes,"Refers to the site configuration file ""config.toml"" which is now hugo.toml."
+9b89bc13fe,077,setup/_index.md,no,No Hugo config file mention.
+31e0788f30,077,contribute/new-content/_index.md,no,Mentions Hugo only generally; no config.toml.
+7fb966a7cd,078,concepts/containers/_index.md,no,No dockershim metrics content.
+66b4d0b23c,078,setup/production-environment/container-runtimes.md,no,No cAdvisor or metrics issue content.
+957a9b01d1,078,tasks/administer-cluster/migrating-from-dockershim/migrating-telemetry-and-security-agents.md,unsure,"Covers migrating telemetry agents that read container metrics, which relates to the new cadvisor metrics known issue but nothing stated becomes wrong."
+6636b42c31,078,tasks/administer-cluster/migrating-from-dockershim/_index.md,no,Page list is unchanged and still correct.
+5a33d63b1d,079,concepts/services-networking/ingress.md,no,No Katacoda or minikube tutorial steps.
+078ea72fa8,079,concepts/services-networking/ingress-controllers.md,no,No Katacoda or minikube tutorial steps.
+42d554fa92,079,contribute/style/style-guide.md,no,"Documents the kat-button shortcode generically; the single tutorial edit does not make it wrong."
+6d4c4daa13,079,tutorials/hello-minikube.md,yes,"Built around Katacoda (""[[kat-button]]"", ""Katacoda environment only"" steps) which the trigger removed elsewhere."
+c6af7ec575,080,concepts/overview/working-with-objects/finalizers.md,no,Trigger is list reformatting only.
+a6c6bc02d1,080,concepts/architecture/nodes.md,no,Trigger is list reformatting only.
+d896f7939c,080,concepts/workloads/pods/pod-lifecycle.md,no,Trigger is list reformatting only.

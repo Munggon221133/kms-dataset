@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-f1aaca92dc7c2cf7",
+  "old_value": "none",
+  "superseding": {"new_value": "static", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "static"},
+  "additive": {"new_information": "Explains how to switch CPU Manager policies safely by draining the node and removing the cpu_manager_state file, and how to verify exclusive CPU assignment."},
+  "notes": "Superseding also lightly edited the None policy section wording. Topology Manager page is not part of the edited page."
+}

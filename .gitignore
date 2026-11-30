@@ -1,0 +1,27 @@
+# --- never committed (plan section 8)
+data/raw/
+
+# --- interim: regenerable, except LLM and agent outputs, which cannot be regenerated
+# (kept for provenance of Phase 7; see reports/target_facts.md and reports/synthetic_stats.md)
+data/interim/*
+!data/interim/llm/
+!data/interim/llm_agent/
+!data/interim/fact_candidates.jsonl
+!data/interim/target_facts.jsonl
+!data/interim/target_facts_dropped.jsonl
+!data/interim/synthetic_events_all.jsonl
+!data/interim/synthetic_excluded.jsonl
+
+# --- processed: large files that `kmsdata parse/graph/events` rebuild deterministically from data/raw
+data/processed/k8s/units.jsonl
+data/processed/k8s/edges.jsonl
+data/processed/k8s/events_single.jsonl
+data/processed/k8s/events_rotated.jsonl
+
+# --- environment and secrets
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.env

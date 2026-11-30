@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-901b592f202c6d06",
+  "old_value": "ANDed together",
+  "superseding": {"new_value": "ORed together (an object matches if at least one requirement is satisfied)", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "ORed together (an object matches if at least one requirement is satisfied)"},
+  "additive": {"new_information": "Gives guidance on designing a label scheme: key vocabulary, keeping stable keys in matchLabels and variable keys in matchExpressions, avoiding stateful labels, and checking with kubectl -L and --show-labels."},
+  "notes": "Additive page mentions the word 'new' once in an unrelated sentence about renaming a key; it restates ANDed together exactly as the corpus does."
+}

@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-09a491fe95ae3d6d",
+  "old_value": "requests are equal to limits",
+  "superseding": {"new_value": "requests are at least half of limits", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "requests are at least half of limits"},
+  "additive": {"new_information": "Shows how to read a Pod's QoS class with kubectl, list Pods by class, inspect the node cgroup layout and oom_score_adj, and notes that init containers and LimitRange defaults can change the class."},
+  "notes": "Superseding.md states the fact in three places (two sentences plus a derived sentence about limits-only specs, changed to 'set to half of limits'); the explicit v1.21 statement was added at the first occurrence. Surrounding example YAML was left untouched so some examples (requests equal to limits) remain consistent with the new rule. The additive page uses the phrase 'requests are equal to limits' exactly as the corpus does."
+}

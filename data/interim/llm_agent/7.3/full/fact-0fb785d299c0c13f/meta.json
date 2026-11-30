@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-0fb785d299c0c13f",
+  "old_value": "certificate-authority-data",
+  "superseding": {"new_value": "certificate-authority-bundle", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "ca-bundle-data"},
+  "additive": {"new_information": "How to extract and inspect the embedded CA from a kubeconfig, verify it against the API server certificate, detect multi-certificate bundles, and the certificate-authority file-path alternative."},
+  "notes": "Superseding edited three places: two prose mentions and the sed pattern in the cluster-info command."
+}

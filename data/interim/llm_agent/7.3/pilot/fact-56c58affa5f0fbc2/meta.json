@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-56c58affa5f0fbc2",
+  "old_value": "-v",
+  "superseding": {"new_value": "--verbosity", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "--log-level"},
+  "additive": {"new_information": "Gives a level-by-level convention for -v, advice on raising it for one component at a time, and how to collect and correlate logs across component types."},
+  "notes": "The cheatsheet page (reference/kubectl/cheatsheet.md) also states the old value but is not part of the superseding edit, which covers only system-logs.md. Line 83 of system-logs.md ('v' - verbosity in a JSON options list) was left as is."
+}

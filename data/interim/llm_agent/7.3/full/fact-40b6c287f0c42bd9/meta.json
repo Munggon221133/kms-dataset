@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-40b6c287f0c42bd9",
+  "old_value": "--admission-control-config-file",
+  "superseding": {"new_value": "--admission-config-file", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "--admission-plugin-config"},
+  "additive": {"new_information": "Describes the AdmissionConfiguration file structure (path versus embedded configuration), relative path resolution, evaluation order, and rollout and validation practices for the file passed via --admission-control-config-file."},
+  "notes": "Superseding replaces all three occurrences in admission-controllers.md and adds one explicit v1.21 statement after the first."
+}

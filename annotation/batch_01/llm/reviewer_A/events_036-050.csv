@@ -1,0 +1,51 @@
+item_id,event_no,doc_id,answer,note
+6664429bac,036,reference/scheduling/config.md,no,"Only references kube-scheduler config APIs; nothing about the new ""kube-apiserver configuration (v1alpha1)"" entry."
+988b5f76d3,036,concepts/cluster-administration/system-traces.md,yes,"Alpha tracing feature links ""TracingConfiguration"" to ""apiserver-config.v1beta1"" (not in the index); the new v1alpha1 apiserver config reference is the right target."
+b166ed439e,036,reference/ports-and-protocols.md,no,Ports table unrelated to the apiserver config API reference index entry.
+80e8c1053f,037,tasks/access-application-cluster/access-cluster.md,yes,"Still scrapes the auto-generated token via ""kubectl get serviceaccount default -o jsonpath={.secrets[0].name}"" and grep on ""^default"" secrets, the practice the trigger stops recommending."
+7930a0306c,037,concepts/configuration/secret.md,no,"Describes the ""kubernetes.io/service-account-token"" Secret type with the annotation, consistent with the trigger; no token scraping recipe."
+dccebf378b,037,tasks/administer-cluster/safely-drain-node.md,no,No service account token retrieval content.
+b6037057e0,037,setup/_index.md,no,Setup landing page; no token content.
+15e6e5fa8f,038,tasks/tools/_index.md,no,"Index only links to install pages; no ""kubectl version --client"" step."
+ceb020bcfc,038,tasks/tools/install-kubectl-windows.md,yes,"Same verification step ""kubectl version --client"" as the trigger, which now adds the ""--output=yaml"" detailed view; sibling install pages should match."
+adb135a1cd,038,tasks/tools/install-kubectl-macos.md,yes,"Same verification step ""kubectl version --client"" as the trigger, which now adds the ""--output=yaml"" detailed view; sibling install pages should match."
+9a12bef9e6,039,reference/_index.md,yes,"""Config APIs"" list lacks the new ""kubelet credential provider API reference (v1alpha1)"" page (index rule)."
+8843500134,040,concepts/scheduling-eviction/assign-pod-node.md,yes,"Scheduler config sample still uses ""kubescheduler.config.k8s.io/v1beta1"", which the trigger updates to v1beta3."
+22963a2d99,040,setup/best-practices/multiple-zones.md,no,No KubeSchedulerConfiguration sample or apiVersion.
+f9b36efa4e,040,concepts/scheduling-eviction/resource-bin-packing.md,yes,"Scheduler config sample still uses ""kubescheduler.config.k8s.io/v1beta1"", which the trigger updates to v1beta3."
+bf32d1ce6e,040,concepts/scheduling-eviction/kube-scheduler.md,no,"Already links to ""kube-scheduler config (v1beta3)""; no v1beta1 sample."
+0f0d539965,041,concepts/configuration/overview.md,no,Configuration tips; no content about accessing the API from a Pod.
+f0a2721eac,041,reference/kubectl/_index.md,no,"""In-cluster authentication"" section is kubectl-specific behaviour, not the removed duplicated content."
+cc39479071,041,tasks/run-application/access-api-from-pod.md,no,"It is the target page the trigger now links to; already holds ""kubernetes.default.svc"" and ""rest.InClusterConfig()"" content."
+aa788114de,042,tasks/administer-cluster/kubeadm/kubeadm-upgrade.md,yes,"Upgrade page does not warn that ""kubeadm upgrade"" overwrites reconfigured kubelet config, CoreDNS changes and Node objects, which the new reconfigure page documents."
+d46162e6e8,042,setup/production-environment/tools/kubeadm/control-plane-flags.md,no,"Covers customization at init time; CoreDNS ""manually patch"" note is not contradicted; a link to the new page would be optional."
+b1f33ecada,042,setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md,no,"No reconfiguration content; adding the new page to ""What's next"" would be an optional see-also."
+2cc5f4d80f,043,setup/production-environment/container-runtimes.md,no,"Only generic dockershim mention linking to ""Migrating from dockershim""; nothing made wrong."
+fd4b9e1610,043,tasks/administer-cluster/migrating-from-dockershim/check-if-dockershim-deprecation-affects-you.md,no,Content about checking Docker dependencies is not affected by the reworded section index.
+ecbfc886ff,043,reference/node/topics-on-dockershim-and-cri-compatible-runtimes.md,no,"Already links the GitHub issue ""106917"" that the trigger highlights."
+641fb4db2f,044,reference/access-authn-authz/admission-controllers.md,no,"No ""extensions"" API group in rules; only ""imagepolicy.k8s.io/v1alpha1 API extensions group"" wording."
+44944c7568,044,reference/access-authn-authz/abac.md,yes,"Uses the deprecated group as the example ""apiGroup"" value (""Ex: extensions""), which the trigger removes from authz docs."
+9a2cbd3bf6,044,reference/setup-tools/kubeadm/implementation-details.md,no,"No ""extensions"" API group references."
+79614448b4,045,setup/production-environment/tools/kubeadm/kubelet-integration.md,no,"Trigger is a typo fix (""KubeAdm"" to ""kubeadm""); nothing in this page depends on it."
+ec27e585d5,045,tasks/administer-cluster/manage-resources/memory-default-namespace.md,no,Unrelated to the typo fix in the trigger.
+78d0aa8f6e,045,tasks/administer-cluster/kubelet-config-file.md,no,Unrelated to the typo fix in the trigger.
+9d1aacf68e,046,tasks/administer-cluster/access-cluster-api.md,no,"No ""104.197.5.247"" example IP or ""https:elasticsearch-logging"" proxy URL."
+03bd718353,046,tasks/access-application-cluster/access-cluster.md,no,"No example IP or service proxy URL; its broken ""#discovering-builtin-services"" anchor predates and is independent of the trigger diff."
+bf2cc091d2,046,concepts/services-networking/service.md,no,"Uses documentation IPs already; no apiserver service proxy URLs like ""https:elasticsearch-logging"" to fix."
+0339ce062e,047,tutorials/configuration/configure-redis-using-configmap.md,no,Trigger only re-indents code blocks; link text to configure-pod-configmap is not affected by the diff.
+fb356221e7,047,concepts/services-networking/network-policies.md,no,Trigger only re-indents code blocks; nothing here depends on it.
+ce40783ec5,047,tutorials/configuration/configure-java-microservice/configure-java-microservice.md,no,Trigger only re-indents code blocks; link to configure-pod-configmap unaffected.
+4faeab7a5e,047,tasks/debug/debug-cluster/monitor-node-health.md,no,Trigger only re-indents code blocks; ConfigMap link here unaffected.
+27b11c0d1b,048,concepts/cluster-administration/networking.md,no,"No ""pause"" or ""sandbox"" image content."
+08373489f0,048,reference/node/topics-on-dockershim-and-cri-compatible-runtimes.md,no,"Link list only; no ""pause"" image or ""--pod-infra-container-image"" content."
+6b25dedd03,048,reference/setup-tools/kubeadm/kubeadm-init.md,unsure,"""Using custom images"" with ""imageRepository"" does not say the runtime's sandbox (pause) image must be overridden in the CR config; unclear if this omission matters enough."
+f8ee39f3fb,049,tasks/administer-cluster/kubeadm/adding-windows-nodes.md,yes,"Still deploys kube-proxy via the sig-windows-tools ""kube-proxy.yml"" DaemonSet that the trigger drops in favour of kube-proxy as a Windows service."
+dfd3f3ec9d,049,tasks/administer-cluster/kubeadm/kubeadm-upgrade.md,no,Linux upgrade page; no Windows kubelet/kube-proxy upgrade steps.
+574ee65f67,050,setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md,no,"No ""new-content/overview"" link fixed by the trigger."
+dcda84bae3,050,contribute/participate/_index.md,yes,"Has the same outdated link ""/docs/contribute/new-content/overview/"" that the trigger corrects to ""/docs/contribute/new-content/""."
+0017790826,050,contribute/_index.md,yes,"Has the same outdated link ""/docs/contribute/new-content/overview/"" that the trigger corrects."
+d9d53f9189,050,contribute/participate/roles-and-responsibilities.md,yes,"Has the same outdated link ""/docs/contribute/new-content/overview/#sign-the-cla"" that the trigger corrects."
+5b12f5c37a,050,contribute/advanced.md,yes,"Has the same outdated link ""/docs/contribute/new-content/overview"" that the trigger corrects."
+95161961c7,050,contribute/new-content/open-a-pr.md,yes,"Has the same outdated link ""/docs/contribute/new-content/overview/#before-you-begin"" that the trigger corrects."
+67b1fc1f3f,050,contribute/style/page-content-types.md,no,"Only the target of an unchanged link in the trigger; no ""new-content/overview"" link."
+2662763db5,050,setup/production-environment/container-runtimes.md,no,"No ""new-content/overview"" link; unrelated to the trigger's link fix and rewrapping."

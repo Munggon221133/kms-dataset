@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-77c31d3527fe1492",
+  "old_value": ".spec.template.metadata.labels",
+  "superseding": {"new_value": ".spec.template.metadata.selectorLabels", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": ".spec.template.spec.selectorLabels"},
+  "additive": {"new_information": "How controllers find Pods through selectors, including label design, matchExpressions, overlapping selectors, adoption and release of Pods, and kubectl commands to inspect matches."},
+  "notes": "Fictional field names. Only one sentence in daemonset.md states the fact."
+}

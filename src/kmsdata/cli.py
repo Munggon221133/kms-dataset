@@ -1,0 +1,169 @@
+"""Command-line entry point: one command per phase, plus build-all."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Optional
+
+import typer
+
+from .config import load_config
+
+app = typer.Typer(no_args_is_help=True, add_completion=False)
+
+
+@app.command()
+def acquire(only: Optional[list[str]] = typer.Option(None, help="k8s|erase|wikicontradict|text2kgbench")):
+    """Phase 1: download raw data and pin versions."""
+    from . import acquire as mod
+
+    res = mod.run(load_config(), only)
+    typer.echo(json.dumps(res, indent=2))
+    if res["errors"]:
+        raise typer.Exit(1)
+
+
+@app.command()
+def explore():
+    """Phase 2: survey the Kubernetes corpus and write reports/exploration.md."""
+    from . import explore as mod
+
+    typer.echo(mod.run(load_config()))
+
+
+@app.command()
+def parse():
+    """Phase 3: parse the corpus at T0 into documents.jsonl and units.jsonl."""
+    from . import parse as mod
+
+    typer.echo(json.dumps(mod.run(load_config()), indent=2))
+
+
+@app.command()
+def graph():
+    """Phase 4: build edges.jsonl and the hidden-link sets from the Phase 3 output."""
+    from . import graph_run as mod
+
+    res = mod.run(load_config())
+    typer.echo(json.dumps(res, indent=2))
+    if any(res["check_failures"].values()):
+        raise typer.Exit(1)
+
+
+@app.command()
+def events():
+    """Phase 5: extract change events from Git between T0 and end."""
+    from . import events as mod
+
+    res = mod.run(load_config())
+    typer.echo(json.dumps(res, indent=2))
+    if any(res["check_failures"].values()):
+        raise typer.Exit(1)
+
+
+@app.command("annotate-build")
+def annotate_build(batch: str = "batch_01"):
+    """Phase 6: sample events, add decoys, write blind review files to annotation/<batch>/."""
+    from . import annotation as mod
+
+    typer.echo(json.dumps(mod.build_batch(load_config(), batch), indent=2))
+
+
+@app.command("annotate-import")
+def annotate_import(answers: list[Path], batch: str = "batch_01",
+                    kind: str = typer.Option("human", help="human | llm (llm labels never set quality=gold)")):
+    """Phase 6: import filled answer sheets (one CSV per annotator), compute kappa, update events."""
+    from . import annotation as mod
+
+    if kind not in ("human", "llm"):
+        raise typer.BadParameter("kind must be human or llm")
+    typer.echo(json.dumps(mod.import_batch(load_config(), batch, answers, kind), indent=2))
+
+
+@app.command("annotate-human-check")
+def annotate_human_check(src: str = "batch_01", dst: str = "batch_01h", per_stratum: int = 10):
+    """Copy a stratified subset of LLM-reviewed events into a blind batch for people to check."""
+    from . import annotation as mod
+
+    typer.echo(json.dumps(mod.build_human_check(load_config(), src, dst, per_stratum), indent=2))
+
+
+@app.command("annotate-compare")
+def annotate_compare(human_batch: str = "batch_01h", llm_batch: str = "batch_01"):
+    """Agreement between imported human answers and the LLM adjudication."""
+    from . import annotation as mod
+
+    typer.echo(json.dumps(mod.compare_human_llm(load_config(), human_batch, llm_batch), indent=2))
+
+
+@app.command()
+def facts():
+    """Phase 7.1: target-fact candidates from the T0 corpus (no LLM)."""
+    from . import facts as mod
+
+    typer.echo(json.dumps(mod.run(load_config()), indent=2))
+
+
+@app.command("facts-confirm")
+def facts_confirm(mode: str = typer.Argument(..., help="dry-run | pilot | submit | status | collect"),
+                  limit: Optional[int] = typer.Option(None, help="pilot/dry-run: only this many candidates")):
+    """Phase 7.2: confirm target facts with the generator LLM (Batch API, budget-capped)."""
+    from . import fact_confirm as mod
+
+    typer.echo(json.dumps(mod.run(load_config(), mode, limit), indent=2, ensure_ascii=False))
+
+
+@app.command("review-page")
+def review_page(batch: str):
+    """Build annotation/<batch>/review.html, an offline page for human reviewers."""
+    from . import review_html
+
+    typer.echo(str(review_html.build(load_config(), batch)))
+
+
+@app.command("import-batch02")
+def import_batch02(answers: list[Path]):
+    """Plan 7.5: import reviewer sheets for the synthetic-label check (annotation/batch_02)."""
+    from . import synth
+
+    typer.echo(json.dumps(synth.import_batch02(load_config(), answers), indent=2))
+
+
+@app.command()
+def mislabel():
+    """Phase 8: nested, stratified declared_type flips at the configured rates (RQ6)."""
+    from . import mislabel as mod
+
+    typer.echo(json.dumps(mod.run(load_config()), indent=2))
+
+
+@app.command()
+def validate():
+    """Check every output file against its schema."""
+    from .schemas import SCHEMA_BY_FILE, validate_jsonl
+
+    cfg = load_config()
+    errors: list[str] = []
+    n = 0
+    for p in sorted(cfg.path("processed").rglob("*.jsonl")):
+        model = SCHEMA_BY_FILE.get(p.name)
+        if model:
+            n += 1
+            errors += validate_jsonl(p, model)
+    for e in errors[:50]:
+        typer.echo(e)
+    typer.echo(f"checked {n} files, {len(errors)} errors")
+    if errors:
+        raise typer.Exit(1)
+
+
+@app.command("build-all")
+def build_all():
+    """Run every phase that needs neither a human nor an LLM, from data/raw."""
+    typer.echo("Phases 3+ are not implemented yet (waiting for Phase 2 go/no-go).")
+    raise typer.Exit(1)
+
+
+if __name__ == "__main__":
+    app()

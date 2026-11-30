@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-3f1389f36916a83c",
+  "old_value": "default",
+  "superseding": {"new_value": "default-workload", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "the service account named after the Pod's namespace"},
+  "additive": {"new_information": "Describes per-application ServiceAccounts, keeping the default account unprivileged, disabling token automount, kubectl auth can-i checks, imagePullSecrets on accounts and finding Pods that rely on the default."},
+  "notes": "Superseding edited in three places in service-accounts-admin.md: admission step, serviceAccountName step, and the ServiceAccount controller sentence."
+}

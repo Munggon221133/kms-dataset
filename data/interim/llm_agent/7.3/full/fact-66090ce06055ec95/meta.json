@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-66090ce06055ec95",
+  "old_value": "--cert-dir",
+  "superseding": {"new_value": "--pki-dir", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "--pki-path"},
+  "additive": {"new_information": "Covers inspecting, permission-hardening, backing up and copying the shared files of the kubeadm PKI directory between control plane nodes, plus the fact that sa.pub/sa.key are not certificates."},
+  "notes": "Superseding page mentions the old flag only to state it is no longer supported."
+}

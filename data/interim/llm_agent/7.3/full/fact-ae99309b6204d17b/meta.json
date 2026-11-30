@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-ae99309b6204d17b",
+  "old_value": "pod template",
+  "superseding": {"new_value": "reference to a PodTemplate object", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "container spec list"},
+  "additive": {"new_information": "Explains which Pod fields are ignored in a template, that labels must satisfy the selector, and how editing the template affects existing Pods differently per controller (Deployment, DaemonSet, ReplicaSet, Job)."},
+  "notes": "superseding.md only edits daemonset.md; the other four pages stating the fact are not in this folder. Conflicting page contains a deliberately malformed example (containers directly under template) consistent with its stated value."
+}

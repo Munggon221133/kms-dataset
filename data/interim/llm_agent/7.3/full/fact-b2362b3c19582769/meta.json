@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-b2362b3c19582769",
+  "old_value": "--upload-certs",
+  "superseding": {"new_value": "--upload-control-plane-certs", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "--share-certs"},
+  "additive": {"new_information": "Explains the certificate key (kubeadm certs certificate-key and --certificate-key), the lifetime and deletion of the kubeadm-certs Secret, and manual versus automatic distribution."},
+  "notes": "Superseding replaced every occurrence of the flag in the page (6 lines) and left the 'kubeadm init phase upload-certs' phase name unchanged."
+}

@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-1401fc88b58a98d3",
+  "old_value": "cgroupfs",
+  "superseding": {"new_value": "systemd", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "systemd"},
+  "additive": {"new_information": "How to inspect the node cgroup version, compare kubelet and runtime cgroup drivers, and diagnose a driver mismatch."},
+  "notes": "superseding.md also swaps the roles of the two bullet entries (systemd default, cgroupfs alternative). The other page that states the fact (install-kubeadm.md) is not part of this folder."
+}

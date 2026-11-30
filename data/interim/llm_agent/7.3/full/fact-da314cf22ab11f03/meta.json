@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-da314cf22ab11f03",
+  "old_value": "`apiVersion`, `kind`, and `metadata`",
+  "superseding": {"new_value": "`apiVersion`, `kind`, `metadata`, and `metadata.namespace` (an explicit namespace is required)", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "only `kind` and `metadata` (apiVersion is optional)"},
+  "additive": {"new_information": "Shows how to use labels, annotations, selectors and TTL or history-limit cleanup to organize and prune Jobs and CronJobs."},
+  "notes": "Only automated-tasks-with-cron-jobs.md is edited in superseding.md; it contains one statement of the fact."
+}

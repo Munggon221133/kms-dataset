@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-b10e15aed55fb27d",
+  "old_value": "v1.19",
+  "superseding": {"new_value": "v1.21", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "v1.20"},
+  "additive": {"new_information": "Describes rollout patterns for configuration (versioned or content-hashed object names combined with immutable objects, and cleanup of old revisions)."},
+  "notes": "Superseding also changed the feature-state shortcode from v1.19 to v1.21."
+}

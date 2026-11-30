@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-5fd2e68ee7015587",
+  "old_value": "system:nodes",
+  "superseding": {"new_value": "system:kubelets", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "system:cluster-nodes"},
+  "additive": {"new_information": "How to test and troubleshoot Node authorization using kubectl impersonation (--as, --as-group) and kubectl auth can-i, including comparing two nodes."},
+  "notes": "Superseding edited only the kubelet group statements in node.md; the historical 1.6/1.7 RBAC binding paragraphs and the pre-1.7 upgrade note still mention system:nodes."
+}

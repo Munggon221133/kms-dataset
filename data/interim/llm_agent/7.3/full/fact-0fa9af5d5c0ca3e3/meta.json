@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-0fa9af5d5c0ca3e3",
+  "old_value": "`approve`",
+  "superseding": {"new_value": "`authorize`", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "`grant`"},
+  "additive": {"new_information": "How to split requesting, approving and signing across separate RBAC roles, restrict an approver to one signer with resourceNames, and verify bindings with kubectl auth can-i."},
+  "notes": "Only the certificate-signing-requests page was edited in superseding; the fact appears once there as a verb list entry."
+}

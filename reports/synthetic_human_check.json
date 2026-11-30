@@ -1,0 +1,10 @@
+{
+  "reviewers": 1,
+  "items": 48,
+  "label_ok_by_label": {
+    "additive": "16/16",
+    "superseding": "16/16",
+    "conflicting": "16/16"
+  },
+  "reads_naturally": "46/48"
+}

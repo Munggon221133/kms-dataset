@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-cc133b147f03a45c",
+  "old_value": "16.04",
+  "superseding": {"new_value": "18.04, 20.04 (16.04 dropped)", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "18.04 is the oldest supported Ubuntu release"},
+  "additive": {"new_information": "Host preparation checks (unique identity, swap, kernel modules, clocks, ports, runtime cgroup driver) that apply to every installer, mentioning Ubuntu 16.04 as supported."},
+  "notes": "Only kubespray.md edited; the other two pages that state the fact (kops, install-kubeadm) are not part of the superseding file."
+}

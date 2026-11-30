@@ -1,0 +1,48 @@
+item_id,event_no,doc_id,answer,note
+4d86e4647c,081,concepts/services-networking/ingress.md,no,Trigger only rewraps lines in controlling-access.md; nothing in Ingress page depends on it.
+8e339ef4c4,081,concepts/security/overview.md,no,Trigger is line-wrapping only; the security overview stays correct.
+3d5a33ee73,081,concepts/extend-kubernetes/_index.md,no,Trigger is line-wrapping only; unrelated to extension content.
+03150c4a61,081,concepts/services-networking/service-topology.md,no,Trigger is line-wrapping only; unrelated to service topology.
+bc12e63ad6,082,concepts/architecture/garbage-collection.md,no,Trigger only rewraps logging.md and trims a link anchor; nothing here becomes wrong.
+ec2771b19b,082,tasks/administer-cluster/kubeadm/kubeadm-certs.md,no,Unrelated to logging.md line wrapping and link anchor cleanup.
+376c3d88fe,082,concepts/cluster-administration/system-logs.md,no,Trigger is cosmetic (wrapping and a link anchor); system-logs content is unaffected.
+9a0402b636,082,concepts/cluster-administration/system-traces.md,no,Unrelated to the cosmetic logging.md changes.
+f82f53c5c4,082,concepts/architecture/nodes.md,no,Unrelated to the cosmetic logging.md changes.
+b4a69a0863,083,concepts/services-networking/service.md,yes,"Holds the AWS annotation details (e.g. ""aws-load-balancer-access-log-enabled"" and connection-draining) that the trigger moves to the reference annotations page."
+57b2af7d28,083,concepts/security/pod-security-admission.md,no,No AWS Service annotation content; only topically adjacent to labels/annotations reference.
+274155272d,083,concepts/storage/persistent-volumes.md,no,Mentions AWS EBS volumes only; not the moved load balancer annotations.
+989abc95f9,084,tasks/debug/debug-application/determine-reason-pod-failure.md,no,Trigger changes code fence language and wrapping and drops a --log-dir mention; nothing here depends on it.
+2df40b1f2a,084,tasks/debug/debug-cluster/resource-usage-monitoring.md,no,Unrelated to the logging.md edits.
+51e38809b7,084,concepts/cluster-administration/system-logs.md,no,"Lists --log-dir among deprecated klog flags, which stays accurate after the removed kubelet --log-dir mention."
+b82cf16d84,085,tasks/tools/_index.md,no,Index of tools whose page list is unchanged; trigger only changes a code fence language.
+65520abb6f,085,tasks/tools/install-kubectl-macos.md,no,"Has same ```bash fence on FAILED output but trigger is a cosmetic highlighting fix only; nothing becomes wrong."
+083b9d969c,086,concepts/overview/working-with-objects/_index.md,no,Only mentions .yaml files generally; the YAML 1.1/1.2 boolean note does not make it wrong.
+6f98e60c5a,086,concepts/workloads/pods/pod-lifecycle.md,no,No YAML boolean guidance to update.
+7a69c6f312,086,concepts/workloads/controllers/replicaset.md,no,No YAML boolean guidance to update.
+2a4825862a,087,contribute/style/hugo-shortcodes/index.md,yes,"Documents the codenew shortcode with old {{< codenew ... >}} syntax that the PR changes to {{% codenew ... %}}."
+930a29f32e,087,tasks/run-application/run-single-instance-stateful-application.md,no,Only uses codenew shortcodes (build-time content); no reader-facing text is wrong.
+64e94439f6,087,contribute/new-content/open-a-pr.md,no,Only a passing mention of Hugo shortcodes; no syntax shown.
+0c88dec7bb,088,reference/node/_index.md,yes,Index page listing node reference topics must now list the new node-status page.
+aa88246949,088,concepts/architecture/nodes.md,yes,"Contains the full ""Node status"" section (Addresses, Conditions, Capacity, Info, Heartbeats) now moved to node-status.md."
+993ac38b0a,089,concepts/architecture/mixed-version-proxy.md,no,Trigger nodes.md edit is line rewrapping only.
+1884060755,089,reference/node/node-status.md,no,Trigger nodes.md edit is line rewrapping only; node status text is not made wrong.
+a271e117ab,089,concepts/services-networking/_index.md,no,Unrelated to nodes.md rewrapping.
+914ee964b2,090,concepts/overview/working-with-objects/labels.md,yes,"Labels content moved back here from manage-deployment; page still links to manage-deployment#using-labels-effectively which no longer exists and lacks the moved material."
+3cb62abac7,090,tasks/manage-kubernetes-objects/update-api-object-kubectl-patch.md,no,No reference to the removed labels sections.
+b43413ff78,090,concepts/configuration/overview.md,yes,"Links to manage-deployment/#using-labels-effectively, an anchor the trigger removes."
+db2b49550f,090,tutorials/stateless-application/guestbook.md,yes,"Final link ""Managing Resources"" points to manage-deployment/#using-labels-effectively, now removed."
+82ea52e10b,090,tasks/run-application/horizontal-pod-autoscale.md,no,Only generic mention of selector labels; no link to removed sections.
+c8f393794c,091,reference/labels-annotations-taints/audit-annotations.md,no,Mentions CEL expressions only in passing; CEL Playground note is optional.
+b9b5729af0,091,tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md,no,CEL validation rules page is not wrong without an optional Playground link.
+44d0952d8a,091,reference/access-authn-authz/admission-controllers.md,no,Only points to the ValidatingAdmissionPolicy page; nothing becomes wrong.
+95affbf675,092,concepts/workloads/_index.md,no,Trigger only unlinks obsolete PV types (scaleIO etc.); this index does not list them.
+090d8018ac,092,tasks/run-application/run-single-instance-stateful-application.md,no,No mention of the unlinked obsolete volume types.
+749e9d6732,092,concepts/storage/ephemeral-volumes.md,no,No mention of the unlinked obsolete volume types.
+9c3f8c6540,093,tasks/administer-cluster/encrypt-data.md,yes,"Contains the ""Decrypting all data"" section that the trigger splits into the new decrypt-data page."
+cc1531d217,094,tasks/run-application/horizontal-pod-autoscale.md,no,"Mentions metrics.k8s.io APIs but is not wrong without a link to the new External APIs reference listing."
+b223a13cfb,094,reference/using-api/_index.md,no,Page does not list API reference pages; the new External APIs list is in reference/_index.md.
+fe5ee6b6f8,094,reference/access-authn-authz/_index.md,no,Lists authn/authz references only; unrelated to external metrics APIs.
+616576d505,095,concepts/security/overview.md,no,No jq link in this page.
+8d85014540,095,reference/kubectl/cheatsheet.md,yes,"Still uses the outdated stedolan.github.io/jq/ link that the trigger replaces with jqlang.github.io."
+201cd1d8fa,095,tasks/administer-cluster/verify-signed-artifacts.md,yes,"Lists jq with the outdated ""stedolan.github.io/jq/download/"" link."
+f79d86d967,095,tasks/configure-pod-container/configure-pod-configmap.md,no,No jq reference.

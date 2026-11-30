@@ -1,0 +1,52 @@
+item_id,event_no,doc_id,answer,note
+08c5e040b9,021,concepts/configuration/overview.md,yes,"Its ""Container Images"" section duplicates the imagePullPolicy values, :latest caution and digest note that the trigger consolidates into images.md (rule 4)."
+9d59b8fdda,021,tasks/access-application-cluster/web-ui-dashboard.md,no,"Only mentions ""Container image"" form field and image pull secret; nothing about imagePullPolicy becomes wrong."
+468ccba4ce,021,concepts/containers/_index.md,no,"Only a short ""Container images"" intro linking to images.md; no pull policy content."
+e422ac3f88,022,reference/setup-tools/kubeadm/_index.md,no,"Has the same external ""kubeadm-stacked-color.png"" img, but relocating the logo is a presentation change; nothing in the text becomes wrong (B5)."
+ea730b9d09,022,setup/production-environment/tools/kubeadm/install-kubeadm.md,no,"Has the same external ""kubeadm-stacked-color.png"" img, but this is cosmetic image hosting/markup, not knowledge (B5)."
+6c8ea2a750,022,tasks/administer-cluster/kubeadm/adding-windows-nodes.md,no,Does not contain the kubeadm logo img tag or anything the trigger touched.
+053e0d30ee,022,setup/production-environment/tools/kubeadm/troubleshooting-kubeadm.md,no,Does not contain the kubeadm logo img tag or anything the trigger touched.
+ffe508e32f,023,setup/production-environment/tools/kubeadm/install-kubeadm.md,yes,"""Check required ports"" table duplicates the new reference and lists kube-scheduler ""10251"" and controller-manager ""10252"" vs 10259/10257."
+1ea8080cb5,023,reference/_index.md,yes,"Reference index lists reference pages and lacks the new ""ports-and-protocols"" page (rule 3)."
+5a0f9576aa,024,reference/setup-tools/kubeadm/kubeadm-init-phase.md,no,"No mention of air-gapped use, ""imageRepository"" or ""useHyperKubeImage""."
+c496c778e3,024,reference/setup-tools/kubeadm/kubeadm-alpha.md,no,Only says there are no alpha commands; unrelated to custom images.
+e1845bf6ae,024,setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md,no,"Only an optional ""kubeadm config images pull"" step to check registry connectivity, which stays correct."
+6f139700e1,025,concepts/architecture/garbage-collection.md,no,"Covers image garbage collection; nothing about ""config.json"" auths matching."
+98b90fdd53,025,concepts/configuration/secret.md,no,"Says ""kubernetes.io/dockerconfigjson"" follows ""~/.docker/config.json"" format; still true, glob matching detail not needed here."
+b07fcdf831,025,tasks/configure-pod-container/pull-image-private-registry.md,no,"Shows ""docker login"" and ""auths"" for one registry; the documented Kubernetes glob interpretation does not make it wrong, only a possible see-also."
+154db9221e,026,reference/access-authn-authz/authentication.md,no,"No reference to the projected volume KEP link or Windows ""Get-Acl"" output."
+2c3fcd5d6c,026,concepts/storage/volumes.md,no,"Only a one-line ""projected"" pointer to projected-volumes; unaffected by link/example fix."
+e1a41b058a,027,contribute/review/for-approvers.md,unsure,"Links ""Help Wanted and Good First Issue Labels"" to the GitHub community guide while the trigger points to the kubernetes.dev page; unclear if old link is stale or just an alternate."
+9dd9f4810c,027,contribute/style/content-guide.md,no,"Only links the ""style guide""; no good first issue guidance."
+31b3aa5e99,027,contribute/participate/roles-and-responsibilities.md,no,"Mentions ""/lgtm"" and approvers but not good first issues or style-fix issues."
+9956d7d4dd,027,contribute/advanced.md,no,"""identify good first issues for new contributors"" stays consistent with the trigger."
+d57da97aaf,028,tasks/extend-kubernetes/configure-multiple-schedulers.md,no,"Links ""kube-scheduler-config.v1beta2"", which remains valid; v1beta3 addition does not make it wrong."
+47e79bb2cc,028,reference/_index.md,yes,"Config APIs list includes ""kube-scheduler configuration (v1beta1)"" which trigger drops and lacks v1beta3 (rule 3)."
+39823fd4fd,028,concepts/scheduling-eviction/scheduler-perf-tuning.md,no,"Links v1beta2 config reference, still valid; trigger does not touch its content."
+86b3fba505,028,reference/scheduling/policies.md,no,"Links ""kube-scheduler configuration reference (v1beta2)"", still valid; v1beta3 link is optional."
+1dd35ab464,028,concepts/scheduling-eviction/kube-scheduler.md,no,"Links ""kube-scheduler config (v1beta2)"", still valid."
+fa578be9d8,028,concepts/cluster-administration/system-traces.md,no,"About apiserver tracing ""v1alpha1""; unrelated to scheduler config versions."
+e3aea600f3,028,concepts/scheduling-eviction/scheduling-framework.md,no,Links scheduling/config plugins section only; no version reference affected.
+dc530d5aa0,028,reference/labels-annotations-taints.md,no,"Only links ""/docs/reference/scheduling/config/"" anchors; unaffected."
+a7aed1f453,029,tutorials/_index.md,yes,"Tutorials index lists all tutorials and lacks the new ""cluster-level-pss"" security tutorial (rule 3, like C1)."
+723dd6fa1b,030,reference/_index.md,yes,"Config APIs list has ""kubelet configuration (v1beta1)"" but not the ""kubelet-config.v1alpha1"" reference the trigger links to."
+4f1d113bc0,031,tutorials/clusters/seccomp.md,yes,"Trigger moves seccomp to ""/docs/tutorials/security/seccomp/""; this page must move out of tutorials/clusters (rule 4)."
+144170417c,031,tutorials/hello-minikube.md,no,"Basics tutorial with no reference to ""tutorials/clusters"" or seccomp/AppArmor."
+acceacda55,031,tutorials/clusters/_index.md,yes,"Section index for ""Clusters"" which the trigger removes after merging into security (rule 3/4)."
+dace214ab9,032,tasks/administer-cluster/manage-resources/quota-pod-namespace.md,no,Pod quota task; trigger's tidy wording of default CPU page does not make it wrong.
+7d64bc6d73,032,tasks/administer-cluster/manage-resources/memory-constraint-namespace.md,no,"Min/max memory constraints; only a link to default memory page, nothing contradicted."
+a0abdde6a1,032,concepts/policy/limit-range.md,no,Concept overview of LimitRange; no statement the trigger changed.
+1c41762b27,032,tasks/administer-cluster/manage-resources/memory-default-namespace.md,yes,"Sibling page repeats the same motivation text ""total amount of memory used by all Containers ... must not exceed"" that the trigger corrects to reserved limits."
+7f9bdad199,032,tasks/administer-cluster/manage-resources/cpu-constraint-namespace.md,no,"Min/max CPU constraints; only links to default CPU page, nothing becomes wrong."
+ff7e3df6ae,032,tasks/configure-pod-container/quality-service-pod.md,no,QoS classes; unrelated to default CPU request/limit wording.
+a6b4163e36,032,tasks/administer-cluster/manage-resources/quota-memory-cpu-namespace.md,no,"Quota totals ""CPU limit total ... must not exceed 2 cpu"" are already accurate; trigger only rewords its own page."
+d28953849e,033,tasks/debug-application-cluster/debug-cluster.md,no,"Only links ""high-availability"" as a mitigation; tidy changes do not affect it."
+492062cf07,033,concepts/overview/components.md,no,"Only links ""Creating Highly Available clusters with kubeadm""; nothing contradicted."
+8e2fb03120,033,setup/production-environment/tools/kubeadm/setup-ha-etcd-with-kubeadm.md,no,"Prerequisites already include container runtime and ""k8s.gcr.io"" access; nothing made wrong by the HA guide tidy."
+d516f0c72d,034,setup/production-environment/tools/kubeadm/troubleshooting-kubeadm.md,no,"Only links ""Debugging Kubernetes nodes with crictl""; no docker-to-crictl mapping content."
+d0d902f9dd,034,reference/tools/_index.md,unsure,"Trigger adds ""/reference/tools/map-crictl-dockercli/"" in this section, but this index describes tools (Minikube, Helm, Kui) rather than listing section pages."
+e1b30a03fb,034,tasks/debug-application-cluster/debug-application-introspection.md,no,"Only a what's-next link ""Inspect Kubernetes node with crictl""; still valid."
+e550638f2c,035,reference/setup-tools/kubeadm/kubeadm-upgrade.md,no,"Mentions certificate renewal link only; nothing about ""kubeadm kubeconfig user""."
+d5284bd552,035,reference/setup-tools/kubeadm/kubeadm-kubeconfig.md,no,"One-line ""output a kubeconfig file for an additional user"" stays correct; link to the guide is optional."
+74e1ba0560,035,tasks/tls/certificate-rotation.md,no,Kubelet certificate rotation; unrelated to admin.conf or kubeconfig user.
+7506a576be,035,setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md,yes,"Recommends ""kubeadm alpha kubeconfig user --client-name <CN>"" for users, outdated vs the trigger's ""kubeadm kubeconfig user"" guide."

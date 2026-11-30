@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-29b3864b367c0231",
+  "old_value": "1.14.2",
+  "superseding": {"new_value": "1.15.4", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "1.17.3"},
+  "additive": {"new_information": "Shows how to read a Deployment's image via JSONPath, compare with running Pods, use image digests, set image, and image pull policy."},
+  "notes": "Superseding page still later updates to nginx 1.16.1 in an untouched section (kept per brief). Conflicting page uses a different example Deployment name (web-deployment) running nginx 1.17.3."
+}

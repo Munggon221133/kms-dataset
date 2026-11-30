@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-bfac86fef245788f",
+  "old_value": "--hostname-override",
+  "superseding": {"new_value": "--node-hostname", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "--node-name"},
+  "additive": {"new_information": "Explains that the node name must match the kubelet client certificate CN and gives a systemd drop-in, re-registration steps and verification commands for using --hostname-override."},
+  "notes": ""
+}

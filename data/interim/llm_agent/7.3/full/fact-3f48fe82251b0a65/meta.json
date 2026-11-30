@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-3f48fe82251b0a65",
+  "old_value": "/openapi/v2",
+  "superseding": {"new_value": "/openapi/v3", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "/openapi/spec"},
+  "additive": {"new_information": "Describes ETag-based caching with If-None-Match, protobuf serialization via the Accept header, kubectl get --raw usage and how CRD and aggregated schemas appear in the /openapi/v2 document."},
+  "notes": "Only kubernetes-api.md is edited in superseding; abac.md also states the old value but is not part of this folder."
+}

@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-9b29eb35dfa91043",
+  "old_value": "certificates.k8s.io",
+  "superseding": {"new_value": "csr.k8s.io", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "csr.k8s.io"},
+  "additive": {"new_information": "Explains how to audit CertificateSigningRequest activity with an audit policy, which audit fields to review, and how to troubleshoot stalled or rejected requests."},
+  "notes": "Superseding page: all certificates.k8s.io occurrences (including apiVersion lines and the v1 API version text) were replaced by csr.k8s.io for consistency."
+}

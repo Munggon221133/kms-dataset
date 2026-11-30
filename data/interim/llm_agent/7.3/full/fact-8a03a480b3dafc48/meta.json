@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-8a03a480b3dafc48",
+  "old_value": "Retain",
+  "superseding": {"new_value": "Preserve", "effective": "Kubernetes v1.21"},
+  "conflicting": {"new_value": "Archive"},
+  "additive": {"new_information": "Describes how to find and inspect VolumeSnapshotContent objects, how the deletionPolicy of a VolumeSnapshotContent is set by its snapshot class, and how to restore a snapshot manually from a pre-existing VolumeSnapshotContent that was left in the cluster."},
+  "notes": "The fact value is the name of a deletionPolicy option; the fictional change renames Retain to Preserve."
+}
