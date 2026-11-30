@@ -181,16 +181,23 @@ def validate():
             errors += validate_jsonl(p, model)
     for e in errors[:50]:
         typer.echo(e)
-    typer.echo(f"checked {n} files, {len(errors)} errors")
-    if errors:
+    typer.echo(f"schema: checked {n} files, {len(errors)} errors")
+    from .consistency import check_all
+
+    rules = check_all(cfg)
+    for rule, items in rules.items():
+        typer.echo(f"FAIL {rule}: {len(items)} (e.g. {items[:3]})")
+    typer.echo(f"cross-file rules: {len(rules)} failing")
+    if errors or rules:
         raise typer.Exit(1)
 
 
 @app.command("build-all")
 def build_all():
-    """Run every phase that needs neither a human nor an LLM, from data/raw."""
-    typer.echo("Phases 3+ are not implemented yet (waiting for Phase 2 go/no-go).")
-    raise typer.Exit(1)
+    """Run every phase that needs neither a person nor an LLM, from data/raw and stored answers."""
+    from . import build
+
+    typer.echo(json.dumps(build.build_all(load_config()), indent=2))
 
 
 if __name__ == "__main__":

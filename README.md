@@ -1,29 +1,84 @@
 # kms-dataset
 
-Builds the experimental dataset for the Agentic KMS research project from the
-Kubernetes documentation (CC BY 4.0) plus three supporting public datasets.
-
-Status: Phases 0–4 implemented. Decisions after Phase 2 (2026-11-30): narrative
-scope (see `sources.k8s.scope_exclude_*` in config), T0 = last mainline commit
-before 2021-01-01 (`40728c2fba`), end = `1d3e64d31f`.
+Evaluation data for the Agentic KMS research project, built from the English Kubernetes
+documentation (CC BY 4.0) plus three supporting public datasets. What the data is, how it was made
+and its limitations: [DATASET_CARD.md](DATASET_CARD.md). Licences and attribution:
+[DATA_LICENSES.md](DATA_LICENSES.md).
 
 ## Install
+
+Needs Python 3.11+, Git and [uv](https://docs.astral.sh/uv/).
 
 ```powershell
 uv sync
 ```
 
-## Run
+## Rebuild everything
 
 ```powershell
-uv run kmsdata acquire     # Phase 1: download raw data into data/raw/
-uv run kmsdata explore     # Phase 2: write reports/exploration.md
-uv run kmsdata parse       # Phase 3: documents.jsonl, units.jsonl at T0
-uv run kmsdata graph       # Phase 4: edges.jsonl, link_masks*.jsonl
-uv run kmsdata validate    # check processed files against schemas
-uv run pytest              # tests
+uv run kmsdata acquire      # download sources into data/raw/ (network; pins in config/sources.lock.json)
+uv run kmsdata build-all    # all phases that need neither a person nor an LLM (~10 min)
+uv run kmsdata validate     # schemas + cross-file consistency rules
+uv run pytest               # tests
 ```
 
-All tunable values live in `config/default.yaml`. Pinned source versions
-(commit SHAs, dataset revisions) are written by `acquire` to
-`config/sources.lock.json`. `data/raw/` and `data/interim/` are not committed.
+`build-all` makes no LLM calls and asks no reviewers. The LLM, Codex and human answers it needs are stored
+in the repository (`data/interim/llm*`, `annotation/`), and the steps that used them are rebuilt from
+those files. Running it twice gives byte-identical files; checksums are in `data/processed/MANIFEST.json`.
+
+Single phases: `explore`, `parse`, `graph`, `events`, `facts`, `mislabel`, `external`, `splits`.
+To get the corpus graph at any commit, for example a replay checkpoint:
+
+```powershell
+uv run kmsdata materialize --sha <commit-sha>
+```
+
+Commands that are **not** part of `build-all`, because they need people or LLMs or would overwrite
+stored work: `annotate-build`, `annotate-import`, `annotate-human-check`, `annotate-compare`,
+`review-page`, `import-batch02`, `facts-confirm`.
+
+## Files
+
+All data files are JSONL (one record per line, UTF-8, LF).
+
+| File | What |
+| --- | --- |
+| `data/processed/k8s/documents.jsonl`, `units.jsonl`, `edges.jsonl` | corpus at T0: pages, units (document/section/block), rule-based edges |
+| `data/processed/k8s/link_masks.jsonl`, `link_masks_no_anchor.jsonl` | RQ1 hidden links |
+| `data/processed/k8s/events.jsonl` | RQ2 multi-file change events (`events_single`, `events_rotated` also built) |
+| `data/processed/k8s/synthetic_events.jsonl` | RQ3 additive / superseding / conflicting events |
+| `data/processed/k8s/replay/` | RQ4 sequence and checkpoints |
+| `data/processed/k8s/mislabel_variants/rate_{10,25,50}.jsonl` | RQ6 declared-type flips |
+| `data/processed/k8s/splits.json` | dev/test ids for every dataset |
+| `data/processed/{wikicontradict,text2kgbench,clark}/` | external sets (CLARK is built locally, never committed) |
+
+`units.jsonl`, `edges.jsonl`, `events_single.jsonl` and `events_rotated.jsonl` are not in Git because of
+their size. `kmsdata build-all` (or `parse`, `graph`, `events`) recreates them.
+
+## Loading the data in experiment code
+
+```python
+import json
+from pathlib import Path
+
+K8S = Path("data/processed/k8s")
+
+def read_jsonl(path):
+    with open(path, encoding="utf-8") as f:
+        return [json.loads(line) for line in f]
+
+splits = json.loads((K8S / "splits.json").read_text(encoding="utf-8"))
+test_ids = set(splits["k8s_events"]["test"])
+
+events = [e for e in read_jsonl(K8S / "events.jsonl") if e["event_id"] in test_ids]
+# Impact labels from people where they exist, otherwise from the LLM reviewers:
+reviewed = [e for e in events if e["gold_impact"]["quality"] != "silver" or "llm_quality" in e["gold_impact"]]
+
+synthetic = [e for e in read_jsonl(K8S / "synthetic_events.jsonl")
+             if e["event_id"] in set(splits["k8s_synthetic_events"]["test"])]
+noisy = {r["event_id"]: r["declared_type_noisy"] for r in read_jsonl(K8S / "mislabel_variants" / "rate_25.jsonl")}
+```
+
+An event's `parent_sha` is the corpus state the event applies to. Build that state with
+`kmsdata materialize --sha <parent_sha>`. Only events marked `unchanged_since_t0` can be scored on the
+T0 graph directly.

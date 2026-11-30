@@ -126,7 +126,7 @@ def _report(cfg, sha, docs, units, edges, unresolved, lstats, mstats, chk):
     L.append(f"- Document graph (cross-document REFERENCES, undirected): {len(comp_docs)} components; "
              f"largest {comp_docs[0]} documents; singletons {sum(1 for c in comp_docs if c == 1)}\n"
              f"- Unit graph (CONTAINS + REFERENCES, undirected): {len(comp_all)} components; largest {comp_all[0]} units\n")
-    top = doc_in.most_common(10)
+    top = sorted(doc_in.items(), key=lambda kv: (-kv[1], kv[0]))[:10]  # ties by name: set order varies per run
     L.append("Most referenced documents (distinct source documents):\n\n" + _table(["doc_id", "in-degree"], top) + "\n")
 
     L.append("## Hidden-link sets (RQ1)\n")

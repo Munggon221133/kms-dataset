@@ -1,0 +1,113 @@
+# Dataset card: Agentic KMS evaluation data (v0.1)
+
+## Summary
+
+Evaluation data for research on a knowledge-management system that keeps a corpus of markdown
+documents up to date. When a new or changed document arrives, the system must find the affected
+documents and units, and decide whether the new content **adds to**, **supersedes** or **conflicts
+with** the corpus. The main corpus is the English Kubernetes documentation. It is a real markdown
+collection with full Git history, and it is used to build:
+
+| Research question | Data |
+| --- | --- |
+| RQ1: cross-document dependency edges | rule-based graph (`CONTAINS`, `REFERENCES`) and 388 hidden links, in two variants (anchor kept / anchor neutralised) |
+| RQ2: impact of a new document | 394 multi-file change events from Git, with impact sets reviewed by 2 LLMs (all) and 1 person (30 events) |
+| RQ3: additive / superseding / conflicting | 315 synthetic events (125 facts), filtered by an independent model; 48 checked by a person |
+| RQ4: incremental vs full rebuild | 2,647-commit replay sequence, 54 checkpoints, and `materialize` for any commit |
+| RQ6: wrong declared document type | nested 10 / 25 / 50 % flips of `declared_type` |
+| RQ3 (supporting) | WikiContradict pairs, Text2KGBench sample; CLARK-News (local only) |
+
+RQ5 (multi-document questions) and human-labelled `DEPENDS` edges are out of scope.
+
+## Sources
+
+| Source | Version | Licence |
+| --- | --- | --- |
+| kubernetes/website, `content/en/docs/` | T0 `40728c2fbabd5facf6dae3028cb9aca0ed37e211` (state on 2021-01-01); history to `1d3e64d31f7f2fa48cfef7be690bc5d0bfd7e44f` (2026-11-30) | CC BY 4.0 |
+| WikiContradict (IBM Research) | HF revision `c20e361f985ed480a659b35d98b49f2311fcd174` | MIT (passages: Wikipedia, CC BY-SA 4.0) |
+| Text2KGBench | Zenodo 7916716 | treated as CC BY-SA 4.0. The DBpedia-WebNLG part may be non-commercial. |
+| CLARK-News (ERASE repository) | `b93f898780b3cf40fedd4e9a00c51af9a27688bc` | none found, so not redistributed |
+
+**Attribution.** Contains material from the Kubernetes documentation
+(https://github.com/kubernetes/website), © The Kubernetes Authors, licensed under CC BY 4.0. The
+content was split into units, normalised, and in synthetic events edited or extended with fictional
+changes. Other attributions are in `DATA_LICENSES.md`.
+
+## How it was built
+
+All steps are deterministic unless marked as LLM or human. Run `kmsdata build-all` to rebuild every
+output from `data/raw/` and the stored LLM and human answers; no model calls are made.
+
+1. **Scope** (decided by the researcher after the Phase 2 exploration): only narrative pages. Generated
+   API, config and CLI references, feature-gate pages, the glossary and the metrics list are excluded.
+   419 pages remain at T0.
+2. **Units** (Phase 3): document, then section (heading up to the next heading), then block (paragraph,
+   list, code block, table). Hugo shortcodes are unwrapped, turned into links, or replaced by named
+   placeholders. Sections reconstruct each page exactly.
+3. **Graph** (Phase 4): `CONTAINS` tree and `REFERENCES` edges from links, ref shortcodes and redirects;
+   99.2% of internal links resolve. 20% of cross-document links are hidden for RQ1, stratified by folder.
+4. **Change events** (Phase 5): one event per merged PR on `main` (first-parent diff). Named filters
+   remove merges, out-of-scope, format-only, link-only, trivial (< 5 tokens), bulk (> 10 files), reverts
+   and delete-only commits; every rejected commit is logged with its rule. The trigger is the file with
+   the most changed tokens, and the other files form the silver impact set.
+5. **Impact review** (Phase 6):
+   - **LLM reviewers:** 150 events, blind, with 2 decoys each. Reviewed by Claude Opus and Claude Sonnet,
+     and by OpenAI Codex as a third reviewer. Kappa on yes/no: 0.91 between the two Claude models,
+     0.76–0.78 between Claude and Codex.
+   - **Human:** one person reviewed 30 of the events. Agreement with the Claude consensus: kappa 0.86.
+   - **Outcome:** only about 30–50% of co-edited files were judged to really need the change.
+6. **Synthetic events** (Phase 7):
+   - **Candidates (7.1, no LLM):** facts that 2–15 pages repeat (inline code, versions, quantities).
+   - **Confirmation (7.2, LLM):** Claude Sonnet sub-agents in Claude Code confirmed 126 facts; the minimum
+     was lowered to 2 documents by the researcher.
+   - **Generation (7.3, LLM):** the same sub-agents wrote three triggers per fact. Additive and conflicting
+     are new pages; superseding is an edited copy of the real page with "starting with v1.21".
+   - **Blind check (7.4):** OpenAI Codex labelled each trigger against one existing passage without seeing
+     the label. 315 of 375 matched and were kept.
+   - **Human check (7.5):** one person verified 48 kept events (16 per label) and confirmed all 48 labels.
+7. **Label noise** (Phase 8): `declared_type` flipped at 10 / 25 / 50 %, nested, stratified by source,
+   type and label.
+8. **External sets** (Phase 9): converted without altering text, keeping original ids.
+9. **Splits and replay** (Phase 10):
+   - **Splits:** dev/test about 30/70. Git events are split by time (cut 2022-05-30). Synthetic events are
+     split by fact, link masks by source page, and the rest by seeded hash.
+   - **Replay:** all test-period commits that change in-scope pages, including filtered ones, with
+     checkpoints every 50 commits.
+
+Prompts are in `prompts/`; the LLM reviewer brief and the human guidelines are in `annotation/`.
+
+## Statistics
+
+See `reports/final_stats.md` (records per file and split) and the per-phase reports in `reports/`.
+
+## Known limitations
+
+- **Silver impact sets are noisy.** Co-edited files are often unrelated clean-ups. Use
+  `gold_impact.quality` (human, 30 events) or `llm_labels` / `llm_quality` (150 events). Unreviewed
+  events remain `silver`.
+- **LLM-based labels.**
+  - **Shared model family:** most LLM labels come from Claude models, which may share errors.
+  - **Circularity:** if the system under test also uses Claude, Claude-made labels and texts give a
+    circular evaluation. The 7.4 filter used a model from another family (Codex), but its version was
+    not recorded.
+- **Only one person per human check,** so human–human agreement is unknown.
+- **Synthetic surface cues.**
+  - **Superseding** triggers are edited real pages with explicit recency words, so they can be told
+    apart from the new pages without reading the content.
+  - **Label balance:** after filtering the labels are unbalanced (116 / 97 / 102); report per-label or
+    macro scores.
+- **Few events can be scored on the T0 graph alone.** Most events touch files changed after T0. Build the
+  corpus at `parent_sha` with `kmsdata materialize`.
+- **Scope choices.** Narrative pages only; links into excluded pages (mostly the glossary) produce no
+  edges. Facts were limited to strings repeated across pages, which favours flags and field names.
+- **Numbers that are estimates.** All thresholds (filters, 3→2 document minimum, mask rate, split
+  fraction) are the plan's or the researcher's choices, not values from literature.
+
+## Reproducibility
+
+- Seed 13 is used everywhere. Outputs are written with LF line endings. `data/processed/MANIFEST.json`
+  holds the sha256 of every file.
+- `kmsdata build-all` run twice gives identical files.
+- `kmsdata validate` checks the schemas and the cross-file rules of every phase.
+- Software versions are pinned in `uv.lock`; Python and package versions are listed in
+  `reports/final_stats.md`.

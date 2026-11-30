@@ -99,8 +99,10 @@ facts:
 # profile); it is never written to config, logs or data files.
 llm:
   generator_model: claude-sonnet-5-5
-  # 7.4 blind check: should differ from the generator (not yet chosen by the researcher)
+  # 7.4 blind check: should differ from the generator. Done in OpenAI Codex (researcher, 2026-11-30);
+  # the exact model version was not recorded.
   checker_model: null
+  checker_label: "codex (model not recorded)"
   use_batch_api: true
   effort: medium
   # hard ceiling across all Phase 7 LLM calls; a batch is not submitted if its worst case
