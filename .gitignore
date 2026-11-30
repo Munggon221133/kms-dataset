@@ -25,3 +25,6 @@ __pycache__/
 .pytest_cache/
 .env
 *.env
+
+# --- CLARK-News has no license (DATA_LICENSES.md): keep only the conversion code, never the data
+data/processed/clark/

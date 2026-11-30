@@ -34,10 +34,14 @@ def test_validate_jsonl(tmp_path):
 
 def test_processed_outputs_match_schema():
     """Reads real output files when they exist (Phase 3+)."""
+    from kmsdata.schemas import schema_for
+
     cfg = load_config()
-    files = [p for p in cfg.path("processed").rglob("*.jsonl") if p.name in SCHEMA_BY_FILE]
-    for p in files:
-        assert validate_jsonl(p, SCHEMA_BY_FILE[p.name]) == []
+    root = cfg.path("processed")
+    for p in root.rglob("*.jsonl"):
+        model = schema_for(p, root)
+        if model:
+            assert validate_jsonl(p, model) == [], p
 
 
 def test_pr_merge_regex():

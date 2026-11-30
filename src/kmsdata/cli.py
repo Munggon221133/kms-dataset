@@ -139,15 +139,24 @@ def mislabel():
 
 
 @app.command()
+def external():
+    """Phase 9: convert WikiContradict, CLARK and Text2KGBench to JSONL."""
+    from . import external as mod
+
+    typer.echo(json.dumps(mod.run(load_config()), indent=2))
+
+
+@app.command()
 def validate():
     """Check every output file against its schema."""
-    from .schemas import SCHEMA_BY_FILE, validate_jsonl
+    from .schemas import schema_for, validate_jsonl
 
     cfg = load_config()
     errors: list[str] = []
     n = 0
-    for p in sorted(cfg.path("processed").rglob("*.jsonl")):
-        model = SCHEMA_BY_FILE.get(p.name)
+    root = cfg.path("processed")
+    for p in sorted(root.rglob("*.jsonl")):
+        model = schema_for(p, root)
         if model:
             n += 1
             errors += validate_jsonl(p, model)

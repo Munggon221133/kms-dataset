@@ -119,6 +119,10 @@ annotation:
   n_events: 150
   n_decoys: 2
 
+external:
+  # plan Phase 9: Text2KGBench sentences to sample, spread over ontologies
+  text2kgbench_sample: 500
+
 link_masks:
   mask_rate: 0.20
   # replaces the anchor text in the harder variant (link_masks_no_anchor.jsonl)

@@ -141,3 +141,52 @@ def validate_jsonl(path: Path, model: type[BaseModel]) -> list[str]:
             except Exception as e:  # noqa: BLE001 - report every failure
                 errors.append(f"{path}:{i}: {e}")
     return errors
+
+
+# ------------------------------------------------------------------ external datasets (Phase 9)
+
+class WikiContradictPair(_Record):
+    pair_id: str
+    passage_a: str
+    passage_b: str
+    question: str
+    answer_a: str
+    answer_b: str
+    conflict_type: str
+    original_id: str
+
+
+class ClarkDocument(_Record):
+    doc_id: str
+    timestamp: str
+    text: str
+
+
+class ClarkQuestion(_Record):
+    question_id: str
+    question: str
+    answer: str
+    answer_valid_from: str | None
+    answer_valid_to: str | None
+
+
+class Text2KGSentence(_Record):
+    sentence_id: str
+    sentence: str
+    ontology_id: str
+    gold_triples: list[dict]
+
+
+SCHEMA_BY_DIR: dict[str, dict[str, type[BaseModel]]] = {
+    "wikicontradict": {"pairs.jsonl": WikiContradictPair},
+    "clark": {"documents.jsonl": ClarkDocument, "questions.jsonl": ClarkQuestion},
+    "text2kgbench": {"sample.jsonl": Text2KGSentence},
+}
+
+
+def schema_for(path: Path, processed_root: Path) -> type[BaseModel] | None:
+    """Schema by top-level folder under data/processed, then by file name (k8s uses SCHEMA_BY_FILE)."""
+    top = path.relative_to(processed_root).parts[0]
+    if top in SCHEMA_BY_DIR:
+        return SCHEMA_BY_DIR[top].get(path.name)
+    return SCHEMA_BY_FILE.get(path.name)

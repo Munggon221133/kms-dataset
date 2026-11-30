@@ -45,3 +45,16 @@ Pinned versions are in `config/sources.lock.json`.
 - `CLARK_news/` also contains `external_sources.json` (6 MB), which appears to hold text gathered
   from third-party web sources whose own copyright would apply.
 - Per plan Phase 1, no substitute source was sought.
+
+## What is committed (decided in Phase 9, 2026-11-30)
+
+| Converted file | Committed? | Why |
+| --- | --- | --- |
+| `data/processed/wikicontradict/pairs.jsonl` | yes | MIT. Passages are Wikipedia text (CC BY-SA 4.0), so credit Wikipedia and keep the article URL (`url` field). |
+| `data/processed/text2kgbench/sample.jsonl` | yes | Redistributable under either reading of its licence (CC BY 4.0 or CC BY-SA 4.0). It is treated as **CC BY-SA 4.0**, the stricter one. The DBpedia-WebNLG part comes from the WebNLG corpus, which is reported to carry a non-commercial clause; that was not verified from the downloaded files, so treat that part as non-commercial use only. |
+| `data/processed/clark/*` | **no** (`.gitignore`) | No licence was found, so the data is all rights reserved and partly third-party news text. Only the converter (`src/kmsdata/external.py`) is kept. Run `kmsdata acquire` then `kmsdata external` to rebuild locally. |
+
+Attribution texts to include with the released dataset:
+- WikiContradict: "WikiContradict benchmark (IBM Research), MIT License; passages from Wikipedia, CC BY-SA 4.0."
+- Text2KGBench: "Text2KGBench by Nandana Mihindukulasooriya, Sanju Tiwari, Carlos F. Enguix and Kusum Lata,
+  DOI 10.5281/zenodo.7916716, licensed under CC BY-SA 4.0 (see data/LICENSE in the archive)."
