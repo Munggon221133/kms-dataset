@@ -165,6 +165,14 @@ def materialize(sha: str = typer.Option(..., help="commit SHA"),
     typer.echo(json.dumps(mod.materialize(cfg, sha, out), indent=2))
 
 
+@app.command("export-experiment")
+def export_experiment():
+    """Write experiment_set/: the T0 knowledge base as .md files and every incoming document with its expected result."""
+    from . import experiment_set as mod
+
+    typer.echo(json.dumps(mod.export(load_config()), indent=2))
+
+
 @app.command()
 def validate():
     """Check every output file against its schema."""

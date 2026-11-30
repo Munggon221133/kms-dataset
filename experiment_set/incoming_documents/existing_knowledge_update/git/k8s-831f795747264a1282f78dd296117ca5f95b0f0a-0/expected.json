@@ -1,0 +1,24 @@
+{
+ "event_id": "k8s-831f795747264a1282f78dd296117ca5f95b0f0a-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit c3cb31c175429b6e143080f7079231be87823816 (run `kmsdata materialize --sha c3cb31c175429b6e143080f7079231be87823816`)",
+ "base_commit": "c3cb31c175429b6e143080f7079231be87823816",
+ "document_path_in_kb": "existing_knowledge_base/concepts/configuration/secret.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tasks/inject-data-application/distribute-credentials-secure.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tasks/inject-data-application/distribute-credentials-secure.md#create-a-pod-that-has-access-to-the-secret-data-through-a-volume",
+  "content/en/docs/tasks/inject-data-application/distribute-credentials-secure.md#define-container-environment-variables-using-secret-data",
+  "content/en/docs/tasks/inject-data-application/distribute-credentials-secure.md#create-a-pod-that-has-access-to-the-secret-data-through-a-volume",
+  "content/en/docs/tasks/inject-data-application/distribute-credentials-secure.md#define-container-environment-variables-using-secret-data"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Improve wording around Secrets as environment variables"
+}

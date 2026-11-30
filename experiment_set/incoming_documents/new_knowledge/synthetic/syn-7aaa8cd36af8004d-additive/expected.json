@@ -1,0 +1,21 @@
+{
+ "event_id": "syn-7aaa8cd36af8004d-additive",
+ "source": "synthetic",
+ "split": "dev",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (existing_knowledge_base/ as provided)",
+ "document_path_in_kb": "existing_knowledge_base/reference/access-authn-authz/synthetic-7aaa8cd36af8004d-additive.md",
+ "expected_classification": "additive",
+ "fact": {
+  "statement": "Admission controllers are enabled using the --enable-admission-plugins flag.",
+  "old_value": "--enable-admission-plugins",
+  "new_value": "--enable-admission-plugins"
+ },
+ "must_flag_documents": [],
+ "must_flag_units": [],
+ "related_units_not_to_change": [
+  "content/en/docs/concepts/storage/persistent-volumes.md#lifecycle-of-a-volume-and-claim/provisioning/dynamic#p2",
+  "content/en/docs/reference/access-authn-authz/admission-controllers.md#is-there-a-recommended-set-of-admission-controllers-to-use#p1"
+ ],
+ "label_quality": "LLM-generated, checked by an independent model"
+}

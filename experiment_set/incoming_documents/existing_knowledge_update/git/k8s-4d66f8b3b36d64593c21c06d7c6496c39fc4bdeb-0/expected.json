@@ -1,0 +1,24 @@
+{
+ "event_id": "k8s-4d66f8b3b36d64593c21c06d7c6496c39fc4bdeb-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 45a1b52046f903ed548dc5b3f75144b16aea692f (run `kmsdata materialize --sha 45a1b52046f903ed548dc5b3f75144b16aea692f`)",
+ "base_commit": "45a1b52046f903ed548dc5b3f75144b16aea692f",
+ "document_path_in_kb": "existing_knowledge_base/reference/setup-tools/kubeadm/kubeadm-config.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
+  "existing_knowledge_base/reference/setup-tools/kubeadm/kubeadm-init.md",
+  "existing_knowledge_base/reference/setup-tools/kubeadm/kubeadm-join.md",
+  "existing_knowledge_base/reference/setup-tools/kubeadm/kubeadm-reset.md",
+  "existing_knowledge_base/reference/setup-tools/kubeadm/kubeadm-token.md",
+  "existing_knowledge_base/reference/setup-tools/kubeadm/kubeadm-upgrade.md",
+  "existing_knowledge_base/reference/setup-tools/kubeadm/kubeadm-version.md"
+ ],
+ "uncertain_documents": [],
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
+ "change_title": "update kubeadm reference for v1.31"
+}

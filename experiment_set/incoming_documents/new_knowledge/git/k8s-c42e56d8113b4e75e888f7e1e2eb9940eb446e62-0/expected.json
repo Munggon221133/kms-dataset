@@ -1,0 +1,22 @@
+{
+ "event_id": "k8s-c42e56d8113b4e75e888f7e1e2eb9940eb446e62-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "commit 87c6923445193d6a5d8b3d029c1f4bb4ee6562cc (run `kmsdata materialize --sha 87c6923445193d6a5d8b3d029c1f4bb4ee6562cc`)",
+ "base_commit": "87c6923445193d6a5d8b3d029c1f4bb4ee6562cc",
+ "document_path_in_kb": "existing_knowledge_base/reference/labels-annotations-taints.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/reference/_index.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/reference/_index.md#api-reference",
+  "content/en/docs/reference/_index.md#api-reference#l1"
+ ],
+ "label_source": "human review",
+ "label_quality": "gold",
+ "change_title": "[GSoD'20] Update how the Kubernetes website serves API references"
+}

@@ -1,0 +1,41 @@
+{
+ "event_id": "k8s-f727fee544ad76f79eb982d3c55e29ebf7da827e-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 23aea946b51587890ebc640d1c1e0c0a46c86a0f (run `kmsdata materialize --sha 23aea946b51587890ebc640d1c1e0c0a46c86a0f`)",
+ "base_commit": "23aea946b51587890ebc640d1c1e0c0a46c86a0f",
+ "document_path_in_kb": "existing_knowledge_base/setup/production-environment/tools/kubespray.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/setup/production-environment/tools/kops.md",
+  "existing_knowledge_base/setup/production-environment/tools/kubeadm/dual-stack-support.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/setup/production-environment/tools/kops.md#_intro",
+  "content/en/docs/setup/production-environment/tools/kops.md#_intro#l3",
+  "content/en/docs/setup/production-environment/tools/kops.md#before-you-begin",
+  "content/en/docs/setup/production-environment/tools/kops.md#before-you-begin#l1",
+  "content/en/docs/setup/production-environment/tools/kops.md#creating-a-cluster/15-install-kops/installation",
+  "content/en/docs/setup/production-environment/tools/kops.md#creating-a-cluster/15-install-kops/installation#p1",
+  "content/en/docs/setup/production-environment/tools/kops.md#creating-a-cluster/explore-other-add-ons",
+  "content/en/docs/setup/production-environment/tools/kops.md#creating-a-cluster/explore-other-add-ons#p1",
+  "content/en/docs/setup/production-environment/tools/kops.md#whats-next",
+  "content/en/docs/setup/production-environment/tools/kops.md#whats-next#l1",
+  "content/en/docs/setup/production-environment/tools/kubeadm/dual-stack-support.md#_intro",
+  "content/en/docs/setup/production-environment/tools/kubeadm/dual-stack-support.md#_intro#p2",
+  "content/en/docs/setup/production-environment/tools/kubeadm/dual-stack-support.md#before-you-begin",
+  "content/en/docs/setup/production-environment/tools/kubeadm/dual-stack-support.md#before-you-begin#p1",
+  "content/en/docs/setup/production-environment/tools/kubeadm/dual-stack-support.md#before-you-begin#p2",
+  "content/en/docs/setup/production-environment/tools/kubeadm/dual-stack-support.md#before-you-begin/create-a-dual-stack-cluster",
+  "content/en/docs/setup/production-environment/tools/kubeadm/dual-stack-support.md#before-you-begin/create-a-dual-stack-cluster#p5",
+  "content/en/docs/setup/production-environment/tools/kubeadm/dual-stack-support.md#before-you-begin/create-a-dual-stack-cluster#p8",
+  "content/en/docs/setup/production-environment/tools/kubeadm/dual-stack-support.md#before-you-begin/join-a-node-to-dual-stack-cluster",
+  "content/en/docs/setup/production-environment/tools/kubeadm/dual-stack-support.md#before-you-begin/join-a-node-to-dual-stack-cluster#p6"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Tweak line wrappings in kops, kubespray, and dual-stack-support"
+}

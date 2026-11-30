@@ -1,0 +1,33 @@
+{
+ "event_id": "k8s-7a513e6dee793a9498d2c02ab0168e7a9599e939-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 152082f1db79b7141903e5cee25bc96c51b8b29d (run `kmsdata materialize --sha 152082f1db79b7141903e5cee25bc96c51b8b29d`)",
+ "base_commit": "152082f1db79b7141903e5cee25bc96c51b8b29d",
+ "document_path_in_kb": "existing_knowledge_base/concepts/configuration/overview.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/concepts/services-networking/ingress.md",
+  "existing_knowledge_base/concepts/services-networking/service.md",
+  "existing_knowledge_base/setup/production-environment/tools/kubeadm/troubleshooting-kubeadm.md",
+  "existing_knowledge_base/tasks/access-application-cluster/connecting-frontend-backend.md",
+  "existing_knowledge_base/tutorials/services/source-ip.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/concepts/services-networking/ingress.md#what-is-ingress",
+  "content/en/docs/concepts/services-networking/ingress.md#what-is-ingress#p4",
+  "content/en/docs/concepts/services-networking/service.md#publishing-services-servicetypes/type-nodeport",
+  "content/en/docs/setup/production-environment/tools/kubeadm/troubleshooting-kubeadm.md#hostport-services-do-not-work",
+  "content/en/docs/setup/production-environment/tools/kubeadm/troubleshooting-kubeadm.md#hostport-services-do-not-work#p4",
+  "content/en/docs/tasks/access-application-cluster/connecting-frontend-backend.md#before-you-begin",
+  "content/en/docs/tasks/access-application-cluster/connecting-frontend-backend.md#before-you-begin#p2",
+  "content/en/docs/tutorials/services/source-ip.md#source-ip-for-services-with-typenodeport",
+  "content/en/docs/tutorials/services/source-ip.md#source-ip-for-services-with-typenodeport#p1"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Fix broken anchor link of #type-nodeport in service.md (#30388)"
+}

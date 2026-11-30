@@ -1,0 +1,27 @@
+{
+ "event_id": "k8s-c57ffe3f5ed3620172b17ff923c021f6faf9456c-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "commit b16fabbe6c424af3df062f5f739905eb3a144469 (run `kmsdata materialize --sha b16fabbe6c424af3df062f5f739905eb3a144469`)",
+ "base_commit": "b16fabbe6c424af3df062f5f739905eb3a144469",
+ "document_path_in_kb": "existing_knowledge_base/contribute/new-content/preview-locally.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/contribute/new-content/open-a-pr.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/contribute/new-content/open-a-pr.md#work-from-a-local-fork/preview-your-changes-locally",
+  "content/en/docs/contribute/new-content/open-a-pr.md#work-from-a-local-fork/preview-your-changes-locally#p1",
+  "content/en/docs/contribute/new-content/open-a-pr.md#work-from-a-local-fork/preview-your-changes-locally#p2",
+  "content/en/docs/contribute/new-content/open-a-pr.md#work-from-a-local-fork/preview-your-changes-locally#p3",
+  "content/en/docs/contribute/new-content/open-a-pr.md#work-from-a-local-fork/preview-your-changes-locally#l4",
+  "content/en/docs/contribute/new-content/open-a-pr.md#work-from-a-local-fork/preview-your-changes-locally#p5",
+  "content/en/docs/contribute/new-content/open-a-pr.md#work-from-a-local-fork/preview-your-changes-locally#l6"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Add troubleshooting for an absent image to README"
+}

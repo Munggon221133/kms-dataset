@@ -1,0 +1,28 @@
+{
+ "event_id": "k8s-0d6f6ae4ca5166a94b8e3cb034efec658856b3b9-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 92a68c70ab622c3ed1be8587c3c98a225df5e379 (run `kmsdata materialize --sha 92a68c70ab622c3ed1be8587c3c98a225df5e379`)",
+ "base_commit": "92a68c70ab622c3ed1be8587c3c98a225df5e379",
+ "document_path_in_kb": "existing_knowledge_base/tasks/job/indexed-parallel-processing-static.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tasks/job/coarse-parallel-processing-work-queue.md",
+  "existing_knowledge_base/tasks/job/fine-parallel-processing-work-queue.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tasks/job/coarse-parallel-processing-work-queue.md#running-the-job",
+  "content/en/docs/tasks/job/coarse-parallel-processing-work-queue.md#running-the-job#p3",
+  "content/en/docs/tasks/job/coarse-parallel-processing-work-queue.md#running-the-job#p6",
+  "content/en/docs/tasks/job/coarse-parallel-processing-work-queue.md#running-the-job",
+  "content/en/docs/tasks/job/fine-parallel-processing-work-queue.md#running-the-job",
+  "content/en/docs/tasks/job/fine-parallel-processing-work-queue.md#running-the-job#c4",
+  "content/en/docs/tasks/job/fine-parallel-processing-work-queue.md#running-the-job"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Use kubectl to wait for Jobs to succeed"
+}

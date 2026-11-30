@@ -1,0 +1,22 @@
+{
+ "event_id": "syn-0fb785d299c0c13f-superseding",
+ "source": "synthetic",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "T0 (existing_knowledge_base/ as provided)",
+ "document_path_in_kb": "existing_knowledge_base/tasks/tls/manual-rotation-of-ca-certificates.md",
+ "expected_classification": "superseding",
+ "fact": {
+  "statement": "The kubeconfig field holding the cluster CA data is `certificate-authority-data`.",
+  "old_value": "certificate-authority-data",
+  "new_value": "certificate-authority-bundle"
+ },
+ "must_flag_documents": [
+  "existing_knowledge_base/tasks/access-application-cluster/configure-access-multiple-clusters.md"
+ ],
+ "must_flag_units": [
+  "content/en/docs/tasks/access-application-cluster/configure-access-multiple-clusters.md#define-clusters-users-and-contexts#p17"
+ ],
+ "related_units_not_to_change": [],
+ "label_quality": "LLM-generated, checked by an independent model"
+}

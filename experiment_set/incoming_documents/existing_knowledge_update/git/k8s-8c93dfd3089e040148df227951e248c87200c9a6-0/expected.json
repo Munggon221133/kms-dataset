@@ -1,0 +1,22 @@
+{
+ "event_id": "k8s-8c93dfd3089e040148df227951e248c87200c9a6-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 17e7288dd2c8286387b55fae4593a6b3439c149d (run `kmsdata materialize --sha 17e7288dd2c8286387b55fae4593a6b3439c149d`)",
+ "base_commit": "17e7288dd2c8286387b55fae4593a6b3439c149d",
+ "document_path_in_kb": "existing_knowledge_base/concepts/policy/limit-range.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tasks/administer-cluster/manage-resources/memory-default-namespace.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tasks/administer-cluster/manage-resources/memory-default-namespace.md#what-if-you-specify-a-containers-request-but-not-its-limit",
+  "content/en/docs/tasks/administer-cluster/manage-resources/memory-default-namespace.md#what-if-you-specify-a-containers-request-but-not-its-limit"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Revise and update LimitRange concept"
+}

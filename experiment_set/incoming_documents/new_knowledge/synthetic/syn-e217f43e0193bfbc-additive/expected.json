@@ -1,0 +1,23 @@
+{
+ "event_id": "syn-e217f43e0193bfbc-additive",
+ "source": "synthetic",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (existing_knowledge_base/ as provided)",
+ "document_path_in_kb": "existing_knowledge_base/tasks/administer-cluster/synthetic-e217f43e0193bfbc-additive.md",
+ "expected_classification": "additive",
+ "fact": {
+  "statement": "The cluster must have at least 1 CPU available to run the task examples.",
+  "old_value": "at least 1 CPU",
+  "new_value": "at least 1 CPU"
+ },
+ "must_flag_documents": [],
+ "must_flag_units": [],
+ "related_units_not_to_change": [
+  "content/en/docs/tasks/administer-cluster/manage-resources/cpu-constraint-namespace.md#before-you-begin#p2",
+  "content/en/docs/tasks/administer-cluster/manage-resources/cpu-constraint-namespace.md#create-a-pod-that-does-not-specify-any-cpu-request-or-limit#p10",
+  "content/en/docs/tasks/configure-pod-container/assign-cpu-resource.md#before-you-begin#p2",
+  "content/en/docs/tasks/configure-pod-container/assign-cpu-resource.md#specify-a-cpu-request-and-a-cpu-limit#p18"
+ ],
+ "label_quality": "LLM-generated, checked by an independent model"
+}

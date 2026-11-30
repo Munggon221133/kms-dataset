@@ -1,0 +1,25 @@
+{
+ "event_id": "k8s-994555c46b1085406d5a9d46a4dda81d1a0c3daa-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit a600066561894c4e3e2a39784b7682ddc5129997 (run `kmsdata materialize --sha a600066561894c4e3e2a39784b7682ddc5129997`)",
+ "base_commit": "a600066561894c4e3e2a39784b7682ddc5129997",
+ "document_path_in_kb": "existing_knowledge_base/setup/production-environment/container-runtimes.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/setup/production-environment/tools/kubeadm/install-kubeadm.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/setup/production-environment/tools/kubeadm/install-kubeadm.md#letting-iptables-see-bridged-traffic",
+  "content/en/docs/setup/production-environment/tools/kubeadm/install-kubeadm.md#letting-iptables-see-bridged-traffic#p1",
+  "content/en/docs/setup/production-environment/tools/kubeadm/install-kubeadm.md#letting-iptables-see-bridged-traffic#p2",
+  "content/en/docs/setup/production-environment/tools/kubeadm/install-kubeadm.md#letting-iptables-see-bridged-traffic#c3",
+  "content/en/docs/setup/production-environment/tools/kubeadm/install-kubeadm.md#letting-iptables-see-bridged-traffic#p4"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Moving ip forwarding and prereqs to container runtime page (#32946)"
+}

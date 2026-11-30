@@ -1,0 +1,22 @@
+{
+ "event_id": "k8s-826a91fe9a47843d1ff983de1a0633c5e916b14b-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "T0",
+ "base_commit": "a5b0f7be9a48bf3c8f7a1b33049ed310f92b0d4d",
+ "document_path_in_kb": "existing_knowledge_base/concepts/cluster-administration/certificates.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tasks/tls/managing-tls-in-a-cluster.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tasks/tls/managing-tls-in-a-cluster.md#download-and-install-cfssl",
+  "content/en/docs/tasks/tls/managing-tls-in-a-cluster.md#download-and-install-cfssl#p1"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "upgrade cfssl installations"
+}

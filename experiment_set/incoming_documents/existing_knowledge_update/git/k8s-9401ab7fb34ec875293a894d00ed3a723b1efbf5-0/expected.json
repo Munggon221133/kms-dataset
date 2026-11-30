@@ -1,0 +1,23 @@
+{
+ "event_id": "k8s-9401ab7fb34ec875293a894d00ed3a723b1efbf5-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 81300bc32f83ae0305b2fe034ff02fc47cc8d007 (run `kmsdata materialize --sha 81300bc32f83ae0305b2fe034ff02fc47cc8d007`)",
+ "base_commit": "81300bc32f83ae0305b2fe034ff02fc47cc8d007",
+ "document_path_in_kb": "existing_knowledge_base/reference/access-authn-authz/abac.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/reference/access-authn-authz/admission-controllers.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/reference/access-authn-authz/admission-controllers.md#what-does-each-admission-controller-do/extendedresourcetoleration",
+  "content/en/docs/reference/access-authn-authz/admission-controllers.md#what-does-each-admission-controller-do/extendedresourcetoleration#p2",
+  "content/en/docs/reference/access-authn-authz/admission-controllers.md#what-does-each-admission-controller-do/podtolerationrestriction"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Fix typos on /access-authn-authz"
+}

@@ -1,0 +1,23 @@
+{
+ "event_id": "k8s-f8db38b98d799358a96b48810dd775dfa9a2b504-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "T0",
+ "base_commit": "1d77a887e90ec7e22e4f27f9558fd194673c7354",
+ "document_path_in_kb": "existing_knowledge_base/tasks/administer-cluster/manage-resources/cpu-default-namespace.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
+  "existing_knowledge_base/tasks/administer-cluster/manage-resources/cpu-constraint-namespace.md",
+  "existing_knowledge_base/tasks/administer-cluster/manage-resources/memory-constraint-namespace.md",
+  "existing_knowledge_base/tasks/administer-cluster/manage-resources/memory-default-namespace.md",
+  "existing_knowledge_base/tasks/administer-cluster/manage-resources/quota-memory-cpu-namespace.md",
+  "existing_knowledge_base/tasks/administer-cluster/manage-resources/quota-pod-namespace.md"
+ ],
+ "uncertain_documents": [],
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
+ "change_title": "Tidy task pages within Manage Memory, CPU, and API Resources"
+}

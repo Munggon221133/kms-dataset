@@ -1,0 +1,22 @@
+{
+ "event_id": "k8s-031f87ed5fa9aba29bc853ab73291de8b65c662b-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 98967969bd63346b9d2c5dc5f1cbef8d82e4a41a (run `kmsdata materialize --sha 98967969bd63346b9d2c5dc5f1cbef8d82e4a41a`)",
+ "base_commit": "98967969bd63346b9d2c5dc5f1cbef8d82e4a41a",
+ "document_path_in_kb": "existing_knowledge_base/tasks/configure-pod-container/enforce-standards-admission-controller.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tutorials/security/cluster-level-pss.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tutorials/security/cluster-level-pss.md#set-modes-versions-and-standards",
+  "content/en/docs/tutorials/security/cluster-level-pss.md#set-modes-versions-and-standards#l6"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Update pod security configuration docs for v1"
+}

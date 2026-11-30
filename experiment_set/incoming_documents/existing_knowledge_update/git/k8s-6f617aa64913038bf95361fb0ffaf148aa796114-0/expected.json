@@ -1,0 +1,35 @@
+{
+ "event_id": "k8s-6f617aa64913038bf95361fb0ffaf148aa796114-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit d20a57cf17987b2ff117964d642e0a79d62838c2 (run `kmsdata materialize --sha d20a57cf17987b2ff117964d642e0a79d62838c2`)",
+ "base_commit": "d20a57cf17987b2ff117964d642e0a79d62838c2",
+ "document_path_in_kb": "existing_knowledge_base/concepts/workloads/controllers/job.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/setup/production-environment/container-runtimes.md",
+  "existing_knowledge_base/setup/production-environment/windows/intro-windows-in-kubernetes.md",
+  "existing_knowledge_base/tasks/administer-cluster/enabling-topology-aware-hints.md",
+  "existing_knowledge_base/tasks/administer-cluster/kubeadm/configure-cgroup-driver.md",
+  "existing_knowledge_base/tasks/job/indexed-parallel-processing-static.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/setup/production-environment/container-runtimes.md#cgroup-drivers/migrating-to-the-systemd-driver-in-kubeadm-managed-clusters",
+  "content/en/docs/setup/production-environment/container-runtimes.md#cgroup-drivers/migrating-to-the-systemd-driver-in-kubeadm-managed-clusters#p1",
+  "content/en/docs/setup/production-environment/windows/intro-windows-in-kubernetes.md#supported-functionality-and-limitations/supported-functionality/windows-os-version-support",
+  "content/en/docs/setup/production-environment/windows/intro-windows-in-kubernetes.md#supported-functionality-and-limitations/supported-functionality/windows-os-version-support#p2",
+  "content/en/docs/setup/production-environment/windows/intro-windows-in-kubernetes.md#supported-functionality-and-limitations/supported-functionality/windows-os-version-support",
+  "content/en/docs/tasks/administer-cluster/enabling-topology-aware-hints.md#enable-topology-aware-hints",
+  "content/en/docs/tasks/administer-cluster/enabling-topology-aware-hints.md#enable-topology-aware-hints#p1",
+  "content/en/docs/tasks/administer-cluster/kubeadm/configure-cgroup-driver.md#configuring-the-kubelet-cgroup-driver",
+  "content/en/docs/tasks/administer-cluster/kubeadm/configure-cgroup-driver.md#configuring-the-kubelet-cgroup-driver#p8",
+  "content/en/docs/tasks/job/indexed-parallel-processing-static.md#before-you-begin",
+  "content/en/docs/tasks/job/indexed-parallel-processing-static.md#before-you-begin#p3"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Update incorrect links"
+}

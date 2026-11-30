@@ -1,0 +1,22 @@
+{
+ "event_id": "k8s-fba4f6cb2f92bcf3eb4d100b1a86ae29c193e5b5-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 226dc4a38039e0c23f7e431621e3e33fbfefac45 (run `kmsdata materialize --sha 226dc4a38039e0c23f7e431621e3e33fbfefac45`)",
+ "base_commit": "226dc4a38039e0c23f7e431621e3e33fbfefac45",
+ "document_path_in_kb": "existing_knowledge_base/reference/access-authn-authz/service-accounts-admin.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tasks/configure-pod-container/configure-service-account.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tasks/configure-pod-container/configure-service-account.md#manually-create-an-api-token-for-a-serviceaccount/manually-create-a-long-lived-api-token-for-a-serviceaccount",
+  "content/en/docs/tasks/configure-pod-container/configure-service-account.md#manually-create-an-api-token-for-a-serviceaccount/manually-create-a-long-lived-api-token-for-a-serviceaccount"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Removed outdated information for SA and Added the Note for Manually created Secret API objects. (#43451)"
+}

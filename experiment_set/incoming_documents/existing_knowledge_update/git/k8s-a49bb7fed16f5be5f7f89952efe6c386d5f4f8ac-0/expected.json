@@ -1,0 +1,22 @@
+{
+ "event_id": "k8s-a49bb7fed16f5be5f7f89952efe6c386d5f4f8ac-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 7e386e505f84c827f0be8b0ccbf8a5a2943a7a9e (run `kmsdata materialize --sha 7e386e505f84c827f0be8b0ccbf8a5a2943a7a9e`)",
+ "base_commit": "7e386e505f84c827f0be8b0ccbf8a5a2943a7a9e",
+ "document_path_in_kb": "existing_knowledge_base/contribute/style/diagram-guide.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tasks/administer-cluster/access-cluster-api.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tasks/administer-cluster/access-cluster-api.md#accessing-the-kubernetes-api/programmatic-access-to-the-api",
+  "content/en/docs/tasks/administer-cluster/access-cluster-api.md#accessing-the-kubernetes-api/programmatic-access-to-the-api#p1"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Use JavaScript instead of Javascript"
+}

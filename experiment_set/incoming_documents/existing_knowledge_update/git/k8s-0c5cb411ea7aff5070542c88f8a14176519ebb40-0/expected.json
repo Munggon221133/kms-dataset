@@ -1,0 +1,22 @@
+{
+ "event_id": "k8s-0c5cb411ea7aff5070542c88f8a14176519ebb40-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 73e33f61b2defc21dcd501b7c981215191ac4586 (run `kmsdata materialize --sha 73e33f61b2defc21dcd501b7c981215191ac4586`)",
+ "base_commit": "73e33f61b2defc21dcd501b7c981215191ac4586",
+ "document_path_in_kb": "existing_knowledge_base/tasks/administer-cluster/kubeadm/kubeadm-certs.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/reference/setup-tools/kubeadm/kubeadm-certs.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/reference/setup-tools/kubeadm/kubeadm-certs.md#kubeadm-certs-generate-csr",
+  "content/en/docs/reference/setup-tools/kubeadm/kubeadm-certs.md#kubeadm-certs-generate-csr#p1"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "kubeadm: add section on how to use the \"generate-csr\" command"
+}

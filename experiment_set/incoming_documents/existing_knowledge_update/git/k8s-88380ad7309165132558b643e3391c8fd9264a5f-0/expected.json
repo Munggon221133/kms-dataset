@@ -1,0 +1,25 @@
+{
+ "event_id": "k8s-88380ad7309165132558b643e3391c8fd9264a5f-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit f456be2e1c1a25fd34ad5baf2cb437c9865d5444 (run `kmsdata materialize --sha f456be2e1c1a25fd34ad5baf2cb437c9865d5444`)",
+ "base_commit": "f456be2e1c1a25fd34ad5baf2cb437c9865d5444",
+ "document_path_in_kb": "existing_knowledge_base/tasks/manage-kubernetes-objects/update-api-object-kubectl-patch.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning.md#upgrade-existing-objects-to-a-new-stored-version",
+  "content/en/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning.md#upgrade-existing-objects-to-a-new-stored-version#p7",
+  "content/en/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning.md#upgrade-existing-objects-to-a-new-stored-version#p8",
+  "content/en/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning.md#upgrade-existing-objects-to-a-new-stored-version#c9",
+  "content/en/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning.md#upgrade-existing-objects-to-a-new-stored-version"
+ ],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "gold",
+ "change_title": "Modify note content about kubectl, CRDs, and subresources (#34468)"
+}

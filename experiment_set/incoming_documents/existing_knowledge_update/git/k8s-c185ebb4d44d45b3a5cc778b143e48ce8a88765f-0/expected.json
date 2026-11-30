@@ -1,0 +1,32 @@
+{
+ "event_id": "k8s-c185ebb4d44d45b3a5cc778b143e48ce8a88765f-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 30c99ee49b361796f23868ee8fb5b7ce2dcb308c (run `kmsdata materialize --sha 30c99ee49b361796f23868ee8fb5b7ce2dcb308c`)",
+ "base_commit": "30c99ee49b361796f23868ee8fb5b7ce2dcb308c",
+ "document_path_in_kb": "existing_knowledge_base/concepts/workloads/controllers/_index.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/concepts/workloads/_index.md",
+  "existing_knowledge_base/concepts/workloads/controllers/replicationcontroller.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/concepts/workloads/_index.md#_intro",
+  "content/en/docs/concepts/workloads/_index.md#_intro#p1",
+  "content/en/docs/concepts/workloads/_index.md#_intro#p2",
+  "content/en/docs/concepts/workloads/_index.md#_intro#p3",
+  "content/en/docs/concepts/workloads/_index.md#_intro#l5",
+  "content/en/docs/concepts/workloads/_index.md#_intro#p6",
+  "content/en/docs/concepts/workloads/_index.md#whats-next",
+  "content/en/docs/concepts/workloads/_index.md#whats-next#p1",
+  "content/en/docs/concepts/workloads/_index.md#whats-next#l2",
+  "content/en/docs/concepts/workloads/_index.md#whats-next#p6",
+  "content/en/docs/concepts/workloads/controllers/replicationcontroller.md#how-a-replicationcontroller-works"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Improve overview for workload APIs"
+}

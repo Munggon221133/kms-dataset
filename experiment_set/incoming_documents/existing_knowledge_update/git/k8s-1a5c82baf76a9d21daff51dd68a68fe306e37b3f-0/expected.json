@@ -1,0 +1,22 @@
+{
+ "event_id": "k8s-1a5c82baf76a9d21daff51dd68a68fe306e37b3f-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit ba22677b4cafdb986a830430fb5ad7a21f13c1fd (run `kmsdata materialize --sha ba22677b4cafdb986a830430fb5ad7a21f13c1fd`)",
+ "base_commit": "ba22677b4cafdb986a830430fb5ad7a21f13c1fd",
+ "document_path_in_kb": "existing_knowledge_base/concepts/overview/working-with-objects/names.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/concepts/services-networking/service.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/concepts/services-networking/service.md#defining-a-service",
+  "content/en/docs/concepts/services-networking/service.md#defining-a-service#p1"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Fix service name requirement"
+}

@@ -1,0 +1,21 @@
+{
+ "event_id": "syn-42d737c8e450ac0d-additive",
+ "source": "synthetic",
+ "split": "dev",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (existing_knowledge_base/ as provided)",
+ "document_path_in_kb": "existing_knowledge_base/tasks/debug-application-cluster/synthetic-42d737c8e450ac0d-additive.md",
+ "expected_classification": "additive",
+ "fact": {
+  "statement": "A Pod stuck in Pending cannot be scheduled onto a node.",
+  "old_value": "Pending",
+  "new_value": "Pending"
+ },
+ "must_flag_documents": [],
+ "must_flag_units": [],
+ "related_units_not_to_change": [
+  "content/en/docs/tasks/debug-application-cluster/debug-application.md#diagnosing-the-problem/debugging-pods/my-pod-stays-pending#p1",
+  "content/en/docs/tasks/debug-application-cluster/debug-pod-replication-controller.md#debugging-pods/my-pod-stays-pending#p1"
+ ],
+ "label_quality": "human-verified"
+}

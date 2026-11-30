@@ -1,0 +1,23 @@
+{
+ "event_id": "syn-f4d028296f05ac1f-superseding",
+ "source": "synthetic",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "T0 (existing_knowledge_base/ as provided)",
+ "document_path_in_kb": "existing_knowledge_base/concepts/storage/persistent-volumes.md",
+ "expected_classification": "superseding",
+ "fact": {
+  "statement": "The DefaultStorageClass admission controller must be enabled so that a default StorageClass is automatically applied to PersistentVolumeClaims.",
+  "old_value": "DefaultStorageClass",
+  "new_value": "StorageClassDefaulting"
+ },
+ "must_flag_documents": [
+  "existing_knowledge_base/concepts/storage/dynamic-provisioning.md"
+ ],
+ "must_flag_units": [
+  "content/en/docs/concepts/storage/dynamic-provisioning.md#defaulting-behavior#l2",
+  "content/en/docs/concepts/storage/dynamic-provisioning.md#defaulting-behavior#p3"
+ ],
+ "related_units_not_to_change": [],
+ "label_quality": "LLM-generated, checked by an independent model"
+}

@@ -1,0 +1,40 @@
+{
+ "event_id": "k8s-ee0389d36007124744d8c68b2b8d2da1511faae4-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit b88e22a61cac26e844984ffa0ae829ae68e56e2f (run `kmsdata materialize --sha b88e22a61cac26e844984ffa0ae829ae68e56e2f`)",
+ "base_commit": "b88e22a61cac26e844984ffa0ae829ae68e56e2f",
+ "document_path_in_kb": "existing_knowledge_base/concepts/scheduling-eviction/api-eviction.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tasks/administer-cluster/safely-drain-node.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tasks/administer-cluster/safely-drain-node.md#the-eviction-api",
+  "content/en/docs/tasks/administer-cluster/safely-drain-node.md#the-eviction-api#p1",
+  "content/en/docs/tasks/administer-cluster/safely-drain-node.md#the-eviction-api#p2",
+  "content/en/docs/tasks/administer-cluster/safely-drain-node.md#the-eviction-api#p3",
+  "content/en/docs/tasks/administer-cluster/safely-drain-node.md#the-eviction-api#p4",
+  "content/en/docs/tasks/administer-cluster/safely-drain-node.md#the-eviction-api#c5",
+  "content/en/docs/tasks/administer-cluster/safely-drain-node.md#the-eviction-api#p6",
+  "content/en/docs/tasks/administer-cluster/safely-drain-node.md#the-eviction-api#c7",
+  "content/en/docs/tasks/administer-cluster/safely-drain-node.md#the-eviction-api#p8",
+  "content/en/docs/tasks/administer-cluster/safely-drain-node.md#the-eviction-api#c9",
+  "content/en/docs/tasks/administer-cluster/safely-drain-node.md#the-eviction-api#p10",
+  "content/en/docs/tasks/administer-cluster/safely-drain-node.md#the-eviction-api#l11",
+  "content/en/docs/tasks/administer-cluster/safely-drain-node.md#the-eviction-api#p12",
+  "content/en/docs/tasks/administer-cluster/safely-drain-node.md#the-eviction-api#l13",
+  "content/en/docs/tasks/administer-cluster/safely-drain-node.md#stuck-evictions",
+  "content/en/docs/tasks/administer-cluster/safely-drain-node.md#stuck-evictions#p1",
+  "content/en/docs/tasks/administer-cluster/safely-drain-node.md#stuck-evictions#p2",
+  "content/en/docs/tasks/administer-cluster/safely-drain-node.md#stuck-evictions#p3",
+  "content/en/docs/tasks/administer-cluster/safely-drain-node.md#stuck-evictions#l4",
+  "content/en/docs/tasks/administer-cluster/safely-drain-node.md#stuck-evictions#p5"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Add information to API Evictions from Safely Drain a Node"
+}

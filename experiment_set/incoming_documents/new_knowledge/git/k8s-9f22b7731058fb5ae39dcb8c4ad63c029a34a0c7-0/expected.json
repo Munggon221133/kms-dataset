@@ -1,0 +1,31 @@
+{
+ "event_id": "k8s-9f22b7731058fb5ae39dcb8c4ad63c029a34a0c7-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "commit a5f38bd9a35c1eaac8865e0babb42d752899830d (run `kmsdata materialize --sha a5f38bd9a35c1eaac8865e0babb42d752899830d`)",
+ "base_commit": "a5f38bd9a35c1eaac8865e0babb42d752899830d",
+ "document_path_in_kb": "existing_knowledge_base/concepts/services-networking/gateway.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/concepts/cluster-administration/addons.md",
+  "existing_knowledge_base/concepts/services-networking/_index.md",
+  "existing_knowledge_base/concepts/services-networking/ingress.md",
+  "existing_knowledge_base/concepts/services-networking/service.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/concepts/cluster-administration/addons.md#networking-and-network-policy",
+  "content/en/docs/concepts/cluster-administration/addons.md#networking-and-network-policy#l1",
+  "content/en/docs/concepts/services-networking/_index.md#the-kubernetes-network-model",
+  "content/en/docs/concepts/services-networking/_index.md#the-kubernetes-network-model#l10",
+  "content/en/docs/concepts/services-networking/ingress.md#_intro",
+  "content/en/docs/concepts/services-networking/ingress.md#_intro",
+  "content/en/docs/concepts/services-networking/service.md#whats-next",
+  "content/en/docs/concepts/services-networking/service.md#whats-next#l2"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Add Gateway API documentation"
+}

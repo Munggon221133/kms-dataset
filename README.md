@@ -37,6 +37,14 @@ Commands that are **not** part of `build-all`, because they need people or LLMs 
 stored work: `annotate-build`, `annotate-import`, `annotate-human-check`, `annotate-compare`,
 `review-page`, `import-batch02`, `facts-confirm`.
 
+## Experiment set as plain folders
+
+`experiment_set/` holds the same data as markdown files, ready to feed to a knowledge-base system:
+`existing_knowledge_base/` (419 pages at T0) and `incoming_documents/{new_knowledge,existing_knowledge_update}/{synthetic,git}/<event_id>/`,
+each with `document.md`, a `README.md` stating the expected result after upload, and `expected.json`.
+Start with [experiment_set/README.md](experiment_set/README.md). Rebuild with `uv run kmsdata export-experiment`
+(also run by `build-all`).
+
 ## Files
 
 All data files are JSONL (one record per line, UTF-8, LF).

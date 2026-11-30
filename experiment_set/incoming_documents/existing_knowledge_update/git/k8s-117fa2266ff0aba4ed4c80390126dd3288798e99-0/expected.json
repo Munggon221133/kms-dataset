@@ -1,0 +1,19 @@
+{
+ "event_id": "k8s-117fa2266ff0aba4ed4c80390126dd3288798e99-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit e037208439f715dcd3fed414b7cb909c6dddf59f (run `kmsdata materialize --sha e037208439f715dcd3fed414b7cb909c6dddf59f`)",
+ "base_commit": "e037208439f715dcd3fed414b7cb909c6dddf59f",
+ "document_path_in_kb": "existing_knowledge_base/tasks/administer-cluster/kubeadm/upgrading-windows-nodes.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [
+  "existing_knowledge_base/tasks/administer-cluster/kubeadm/adding-windows-nodes.md"
+ ],
+ "must_flag_units": [],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "silver",
+ "change_title": "Refresh kubeadm docs for Windows"
+}

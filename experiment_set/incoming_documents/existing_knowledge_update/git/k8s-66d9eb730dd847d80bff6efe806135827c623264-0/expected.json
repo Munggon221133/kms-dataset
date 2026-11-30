@@ -1,0 +1,23 @@
+{
+ "event_id": "k8s-66d9eb730dd847d80bff6efe806135827c623264-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 286db402a2d2f51b2f9a9e6515b55faa60fdecb2 (run `kmsdata materialize --sha 286db402a2d2f51b2f9a9e6515b55faa60fdecb2`)",
+ "base_commit": "286db402a2d2f51b2f9a9e6515b55faa60fdecb2",
+ "document_path_in_kb": "existing_knowledge_base/reference/setup-tools/kubeadm/kubeadm-init.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md#instructions/initializing-your-control-plane-node",
+  "content/en/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md#instructions/initializing-your-control-plane-node#l2",
+  "content/en/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md#instructions"
+ ],
+ "label_source": "human review",
+ "label_quality": "gold",
+ "change_title": "kubeadm: add more details about air-gapped and custom images"
+}

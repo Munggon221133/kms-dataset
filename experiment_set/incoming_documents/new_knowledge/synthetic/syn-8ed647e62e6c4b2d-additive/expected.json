@@ -1,0 +1,25 @@
+{
+ "event_id": "syn-8ed647e62e6c4b2d-additive",
+ "source": "synthetic",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (existing_knowledge_base/ as provided)",
+ "document_path_in_kb": "existing_knowledge_base/tasks/run-application/synthetic-8ed647e62e6c4b2d-additive.md",
+ "expected_classification": "additive",
+ "fact": {
+  "statement": "Resource metrics are exposed through the metrics.k8s.io API.",
+  "old_value": "metrics.k8s.io",
+  "new_value": "metrics.k8s.io"
+ },
+ "must_flag_documents": [],
+ "must_flag_units": [],
+ "related_units_not_to_change": [
+  "content/en/docs/tasks/configure-pod-container/assign-cpu-resource.md#before-you-begin#p6",
+  "content/en/docs/tasks/configure-pod-container/assign-memory-resource.md#before-you-begin#p6",
+  "content/en/docs/tasks/debug-application-cluster/resource-usage-monitoring.md#resource-metrics-pipeline#p1",
+  "content/en/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough.md#autoscaling-on-multiple-metrics-and-custom-metrics#p6",
+  "content/en/docs/tasks/run-application/horizontal-pod-autoscale.md#how-does-the-horizontal-pod-autoscaler-work#p5",
+  "content/en/docs/tasks/run-application/horizontal-pod-autoscale.md#support-for-metrics-apis#l2"
+ ],
+ "label_quality": "LLM-generated, checked by an independent model"
+}

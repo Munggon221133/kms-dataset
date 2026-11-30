@@ -1,0 +1,34 @@
+{
+ "event_id": "k8s-4e39b99e889323c9e516ee98ac85fa6a9c71933d-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "commit 62aeaa6d84795b89b8e440b46a4fd62be43d65dd (run `kmsdata materialize --sha 62aeaa6d84795b89b8e440b46a4fd62be43d65dd`)",
+ "base_commit": "62aeaa6d84795b89b8e440b46a4fd62be43d65dd",
+ "document_path_in_kb": "existing_knowledge_base/tutorials/stateless-application/canary-deployment.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/concepts/services-networking/service.md",
+  "existing_knowledge_base/concepts/workloads/controllers/deployment.md",
+  "existing_knowledge_base/concepts/workloads/management.md",
+  "existing_knowledge_base/tutorials/stateless-application/expose-external-ip-address.md",
+  "existing_knowledge_base/tutorials/stateless-application/guestbook.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/concepts/services-networking/service.md#services-in-kubernetes",
+  "content/en/docs/concepts/services-networking/service.md#services-in-kubernetes",
+  "content/en/docs/concepts/workloads/controllers/deployment.md#canary-deployment",
+  "content/en/docs/concepts/workloads/controllers/deployment.md",
+  "content/en/docs/concepts/workloads/management.md#canary-deployments",
+  "content/en/docs/concepts/workloads/management.md#canary-deployments",
+  "content/en/docs/tutorials/stateless-application/expose-external-ip-address.md#whats-next",
+  "content/en/docs/tutorials/stateless-application/expose-external-ip-address.md#whats-next#p1",
+  "content/en/docs/tutorials/stateless-application/guestbook.md#whats-next",
+  "content/en/docs/tutorials/stateless-application/guestbook.md#whats-next#l1"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Add tutorial for deploying a Canary Release and related examples"
+}

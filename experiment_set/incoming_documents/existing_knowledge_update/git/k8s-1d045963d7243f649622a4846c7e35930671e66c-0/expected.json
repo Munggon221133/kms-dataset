@@ -1,0 +1,19 @@
+{
+ "event_id": "k8s-1d045963d7243f649622a4846c7e35930671e66c-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit f7a8ea12844f350021a2a3a28c8527097a8a784d (run `kmsdata materialize --sha f7a8ea12844f350021a2a3a28c8527097a8a784d`)",
+ "base_commit": "f7a8ea12844f350021a2a3a28c8527097a8a784d",
+ "document_path_in_kb": "existing_knowledge_base/tasks/configure-pod-container/assign-memory-resource.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
+  "existing_knowledge_base/tasks/configure-pod-container/assign-cpu-resource.md"
+ ],
+ "uncertain_documents": [],
+ "must_flag_units": [],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "rejected",
+ "change_title": "Shortcode highlight options options usage"
+}

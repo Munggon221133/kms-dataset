@@ -1,0 +1,25 @@
+{
+ "event_id": "k8s-e8f1b59228181c2fde872da57d19fd59f81c41d9-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit f1af6cfa4d708a6b604802a3cf4ac4683edc098e (run `kmsdata materialize --sha f1af6cfa4d708a6b604802a3cf4ac4683edc098e`)",
+ "base_commit": "f1af6cfa4d708a6b604802a3cf4ac4683edc098e",
+ "document_path_in_kb": "existing_knowledge_base/concepts/workloads/pods/pod-lifecycle.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
+  "existing_knowledge_base/concepts/configuration/manage-resources-containers.md",
+  "existing_knowledge_base/concepts/workloads/pods/pod-qos.md",
+  "existing_knowledge_base/tasks/administer-cluster/manage-resources/cpu-constraint-namespace.md",
+  "existing_knowledge_base/tasks/administer-cluster/manage-resources/memory-constraint-namespace.md",
+  "existing_knowledge_base/tasks/administer-cluster/manage-resources/quota-memory-cpu-namespace.md",
+  "existing_knowledge_base/tasks/configure-pod-container/assign-pod-level-resources.md",
+  "existing_knowledge_base/tasks/configure-pod-container/quality-service-pod.md"
+ ],
+ "uncertain_documents": [],
+ "must_flag_units": [],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "rejected",
+ "change_title": "docs: Add Pod resize documentation to concept and task pages"
+}

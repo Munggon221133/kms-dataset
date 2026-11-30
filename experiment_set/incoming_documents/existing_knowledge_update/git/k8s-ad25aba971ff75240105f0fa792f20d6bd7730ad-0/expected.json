@@ -1,0 +1,19 @@
+{
+ "event_id": "k8s-ad25aba971ff75240105f0fa792f20d6bd7730ad-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 23c834513afff66f4f2982072935bb3a3dd7cf9c (run `kmsdata materialize --sha 23c834513afff66f4f2982072935bb3a3dd7cf9c`)",
+ "base_commit": "23c834513afff66f4f2982072935bb3a3dd7cf9c",
+ "document_path_in_kb": "existing_knowledge_base/tasks/configmap-secret/managing-secret-using-config-file.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
+  "existing_knowledge_base/tasks/configmap-secret/managing-secret-using-kubectl.md"
+ ],
+ "uncertain_documents": [],
+ "must_flag_units": [],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "rejected",
+ "change_title": "Improve Managing Secrets using a Configuration File"
+}

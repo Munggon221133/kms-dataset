@@ -1,0 +1,25 @@
+{
+ "event_id": "k8s-8c78ad7d3c9cf3f6fdcfb23ea91cfc934a6a9b85-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 51d0acf487a3599ebbf7f4693744dc6a6c27ed4e (run `kmsdata materialize --sha 51d0acf487a3599ebbf7f4693744dc6a6c27ed4e`)",
+ "base_commit": "51d0acf487a3599ebbf7f4693744dc6a6c27ed4e",
+ "document_path_in_kb": "existing_knowledge_base/concepts/workloads/controllers/job.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/concepts/workloads/pods/disruptions.md",
+  "existing_knowledge_base/tasks/job/pod-failure-policy.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/concepts/workloads/pods/disruptions.md#pod-disruption-conditions",
+  "content/en/docs/concepts/workloads/pods/disruptions.md#pod-disruption-conditions#p2",
+  "content/en/docs/tasks/job/pod-failure-policy.md#before-you-begin",
+  "content/en/docs/tasks/job/pod-failure-policy.md#before-you-begin#p3"
+ ],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "gold",
+ "change_title": "Fix typo in docs referring to the PodDisruptionConditions feature gate"
+}

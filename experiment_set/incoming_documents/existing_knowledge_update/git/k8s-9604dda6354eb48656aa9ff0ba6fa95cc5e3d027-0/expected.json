@@ -1,0 +1,25 @@
+{
+ "event_id": "k8s-9604dda6354eb48656aa9ff0ba6fa95cc5e3d027-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit e6231d08aba100c24da779ef2388c949d73159db (run `kmsdata materialize --sha e6231d08aba100c24da779ef2388c949d73159db`)",
+ "base_commit": "e6231d08aba100c24da779ef2388c949d73159db",
+ "document_path_in_kb": "existing_knowledge_base/concepts/configuration/secret.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tasks/tls/certificate-issue-client-csr.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tasks/tls/certificate-issue-client-csr.md#create-a-kubernetes-certificatesigningrequest",
+  "content/en/docs/tasks/tls/certificate-issue-client-csr.md#create-a-kubernetes-certificatesigningrequest#p6",
+  "content/en/docs/tasks/tls/certificate-issue-client-csr.md#create-role-and-rolebinding",
+  "content/en/docs/tasks/tls/certificate-issue-client-csr.md#create-role-and-rolebinding#p5",
+  "content/en/docs/tasks/tls/certificate-issue-client-csr.md#create-role-and-rolebinding#p9"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Replace `code` with `code_sample` shortcode"
+}

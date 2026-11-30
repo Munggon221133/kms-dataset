@@ -1,0 +1,22 @@
+{
+ "event_id": "k8s-234582a15fa3159526b323205e4c2ae6762de1fc-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 14783102c018b7a79d99462fb6cdbd5473f157d6 (run `kmsdata materialize --sha 14783102c018b7a79d99462fb6cdbd5473f157d6`)",
+ "base_commit": "14783102c018b7a79d99462fb6cdbd5473f157d6",
+ "document_path_in_kb": "existing_knowledge_base/contribute/generate-ref-docs/quickstart.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/contribute/new-content/_index.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/contribute/new-content/_index.md#contributing-basics",
+  "content/en/docs/contribute/new-content/_index.md#contributing-basics#l1"
+ ],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "gold",
+ "change_title": "Deprecate the update-imported-docs workflow and quickstart"
+}

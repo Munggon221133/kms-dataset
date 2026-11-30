@@ -1,0 +1,22 @@
+{
+ "event_id": "k8s-4a6f5e549fc3c18184288cbab5f956b13b865b12-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 46a5ddbe14489963b8c3bedb9a20bac226a47886 (run `kmsdata materialize --sha 46a5ddbe14489963b8c3bedb9a20bac226a47886`)",
+ "base_commit": "46a5ddbe14489963b8c3bedb9a20bac226a47886",
+ "document_path_in_kb": "existing_knowledge_base/contribute/localization.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/contribute/style/hugo-shortcodes/index.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/contribute/style/hugo-shortcodes/index.md#version-strings",
+  "content/en/docs/contribute/style/hugo-shortcodes/index.md#version-strings#p1"
+ ],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "gold",
+ "change_title": "[en] update hugo config file"
+}

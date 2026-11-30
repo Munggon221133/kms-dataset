@@ -1,0 +1,19 @@
+{
+ "event_id": "k8s-1c1e77f5f3d2d8803700760cee229f8626e05b9e-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 848a52bdeed19bee8971da047e1efc585d9405e9 (run `kmsdata materialize --sha 848a52bdeed19bee8971da047e1efc585d9405e9`)",
+ "base_commit": "848a52bdeed19bee8971da047e1efc585d9405e9",
+ "document_path_in_kb": "existing_knowledge_base/tasks/access-application-cluster/access-cluster-services.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
+  "existing_knowledge_base/tasks/access-application-cluster/access-cluster.md"
+ ],
+ "uncertain_documents": [],
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
+ "change_title": "Fix links about apiserver proxy"
+}

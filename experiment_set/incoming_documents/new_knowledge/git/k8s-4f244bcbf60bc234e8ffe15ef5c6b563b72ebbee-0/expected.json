@@ -1,0 +1,17 @@
+{
+ "event_id": "k8s-4f244bcbf60bc234e8ffe15ef5c6b563b72ebbee-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0",
+ "base_commit": "008e41fecfd3d86f0d7d3a3176def4c70e1ab1ba",
+ "document_path_in_kb": "existing_knowledge_base/tasks/administer-cluster/migrating-from-dockershim/check-if-dockershim-deprecation-affects-you.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Migrating from dockershim documentation"
+}

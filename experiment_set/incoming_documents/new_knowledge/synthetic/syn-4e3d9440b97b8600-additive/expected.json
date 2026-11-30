@@ -1,0 +1,22 @@
+{
+ "event_id": "syn-4e3d9440b97b8600-additive",
+ "source": "synthetic",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (existing_knowledge_base/ as provided)",
+ "document_path_in_kb": "existing_knowledge_base/concepts/services-networking/synthetic-4e3d9440b97b8600-additive.md",
+ "expected_classification": "additive",
+ "fact": {
+  "statement": "The well-known zone label is topology.kubernetes.io/zone.",
+  "old_value": "topology.kubernetes.io/zone",
+  "new_value": "topology.kubernetes.io/zone"
+ },
+ "must_flag_documents": [],
+ "must_flag_units": [],
+ "related_units_not_to_change": [
+  "content/en/docs/concepts/services-networking/endpoint-slices.md#endpointslice-resources/topology-information#l4",
+  "content/en/docs/concepts/services-networking/service-topology.md#constraints#l1",
+  "content/en/docs/reference/access-authn-authz/admission-controllers.md#what-does-each-admission-controller-do/noderestriction#l3"
+ ],
+ "label_quality": "LLM-generated, checked by an independent model"
+}

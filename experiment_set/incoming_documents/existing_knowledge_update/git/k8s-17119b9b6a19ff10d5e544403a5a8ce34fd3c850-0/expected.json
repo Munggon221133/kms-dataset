@@ -1,0 +1,31 @@
+{
+ "event_id": "k8s-17119b9b6a19ff10d5e544403a5a8ce34fd3c850-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 6d4ef645b1ae2028acc198d858936978cbc8065b (run `kmsdata materialize --sha 6d4ef645b1ae2028acc198d858936978cbc8065b`)",
+ "base_commit": "6d4ef645b1ae2028acc198d858936978cbc8065b",
+ "document_path_in_kb": "existing_knowledge_base/setup/best-practices/certificates.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/setup/best-practices/node-conformance.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/setup/best-practices/node-conformance.md#node-prerequisite",
+  "content/en/docs/setup/best-practices/node-conformance.md#node-prerequisite#l2",
+  "content/en/docs/setup/best-practices/node-conformance.md#running-node-conformance-test",
+  "content/en/docs/setup/best-practices/node-conformance.md#running-node-conformance-test#l2",
+  "content/en/docs/setup/best-practices/node-conformance.md#running-node-conformance-test-for-other-architectures",
+  "content/en/docs/setup/best-practices/node-conformance.md#running-node-conformance-test-for-other-architectures#t2",
+  "content/en/docs/setup/best-practices/node-conformance.md#running-selected-test",
+  "content/en/docs/setup/best-practices/node-conformance.md#running-selected-test#p5",
+  "content/en/docs/setup/best-practices/node-conformance.md#running-node-conformance-test#l3",
+  "content/en/docs/setup/best-practices/node-conformance.md#running-node-conformance-test#l4",
+  "content/en/docs/setup/best-practices/node-conformance.md#running-node-conformance-test#c5"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Clean up best-practices: certificates and node-conformance"
+}

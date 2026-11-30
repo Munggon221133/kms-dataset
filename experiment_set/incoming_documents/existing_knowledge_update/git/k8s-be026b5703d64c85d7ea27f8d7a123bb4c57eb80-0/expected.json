@@ -1,0 +1,27 @@
+{
+ "event_id": "k8s-be026b5703d64c85d7ea27f8d7a123bb4c57eb80-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit de653f5883fbab267cc27489113aa303b2a92982 (run `kmsdata materialize --sha de653f5883fbab267cc27489113aa303b2a92982`)",
+ "base_commit": "de653f5883fbab267cc27489113aa303b2a92982",
+ "document_path_in_kb": "existing_knowledge_base/tutorials/kubernetes-basics/_index.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tutorials/kubernetes-basics/scale/scale-intro.md",
+  "existing_knowledge_base/tutorials/kubernetes-basics/update/update-intro.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tutorials/kubernetes-basics/scale/scale-intro.md#scaling-overview",
+  "content/en/docs/tutorials/kubernetes-basics/scale/scale-intro.md#scaling-overview#p1",
+  "content/en/docs/tutorials/kubernetes-basics/scale/scale-intro.md#scaling-overview",
+  "content/en/docs/tutorials/kubernetes-basics/update/update-intro.md#rolling-updates-overview",
+  "content/en/docs/tutorials/kubernetes-basics/update/update-intro.md#rolling-updates-overview#p1",
+  "content/en/docs/tutorials/kubernetes-basics/update/update-intro.md#rolling-updates-overview"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Replace html-inline code with shortcodes in the  Learn Kubernetes Basics tutorial"
+}

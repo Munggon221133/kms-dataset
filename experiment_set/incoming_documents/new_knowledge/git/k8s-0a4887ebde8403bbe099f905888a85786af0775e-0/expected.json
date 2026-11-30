@@ -1,0 +1,32 @@
+{
+ "event_id": "k8s-0a4887ebde8403bbe099f905888a85786af0775e-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "commit cd0b3b56954345e67e269f344117717383a264fd (run `kmsdata materialize --sha cd0b3b56954345e67e269f344117717383a264fd`)",
+ "base_commit": "cd0b3b56954345e67e269f344117717383a264fd",
+ "document_path_in_kb": "existing_knowledge_base/reference/ports-and-protocols.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/reference/_index.md",
+  "existing_knowledge_base/setup/production-environment/tools/kubeadm/install-kubeadm.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/reference/_index.md#components",
+  "content/en/docs/reference/_index.md#components#l1",
+  "content/en/docs/setup/production-environment/tools/kubeadm/install-kubeadm.md#check-required-ports",
+  "content/en/docs/setup/production-environment/tools/kubeadm/install-kubeadm.md#check-required-ports/control-plane-nodes",
+  "content/en/docs/setup/production-environment/tools/kubeadm/install-kubeadm.md#check-required-ports/control-plane-nodes#t1",
+  "content/en/docs/setup/production-environment/tools/kubeadm/install-kubeadm.md#check-required-ports/worker-nodes",
+  "content/en/docs/setup/production-environment/tools/kubeadm/install-kubeadm.md#check-required-ports/worker-nodes#t1",
+  "content/en/docs/setup/production-environment/tools/kubeadm/install-kubeadm.md#check-required-ports/worker-nodes#p2",
+  "content/en/docs/setup/production-environment/tools/kubeadm/install-kubeadm.md#check-required-ports/worker-nodes#p3",
+  "content/en/docs/setup/production-environment/tools/kubeadm/install-kubeadm.md#check-required-ports/worker-nodes#p4",
+  "content/en/docs/setup/production-environment/tools/kubeadm/install-kubeadm.md#check-required-ports"
+ ],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "gold",
+ "change_title": "Add a ports and protocols reference page"
+}

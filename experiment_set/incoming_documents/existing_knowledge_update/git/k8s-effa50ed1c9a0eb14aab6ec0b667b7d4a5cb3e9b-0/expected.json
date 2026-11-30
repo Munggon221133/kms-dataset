@@ -1,0 +1,22 @@
+{
+ "event_id": "k8s-effa50ed1c9a0eb14aab6ec0b667b7d4a5cb3e9b-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 35f5f4ca01c58ed4c27d85eb6693f3dcadac06a9 (run `kmsdata materialize --sha 35f5f4ca01c58ed4c27d85eb6693f3dcadac06a9`)",
+ "base_commit": "35f5f4ca01c58ed4c27d85eb6693f3dcadac06a9",
+ "document_path_in_kb": "existing_knowledge_base/tasks/administer-cluster/migrating-from-dockershim/_index.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/reference/node/topics-on-dockershim-and-cri-compatible-runtimes.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/reference/node/topics-on-dockershim-and-cri-compatible-runtimes.md#kubernetes-project",
+  "content/en/docs/reference/node/topics-on-dockershim-and-cri-compatible-runtimes.md#kubernetes-project#l1"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Update links to Dockershim Removal FAQ"
+}

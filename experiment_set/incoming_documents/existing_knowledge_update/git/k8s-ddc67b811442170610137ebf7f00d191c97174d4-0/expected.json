@@ -1,0 +1,26 @@
+{
+ "event_id": "k8s-ddc67b811442170610137ebf7f00d191c97174d4-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 6852192fc4431f1da81f80100d4dbde66bdb352d (run `kmsdata materialize --sha 6852192fc4431f1da81f80100d4dbde66bdb352d`)",
+ "base_commit": "6852192fc4431f1da81f80100d4dbde66bdb352d",
+ "document_path_in_kb": "existing_knowledge_base/reference/using-api/server-side-apply.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/reference/using-api/api-concepts.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/reference/using-api/api-concepts.md#standard-api-terminology",
+  "content/en/docs/reference/using-api/api-concepts.md#standard-api-terminology#p10",
+  "content/en/docs/reference/using-api/api-concepts.md#resource-versions",
+  "content/en/docs/reference/using-api/api-concepts.md#resource-versions#p1",
+  "content/en/docs/reference/using-api/api-concepts.md#resource-versions/the-resourceversion-parameter",
+  "content/en/docs/reference/using-api/api-concepts.md#resource-versions/the-resourceversion-parameter#p1"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Fix a few grammar issues and typos (#28332)"
+}

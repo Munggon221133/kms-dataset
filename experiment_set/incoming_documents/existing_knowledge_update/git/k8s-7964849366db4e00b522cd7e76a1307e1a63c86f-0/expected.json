@@ -1,0 +1,20 @@
+{
+ "event_id": "k8s-7964849366db4e00b522cd7e76a1307e1a63c86f-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit e8be727421623ad9aa0beaf32f52b8ae92091970 (run `kmsdata materialize --sha e8be727421623ad9aa0beaf32f52b8ae92091970`)",
+ "base_commit": "e8be727421623ad9aa0beaf32f52b8ae92091970",
+ "document_path_in_kb": "existing_knowledge_base/tasks/configure-pod-container/configure-pod-configmap.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
+  "existing_knowledge_base/concepts/services-networking/network-policies.md",
+  "existing_knowledge_base/tutorials/configuration/configure-redis-using-configmap.md"
+ ],
+ "uncertain_documents": [],
+ "must_flag_units": [],
+ "label_source": "two LLM reviewers (agreement required)",
+ "label_quality": "rejected",
+ "change_title": "Update link text to configure-pod-configmap.md"
+}

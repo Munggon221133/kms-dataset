@@ -53,6 +53,8 @@ def build_all(cfg) -> dict:
     _step(log, "splits and replay (Phase 10)", lambda: splits.run(cfg))
     manifest = write_manifest(cfg)
     _step(log, "final_stats report", lambda: final_stats(cfg))
+    from . import experiment_set
+    _step(log, "experiment_set/ folders", lambda: experiment_set.export(cfg))
     return {"steps": log, "files": len(manifest["files"]), "manifest_sha256": manifest["sha256_of_manifest"]}
 
 

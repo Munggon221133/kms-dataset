@@ -1,0 +1,22 @@
+{
+ "event_id": "k8s-0a218ec12cac67baa3e84d9688d9e12ed3143d35-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit e521b983590b1fe1b4973751cc6d8ca7f52326b3 (run `kmsdata materialize --sha e521b983590b1fe1b4973751cc6d8ca7f52326b3`)",
+ "base_commit": "e521b983590b1fe1b4973751cc6d8ca7f52326b3",
+ "document_path_in_kb": "existing_knowledge_base/concepts/overview/kubernetes-api.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/tutorials/security/apparmor.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/tutorials/security/apparmor.md#_intro",
+  "content/en/docs/tutorials/security/apparmor.md#_intro#p1"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Fix feature gate name conflicts (1/2)"
+}

@@ -1,0 +1,22 @@
+{
+ "event_id": "k8s-c801c0220de87df03a11f7d008059a73c072f2fb-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 0af0de04f260b2d8d6f864759e07386f2df46834 (run `kmsdata materialize --sha 0af0de04f260b2d8d6f864759e07386f2df46834`)",
+ "base_commit": "0af0de04f260b2d8d6f864759e07386f2df46834",
+ "document_path_in_kb": "existing_knowledge_base/concepts/storage/volumes.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/concepts/storage/windows-storage.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/concepts/storage/windows-storage.md#persistent-storage",
+  "content/en/docs/concepts/storage/windows-storage.md#persistent-storage#l7"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Fix links about flexvolume"
+}

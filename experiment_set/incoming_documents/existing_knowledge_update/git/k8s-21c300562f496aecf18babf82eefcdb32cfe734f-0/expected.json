@@ -1,0 +1,33 @@
+{
+ "event_id": "k8s-21c300562f496aecf18babf82eefcdb32cfe734f-0",
+ "source": "git",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "commit 681e4157de1aaea296f49a46e209a0586df4608d (run `kmsdata materialize --sha 681e4157de1aaea296f49a46e209a0586df4608d`)",
+ "base_commit": "681e4157de1aaea296f49a46e209a0586df4608d",
+ "document_path_in_kb": "existing_knowledge_base/reference/using-api/server-side-apply.md",
+ "expected_classification": null,
+ "must_flag_documents": [
+  "existing_knowledge_base/reference/labels-annotations-taints/_index.md",
+  "existing_knowledge_base/reference/using-api/api-concepts.md"
+ ],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [
+  "content/en/docs/reference/labels-annotations-taints/_index.md#labels-annotations-and-taints-used-on-api-objects",
+  "content/en/docs/reference/labels-annotations-taints/_index.md#kubeadm/kubeadmkubernetesiocomponent-confighash",
+  "content/en/docs/reference/using-api/api-concepts.md#efficient-detection-of-changes",
+  "content/en/docs/reference/using-api/api-concepts.md#efficient-detection-of-changes#l6",
+  "content/en/docs/reference/using-api/api-concepts.md#single-resource-api",
+  "content/en/docs/reference/using-api/api-concepts.md#single-resource-api#p1",
+  "content/en/docs/reference/using-api/api-concepts.md#field-validation/validation-for-unrecognized-or-duplicate-fields-setting-the-field-validation-level",
+  "content/en/docs/reference/using-api/api-concepts.md#server-side-apply",
+  "content/en/docs/reference/using-api/api-concepts.md#server-side-apply#p1",
+  "content/en/docs/reference/using-api/api-concepts.md#server-side-apply#p2",
+  "content/en/docs/reference/using-api/api-concepts.md#field-validation",
+  "content/en/docs/reference/using-api/api-concepts.md"
+ ],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Improve documentation about Kubernetes objects & managing them"
+}
