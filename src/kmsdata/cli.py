@@ -147,6 +147,25 @@ def external():
 
 
 @app.command()
+def splits():
+    """Phase 10: dev/test splits (splits.json) and the RQ4 replay sequence and checkpoints."""
+    from . import splits as mod
+
+    typer.echo(json.dumps(mod.run(load_config()), indent=2))
+
+
+@app.command()
+def materialize(sha: str = typer.Option(..., help="commit SHA"),
+                out: Optional[Path] = typer.Option(None, help="output folder (default data/interim/materialized/<sha>)")):
+    """Phase 10: documents/units/edges of the corpus at any SHA, with the Phase 3-4 code."""
+    from . import splits as mod
+
+    cfg = load_config()
+    out = out or cfg.path("interim") / "materialized" / sha[:12]
+    typer.echo(json.dumps(mod.materialize(cfg, sha, out), indent=2))
+
+
+@app.command()
 def validate():
     """Check every output file against its schema."""
     from .schemas import schema_for, validate_jsonl

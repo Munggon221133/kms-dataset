@@ -348,7 +348,8 @@ def parse_snapshot(cfg, sha: str):
     from .corpus import load_corpus
 
     enc = tiktoken.get_encoding(cfg["tokenizer"]["encoding"])
-    i18n = load_i18n(cfg.raw_dir("k8s"), sha)
+    # UI strings always from T0 (same rule as Phase 5), so a snapshot at any SHA normalizes like the events
+    i18n = load_i18n(cfg.raw_dir("k8s"), cfg["sources"]["k8s"]["t0_sha"])
     included, excluded = load_corpus(cfg, sha)
     stats = ShortcodeStats()
     docs, units = [], []
