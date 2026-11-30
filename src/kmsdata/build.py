@@ -31,10 +31,12 @@ def rebuild_synthetic(cfg) -> dict:
         all_path.unlink()  # import_check prefers this file; start from the agent outputs instead
     synth.write_synthetic_events(cfg)
     r = synth.import_check(cfg, cfg["llm"]["checker_label"])
-    answers = sorted(p for p in (cfg.path("annotation") / "batch_02").glob("answers_*.csv")
-                     if p.name != "answers_template.csv")
-    h = synth.import_batch02(cfg, answers) if answers else {"reviewers": 0}
-    return {"kept": r["kept"], "human_reviewers": h["reviewers"]}
+    reviewers = {}
+    for batch in synth.HUMAN_CHECK_BATCH.values():  # batch_02 (standard), batch_04 (cross-type, v0.2)
+        answers = sorted(p for p in (cfg.path("annotation") / batch).glob("answers_*.csv")
+                         if p.name != "answers_template.csv")
+        reviewers[batch] = synth.import_batch02(cfg, answers, batch)["reviewers"] if answers else 0
+    return {"kept": r["kept"], "human_reviewers": reviewers}
 
 
 def build_all(cfg) -> dict:

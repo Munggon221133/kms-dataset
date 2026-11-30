@@ -145,11 +145,44 @@ def review_page(batch: str):
 
 
 @app.command("import-batch02")
-def import_batch02(answers: list[Path]):
-    """Plan 7.5: import reviewer sheets for the synthetic-label check (annotation/batch_02)."""
+def import_batch02(answers: list[Path],
+                   batch: str = typer.Option("batch_02", help="batch_02 (standard) | batch_04 (cross-type)")):
+    """Plan 7.5: import reviewer sheets for the synthetic-label check (annotation/batch_02 or batch_04)."""
     from . import synth
 
-    typer.echo(json.dumps(synth.import_batch02(load_config(), _existing_files(answers)), indent=2))
+    typer.echo(json.dumps(synth.import_batch02(load_config(), _existing_files(answers), batch), indent=2))
+
+
+@app.command("rq2-score")
+def rq2_score(pred: Path = typer.Argument(..., help="JSONL: {event_id, flagged_documents: [...]} per event"),
+              split: str = typer.Option("test", help="dev | test"),
+              n_boot: int = typer.Option(10000, help="bootstrap resamples"),
+              out: Optional[Path] = typer.Option(None, help="also write the full result (with per-event rows) as JSON")):
+    """Score RQ2 predictions by label source (reviewed / human / llm_only / silver) with 95% bootstrap CIs."""
+    from . import evalstats
+
+    if split not in ("dev", "test"):
+        raise typer.BadParameter("split must be dev or test")
+    _existing_files([pred])
+    res = evalstats.score_rq2(load_config(), pred, split, n_boot)
+    if out:
+        out.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
+    typer.echo(evalstats.format_rq2(res))
+
+
+@app.command("synth-human-check")
+def synth_human_check(variant: str = typer.Option("cross_type", help="standard (batch_02) | cross_type (batch_04)"),
+                      frac: float = typer.Option(0.15, help="share of kept events to sample"),
+                      force: bool = typer.Option(False, "--force", help="overwrite the batch (deletes answers)")):
+    """Plan 7.5: sample kept synthetic events for a human label check, equally across labels."""
+    from . import synth
+
+    if variant not in synth.HUMAN_CHECK_BATCH:
+        raise typer.BadParameter("variant must be standard or cross_type")
+    try:
+        typer.echo(json.dumps(synth.build_human_check_75(load_config(), frac, force=force, variant=variant), indent=2))
+    except (FileExistsError, ValueError) as e:
+        raise typer.BadParameter(str(e))
 
 
 @app.command("crosstype-export")

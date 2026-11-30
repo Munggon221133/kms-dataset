@@ -641,22 +641,34 @@ def import_check(cfg, checker: str, out_dir: Path | None = None, write: bool = T
 
 # ------------------------------------------------------------------ 7.5 human check
 
-def build_human_check_75(cfg, frac: float = 0.15, force: bool = False) -> dict:
-    """Plan 7.5: sample 15% of records that passed 7.4, equally across the three labels; two questions
+HUMAN_CHECK_BATCH = {"standard": "batch_02", "cross_type": "batch_04"}
+
+
+def build_human_check_75(cfg, frac: float = 0.15, force: bool = False, variant: str = "standard") -> dict:
+    """Plan 7.5: sample 15% of records that passed 7.4, equally across the labels; two questions
     per record (label correct? reads naturally?). Labels are shown, as the plan asks reviewers to
-    verify them."""
+    verify them.
+
+    variant="cross_type" samples only the v0.2 cross-type events (conflicting edits, superseding new
+    pages) into annotation/batch_04/, equally across their two labels, and writes a README that asks
+    reviewers to watch for conflicting edits that read as an implicit supersede."""
     import csv
 
-    events = _read(cfg.path("processed") / "k8s" / "synthetic_events.jsonl")
+    events = [e for e in _read(cfg.path("processed") / "k8s" / "synthetic_events.jsonl")
+              if e.get("variant", "standard") == variant]
+    labels = sorted({e["change_label"] for e in events}, key=LABELS.index)
+    if not labels:
+        raise ValueError(f"no kept synthetic events with variant={variant!r}; run the 7.3x/7.4x steps first")
     units = {u["unit_id"]: u for u in _read(cfg.path("processed") / "k8s" / "units.jsonl")}
-    per = max(1, round(frac * len(events) / 3))
-    rng = random.Random(f"{cfg.seed}:7.5")
+    per = max(1, round(frac * len(events) / len(labels)))
+    rng = random.Random(f"{cfg.seed}:7.5" + ("" if variant == "standard" else f":{variant}"))
     pick = []
-    for lab in LABELS:
+    for lab in labels:
         pool = sorted((e for e in events if e["change_label"] == lab), key=lambda e: e["event_id"])
         pick += rng.sample(pool, min(per, len(pool)))
-    d = cfg.path("annotation") / "batch_02"
-    _refuse_overwrite(d, force, "the batch_02 review files and answers")
+    batch = HUMAN_CHECK_BATCH[variant]
+    d = cfg.path("annotation") / batch
+    _refuse_overwrite(d, force, f"the {batch} review files and answers")
     if d.exists():
         shutil.rmtree(d)
     (d / "items").mkdir(parents=True)
@@ -668,22 +680,59 @@ def build_human_check_75(cfg, frac: float = 0.15, force: bool = False) -> dict:
     for no, e in enumerate(sorted(pick, key=lambda e: e["event_id"]), 1):
         uid = (e.get("blind_check") or {}).get("against_unit_id")
         old = units[uid]["text"] if uid in units else e["target_fact"]["description"]
-        L = [f"# Item {no:03d}\n", f"**Intended label:** `{e['change_label']}`, meaning the new page "
-             f"{meaning[e['change_label']]}.\n", f"**Fact:** {e['target_fact']['description']}  ",
+        is_edit = e["declared_type"] == "existing_knowledge_update"
+        what = "new version of an existing page" if is_edit else "new page"
+        L = [f"# Item {no:03d}\n", f"**Intended label:** `{e['change_label']}`, meaning the {what} "
+             f"{meaning[e['change_label']]}.  ", f"**Uploaded as:** `{e['declared_type']}` ({what})\n",
+             f"**Fact:** {e['target_fact']['description']}  ",
              f"**Old value:** `{e['target_fact']['old_value']}`  **New value:** `{e['target_fact']['new_value']}`\n",
-             "## Existing text\n", fenced(old, "markdown"), "", "## New page\n", fenced(e["trigger"]["new_content"], "markdown")]
+             "## Existing text\n", fenced(old, "markdown"), "",
+             f"## {'New version of the page' if is_edit else 'New page'}\n", fenced(e["trigger"]["new_content"], "markdown")]
         (d / "items" / f"{no:03d}.md").write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
         rows.append([f"{no:03d}", e["event_id"], e["change_label"], "", "", ""])
     with (d / "answers_template.csv").open("w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["item_no", "event_id", "intended_label", "label_correct", "reads_naturally", "note"])
         w.writerows(rows)
-    return {"items": len(rows), "per_label": per, "dir": str(d)}
+    if variant == "cross_type":
+        (d / "README.md").write_text(CROSSTYPE_CHECK_README.format(n=len(rows), batch=batch), encoding="utf-8",
+                                     newline="\n")
+    return {"items": len(rows), "per_label": per, "labels": labels, "dir": str(d)}
 
 
-def import_batch02(cfg, answer_files: list[Path]) -> dict:
+CROSSTYPE_CHECK_README = """# {batch}: human check of the cross-type synthetic events ({n} items)
+
+These synthetic documents break the link between label and document type, so a system can no longer
+guess the label from `new_knowledge` / `existing_knowledge_update` alone:
+
+- `conflicting` uploaded as `existing_knowledge_update`: an edited page that states a different value,
+  with no sign of which value is newer.
+- `superseding` uploaded as `new_knowledge`: a new page that states a new value and says from when it applies.
+
+Each item shows the intended label, the type it is uploaded as, the fact, one existing passage, and the
+new document.
+
+## For each reviewer
+
+1. Copy `answers_template.csv` to `answers_<your id>.csv`.
+2. `label_correct`: yes / no / unsure. Is the intended label right for this document?
+   **Watch for one risk in particular.** An edit of an existing page that changes a value may read as an
+   implicit update (superseding) even with no date or version. Answer `no` if you would read the edit as
+   the owner updating the value.
+3. `reads_naturally`: yes / no. Does it read like real Kubernetes documentation?
+4. Work alone. Use `note` for the reason when you answer `no` or `unsure`.
+
+## Import
+
+`uv run kmsdata import-batch02 --batch {batch} annotation/{batch}/answers_<id>.csv` (`build-all` imports
+every `answers_*.csv` in this folder).
+"""
+
+
+def import_batch02(cfg, answer_files: list[Path], batch: str = "batch_02") -> dict:
     """Plan 7.5: read reviewer sheets (matched on event_id), set human_verified=true on records where
-    every reviewer says the label is correct, and report pass rates per label and reviewer agreement."""
+    every reviewer says the label is correct, and report pass rates per label and reviewer agreement.
+    batch="batch_04" imports the cross-type check; its report is synthetic_human_check_batch_04.json."""
     import csv
 
     from .annotation import cohen_kappa
@@ -704,6 +753,8 @@ def import_batch02(cfg, answer_files: list[Path]) -> dict:
     path = cfg.path("processed") / "k8s" / "synthetic_events.jsonl"
     events = _read(path)
     by_id = {e["event_id"]: e for e in events}
+    dropped = [i for i in ids if i not in by_id]  # reviewed, but no longer kept (e.g. failed a later check)
+    ids = [i for i in ids if i in by_id]
     verdict = {}
     for i in ids:
         lcs = [s[i]["label_correct"] for s in sheets]
@@ -714,9 +765,9 @@ def import_batch02(cfg, answer_files: list[Path]) -> dict:
         if e["event_id"] in verdict:
             v = verdict[e["event_id"]]
             e["human_verified"] = v["label_ok"]
-            e["human_check"] = {"batch": "batch_02", **v}
+            e["human_check"] = {"batch": batch, **v}
     write_jsonl(path, events)
-    res = {"reviewers": len(sheets), "items": len(ids),
+    res = {"batch": batch, "reviewers": len(sheets), "items": len(ids), "reviewed_but_not_kept": dropped,
            "label_ok_by_label": {lab: f"{sum(verdict[i]['label_ok'] for i in ids if by_id[i]['change_label'] == lab)}"
                                        f"/{sum(1 for i in ids if by_id[i]['change_label'] == lab)}" for lab in LABELS},
            "reads_naturally": f"{sum(v['natural'] for v in verdict.values())}/{len(ids)}"}
@@ -724,5 +775,6 @@ def import_batch02(cfg, answer_files: list[Path]) -> dict:
         a = [sheets[0][i]["label_correct"] for i in ids]
         b = [sheets[1][i]["label_correct"] for i in ids]
         res["kappa_label_correct"] = cohen_kappa(a, b)
-    (cfg.path("reports") / "synthetic_human_check.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8", newline="\n")
+    name = "synthetic_human_check.json" if batch == "batch_02" else f"synthetic_human_check_{batch}.json"
+    (cfg.path("reports") / name).write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8", newline="\n")
     return res

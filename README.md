@@ -88,7 +88,7 @@ uv run kmsdata materialize --sha <commit-sha>
 
 Commands that are **not** part of `build-all`, because they need people or LLMs or would overwrite
 stored work: `annotate-build`, `annotate-import`, `annotate-human-check`, `annotate-second-reviewer`,
-`annotate-compare`, `review-page`, `import-batch02`, `crosstype-export`, `check-export`. One-off generators
+`annotate-compare`, `review-page`, `import-batch02`, `synth-human-check`, `crosstype-export`, `check-export`. One-off generators
 that would overwrite stored work refuse to run unless given `--force`.
 
 ## Work in progress for v0.2 (needs people or a non-Claude model)
@@ -105,8 +105,9 @@ that would overwrite stored work refuse to run unless given `--force`.
   3. `uv run kmsdata check-export --variant cross_type` writes label-hidden items to
      `data/llm_outputs/7.4x_blind_check/`. A Claude model answers them into `out/chunk_NN.csv`; set
      `llm.crosstype_checker_label` in the config to its exact version.
-  4. `uv run kmsdata build-all` keeps the cross-type events whose blind label matches. Check about 15% by
-     hand before reporting them.
+  4. `uv run kmsdata build-all` keeps the cross-type events whose blind label matches.
+  5. `uv run kmsdata synth-human-check --variant cross_type` samples about 15% of them, equally per label, into
+     `annotation/batch_04/` for a human label check. `build-all` imports every `answers_*.csv` there.
 
 ## Experiment set as plain folders
 
@@ -138,6 +139,20 @@ All data files are JSONL (one record per line, UTF-8, LF).
 
 `units.jsonl`, `edges.jsonl`, `events_single.jsonl` and `events_rotated.jsonl` are not in Git because of
 their size. `kmsdata build-all` (or `parse`, `graph`, `events`) recreates them.
+
+## Scoring RQ2
+
+Write one line per Git event, `{"event_id": ..., "flagged_documents": [...]}` (doc ids or
+`existing_knowledge_base/...` paths), then:
+
+```powershell
+uv run kmsdata rq2-score predictions.jsonl --split test --out rq2_test.json
+```
+
+It prints recall, precision, F1 and false-alarm rate with a 95% percentile bootstrap CI over events, for
+`reviewed` (human or LLM labels: the main result), `human`, `llm_only` and `silver` (unreviewed, a noisy
+upper bound). Precision counts only documents that have a label. An event with no prediction line counts
+as flagging nothing.
 
 ## Loading the data in experiment code
 
