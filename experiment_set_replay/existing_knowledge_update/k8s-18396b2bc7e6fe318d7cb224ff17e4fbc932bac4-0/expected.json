@@ -7,16 +7,14 @@
  "base_commit": "4d3749acb9d1eef752fc8ce00f58b4da84f39de8",
  "document_path_in_kb": "existing_knowledge_base/reference/access-authn-authz/validating-admission-policy.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/reference/access-authn-authz/mutating-admission-policy.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/reference/access-authn-authz/mutating-admission-policy.md"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "docs: extend VAP docs with exempt resources",
  "base_kb": "4d3749acb9d1eef752fc8ce00f58b4da84f39de8"
 }

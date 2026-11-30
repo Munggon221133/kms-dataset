@@ -68,8 +68,8 @@
   "content/en/docs/concepts/architecture/nodes.md#non-graceful-node-shutdown-handling/forced-storage-detach-on-timeout#p4",
   "content/en/docs/concepts/architecture/nodes.md#non-graceful-node-shutdown-handling/forced-storage-detach-on-timeout#l5"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Move node shutdown section to cluster-administration",
  "base_kb": "96a656d37184ee3e82769e3fb1e88e807fff28a2"
 }

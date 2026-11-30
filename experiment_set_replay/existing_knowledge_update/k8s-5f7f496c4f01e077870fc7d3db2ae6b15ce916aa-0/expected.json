@@ -7,29 +7,14 @@
  "base_commit": "f496e634fda177e6448faef91d655781511cba67",
  "document_path_in_kb": "existing_knowledge_base/tasks/debug/debug-application/debug-pods.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/tasks/debug/debug-cluster/local-debugging.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#_intro",
-  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#_intro#p2",
-  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#_intro#p3",
-  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#_intro#p4",
-  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#connecting-your-local-machine-to-a-remote-kubernetes-cluster",
-  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#connecting-your-local-machine-to-a-remote-kubernetes-cluster#p1",
-  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#developing-or-debugging-an-existing-service",
-  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#developing-or-debugging-an-existing-service#p1",
-  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#developing-or-debugging-an-existing-service#p2",
-  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#developing-or-debugging-an-existing-service#p5",
-  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#how-does-telepresence-work",
-  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#how-does-telepresence-work#p1",
-  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#whats-next",
-  "content/en/docs/tasks/debug/debug-cluster/local-debugging.md#whats-next#p1"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "Tweak line wrappings in local-debugging.md debug-pods.md",
  "base_kb": "f496e634fda177e6448faef91d655781511cba67"
 }

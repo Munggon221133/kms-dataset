@@ -3,7 +3,7 @@
 **Upload as:** `existing_knowledge_update`  
 **Upload onto:** the knowledge base **as of commit `c8df0aca6c04`**, not the T0 folder. Build it with `uv run kmsdata materialize --sha c8df0aca6c042cc45a87b3dcf495b713b1568c71`.  
 **Split:** test  
-**Expected-result source:** silver (co-edited in the same commit; not reviewed)
+**Expected-result source:** human review
 
 ## What this document is
 
@@ -24,8 +24,6 @@ It is a **new version of an existing page** and replaces it.
      - section "topology manager scopes > pod scope", block p4  (`content/en/docs/tasks/administer-cluster/topology-manager.md#topology-manager-scopes/pod-scope#p4`)
      - section "topology manager scopes > pod scope", block l5  (`content/en/docs/tasks/administer-cluster/topology-manager.md#topology-manager-scopes/pod-scope#l5`)
      - section "topology manager scopes > pod scope", block p6  (`content/en/docs/tasks/administer-cluster/topology-manager.md#topology-manager-scopes/pod-scope#p6`)
-
-> **Caution:** this expectation is unreviewed. In reviewed samples only about 30–50% of co-edited pages really needed the change, so treat these as a noisy upper bound.
 
 Machine-readable version: `expected.json`.
 

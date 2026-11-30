@@ -7,23 +7,16 @@
  "base_commit": "846ad1bd2b8de4eb2b12c7e07afaf4b3232796d2",
  "document_path_in_kb": "existing_knowledge_base/tasks/inject-data-application/distribute-credentials-secure.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/tasks/inject-data-application/define-command-argument-container.md",
   "existing_knowledge_base/tasks/inject-data-application/define-environment-variable-container.md",
   "existing_knowledge_base/tasks/inject-data-application/define-interdependent-environment-variables.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/tasks/inject-data-application/define-command-argument-container.md#define-a-command-and-arguments-when-you-create-a-pod",
-  "content/en/docs/tasks/inject-data-application/define-command-argument-container.md#define-a-command-and-arguments-when-you-create-a-pod#l6",
-  "content/en/docs/tasks/inject-data-application/define-environment-variable-container.md#define-an-environment-variable-for-a-container",
-  "content/en/docs/tasks/inject-data-application/define-environment-variable-container.md#define-an-environment-variable-for-a-container#l4",
-  "content/en/docs/tasks/inject-data-application/define-interdependent-environment-variables.md#define-an-environment-dependent-variable-for-a-container",
-  "content/en/docs/tasks/inject-data-application/define-interdependent-environment-variables.md#define-an-environment-dependent-variable-for-a-container#l4"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "[en]fix some layout of /docs/tasks/inject-data-application",
  "base_kb": "846ad1bd2b8de4eb2b12c7e07afaf4b3232796d2"
 }

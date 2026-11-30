@@ -7,17 +7,14 @@
  "base_commit": "e521b983590b1fe1b4973751cc6d8ca7f52326b3",
  "document_path_in_kb": "existing_knowledge_base/concepts/overview/kubernetes-api.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/tutorials/security/apparmor.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/tutorials/security/apparmor.md#_intro",
-  "content/en/docs/tutorials/security/apparmor.md#_intro#p1"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "Fix feature gate name conflicts (1/2)",
  "base_kb": "e521b983590b1fe1b4973751cc6d8ca7f52326b3"
 }

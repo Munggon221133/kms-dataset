@@ -16,8 +16,8 @@
   "content/en/docs/concepts/workloads/controllers/job.md#advanced-usage/job-tracking-with-finalizers",
   "content/en/docs/concepts/workloads/controllers/job.md#advanced-usage/job-tracking-with-finalizers"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Troubleshooting for job pod finalizers",
  "base_kb": "b9eef4a7fe2c3ef0770bd478c5222b170e06e8aa"
 }

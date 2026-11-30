@@ -7,22 +7,15 @@
  "base_commit": "bad7e81e2022bbe59083bdcc3bd67fcaf5c2f75d",
  "document_path_in_kb": "existing_knowledge_base/tasks/network/validate-dual-stack.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/concepts/services-networking/dns-pod-service.md",
   "existing_knowledge_base/setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/concepts/services-networking/dns-pod-service.md#pods/pods-dns-config",
-  "content/en/docs/concepts/services-networking/dns-pod-service.md#pods/pods-dns-config#c13",
-  "content/en/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md#instructions/initializing-your-control-plane-node",
-  "content/en/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md#instructions/initializing-your-control-plane-node#l2",
-  "content/en/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md#instructions/joining-your-nodes",
-  "content/en/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md#instructions/joining-your-nodes#p15"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "use IPv6 Address Prefix Reserved for Documentation",
  "base_kb": "bad7e81e2022bbe59083bdcc3bd67fcaf5c2f75d"
 }

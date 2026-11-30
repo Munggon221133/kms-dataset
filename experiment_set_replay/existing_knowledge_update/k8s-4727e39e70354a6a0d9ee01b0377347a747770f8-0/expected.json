@@ -7,17 +7,14 @@
  "base_commit": "9115aaa460d5cee27d2661be0bb0616ea8e29c8b",
  "document_path_in_kb": "existing_knowledge_base/tasks/administer-cluster/encrypt-data.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/reference/_index.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/reference/_index.md#config-apis",
-  "content/en/docs/reference/_index.md#config-apis#l2"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "Add configuration reference for API server encryption",
  "base_kb": "9115aaa460d5cee27d2661be0bb0616ea8e29c8b"
 }

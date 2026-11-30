@@ -23,8 +23,8 @@
   "content/en/docs/tasks/administer-cluster/topology-manager.md#topology-manager-scopes/pod-scope#l5",
   "content/en/docs/tasks/administer-cluster/topology-manager.md#topology-manager-scopes/pod-scope#p6"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Fix effective request/limit calculation for sidecar containers",
  "base_kb": "c8df0aca6c042cc45a87b3dcf495b713b1568c71"
 }

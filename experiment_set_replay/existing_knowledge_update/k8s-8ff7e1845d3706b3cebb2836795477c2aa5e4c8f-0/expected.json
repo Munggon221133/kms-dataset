@@ -16,8 +16,8 @@
   "content/en/docs/tasks/administer-cluster/kubelet-config-file.md#create-the-config-file",
   "content/en/docs/tasks/administer-cluster/kubelet-config-file.md#create-the-config-file"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Updated the behaviour of evictionHard (#36961)",
  "base_kb": "55bbd4bbb2c3c09674b4873d302a034a59633490"
 }

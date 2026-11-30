@@ -13,12 +13,11 @@ It is a **new version of an existing page** and replaces it.
 ## Expected result after upload
 
 1. **Classification:** not labelled for Git events (additive / superseding / conflicting labels exist only for synthetic documents).
-2. **Must be flagged as needing a change (1):**
-   - `existing_knowledge_base/tasks/manage-kubernetes-objects/imperative-config.md`
-     - section "whats next"  (`content/en/docs/tasks/manage-kubernetes-objects/imperative-config.md#whats-next`)
-     - section "whats next", block l1  (`content/en/docs/tasks/manage-kubernetes-objects/imperative-config.md#whats-next#l1`)
+2. **No existing document needs a change** according to review.
 3. **Must NOT be flagged** (edited in the same commit, but reviewers found it unrelated) (1):
    - `existing_knowledge_base/tasks/manage-kubernetes-objects/imperative-command.md`
+4. **Uncertain** — reviewers disagreed; do not count either way (1):
+   - `existing_knowledge_base/tasks/manage-kubernetes-objects/imperative-config.md`
 
 Machine-readable version: `expected.json`.
 

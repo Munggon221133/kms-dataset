@@ -7,19 +7,15 @@
  "base_commit": "097bf85ed8a345a3453bff242d31b24f7379bfb7",
  "document_path_in_kb": "existing_knowledge_base/tasks/run-application/horizontal-pod-autoscale.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/concepts/workloads/controllers/deployment.md",
   "existing_knowledge_base/concepts/workloads/controllers/statefulset.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/concepts/workloads/controllers/deployment.md#writing-a-deployment-spec/replicas",
-  "content/en/docs/concepts/workloads/controllers/deployment.md#writing-a-deployment-spec/replicas",
-  "content/en/docs/concepts/workloads/controllers/statefulset.md#rolling-updates"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "Add recommendation for Deployment when HPA is enabled",
  "base_kb": "097bf85ed8a345a3453bff242d31b24f7379bfb7"
 }

@@ -14,7 +14,7 @@ It is a **new version of an existing page** and replaces it.
 
 1. **Classification:** not labelled for Git events (additive / superseding / conflicting labels exist only for synthetic documents).
 2. **No existing document needs a change** according to review.
-3. **Must NOT be flagged** (edited in the same commit, but reviewers found it unrelated) (1):
+4. **Uncertain** — reviewers disagreed; do not count either way (1):
    - `existing_knowledge_base/tasks/tools/install-kubectl-linux.md` (not in the T0 knowledge base; exists at this event's base commit)
 
 Machine-readable version: `expected.json`.

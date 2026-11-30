@@ -18,8 +18,8 @@
   "content/en/docs/tasks/administer-cluster/kubeadm/adding-linux-nodes.md#adding-linux-worker-nodes/additional-information-for-kubeadm-join#c7",
   "content/en/docs/tasks/administer-cluster/kubeadm/adding-linux-nodes.md#adding-linux-worker-nodes/additional-information-for-kubeadm-join#c11"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Emphasize that some kubeadm node setup commands run on control plane",
  "base_kb": "0db9d2f94cfe5291b273e817cbf3844983600d38"
 }

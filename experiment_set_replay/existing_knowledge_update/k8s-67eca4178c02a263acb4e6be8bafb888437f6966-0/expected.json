@@ -27,8 +27,8 @@
   "content/en/docs/contribute/generate-ref-docs/kubectl.md#checking-out-a-release-tag-in-k8siokubernetes#p1",
   "content/en/docs/contribute/generate-ref-docs/kubectl.md#checking-out-a-release-tag-in-k8siokubernetes#c2"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Improve docs about contributing upstream for generated content",
  "base_kb": "a80328f5823d5c1970ea34cd67d51c9c2830906e"
 }

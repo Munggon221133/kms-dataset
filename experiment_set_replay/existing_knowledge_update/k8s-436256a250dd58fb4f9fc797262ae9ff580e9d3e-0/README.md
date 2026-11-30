@@ -3,7 +3,7 @@
 **Upload as:** `existing_knowledge_update`  
 **Upload onto:** the knowledge base **as of commit `74e3bb3fd2f6`**, not the T0 folder. Build it with `uv run kmsdata materialize --sha 74e3bb3fd2f67050d11d39e7b68947bff55748b5`.  
 **Split:** test  
-**Expected-result source:** silver (co-edited in the same commit; not reviewed)
+**Expected-result source:** human review
 
 ## What this document is
 
@@ -17,8 +17,6 @@ It is a **new version of an existing page** and replaces it.
    - `existing_knowledge_base/reference/access-authn-authz/mutating-admission-policy.md` (not in the T0 knowledge base; exists at this event's base commit)
      - section "getting started with mutatingadmissionpolicies > create a mutatingadmissionpolicy"  (`content/en/docs/reference/access-authn-authz/mutating-admission-policy.md#getting-started-with-mutatingadmissionpolicies/create-a-mutatingadmissionpolicy`)
      - section "getting started with mutatingadmissionpolicies > create a mutatingadmissionpolicy"  (`content/en/docs/reference/access-authn-authz/mutating-admission-policy.md#getting-started-with-mutatingadmissionpolicies/create-a-mutatingadmissionpolicy`)
-
-> **Caution:** this expectation is unreviewed. In reviewed samples only about 30–50% of co-edited pages really needed the change, so treat these as a noisy upper bound.
 
 Machine-readable version: `expected.json`.
 

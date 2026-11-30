@@ -3,7 +3,7 @@
 **Upload as:** `existing_knowledge_update`  
 **Upload onto:** the knowledge base **as of commit `a80328f5823d`**, not the T0 folder. Build it with `uv run kmsdata materialize --sha a80328f5823d5c1970ea34cd67d51c9c2830906e`.  
 **Split:** dev  
-**Expected-result source:** silver (co-edited in the same commit; not reviewed)
+**Expected-result source:** human review
 
 ## What this document is
 
@@ -28,8 +28,6 @@ It is a **new version of an existing page** and replaces it.
      - section "checking out a release tag in k8siokubernetes"  (`content/en/docs/contribute/generate-ref-docs/kubectl.md#checking-out-a-release-tag-in-k8siokubernetes`)
      - section "checking out a release tag in k8siokubernetes", block p1  (`content/en/docs/contribute/generate-ref-docs/kubectl.md#checking-out-a-release-tag-in-k8siokubernetes#p1`)
      - section "checking out a release tag in k8siokubernetes", block c2  (`content/en/docs/contribute/generate-ref-docs/kubectl.md#checking-out-a-release-tag-in-k8siokubernetes#c2`)
-
-> **Caution:** this expectation is unreviewed. In reviewed samples only about 30–50% of co-edited pages really needed the change, so treat these as a noisy upper bound.
 
 Machine-readable version: `expected.json`.
 

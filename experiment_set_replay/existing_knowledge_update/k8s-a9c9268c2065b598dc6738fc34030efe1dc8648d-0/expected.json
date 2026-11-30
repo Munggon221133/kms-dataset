@@ -7,17 +7,14 @@
  "base_commit": "94c832e49f737eeccb212eb09a6a0508a6ce61ff",
  "document_path_in_kb": "existing_knowledge_base/concepts/overview/working-with-objects/object-management.md",
  "expected_classification": null,
- "must_flag_documents": [
-  "existing_knowledge_base/tasks/manage-kubernetes-objects/imperative-config.md"
- ],
+ "must_flag_documents": [],
  "must_not_flag_documents": [
   "existing_knowledge_base/tasks/manage-kubernetes-objects/imperative-command.md"
  ],
- "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/tasks/manage-kubernetes-objects/imperative-config.md#whats-next",
-  "content/en/docs/tasks/manage-kubernetes-objects/imperative-config.md#whats-next#l1"
+ "uncertain_documents": [
+  "existing_knowledge_base/tasks/manage-kubernetes-objects/imperative-config.md"
  ],
+ "must_flag_units": [],
  "label_source": "human review",
  "label_quality": "gold",
  "change_title": "Updated references in different pages with the correct titles",

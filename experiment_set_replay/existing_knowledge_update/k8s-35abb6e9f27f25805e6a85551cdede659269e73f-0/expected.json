@@ -7,17 +7,14 @@
  "base_commit": "37aa6b13e24419ea92c6df532847ffad9f9c3e48",
  "document_path_in_kb": "existing_knowledge_base/tasks/administer-cluster/dns-debugging-resolution.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/concepts/services-networking/dns-pod-service.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/concepts/services-networking/dns-pod-service.md#pods/pods-dns-policy",
-  "content/en/docs/concepts/services-networking/dns-pod-service.md#pods/pods-dns-policy#l2"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "Fix the page links to a section that doesn't exist",
  "base_kb": "37aa6b13e24419ea92c6df532847ffad9f9c3e48"
 }

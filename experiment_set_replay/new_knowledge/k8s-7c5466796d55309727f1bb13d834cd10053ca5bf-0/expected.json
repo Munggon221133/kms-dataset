@@ -16,8 +16,8 @@
   "content/en/docs/reference/node/_index.md#_intro",
   "content/en/docs/reference/node/_index.md#_intro#l2"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "what happens on restart page",
  "base_kb": "d41a4597a8bc5e3983a35f85eb62765037da796b"
 }

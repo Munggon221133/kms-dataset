@@ -43,8 +43,8 @@
   "content/en/docs/concepts/workloads/pods/pod-lifecycle.md#whats-next#l1",
   "content/en/docs/concepts/workloads/pods/pod-lifecycle.md#container-restart-policy"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Add a new concept page for Sidecar containers",
  "base_kb": "0c5cb411ea7aff5070542c88f8a14176519ebb40"
 }

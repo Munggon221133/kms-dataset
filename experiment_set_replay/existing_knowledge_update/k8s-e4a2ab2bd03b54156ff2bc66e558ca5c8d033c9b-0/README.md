@@ -3,7 +3,7 @@
 **Upload as:** `existing_knowledge_update`  
 **Upload onto:** the knowledge base **as of commit `2157373ad3b0`**, not the T0 folder. Build it with `uv run kmsdata materialize --sha 2157373ad3b0a15dec8a8f0b88d250487f19921c`.  
 **Split:** test  
-**Expected-result source:** silver (co-edited in the same commit; not reviewed)
+**Expected-result source:** human review
 
 ## What this document is
 
@@ -23,8 +23,6 @@ It is a **new version of an existing page** and replaces it.
    - `existing_knowledge_base/tasks/administer-cluster/kubeadm/upgrading-linux-nodes.md` (not in the T0 knowledge base; exists at this event's base commit)
      - section "changing the package repository"  (`content/en/docs/tasks/administer-cluster/kubeadm/upgrading-linux-nodes.md#changing-the-package-repository`)
      - section "changing the package repository"  (`content/en/docs/tasks/administer-cluster/kubeadm/upgrading-linux-nodes.md#changing-the-package-repository`)
-
-> **Caution:** this expectation is unreviewed. In reviewed samples only about 30–50% of co-edited pages really needed the change, so treat these as a noisy upper bound.
 
 Machine-readable version: `expected.json`.
 

@@ -13,13 +13,9 @@ It is a **new version of an existing page** and replaces it.
 ## Expected result after upload
 
 1. **Classification:** not labelled for Git events (additive / superseding / conflicting labels exist only for synthetic documents).
-2. **Must be flagged as needing a change (1):**
+2. **No existing document needs a change** according to review.
+4. **Uncertain** — reviewers disagreed; do not count either way (1):
    - `existing_knowledge_base/contribute/style/hugo-shortcodes/index.md`
-     - section "tabs > source code files"  (`content/en/docs/contribute/style/hugo-shortcodes/index.md#tabs/source-code-files`)
-     - section "tabs > source code files", block p1  (`content/en/docs/contribute/style/hugo-shortcodes/index.md#tabs/source-code-files#p1`)
-     - section "tabs > source code files", block c4  (`content/en/docs/contribute/style/hugo-shortcodes/index.md#tabs/source-code-files#c4`)
-     - section "tabs > source code files", block c8  (`content/en/docs/contribute/style/hugo-shortcodes/index.md#tabs/source-code-files#c8`)
-     - section "tabs > source code files", block c10  (`content/en/docs/contribute/style/hugo-shortcodes/index.md#tabs/source-code-files#c10`)
 
 Machine-readable version: `expected.json`.
 

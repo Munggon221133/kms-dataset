@@ -3,7 +3,7 @@
 **Upload as:** `existing_knowledge_update`  
 **Upload onto:** the knowledge base **as of commit `08dc74324e27`**, not the T0 folder. Build it with `uv run kmsdata materialize --sha 08dc74324e2769e6d70c7e95175545c98ecbb97c`.  
 **Split:** test  
-**Expected-result source:** silver (co-edited in the same commit; not reviewed)
+**Expected-result source:** human review
 
 ## What this document is
 
@@ -50,8 +50,6 @@ It is a **new version of an existing page** and replaces it.
      - section "filling the queue with tasks"  (`content/en/docs/tasks/job/fine-parallel-processing-work-queue.md#filling-the-queue-with-tasks`)
      - section ""  (`content/en/docs/tasks/job/fine-parallel-processing-work-queue.md`)
      - section "running the job"  (`content/en/docs/tasks/job/fine-parallel-processing-work-queue.md#running-the-job`)
-
-> **Caution:** this expectation is unreviewed. In reviewed samples only about 30–50% of co-edited pages really needed the change, so treat these as a noisy upper bound.
 
 Machine-readable version: `expected.json`.
 

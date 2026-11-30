@@ -7,17 +7,14 @@
  "base_commit": "3bd31180933ceb26cf2434ac9585763e281c3373",
  "document_path_in_kb": "existing_knowledge_base/concepts/workloads/pods/_index.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/concepts/security/pod-security-standards.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/concepts/security/pod-security-standards.md#profile-details/baseline",
-  "content/en/docs/concepts/security/pod-security-standards.md#profile-details/baseline#p3"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "clarify Windows privileged containers feature enablement",
  "base_kb": "3bd31180933ceb26cf2434ac9585763e281c3373"
 }

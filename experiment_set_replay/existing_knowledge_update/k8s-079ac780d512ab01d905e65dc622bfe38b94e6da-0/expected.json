@@ -7,7 +7,8 @@
  "base_commit": "83503d0d511715a0fafe84040bb7924385fdc9be",
  "document_path_in_kb": "existing_knowledge_base/concepts/workloads/workload-api/disruption-and-priority.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/concepts/extend-kubernetes/api-extension/custom-resources.md",
   "existing_knowledge_base/concepts/resource-management/dynamic-resource-allocation/device-taints.md",
   "existing_knowledge_base/reference/node/kubelet-files.md",
@@ -15,24 +16,10 @@
   "existing_knowledge_base/setup/production-environment/tools/kubeadm/dual-stack-support.md",
   "existing_knowledge_base/tutorials/cluster-management/admission-policies.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/concepts/extend-kubernetes/api-extension/custom-resources.md#preparing-to-install-a-custom-resource/storage",
-  "content/en/docs/concepts/extend-kubernetes/api-extension/custom-resources.md#preparing-to-install-a-custom-resource/storage#p2",
-  "content/en/docs/concepts/resource-management/dynamic-resource-allocation/device-taints.md#device-taints-and-tolerations/taints-set-by-an-admin",
-  "content/en/docs/concepts/resource-management/dynamic-resource-allocation/device-taints.md#device-taints-and-tolerations/taints-set-by-an-admin#p6",
-  "content/en/docs/reference/node/kubelet-files.md#locking",
-  "content/en/docs/reference/node/kubelet-files.md#locking#p2",
-  "content/en/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md#instructions/optional-controlling-your-cluster-from-machines-other-than-the-control-plane-node",
-  "content/en/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md#instructions/optional-controlling-your-cluster-from-machines-other-than-the-control-plane-node#p4",
-  "content/en/docs/setup/production-environment/tools/kubeadm/dual-stack-support.md#before-you-begin/enable-ipv6-packet-forwarding",
-  "content/en/docs/setup/production-environment/tools/kubeadm/dual-stack-support.md#before-you-begin/enable-ipv6-packet-forwarding#p6",
-  "content/en/docs/tutorials/cluster-management/admission-policies.md#what-are-declarative-admission-policies/policy-actions/mutatingadmissionpolicybinding",
-  "content/en/docs/tutorials/cluster-management/admission-policies.md#what-are-declarative-admission-policies/policy-actions/mutatingadmissionpolicybinding#p1"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "Fix repeated words and misspellings in English docs",
  "base_kb": "83503d0d511715a0fafe84040bb7924385fdc9be"
 }

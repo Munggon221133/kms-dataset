@@ -16,8 +16,8 @@
   "content/en/docs/concepts/extend-kubernetes/api-extension/apiserver-aggregation.md#_intro",
   "content/en/docs/concepts/extend-kubernetes/api-extension/apiserver-aggregation.md#_intro#p1"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Fix service-catalog usage of apiserver aggregation",
  "base_kb": "6ec9cf7529a067e6ccece0b887ba7190dd419227"
 }

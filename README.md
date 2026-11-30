@@ -39,7 +39,9 @@ kms-dataset/
 ├── annotation/                 human and LLM review work
 │   ├── batch_01/, batch_01_key/      150 events, LLM reviewers A/B/C
 │   ├── batch_01h/, batch_01h_key/    30 of those events, reviewer H1
-│   └── batch_02/                     48 items, reviewer H2 (review.html)
+│   ├── batch_01h2/                   the same 30 events, second reviewer H3 (imported into batch_01h)
+│   ├── batch_02/                     48 synthetic items, reviewer H2 (review.html)
+│   └── batch_03/, batch_03_key/      100 new events, reviewer H4
 │
 ├── reports/                    statistics and notes per phase, figs/ (mostly written by `build-all`)
 │
@@ -93,9 +95,8 @@ that would overwrite stored work refuse to run unless given `--force`.
 
 ## Work in progress for v0.2 (needs people or a non-Claude model)
 
-- **More RQ2 review.** `annotation/batch_03/` holds 100 events that nobody has reviewed yet, and
-  `annotation/batch_01h2/` holds the 30 batch_01h events for a second, independent reviewer. Each folder's
-  README gives the import command.
+- **More RQ2 review: done.** `annotation/batch_03/` (100 new events, H4) and `annotation/batch_01h2/` (second
+  reviewer H3 on the batch_01h events) are imported. Re-import with the commands in each folder's README.
 - **Cross-type RQ3 events** (conflicting edits of existing pages, superseding new pages), so that the
   declared document type no longer gives away the label:
   1. `uv run kmsdata crosstype-export` writes one work folder per fact to `data/llm_outputs/7.3x_triggers/`,

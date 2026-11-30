@@ -3,7 +3,7 @@
 **Upload as:** `new_knowledge`  
 **Upload onto:** the knowledge base **as of commit `0c5cb411ea7a`**, not the T0 folder. Build it with `uv run kmsdata materialize --sha 0c5cb411ea7aff5070542c88f8a14176519ebb40`.  
 **Split:** test  
-**Expected-result source:** silver (co-edited in the same commit; not reviewed)
+**Expected-result source:** human review
 
 ## What this document is
 
@@ -44,8 +44,6 @@ It is a **new page**.
      - section "whats next"  (`content/en/docs/concepts/workloads/pods/pod-lifecycle.md#whats-next`)
      - section "whats next", block l1  (`content/en/docs/concepts/workloads/pods/pod-lifecycle.md#whats-next#l1`)
      - section "container restart policy"  (`content/en/docs/concepts/workloads/pods/pod-lifecycle.md#container-restart-policy`)
-
-> **Caution:** this expectation is unreviewed. In reviewed samples only about 30–50% of co-edited pages really needed the change, so treat these as a noisy upper bound.
 
 Machine-readable version: `expected.json`.
 

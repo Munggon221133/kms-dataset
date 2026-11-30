@@ -24,8 +24,8 @@
   "content/en/docs/reference/node/_index.md#_intro",
   "content/en/docs/reference/node/_index.md#_intro#l2"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Update pod lifecycle docs (#54177)",
  "base_kb": "385b5137a1da7162aca9c84fce03b30036e7c14a"
 }

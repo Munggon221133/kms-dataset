@@ -16,8 +16,8 @@
   "content/en/docs/tasks/configmap-secret/managing-secret-using-kustomize.md#create-a-secret",
   "content/en/docs/tasks/configmap-secret/managing-secret-using-kustomize.md#create-a-secret"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Document snag with Secrets, stringData, and server-side apply",
  "base_kb": "d675ea978ab8c8091eb6c71dfcf7b1f2eab9fdef"
 }

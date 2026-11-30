@@ -1,23 +1,29 @@
 {
   "annotator_kind": "human",
-  "annotators": 1,
+  "annotators": 2,
   "items": 119,
   "answer_files": [
-    "annotation\\batch_01h\\answers_H1.csv"
+    "annotation\\batch_01h\\answers_H1.csv",
+    "annotation\\batch_01h2\\answers_H3.csv"
   ],
+  "kappa_3way": 0.6586345381526103,
+  "kappa_yes_no": 0.6586345381526103,
+  "n_common": 119,
+  "n_yes_no": 119,
   "impact_labels": {
-    "yes": 19,
-    "no": 50
+    "yes": 12,
+    "no": 49,
+    "disputed": 8
   },
   "decoy_labels": {
-    "no": 49,
-    "yes": 1
+    "no": 48,
+    "disputed": 2
   },
-  "decoy_should_change_rate": 0.02,
-  "impact_confirmed_rate": 0.2753623188405797,
+  "decoy_should_change_rate": 0.0,
+  "impact_confirmed_rate": 0.19672131147540983,
   "event_quality": {
-    "gold": 11,
-    "silver": 367,
-    "rejected": 16
+    "gold": 8,
+    "silver": 371,
+    "rejected": 15
   }
 }

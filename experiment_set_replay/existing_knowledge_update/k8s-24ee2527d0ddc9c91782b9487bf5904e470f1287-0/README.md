@@ -3,7 +3,7 @@
 **Upload as:** `existing_knowledge_update`  
 **Upload onto:** the knowledge base **as of commit `14671be57988`**, not the T0 folder. Build it with `uv run kmsdata materialize --sha 14671be579887098c7ec0cb83ba3d4fd330965c0`.  
 **Split:** dev  
-**Expected-result source:** silver (co-edited in the same commit; not reviewed)
+**Expected-result source:** human review
 
 ## What this document is
 
@@ -18,8 +18,6 @@ It is a **new version of an existing page** and replaces it.
      - section "intro"  (`content/en/docs/concepts/services-networking/_index.md#_intro`)
      - section "intro", block l2  (`content/en/docs/concepts/services-networking/_index.md#_intro#l2`)
      - section ""  (`content/en/docs/concepts/services-networking/_index.md`)
-
-> **Caution:** this expectation is unreviewed. In reviewed samples only about 30–50% of co-edited pages really needed the change, so treat these as a noisy upper bound.
 
 Machine-readable version: `expected.json`.
 

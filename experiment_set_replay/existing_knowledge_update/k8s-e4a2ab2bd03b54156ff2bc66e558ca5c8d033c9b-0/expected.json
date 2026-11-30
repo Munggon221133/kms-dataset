@@ -22,8 +22,8 @@
   "content/en/docs/tasks/administer-cluster/kubeadm/upgrading-linux-nodes.md#changing-the-package-repository",
   "content/en/docs/tasks/administer-cluster/kubeadm/upgrading-linux-nodes.md#changing-the-package-repository"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Update upgrade guides to clarify that legacy repos are frozen (#43472)",
  "base_kb": "2157373ad3b0a15dec8a8f0b88d250487f19921c"
 }

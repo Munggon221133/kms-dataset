@@ -49,8 +49,8 @@
   "content/en/docs/tasks/job/fine-parallel-processing-work-queue.md",
   "content/en/docs/tasks/job/fine-parallel-processing-work-queue.md#running-the-job"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Improve tutorials for Job",
  "base_kb": "08dc74324e2769e6d70c7e95175545c98ecbb97c"
 }

@@ -7,17 +7,14 @@
  "base_commit": "a5702fa60c9182ad99c91c15765a2b9b88b06535",
  "document_path_in_kb": "existing_knowledge_base/concepts/services-networking/connect-applications-service.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/concepts/services-networking/service.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/concepts/services-networking/service.md#discovering-services/environment-variables",
-  "content/en/docs/concepts/services-networking/service.md#discovering-services/environment-variables#p1"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "Clean up docker references from Service documentations",
  "base_kb": "a5702fa60c9182ad99c91c15765a2b9b88b06535"
 }

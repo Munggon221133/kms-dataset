@@ -7,20 +7,14 @@
  "base_commit": "8997daa96ef87338c1a471ac4fe81230f122a9ed",
  "document_path_in_kb": "existing_knowledge_base/tasks/job/job-with-pod-to-pod-communication.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/concepts/workloads/controllers/job.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/concepts/workloads/controllers/job.md#writing-a-job-spec/completion-mode",
-  "content/en/docs/concepts/workloads/controllers/job.md#writing-a-job-spec/completion-mode#l3",
-  "content/en/docs/concepts/workloads/controllers/job.md#job-patterns",
-  "content/en/docs/concepts/workloads/controllers/job.md#job-patterns#t6",
-  "content/en/docs/concepts/workloads/controllers/job.md#job-patterns#t9"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "Update Job docs to include info about enabling pod-to-pod communication within a job using pod hostnames (#37771)",
  "base_kb": "8997daa96ef87338c1a471ac4fe81230f122a9ed"
 }

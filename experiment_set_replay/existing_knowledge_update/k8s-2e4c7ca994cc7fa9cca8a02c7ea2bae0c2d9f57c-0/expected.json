@@ -7,23 +7,16 @@
  "base_commit": "b2c4ef101628ab87a719eb4d1956810678800437",
  "document_path_in_kb": "existing_knowledge_base/tasks/configure-pod-container/assign-pod-level-resources.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/tasks/configure-pod-container/assign-cpu-resource.md",
   "existing_knowledge_base/tasks/configure-pod-container/assign-memory-resource.md",
   "existing_knowledge_base/tasks/configure-pod-container/extended-resource.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/tasks/configure-pod-container/assign-cpu-resource.md#specify-a-cpu-request-and-a-cpu-limit",
-  "content/en/docs/tasks/configure-pod-container/assign-cpu-resource.md#specify-a-cpu-request-and-a-cpu-limit#p1",
-  "content/en/docs/tasks/configure-pod-container/assign-memory-resource.md#specify-a-memory-request-and-a-memory-limit",
-  "content/en/docs/tasks/configure-pod-container/assign-memory-resource.md#specify-a-memory-request-and-a-memory-limit#p1",
-  "content/en/docs/tasks/configure-pod-container/extended-resource.md#assign-an-extended-resource-to-a-pod",
-  "content/en/docs/tasks/configure-pod-container/extended-resource.md#assign-an-extended-resource-to-a-pod#p1"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "fix typos in configure-pod-container",
  "base_kb": "b2c4ef101628ab87a719eb4d1956810678800437"
 }

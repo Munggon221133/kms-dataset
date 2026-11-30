@@ -3,7 +3,7 @@
 **Upload as:** `new_knowledge`  
 **Upload onto:** the knowledge base **as of commit `a2690163fe82`**, not the T0 folder. Build it with `uv run kmsdata materialize --sha a2690163fe827e94c8b07b757611858dd5ea6995`.  
 **Split:** test  
-**Expected-result source:** silver (co-edited in the same commit; not reviewed)
+**Expected-result source:** human review
 
 ## What this document is
 
@@ -17,8 +17,6 @@ It is a **new page**.
    - `existing_knowledge_base/tasks/debug/debug-cluster/_index.md` (not in the T0 knowledge base; exists at this event's base commit)
      - section "intro"  (`content/en/docs/tasks/debug/debug-cluster/_index.md#_intro`)
      - section "intro"  (`content/en/docs/tasks/debug/debug-cluster/_index.md#_intro`)
-
-> **Caution:** this expectation is unreviewed. In reviewed samples only about 30–50% of co-edited pages really needed the change, so treat these as a noisy upper bound.
 
 Machine-readable version: `expected.json`.
 

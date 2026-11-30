@@ -22,8 +22,8 @@
   "content/en/docs/tasks/administer-cluster/kubeadm/upgrading-linux-nodes.md#upgrading-worker-nodes/upgrade-kubelet-and-kubectl#l1",
   "content/en/docs/tasks/administer-cluster/kubeadm/upgrading-linux-nodes.md#upgrading-worker-nodes/upgrade-kubeadm"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Added examples for DNF5",
  "base_kb": "bdac65a89c5894e347bc0a34443274a57c68a423"
 }

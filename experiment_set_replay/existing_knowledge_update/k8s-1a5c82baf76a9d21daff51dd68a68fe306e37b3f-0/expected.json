@@ -16,8 +16,8 @@
   "content/en/docs/concepts/services-networking/service.md#defining-a-service",
   "content/en/docs/concepts/services-networking/service.md#defining-a-service#p1"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Fix service name requirement",
  "base_kb": "ba22677b4cafdb986a830430fb5ad7a21f13c1fd"
 }

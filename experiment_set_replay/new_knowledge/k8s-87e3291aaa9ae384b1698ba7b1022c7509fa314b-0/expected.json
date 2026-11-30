@@ -125,8 +125,8 @@
   "content/en/docs/tasks/tools/install-kubectl.md#whats-next",
   "content/en/docs/tasks/tools/install-kubectl.md#whats-next#l1"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Update install-kubectl.md to use tabs for the different Operating Systems (#26682)",
  "base_kb": "b43aafe2aeb42c0d792b6f4926917a40fb7c916b"
 }

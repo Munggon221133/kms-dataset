@@ -3,7 +3,7 @@
 **Upload as:** `existing_knowledge_update`  
 **Upload onto:** the knowledge base **as of commit `67bd932e8ef1`**, not the T0 folder. Build it with `uv run kmsdata materialize --sha 67bd932e8ef1b261bfa5b8716ccfc6dd7bb9f96b`.  
 **Split:** dev  
-**Expected-result source:** silver (co-edited in the same commit; not reviewed)
+**Expected-result source:** human review
 
 ## What this document is
 
@@ -19,8 +19,6 @@ It is a **new version of an existing page** and replaces it.
      - section "intro", block p1  (`content/en/docs/tasks/administer-cluster/manage-resources/memory-constraint-namespace.md#_intro#p1`)
      - section "create a limitrange and a pod"  (`content/en/docs/tasks/administer-cluster/manage-resources/memory-constraint-namespace.md#create-a-limitrange-and-a-pod`)
      - section "create a limitrange and a pod", block l10  (`content/en/docs/tasks/administer-cluster/manage-resources/memory-constraint-namespace.md#create-a-limitrange-and-a-pod#l10`)
-
-> **Caution:** this expectation is unreviewed. In reviewed samples only about 30–50% of co-edited pages really needed the change, so treat these as a noisy upper bound.
 
 Machine-readable version: `expected.json`.
 

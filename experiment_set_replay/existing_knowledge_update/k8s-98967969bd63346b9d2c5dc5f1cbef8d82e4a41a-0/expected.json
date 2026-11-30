@@ -7,22 +7,15 @@
  "base_commit": "00658d7996a25aa75148584cba6d67b1f41d081a",
  "document_path_in_kb": "existing_knowledge_base/contribute/review/for-approvers.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/contribute/new-content/blogs-case-studies.md",
   "existing_knowledge_base/contribute/new-content/new-features.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/contribute/new-content/blogs-case-studies.md#the-kubernetes-blog/guidelines-and-expectations",
-  "content/en/docs/contribute/new-content/blogs-case-studies.md#the-kubernetes-blog/guidelines-and-expectations#l1",
-  "content/en/docs/contribute/new-content/new-features.md#for-documentation-contributors",
-  "content/en/docs/contribute/new-content/new-features.md#for-documentation-contributors#p2",
-  "content/en/docs/contribute/new-content/new-features.md#for-developers-or-other-sig-members/pr-ready-for-review",
-  "content/en/docs/contribute/new-content/new-features.md#for-developers-or-other-sig-members/pr-ready-for-review#p2"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "Update some contributor page",
  "base_kb": "00658d7996a25aa75148584cba6d67b1f41d081a"
 }

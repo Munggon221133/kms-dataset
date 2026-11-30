@@ -7,34 +7,15 @@
  "base_commit": "0debd148bf67b02db08cfe143c59c2077990560a",
  "document_path_in_kb": "existing_knowledge_base/concepts/storage/volume-health-monitoring.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/concepts/storage/volume-pvc-datasource.md",
   "existing_knowledge_base/concepts/storage/volume-snapshot-classes.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/concepts/storage/volume-pvc-datasource.md#_intro",
-  "content/en/docs/concepts/storage/volume-pvc-datasource.md#_intro#p1",
-  "content/en/docs/concepts/storage/volume-pvc-datasource.md#introduction",
-  "content/en/docs/concepts/storage/volume-pvc-datasource.md#introduction#p1",
-  "content/en/docs/concepts/storage/volume-pvc-datasource.md#introduction#p2",
-  "content/en/docs/concepts/storage/volume-pvc-datasource.md#introduction#p3",
-  "content/en/docs/concepts/storage/volume-pvc-datasource.md#introduction#l5",
-  "content/en/docs/concepts/storage/volume-pvc-datasource.md#provisioning",
-  "content/en/docs/concepts/storage/volume-pvc-datasource.md#provisioning#p1",
-  "content/en/docs/concepts/storage/volume-pvc-datasource.md#provisioning#p3",
-  "content/en/docs/concepts/storage/volume-pvc-datasource.md#provisioning#p4",
-  "content/en/docs/concepts/storage/volume-pvc-datasource.md#usage",
-  "content/en/docs/concepts/storage/volume-pvc-datasource.md#usage#p1",
-  "content/en/docs/concepts/storage/volume-snapshot-classes.md#the-volumesnapshotclass-resource",
-  "content/en/docs/concepts/storage/volume-snapshot-classes.md#the-volumesnapshotclass-resource#p3",
-  "content/en/docs/concepts/storage/volume-snapshot-classes.md#the-volumesnapshotclass-resource/deletionpolicy",
-  "content/en/docs/concepts/storage/volume-snapshot-classes.md#the-volumesnapshotclass-resource/deletionpolicy#p1",
-  "content/en/docs/concepts/storage/volume-snapshot-classes.md#the-volumesnapshotclass-resource/deletionpolicy#p2"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "tweak line wrappings in concepts/storage/",
  "base_kb": "0debd148bf67b02db08cfe143c59c2077990560a"
 }

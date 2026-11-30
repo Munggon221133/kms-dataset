@@ -3,7 +3,7 @@
 **Upload as:** `existing_knowledge_update`  
 **Upload onto:** the knowledge base **as of commit `abb8ac3e20a4`**, not the T0 folder. Build it with `uv run kmsdata materialize --sha abb8ac3e20a4870015ea0d6b5c60bc8b4a60f2ef`.  
 **Split:** test  
-**Expected-result source:** silver (co-edited in the same commit; not reviewed)
+**Expected-result source:** human review
 
 ## What this document is
 
@@ -40,8 +40,6 @@ It is a **new version of an existing page** and replaces it.
      - section "what kubernetes is not", block l3  (`content/en/docs/concepts/overview/what-is-kubernetes.md#what-kubernetes-is-not#l3`)
      - section "whats next"  (`content/en/docs/concepts/overview/what-is-kubernetes.md#whats-next`)
      - section "whats next", block l1  (`content/en/docs/concepts/overview/what-is-kubernetes.md#whats-next#l1`)
-
-> **Caution:** this expectation is unreviewed. In reviewed samples only about 30–50% of co-edited pages really needed the change, so treat these as a noisy upper bound.
 
 Machine-readable version: `expected.json`.
 

@@ -7,20 +7,15 @@
  "base_commit": "a5644369c3fde9ece1fe6d7fe4071822990999d5",
  "document_path_in_kb": "existing_knowledge_base/tutorials/configuration/updating-configuration-via-a-configmap.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/tasks/configure-pod-container/configure-pod-configmap.md",
   "existing_knowledge_base/tutorials/configuration/configure-redis-using-configmap.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/tasks/configure-pod-container/configure-pod-configmap.md#whats-next",
-  "content/en/docs/tasks/configure-pod-container/configure-pod-configmap.md#whats-next#l1",
-  "content/en/docs/tutorials/configuration/configure-redis-using-configmap.md#whats-next",
-  "content/en/docs/tutorials/configuration/configure-redis-using-configmap.md#whats-next#l1"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "Document updating configuration via a ConfigMap",
  "base_kb": "a5644369c3fde9ece1fe6d7fe4071822990999d5"
 }

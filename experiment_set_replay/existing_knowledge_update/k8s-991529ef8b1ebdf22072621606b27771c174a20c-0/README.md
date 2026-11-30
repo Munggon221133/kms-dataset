@@ -13,15 +13,12 @@ It is a **new version of an existing page** and replaces it.
 ## Expected result after upload
 
 1. **Classification:** not labelled for Git events (additive / superseding / conflicting labels exist only for synthetic documents).
-2. **Must be flagged as needing a change (2):**
-   - `existing_knowledge_base/setup/production-environment/tools/kubeadm/install-kubeadm.md`
-     - section "installing a container runtime"  (`content/en/docs/setup/production-environment/tools/kubeadm/install-kubeadm.md#installing-a-container-runtime`)
-     - section "installing a container runtime", block p6  (`content/en/docs/setup/production-environment/tools/kubeadm/install-kubeadm.md#installing-a-container-runtime#p6`)
-   - `existing_knowledge_base/tasks/administer-cluster/migrating-from-dockershim/migrate-dockershim-dockerd.md` (not in the T0 knowledge base; exists at this event's base commit)
-     - section "before you begin"  (`content/en/docs/tasks/administer-cluster/migrating-from-dockershim/migrate-dockershim-dockerd.md#before-you-begin`)
-     - section "before you begin", block l1  (`content/en/docs/tasks/administer-cluster/migrating-from-dockershim/migrate-dockershim-dockerd.md#before-you-begin#l1`)
+2. **No existing document needs a change** according to review.
 3. **Must NOT be flagged** (edited in the same commit, but reviewers found it unrelated) (1):
    - `existing_knowledge_base/reference/node/topics-on-dockershim-and-cri-compatible-runtimes.md` (not in the T0 knowledge base; exists at this event's base commit)
+4. **Uncertain** — reviewers disagreed; do not count either way (2):
+   - `existing_knowledge_base/setup/production-environment/tools/kubeadm/install-kubeadm.md`
+   - `existing_knowledge_base/tasks/administer-cluster/migrating-from-dockershim/migrate-dockershim-dockerd.md` (not in the T0 knowledge base; exists at this event's base commit)
 
 Machine-readable version: `expected.json`.
 

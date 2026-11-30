@@ -7,21 +7,14 @@
  "base_commit": "6e04be8dffc9d96801462549a5666f2996d948a0",
  "document_path_in_kb": "existing_knowledge_base/concepts/services-networking/ingress.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/tutorials/services/source-ip.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/tutorials/services/source-ip.md#source-ip-for-services-with-typenodeport",
-  "content/en/docs/tutorials/services/source-ip.md#source-ip-for-services-with-typenodeport#p13",
-  "content/en/docs/tutorials/services/source-ip.md#source-ip-for-services-with-typenodeport#p14",
-  "content/en/docs/tutorials/services/source-ip.md#source-ip-for-services-with-typenodeport#p28",
-  "content/en/docs/tutorials/services/source-ip.md#source-ip-for-services-with-typenodeport#p29",
-  "content/en/docs/tutorials/services/source-ip.md#source-ip-for-services-with-typenodeport"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "Replace Mermaid Inline diagrams with Mermaid SVG diagrams",
  "base_kb": "6e04be8dffc9d96801462549a5666f2996d948a0"
 }

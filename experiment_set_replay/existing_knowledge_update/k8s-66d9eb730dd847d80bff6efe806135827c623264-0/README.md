@@ -13,11 +13,9 @@ It is a **new version of an existing page** and replaces it.
 ## Expected result after upload
 
 1. **Classification:** not labelled for Git events (additive / superseding / conflicting labels exist only for synthetic documents).
-2. **Must be flagged as needing a change (1):**
+2. **No existing document needs a change** according to review.
+4. **Uncertain** — reviewers disagreed; do not count either way (1):
    - `existing_knowledge_base/setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md`
-     - section "instructions > initializing your control plane node"  (`content/en/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md#instructions/initializing-your-control-plane-node`)
-     - section "instructions > initializing your control plane node", block l2  (`content/en/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md#instructions/initializing-your-control-plane-node#l2`)
-     - section "instructions"  (`content/en/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md#instructions`)
 
 Machine-readable version: `expected.json`.
 

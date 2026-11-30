@@ -13,11 +13,11 @@ It is a **new page**.
 ## Expected result after upload
 
 1. **Classification:** not labelled for Git events (additive / superseding / conflicting labels exist only for synthetic documents).
-2. **Must be flagged as needing a change (1):**
-   - `existing_knowledge_base/tutorials/_index.md`
-     - section ""  (`content/en/docs/tutorials/_index.md`)
+2. **No existing document needs a change** according to review.
 3. **Must NOT be flagged** (edited in the same commit, but reviewers found it unrelated) (1):
    - `existing_knowledge_base/concepts/workloads/pods/sidecar-containers.md` (not in the T0 knowledge base; exists at this event's base commit)
+4. **Uncertain** — reviewers disagreed; do not count either way (1):
+   - `existing_knowledge_base/tutorials/_index.md`
 
 Machine-readable version: `expected.json`.
 

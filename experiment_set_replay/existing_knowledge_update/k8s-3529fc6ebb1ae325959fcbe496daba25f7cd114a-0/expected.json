@@ -16,8 +16,8 @@
   "content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-certs.md#check-certificate-expiration",
   "content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-certs.md#check-certificate-expiration#p8"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Document recovery from broken kubelet certificate",
  "base_kb": "45a1150178d57f521ff7fa03195477a5d6374049"
 }

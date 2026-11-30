@@ -7,17 +7,14 @@
  "base_commit": "4135f1ec3ebc4b223a7f218c80a7eecb9b3fb4e6",
  "document_path_in_kb": "existing_knowledge_base/setup/production-environment/tools/kubeadm/install-kubeadm.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/tasks/tools/install-kubectl-linux.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/tasks/tools/install-kubectl-linux.md#install-kubectl-on-linux/install-using-native-package-management",
-  "content/en/docs/tasks/tools/install-kubectl-linux.md#install-kubectl-on-linux/install-using-native-package-management#p2"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "Update 'Install kubeadm/kubectl' page to turn off YUM's `repo_gpgcheck`",
  "base_kb": "4135f1ec3ebc4b223a7f218c80a7eecb9b3fb4e6"
 }

@@ -11,7 +11,7 @@ collection with full Git history, and it is used to build:
 | Research question | Data |
 | --- | --- |
 | RQ1: cross-document dependency edges | rule-based graph (`CONTAINS`, `REFERENCES`) and 388 hidden links, in two variants (anchor kept / anchor neutralised) |
-| RQ2: impact of a new document | 394 multi-file change events from Git. Impact sets reviewed by LLMs for 150 events and by 1 person for 30 of them; the other 244 are unreviewed (silver). 10 events run on T0, the other 384 need the corpus at their base commit |
+| RQ2: impact of a new document | 394 multi-file change events from Git. Impact sets reviewed by people for 130 events (30 by two people, 100 by one) and by LLMs for 150; 250 reviewed in all (178 in test), the other 144 unreviewed (silver). 10 events run on T0, the other 384 need the corpus at their base commit |
 | RQ3: additive / superseding / conflicting | 315 synthetic events (125 facts), filtered by an independent model; 48 checked by a person. 2 oversized events are left out of `experiment_set/` |
 | RQ4: incremental vs full rebuild | 2,647-commit replay sequence, 54 checkpoints, and `materialize` for any commit |
 | RQ6: wrong declared document type | nested 10 / 25 / 50 % flips of `declared_type` |
@@ -57,7 +57,11 @@ the old `data/interim/llm_agent/` paths, as the record of the prompts that were 
    - **LLM reviewers:** 150 events, blind, with 2 decoys each. Reviewed by Claude Opus and Claude Sonnet,
      and by OpenAI Codex as a third reviewer. Kappa on yes/no: 0.91 between the two Claude models,
      0.76–0.78 between Claude and Codex.
-   - **Human:** one person reviewed 30 of the events. Agreement with the Claude consensus: kappa 0.86.
+   - **Human, 30 of the LLM-reviewed events:** two people (H1, H3), each blind to the other. Human–human
+     kappa on yes/no 0.66 (119 items). An impact document counts as `yes` only when both agree; the
+     combined human labels agree with the Claude consensus at kappa 0.95 on the 96 items both decided.
+   - **Human, 100 new events (`batch_03`):** one person (H4), with the same blind protocol and decoys.
+     12 of 150 decoys (8%) and 53 of 208 co-edited documents (25%) were judged to need the change.
    - **Outcome:** only about 30–50% of co-edited files were judged to really need the change.
 6. **Synthetic events** (Phase 7):
    - **Candidates (7.1, no LLM):** facts that 2–15 pages repeat (inline code, versions, quantities).
@@ -86,13 +90,12 @@ See `reports/final_stats.md` (records per file and split) and the per-phase repo
 ## Known limitations
 
 - **Silver impact sets are noisy.** Co-edited files are often unrelated clean-ups. Use
-  `gold_impact.quality` (human, 30 events) or `llm_labels` / `llm_quality` (150 events). Unreviewed
-  events remain `silver`.
-- **Few reviewed RQ2 events.** The human check gave 11 gold and 16 rejected impact sets; the LLM review
-  55 gold, 55 rejected and 40 uncertain. 220 events have a one-document impact set. Report main RQ2
-  results on reviewed events only, with a 95% bootstrap confidence interval, and report silver events
-  separately as a noisy upper bound. More human review is being prepared (`annotation/batch_03`,
-  `annotation/batch_01h2`).
+  `gold_impact.human_labels` / `quality` (people, 130 events) or `llm_labels` / `llm_quality` (150 events).
+  Unreviewed events remain `silver`.
+- **Reviewed RQ2 events are limited.** 250 of 394 events are reviewed (130 by people, 120 more by LLMs
+  only). Event-level verdicts from people are 39 gold and 77 rejected; the rest are mixed. 220 events have a one-document impact set. Report main RQ2
+  results on reviewed events only, with a 95% bootstrap CI (`kmsdata rq2-score`), and report silver
+  events separately as a noisy upper bound.
 - **LLM-based labels.**
   - **Shared model family:** most LLM labels come from Claude models, which may share errors.
   - **Circularity:** if the system under test also uses Claude, Claude-made labels and texts give a
@@ -100,8 +103,8 @@ See `reports/final_stats.md` (records per file and split) and the per-phase repo
     `generator_family` in `experiment_set/incoming_documents/index.jsonl` gives the family that wrote
     each synthetic document. The 7.4 filter used a model from another family (Codex); its exact model
     version was not recorded.
-- **Only one person per human check,** so human–human agreement is unknown. A second reviewer batch
-  over the same 30 events (`annotation/batch_01h2`) is prepared for this.
+- **Human–human agreement is moderate and measured on 30 events only** (kappa 0.66, H1 vs H3). The 100
+  `batch_03` events and the 48 synthetic checks (7.5) have one person each.
 - **Synthetic surface cues.**
   - **Label follows document type.** All 97 superseding events are `existing_knowledge_update` and all
     additive and conflicting events are `new_knowledge`, so the declared type alone identifies

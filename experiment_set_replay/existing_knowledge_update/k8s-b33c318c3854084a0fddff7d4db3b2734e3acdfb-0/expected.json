@@ -48,8 +48,8 @@
   "content/en/docs/concepts/storage/windows-storage.md#persistent-storage/in-tree-volume-plugins",
   "content/en/docs/concepts/storage/windows-storage.md#persistent-storage/in-tree-volume-plugins#l2"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Update In-tree storage driver status",
  "base_kb": "057d5de5f4ef2eccdd732b96adabdaa9ded6f86c"
 }

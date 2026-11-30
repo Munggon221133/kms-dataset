@@ -30,9 +30,9 @@ T0 `40728c2fbabd5facf6dae3028cb9aca0ed37e211` (2021-01-01T00:00:00Z), end `1d3e6
 
 | git event quality | events |
 | --- | --- |
-| gold | 11 |
-| rejected | 16 |
-| silver | 367 |
+| gold | 39 |
+| rejected | 77 |
+| silver | 278 |
 
 | git event llm_quality | events |
 | --- | --- |

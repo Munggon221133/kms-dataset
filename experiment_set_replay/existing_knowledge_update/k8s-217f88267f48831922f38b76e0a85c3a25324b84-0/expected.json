@@ -7,20 +7,14 @@
  "base_commit": "b6959e0f6cab790b5d5c9c82e3c44bafd70f9f1e",
  "document_path_in_kb": "existing_knowledge_base/tasks/administer-cluster/kubeadm/kubeadm-upgrade.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/tasks/administer-cluster/kubeadm/upgrading-linux-nodes.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/tasks/administer-cluster/kubeadm/upgrading-linux-nodes.md#upgrading-worker-nodes/upgrade-kubeadm",
-  "content/en/docs/tasks/administer-cluster/kubeadm/upgrading-linux-nodes.md#upgrading-worker-nodes/upgrade-kubeadm#c2",
-  "content/en/docs/tasks/administer-cluster/kubeadm/upgrading-linux-nodes.md#upgrading-worker-nodes/upgrade-kubeadm#c3",
-  "content/en/docs/tasks/administer-cluster/kubeadm/upgrading-linux-nodes.md#upgrading-worker-nodes/upgrade-kubelet-and-kubectl",
-  "content/en/docs/tasks/administer-cluster/kubeadm/upgrading-linux-nodes.md#upgrading-worker-nodes/upgrade-kubelet-and-kubectl#l1"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "Use sudo for elevated permissions while upgrading clusters using kubeadm",
  "base_kb": "b6959e0f6cab790b5d5c9c82e3c44bafd70f9f1e"
 }

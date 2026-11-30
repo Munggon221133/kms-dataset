@@ -3,7 +3,7 @@
 **Upload as:** `new_knowledge`  
 **Upload onto:** the knowledge base **as of commit `96a656d37184`**, not the T0 folder. Build it with `uv run kmsdata materialize --sha 96a656d37184ee3e82769e3fb1e88e807fff28a2`.  
 **Split:** test  
-**Expected-result source:** silver (co-edited in the same commit; not reviewed)
+**Expected-result source:** human review
 
 ## What this document is
 
@@ -69,8 +69,6 @@ It is a **new page**.
      - section "non graceful node shutdown handling > forced storage detach on timeout", block p3  (`content/en/docs/concepts/architecture/nodes.md#non-graceful-node-shutdown-handling/forced-storage-detach-on-timeout#p3`)
      - section "non graceful node shutdown handling > forced storage detach on timeout", block p4  (`content/en/docs/concepts/architecture/nodes.md#non-graceful-node-shutdown-handling/forced-storage-detach-on-timeout#p4`)
      - section "non graceful node shutdown handling > forced storage detach on timeout", block l5  (`content/en/docs/concepts/architecture/nodes.md#non-graceful-node-shutdown-handling/forced-storage-detach-on-timeout#l5`)
-
-> **Caution:** this expectation is unreviewed. In reviewed samples only about 30–50% of co-edited pages really needed the change, so treat these as a noisy upper bound.
 
 Machine-readable version: `expected.json`.
 

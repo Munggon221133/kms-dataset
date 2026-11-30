@@ -39,8 +39,8 @@
   "content/en/docs/concepts/overview/what-is-kubernetes.md#whats-next",
   "content/en/docs/concepts/overview/what-is-kubernetes.md#whats-next#l1"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Move what-is-kubernetes to overview page",
  "base_kb": "abb8ac3e20a4870015ea0d6b5c60bc8b4a60f2ef"
 }

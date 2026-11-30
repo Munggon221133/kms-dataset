@@ -7,27 +7,14 @@
  "base_commit": "b38e3e12decda79d2cc89825a1de234574e6f5d2",
  "document_path_in_kb": "existing_knowledge_base/concepts/security/secrets-good-practices.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/concepts/configuration/secret.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/concepts/configuration/secret.md#_intro",
-  "content/en/docs/concepts/configuration/secret.md#_intro#l6",
-  "content/en/docs/concepts/configuration/secret.md#information-security-for-secrets",
-  "content/en/docs/concepts/configuration/secret.md#information-security-for-secrets#p6",
-  "content/en/docs/concepts/configuration/secret.md#whats-next",
-  "content/en/docs/concepts/configuration/secret.md#whats-next#l1",
-  "content/en/docs/concepts/configuration/secret.md#information-security-for-secrets/security-recommendations-for-developers",
-  "content/en/docs/concepts/configuration/secret.md#information-security-for-secrets/security-recommendations-for-developers#l1",
-  "content/en/docs/concepts/configuration/secret.md#information-security-for-secrets/security-recommendations-for-cluster-administrators",
-  "content/en/docs/concepts/configuration/secret.md#information-security-for-secrets/security-recommendations-for-cluster-administrators#p1",
-  "content/en/docs/concepts/configuration/secret.md#information-security-for-secrets/security-recommendations-for-cluster-administrators#l2",
-  "content/en/docs/concepts/configuration/secret.md#_intro"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "Add good practices page for secrets",
  "base_kb": "b38e3e12decda79d2cc89825a1de234574e6f5d2"
 }

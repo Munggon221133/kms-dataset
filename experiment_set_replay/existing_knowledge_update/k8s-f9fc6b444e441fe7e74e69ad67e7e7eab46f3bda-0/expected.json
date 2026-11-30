@@ -16,8 +16,8 @@
   "content/en/docs/tutorials/configuration/pod-sidecar-containers.md#benefits-of-a-built-in-sidecar-containers",
   "content/en/docs/tutorials/configuration/pod-sidecar-containers.md#benefits-of-a-built-in-sidecar-containers"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "[SidecarContainer] provide sidecar best practices hints about exit code",
  "base_kb": "2abcf8bb6d99507890efab32b90add07e2b8a086"
 }

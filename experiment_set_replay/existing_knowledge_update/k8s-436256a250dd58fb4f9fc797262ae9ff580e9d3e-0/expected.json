@@ -16,8 +16,8 @@
   "content/en/docs/reference/access-authn-authz/mutating-admission-policy.md#getting-started-with-mutatingadmissionpolicies/create-a-mutatingadmissionpolicy",
   "content/en/docs/reference/access-authn-authz/mutating-admission-policy.md#getting-started-with-mutatingadmissionpolicies/create-a-mutatingadmissionpolicy"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Clarify CEL variables available to admission policy matchConditions",
  "base_kb": "74e3bb3fd2f67050d11d39e7b68947bff55748b5"
 }

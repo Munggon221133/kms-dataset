@@ -18,8 +18,8 @@
   "content/en/docs/tasks/administer-cluster/manage-resources/memory-constraint-namespace.md#create-a-limitrange-and-a-pod",
   "content/en/docs/tasks/administer-cluster/manage-resources/memory-constraint-namespace.md#create-a-limitrange-and-a-pod#l10"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "update  manage-resources documentation",
  "base_kb": "67bd932e8ef1b261bfa5b8716ccfc6dd7bb9f96b"
 }

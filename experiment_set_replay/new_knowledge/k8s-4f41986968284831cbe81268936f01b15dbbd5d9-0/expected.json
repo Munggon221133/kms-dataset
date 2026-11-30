@@ -16,8 +16,8 @@
   "content/en/docs/tasks/administer-cluster/sysctl-cluster.md#safe-and-unsafe-sysctls",
   "content/en/docs/tasks/administer-cluster/sysctl-cluster.md#safe-and-unsafe-sysctls#l6"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Document kernel version requirements for Linux",
  "base_kb": "34ffe8cff1ff2dc3a058a9b30b2afd9dc58dc4db"
 }

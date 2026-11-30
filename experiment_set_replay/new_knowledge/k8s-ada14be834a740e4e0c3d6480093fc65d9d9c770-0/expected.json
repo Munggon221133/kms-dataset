@@ -7,17 +7,14 @@
  "base_commit": "51083e9de13ecce7ea7b131bd79db1f30c32744e",
  "document_path_in_kb": "existing_knowledge_base/tasks/run-application/update-deployment-rolling.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/tasks/run-application/run-stateless-application-deployment.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/tasks/run-application/run-stateless-application-deployment.md#whats-next",
-  "content/en/docs/tasks/run-application/run-stateless-application-deployment.md#whats-next#l1"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "add task page for deployment without downtime",
  "base_kb": "51083e9de13ecce7ea7b131bd79db1f30c32744e"
 }

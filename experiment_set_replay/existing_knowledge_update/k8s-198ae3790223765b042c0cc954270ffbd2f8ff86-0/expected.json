@@ -7,20 +7,15 @@
  "base_commit": "25358e17d13fcaf3c9768cca05e3fcb9604e103e",
  "document_path_in_kb": "existing_knowledge_base/tasks/configure-pod-container/migrate-from-psp.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/concepts/policy/pod-security-policy.md",
   "existing_knowledge_base/concepts/security/pod-security-standards.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/concepts/policy/pod-security-policy.md#_intro",
-  "content/en/docs/concepts/policy/pod-security-policy.md#_intro#p2",
-  "content/en/docs/concepts/security/pod-security-standards.md#profile-details/baseline",
-  "content/en/docs/concepts/security/pod-security-standards.md#profile-details/baseline#p3"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "Rewrite PodSecurityPolicy migration guide (#31782)",
  "base_kb": "25358e17d13fcaf3c9768cca05e3fcb9604e103e"
 }

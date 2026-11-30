@@ -18,8 +18,8 @@
   "content/en/docs/concepts/workloads/pods/user-namespaces.md#before-you-begin#l3",
   "content/en/docs/concepts/workloads/pods/user-namespaces.md#before-you-begin#p4"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "content: Mention containerd 1.7 supports user namespaces",
  "base_kb": "7adcbc42d6658f2f2cbd9bc78df2aba4129fd5be"
 }

@@ -7,17 +7,14 @@
  "base_commit": "304bf1bc5395e164378b3cb07f8ea718e99b3af1",
  "document_path_in_kb": "existing_knowledge_base/tutorials/stateless-application/guestbook.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/tutorials/_index.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/tutorials/_index.md#stateless-applications",
-  "content/en/docs/tutorials/_index.md#stateless-applications#l1"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "Updating tutorial to match source",
  "base_kb": "304bf1bc5395e164378b3cb07f8ea718e99b3af1"
 }

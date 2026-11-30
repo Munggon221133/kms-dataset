@@ -7,17 +7,14 @@
  "base_commit": "f53ca068ff60eeabb2ead7c450f1b6201da67f1f",
  "document_path_in_kb": "existing_knowledge_base/setup/production-environment/tools/kubeadm/kubelet-integration.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/setup/production-environment/tools/kubeadm/install-kubeadm.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/setup/production-environment/tools/kubeadm/install-kubeadm.md#installing-kubeadm-kubelet-and-kubectl",
-  "content/en/docs/setup/production-environment/tools/kubeadm/install-kubeadm.md#installing-kubeadm-kubelet-and-kubectl#c21"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "Replace kubepkg reference with krel templates",
  "base_kb": "f53ca068ff60eeabb2ead7c450f1b6201da67f1f"
 }

@@ -3,7 +3,7 @@
 **Upload as:** `new_knowledge`  
 **Upload onto:** the knowledge base **as of commit `b43aafe2aeb4`**, not the T0 folder. Build it with `uv run kmsdata materialize --sha b43aafe2aeb42c0d792b6f4926917a40fb7c916b`.  
 **Split:** dev  
-**Expected-result source:** silver (co-edited in the same commit; not reviewed)
+**Expected-result source:** human review
 
 ## What this document is
 
@@ -127,8 +127,6 @@ It is a **new page**.
      - section "whats next"  (`content/en/docs/tasks/tools/install-kubectl.md#whats-next`)
      - section "whats next", block l1  (`content/en/docs/tasks/tools/install-kubectl.md#whats-next#l1`)
 5. Pages that were created in the same commit (not in the knowledge base yet): `existing_knowledge_base/tasks/tools/install-kubectl-linux.md`, `existing_knowledge_base/tasks/tools/install-kubectl-macos.md`
-
-> **Caution:** this expectation is unreviewed. In reviewed samples only about 30–50% of co-edited pages really needed the change, so treat these as a noisy upper bound.
 
 Machine-readable version: `expected.json`.
 

@@ -3,7 +3,7 @@
 **Upload as:** `existing_knowledge_update`  
 **Upload onto:** the knowledge base **as of commit `bdac65a89c58`**, not the T0 folder. Build it with `uv run kmsdata materialize --sha bdac65a89c5894e347bc0a34443274a57c68a423`.  
 **Split:** test  
-**Expected-result source:** silver (co-edited in the same commit; not reviewed)
+**Expected-result source:** human review
 
 ## What this document is
 
@@ -23,8 +23,6 @@ It is a **new version of an existing page** and replaces it.
      - section "upgrading worker nodes > upgrade kubelet and kubectl"  (`content/en/docs/tasks/administer-cluster/kubeadm/upgrading-linux-nodes.md#upgrading-worker-nodes/upgrade-kubelet-and-kubectl`)
      - section "upgrading worker nodes > upgrade kubelet and kubectl", block l1  (`content/en/docs/tasks/administer-cluster/kubeadm/upgrading-linux-nodes.md#upgrading-worker-nodes/upgrade-kubelet-and-kubectl#l1`)
      - section "upgrading worker nodes > upgrade kubeadm"  (`content/en/docs/tasks/administer-cluster/kubeadm/upgrading-linux-nodes.md#upgrading-worker-nodes/upgrade-kubeadm`)
-
-> **Caution:** this expectation is unreviewed. In reviewed samples only about 30–50% of co-edited pages really needed the change, so treat these as a noisy upper bound.
 
 Machine-readable version: `expected.json`.
 

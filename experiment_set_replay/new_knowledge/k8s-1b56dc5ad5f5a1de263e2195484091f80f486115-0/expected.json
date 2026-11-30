@@ -16,8 +16,8 @@
   "content/en/docs/tasks/debug/debug-cluster/_index.md#_intro",
   "content/en/docs/tasks/debug/debug-cluster/_index.md#_intro"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Add a task page for troubleshooting kubectl (#42347)",
  "base_kb": "a2690163fe827e94c8b07b757611858dd5ea6995"
 }

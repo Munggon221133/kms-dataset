@@ -7,20 +7,14 @@
  "base_commit": "dfd00ab1f9dd8be0ba126d6753981ba2e854e53d",
  "document_path_in_kb": "existing_knowledge_base/reference/access-authn-authz/certificate-signing-requests.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/tasks/tls/certificate-issue-client-csr.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/tasks/tls/certificate-issue-client-csr.md#create-a-kubernetes-certificatesigningrequest",
-  "content/en/docs/tasks/tls/certificate-issue-client-csr.md#create-role-and-rolebinding",
-  "content/en/docs/tasks/tls/certificate-issue-client-csr.md#create-a-kubernetes-certificatesigningrequest#l6",
-  "content/en/docs/tasks/tls/certificate-issue-client-csr.md#create-a-kubernetes-certificatesigningrequest",
-  "content/en/docs/tasks/tls/certificate-issue-client-csr.md#create-role-and-rolebinding"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "Improve CertificateSigningRequest documentation (#56252)",
  "base_kb": "dfd00ab1f9dd8be0ba126d6753981ba2e854e53d"
 }

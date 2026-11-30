@@ -15,8 +15,8 @@
  "must_flag_units": [
   "content/en/docs/reference/labels-annotations-taints/audit-annotations.md"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Register and document some authz-related audit annotations (#32200)",
  "base_kb": "09f8637c0556fcae884bd54ffebbc77bbbf15fb8"
 }

@@ -3,7 +3,7 @@
 **Upload as:** `new_knowledge`  
 **Upload onto:** the knowledge base **as of commit `385b5137a1da`**, not the T0 folder. Build it with `uv run kmsdata materialize --sha 385b5137a1da7162aca9c84fce03b30036e7c14a`.  
 **Split:** test  
-**Expected-result source:** silver (co-edited in the same commit; not reviewed)
+**Expected-result source:** human review
 
 ## What this document is
 
@@ -25,8 +25,6 @@ It is a **new page**.
    - `existing_knowledge_base/reference/node/_index.md` (not in the T0 knowledge base; exists at this event's base commit)
      - section "intro"  (`content/en/docs/reference/node/_index.md#_intro`)
      - section "intro", block l2  (`content/en/docs/reference/node/_index.md#_intro#l2`)
-
-> **Caution:** this expectation is unreviewed. In reviewed samples only about 30–50% of co-edited pages really needed the change, so treat these as a noisy upper bound.
 
 Machine-readable version: `expected.json`.
 

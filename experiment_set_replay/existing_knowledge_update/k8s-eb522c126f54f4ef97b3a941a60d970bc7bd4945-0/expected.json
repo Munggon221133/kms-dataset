@@ -7,18 +7,12 @@
  "base_commit": "d6008391d9c4fa46069054c5e6809d38ea11e200",
  "document_path_in_kb": "existing_knowledge_base/contribute/style/write-new-topic.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [
   "existing_knowledge_base/contribute/style/hugo-shortcodes/index.md"
  ],
- "must_not_flag_documents": [],
- "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/contribute/style/hugo-shortcodes/index.md#tabs/source-code-files",
-  "content/en/docs/contribute/style/hugo-shortcodes/index.md#tabs/source-code-files#p1",
-  "content/en/docs/contribute/style/hugo-shortcodes/index.md#tabs/source-code-files#c4",
-  "content/en/docs/contribute/style/hugo-shortcodes/index.md#tabs/source-code-files#c8",
-  "content/en/docs/contribute/style/hugo-shortcodes/index.md#tabs/source-code-files#c10"
- ],
+ "must_flag_units": [],
  "label_source": "human review",
  "label_quality": "gold",
  "change_title": "Replace {{< codenew ... >}} with {{% codenew ... %}} in all English docs (#42180)",

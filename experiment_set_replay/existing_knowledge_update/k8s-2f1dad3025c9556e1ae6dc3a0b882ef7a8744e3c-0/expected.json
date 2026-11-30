@@ -15,8 +15,8 @@
  "must_flag_units": [
   "content/en/docs/concepts/workloads/pods/ephemeral-containers.md"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Clarify Ephemeral Containers RBAC",
  "base_kb": "dd5ad375a7ae3b15837f259f44b0682f676e30fe"
 }

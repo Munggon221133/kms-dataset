@@ -3,7 +3,7 @@
 **Upload as:** `existing_knowledge_update`  
 **Upload onto:** the knowledge base **as of commit `dd5ad375a7ae`**, not the T0 folder. Build it with `uv run kmsdata materialize --sha dd5ad375a7ae3b15837f259f44b0682f676e30fe`.  
 **Split:** test  
-**Expected-result source:** silver (co-edited in the same commit; not reviewed)
+**Expected-result source:** human review
 
 ## What this document is
 
@@ -16,8 +16,6 @@ It is a **new version of an existing page** and replaces it.
 2. **Must be flagged as needing a change (1):**
    - `existing_knowledge_base/concepts/workloads/pods/ephemeral-containers.md`
      - section ""  (`content/en/docs/concepts/workloads/pods/ephemeral-containers.md`)
-
-> **Caution:** this expectation is unreviewed. In reviewed samples only about 30–50% of co-edited pages really needed the change, so treat these as a noisy upper bound.
 
 Machine-readable version: `expected.json`.
 

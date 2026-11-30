@@ -7,29 +7,14 @@
  "base_commit": "ce67f9df96c1b93f92feac9bb876edd5107eef41",
  "document_path_in_kb": "existing_knowledge_base/concepts/services-networking/service-topology.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/tasks/administer-cluster/enabling-service-topology.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/tasks/administer-cluster/enabling-service-topology.md#_intro",
-  "content/en/docs/tasks/administer-cluster/enabling-service-topology.md#_intro#p1",
-  "content/en/docs/tasks/administer-cluster/enabling-service-topology.md#_intro#p2",
-  "content/en/docs/tasks/administer-cluster/enabling-service-topology.md#_intro#p3",
-  "content/en/docs/tasks/administer-cluster/enabling-service-topology.md#before-you-begin",
-  "content/en/docs/tasks/administer-cluster/enabling-service-topology.md#before-you-begin#p1",
-  "content/en/docs/tasks/administer-cluster/enabling-service-topology.md#before-you-begin#p2",
-  "content/en/docs/tasks/administer-cluster/enabling-service-topology.md#before-you-begin#l3",
-  "content/en/docs/tasks/administer-cluster/enabling-service-topology.md#enable-service-topology",
-  "content/en/docs/tasks/administer-cluster/enabling-service-topology.md#enable-service-topology#p1",
-  "content/en/docs/tasks/administer-cluster/enabling-service-topology.md#enable-service-topology#p2",
-  "content/en/docs/tasks/administer-cluster/enabling-service-topology.md#enable-service-topology#c3",
-  "content/en/docs/tasks/administer-cluster/enabling-service-topology.md#whats-next",
-  "content/en/docs/tasks/administer-cluster/enabling-service-topology.md#whats-next#l1"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "Drop (deprecated) task for enabling service topology",
  "base_kb": "ce67f9df96c1b93f92feac9bb876edd5107eef41"
 }

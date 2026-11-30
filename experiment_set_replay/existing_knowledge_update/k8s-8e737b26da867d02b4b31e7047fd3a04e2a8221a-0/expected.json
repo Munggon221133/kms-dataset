@@ -7,20 +7,15 @@
  "base_commit": "d519007384b2892a7b4432006afb28d70e480b07",
  "document_path_in_kb": "existing_knowledge_base/concepts/configuration/secret.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/tasks/configmap-secret/managing-secret-using-config-file.md",
   "existing_knowledge_base/tasks/configmap-secret/managing-secret-using-kustomize.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/tasks/configmap-secret/managing-secret-using-config-file.md#whats-next",
-  "content/en/docs/tasks/configmap-secret/managing-secret-using-config-file.md#whats-next#l1",
-  "content/en/docs/tasks/configmap-secret/managing-secret-using-kustomize.md#whats-next",
-  "content/en/docs/tasks/configmap-secret/managing-secret-using-kustomize.md#whats-next#l1"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "[en] Fix secret -> secrets in titles",
  "base_kb": "d519007384b2892a7b4432006afb28d70e480b07"
 }

@@ -8,13 +8,13 @@
  "document_path_in_kb": "existing_knowledge_base/setup/production-environment/tools/kubeadm/install-kubeadm.md",
  "expected_classification": null,
  "must_flag_documents": [],
- "must_not_flag_documents": [
+ "must_not_flag_documents": [],
+ "uncertain_documents": [
   "existing_knowledge_base/tasks/tools/install-kubectl-linux.md"
  ],
- "uncertain_documents": [],
  "must_flag_units": [],
  "label_source": "human review",
- "label_quality": "rejected",
+ "label_quality": "gold",
  "change_title": "remove unused repo gpgkey for yum repo",
  "base_kb": "d29b547ea7511a467b0cc87f8eb192471a4350aa"
 }

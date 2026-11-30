@@ -7,17 +7,14 @@
  "base_commit": "0af0de04f260b2d8d6f864759e07386f2df46834",
  "document_path_in_kb": "existing_knowledge_base/concepts/storage/volumes.md",
  "expected_classification": null,
- "must_flag_documents": [
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
   "existing_knowledge_base/concepts/storage/windows-storage.md"
  ],
- "must_not_flag_documents": [],
  "uncertain_documents": [],
- "must_flag_units": [
-  "content/en/docs/concepts/storage/windows-storage.md#persistent-storage",
-  "content/en/docs/concepts/storage/windows-storage.md#persistent-storage#l7"
- ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
  "change_title": "Fix links about flexvolume",
  "base_kb": "0af0de04f260b2d8d6f864759e07386f2df46834"
 }

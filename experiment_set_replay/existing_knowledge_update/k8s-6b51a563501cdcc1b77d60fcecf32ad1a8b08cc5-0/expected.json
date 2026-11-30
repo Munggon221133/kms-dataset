@@ -16,8 +16,8 @@
   "content/en/docs/reference/_index.md#config-apis",
   "content/en/docs/reference/_index.md#config-apis#l2"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Add admission config API and fixes references to the API",
  "base_kb": "422691d906204db03e22abb63202bfc8ed5c6a9a"
 }

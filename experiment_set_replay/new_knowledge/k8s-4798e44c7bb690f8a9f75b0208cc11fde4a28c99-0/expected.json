@@ -15,8 +15,8 @@
  "must_flag_units": [
   "content/en/docs/concepts/cluster-administration/addons.md"
  ],
- "label_source": "silver (co-edited in the same commit; not reviewed)",
- "label_quality": "silver",
+ "label_source": "human review",
+ "label_quality": "gold",
  "change_title": "Add section about kube-state-metrics",
  "base_kb": "9b9476973f6c54c5151b37f47ec4ffaff2ba5a95"
 }

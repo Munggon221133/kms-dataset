@@ -3,7 +3,7 @@
 **Upload as:** `existing_knowledge_update`  
 **Upload onto:** the knowledge base **as of commit `45a1150178d5`**, not the T0 folder. Build it with `uv run kmsdata materialize --sha 45a1150178d57f521ff7fa03195477a5d6374049`.  
 **Split:** dev  
-**Expected-result source:** silver (co-edited in the same commit; not reviewed)
+**Expected-result source:** human review
 
 ## What this document is
 
@@ -17,8 +17,6 @@ It is a **new version of an existing page** and replaces it.
    - `existing_knowledge_base/tasks/administer-cluster/kubeadm/kubeadm-certs.md`
      - section "check certificate expiration"  (`content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-certs.md#check-certificate-expiration`)
      - section "check certificate expiration", block p8  (`content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-certs.md#check-certificate-expiration#p8`)
-
-> **Caution:** this expectation is unreviewed. In reviewed samples only about 30–50% of co-edited pages really needed the change, so treat these as a noisy upper bound.
 
 Machine-readable version: `expected.json`.
 

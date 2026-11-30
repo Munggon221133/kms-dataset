@@ -3,7 +3,7 @@
 **Upload as:** `existing_knowledge_update`  
 **Upload onto:** the knowledge base **as of commit `6ec9cf7529a0`**, not the T0 folder. Build it with `uv run kmsdata materialize --sha 6ec9cf7529a067e6ccece0b887ba7190dd419227`.  
 **Split:** dev  
-**Expected-result source:** silver (co-edited in the same commit; not reviewed)
+**Expected-result source:** human review
 
 ## What this document is
 
@@ -17,8 +17,6 @@ It is a **new version of an existing page** and replaces it.
    - `existing_knowledge_base/concepts/extend-kubernetes/api-extension/apiserver-aggregation.md`
      - section "intro"  (`content/en/docs/concepts/extend-kubernetes/api-extension/apiserver-aggregation.md#_intro`)
      - section "intro", block p1  (`content/en/docs/concepts/extend-kubernetes/api-extension/apiserver-aggregation.md#_intro#p1`)
-
-> **Caution:** this expectation is unreviewed. In reviewed samples only about 30–50% of co-edited pages really needed the change, so treat these as a noisy upper bound.
 
 Machine-readable version: `expected.json`.
 

@@ -3,7 +3,7 @@
 **Upload as:** `existing_knowledge_update`  
 **Upload onto:** the knowledge base **as of commit `0db9d2f94cfe`**, not the T0 folder. Build it with `uv run kmsdata materialize --sha 0db9d2f94cfe5291b273e817cbf3844983600d38`.  
 **Split:** test  
-**Expected-result source:** silver (co-edited in the same commit; not reviewed)
+**Expected-result source:** human review
 
 ## What this document is
 
@@ -19,8 +19,6 @@ It is a **new version of an existing page** and replaces it.
      - section "adding linux worker nodes > additional information for kubeadm join", block c3  (`content/en/docs/tasks/administer-cluster/kubeadm/adding-linux-nodes.md#adding-linux-worker-nodes/additional-information-for-kubeadm-join#c3`)
      - section "adding linux worker nodes > additional information for kubeadm join", block c7  (`content/en/docs/tasks/administer-cluster/kubeadm/adding-linux-nodes.md#adding-linux-worker-nodes/additional-information-for-kubeadm-join#c7`)
      - section "adding linux worker nodes > additional information for kubeadm join", block c11  (`content/en/docs/tasks/administer-cluster/kubeadm/adding-linux-nodes.md#adding-linux-worker-nodes/additional-information-for-kubeadm-join#c11`)
-
-> **Caution:** this expectation is unreviewed. In reviewed samples only about 30–50% of co-edited pages really needed the change, so treat these as a noisy upper bound.
 
 Machine-readable version: `expected.json`.
 
