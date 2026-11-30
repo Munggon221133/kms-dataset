@@ -1,0 +1,13 @@
+{
+  "fact_id": "fact-ae99309b6204d17b",
+  "old_value": "pod template",
+  "conflicting": {
+    "new_value": "container spec list"
+  },
+  "superseding": {
+    "new_value": "container spec list",
+    "effective": "Kubernetes v1.21"
+  },
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}

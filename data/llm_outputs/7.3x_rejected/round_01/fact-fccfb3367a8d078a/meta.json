@@ -1,0 +1,13 @@
+{
+  "fact_id": "fact-fccfb3367a8d078a",
+  "old_value": "system:unauthenticated",
+  "conflicting": {
+    "new_value": "system:unauthenticated-clients"
+  },
+  "superseding": {
+    "new_value": "system:unauthenticated-clients",
+    "effective": "Kubernetes v1.21"
+  },
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}

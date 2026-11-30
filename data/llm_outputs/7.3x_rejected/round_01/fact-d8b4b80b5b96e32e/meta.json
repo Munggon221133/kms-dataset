@@ -1,0 +1,13 @@
+{
+  "fact_id": "fact-d8b4b80b5b96e32e",
+  "old_value": "ready, serving, and terminating",
+  "conflicting": {
+    "new_value": "ready and reachable"
+  },
+  "superseding": {
+    "new_value": "ready and reachable",
+    "effective": "Kubernetes v1.21"
+  },
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}

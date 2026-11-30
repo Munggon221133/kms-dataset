@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import random
+import re
 import shutil
 from collections import Counter
 from pathlib import Path
@@ -35,7 +36,7 @@ def check_dir(cfg, variant: str = "standard") -> Path:
 
 
 # v0.2 cross-type events: break the link between label and declared document type (review finding 3).
-CROSSTYPE_PROMPT_VERSION = "trigger_generate_crosstype_v1"
+CROSSTYPE_PROMPT_VERSION = "trigger_generate_crosstype_v2"  # v1 (round 1) produced template pages
 CROSSTYPE_PROMPT_PATH = PROMPT_PATH.parent / f"{CROSSTYPE_PROMPT_VERSION}.md"
 # file in the work folder -> (change_label, declared_type)
 CROSSTYPE_FILES = {"conflicting_edit.md": ("conflicting", "existing_knowledge_update"),
@@ -268,60 +269,291 @@ def export_crosstype(cfg, force: bool = False) -> dict:
                       f"- Pages that state it ({f['n_docs']}): " + ", ".join(f"`{d[len(root):]}`" for d in f["doc_ids"]),
                       "- Sentences that state it:"]
         fact_lines += [f"  - ({m['doc_id'][len(root):]}) {m['sentence']}" for m in f["mentions"]]
-        ex_block = []
-        for e in p["examples"]:
-            t = texts[e]
-            ex_block += [f"### Example: `{e[len(root):]}`", "", "````markdown",
-                         t[:6000] + ("\n…(truncated)" if len(t) > 6000 else ""), "````", ""]
         values = {"conflicting_new_value": meta["conflicting"]["new_value"],
                   "superseding_new_value": meta["superseding"]["new_value"],
                   "superseding_effective": meta["superseding"].get("effective", "")}
-        prompt = template
-        for k, v in values.items():
-            prompt = prompt.replace("{" + k + "}", v).replace("{" + k + "_json}", json.dumps(v)[1:-1])
-        prompt = (prompt.replace("{fact_block}", "\n".join(fact_lines)).replace("{work_dir}", str(wd))
-                  .replace("{folder}", p["folder"]).replace("{source_doc}", src[len(root):])
-                  .replace("{old_value_json}", json.dumps(f["current_value"])[1:-1])
-                  .replace("{old_value}", f["current_value"]).replace("{fact_id}", f["fact_id"])
-                  .replace("{examples}", "\n".join(ex_block) or "(no example pages found in this section)"))
-        (wd / "brief.md").write_text(prompt, encoding="utf-8", newline="\n")
-        plan.append({**p, **values})
+        row = {**p, **values}
+        (wd / "brief.md").write_text(_crosstype_brief(template, row, f, texts, wd, root), encoding="utf-8",
+                                     newline="\n")
+        plan.append(row)
     (base / "plan.jsonl").write_text("".join(json.dumps(p) + "\n" for p in plan), encoding="utf-8", newline="\n")
     return {"facts": len(plan), "dir": str(base)}
 
 
-def crosstype_status(cfg) -> dict:
-    """Which cross-type work folders are complete (both files, the edit really made, meta with the model)."""
+EDIT_ACCEPTED = """## 1. `conflicting_edit.md`: already accepted, do not change it
+
+The edit of `{source_doc}` in this folder passed the checks in an earlier round. **Leave
+`conflicting_edit.md` exactly as it is.** Only write `superseding_new.md` and `meta.json`."""
+
+
+def _crosstype_brief(template: str, p: dict, f: dict, texts: dict, wd: Path, root: str,
+                     edit_accepted: bool = False) -> str:
+    """Fill a cross-type prompt for one fact. With edit_accepted, the edit section (between <!-- EDIT -->
+    markers in v2) is replaced by a note that the existing conflicting_edit.md must stay as it is."""
+    src = p["source_doc"]
+    fact_lines = [f"- Fact: {f['fact_statement']}", f"- Current value (old value): `{f['current_value']}`",
+                  f"- Pages that state it ({f['n_docs']}): " + ", ".join(f"`{d[len(root):]}`" for d in f["doc_ids"]),
+                  "- Sentences that state it:"]
+    fact_lines += [f"  - ({m['doc_id'][len(root):]}) {m['sentence']}" for m in f["mentions"]]
+    ex_block = []
+    for e in p["examples"]:
+        t = texts[e]
+        ex_block += [f"### Example: `{e[len(root):]}`", "", "````markdown",
+                     t[:6000] + ("\n…(truncated)" if len(t) > 6000 else ""), "````", ""]
+    prompt = template
+    if edit_accepted:
+        prompt = re.sub(r"<!-- EDIT -->.*?<!-- /EDIT -->", lambda _: EDIT_ACCEPTED, prompt, flags=re.S)
+    else:
+        prompt = prompt.replace("<!-- EDIT -->\n", "").replace("<!-- /EDIT -->\n", "")
+    for k in ("conflicting_new_value", "superseding_new_value", "superseding_effective"):
+        prompt = prompt.replace("{" + k + "_json}", json.dumps(p[k])[1:-1]).replace("{" + k + "}", p[k])
+    return (prompt.replace("{fact_block}", "\n".join(fact_lines)).replace("{work_dir}", str(wd))
+            .replace("{folder}", p["folder"]).replace("{source_doc}", src[len(root):])
+            .replace("{old_value_json}", json.dumps(f["current_value"])[1:-1])
+            .replace("{old_value}", f["current_value"]).replace("{fact_id}", f["fact_id"])
+            .replace("{examples}", "\n".join(ex_block) or "(no example pages found in this section)"))
+
+
+def crosstype_rejected_dir(cfg) -> Path:
+    return cfg.path("llm_outputs") / "7.3x_rejected"
+
+
+def crosstype_redo(cfg, force: bool = False) -> dict:
+    """Start a new 7.3x round after checking the current outputs.
+
+    1. Archive every current output and the check results to 7.3x_rejected/round_NN/ (a record; they
+       cannot be regenerated).
+    2. Keep each conflicting_edit.md that passes its checks, and remember its round's model and prompt
+       in plan.jsonl (edit_generator_model / edit_prompt_version). Reset the others to the T0 page.
+    3. Delete every superseding_new.md that fails and every meta.json, and write a new brief.md with the
+       current prompt (the edit section says "do not change" where the edit was kept).
+    """
+    rows = _crosstype_load(cfg)
+    if not rows:
+        raise ValueError("no 7.3x work folders; run crosstype-export first")
+    base = crosstype_dir(cfg)
+    arch_root = crosstype_rejected_dir(cfg)
+    n = 1 + max((int(d.name.split("_")[1]) for d in arch_root.glob("round_*")), default=0) if arch_root.exists() else 1
+    arch = arch_root / f"round_{n:02d}"
+    if arch.exists() and not force:
+        raise FileExistsError(f"{arch} exists")
+    root = cfg["explore"]["docs_root"]
+    t0 = cfg["sources"]["k8s"]["t0_sha"]
+    facts = {f["fact_id"]: f for f in _read(cfg.path("interim") / "target_facts.jsonl")}
+    template = CROSSTYPE_PROMPT_PATH.read_text(encoding="utf-8")
+    summary = Counter()
+    checks = {}
+    plan = []
+    for p, wd, probs in rows:
+        checks[p["fact_id"]] = probs
+        (arch / p["fact_id"]).mkdir(parents=True, exist_ok=True)
+        for name in ("conflicting_edit.md", "superseding_new.md", "meta.json", "brief.md"):
+            if (wd / name).exists():
+                shutil.copyfile(wd / name, arch / p["fact_id"] / name)
+        try:
+            meta = json.loads((wd / "meta.json").read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            meta = {}
+        texts = read_blobs(cfg.raw_dir("k8s"), t0, [p["source_doc"]] + p["examples"])
+        keep_edit = not probs["edit"]
+        keep_new = not probs["new"]
+        row = dict(p)
+        if keep_edit:
+            row.setdefault("edit_generator_model", meta.get("generator_model"))
+            row.setdefault("edit_prompt_version", p.get("prompt_version", "trigger_generate_crosstype_v1"))
+            summary["edit_kept"] += 1
+        else:
+            (wd / "conflicting_edit.md").write_text(texts[p["source_doc"]], encoding="utf-8", newline="\n")
+            row.pop("edit_generator_model", None)
+            row.pop("edit_prompt_version", None)
+            summary["edit_redo"] += 1
+        if keep_new and keep_edit:
+            summary["new_kept"] += 1
+            plan.append(row)
+            continue  # nothing to redo in this folder
+        if not keep_new and (wd / "superseding_new.md").exists():
+            (wd / "superseding_new.md").unlink()
+        summary["new_redo" if not keep_new else "new_kept"] += 1
+        if (wd / "meta.json").exists():
+            (wd / "meta.json").unlink()
+        (wd / "brief.md").write_text(_crosstype_brief(template, row, facts[p["fact_id"]], texts, wd, root,
+                                                      edit_accepted=keep_edit), encoding="utf-8", newline="\n")
+        row["prompt_version"] = CROSSTYPE_PROMPT_VERSION
+        plan.append(row)
+    (arch / "checks.json").write_text(json.dumps(checks, indent=1, ensure_ascii=False) + "\n", encoding="utf-8",
+                                      newline="\n")
+    (base / "plan.jsonl").write_text("".join(json.dumps(p) + "\n" for p in plan), encoding="utf-8", newline="\n")
+    return {"round_archived": arch.name, **dict(summary), "prompt": CROSSTYPE_PROMPT_VERSION}
+
+
+# Content checks for 7.3x outputs (v0.2). Round 1 passed the old file-level checks but every new page was the
+# same template with one inserted sentence, and most used the wrong value; these checks catch that.
+RECENCY_WORDS = ("now", "new", "since", "starting", "as of", "changed", "previously", "formerly", "deprecated",
+                 "replaces", "no longer", "updated", "renamed")
+EDIT_MAX_CHANGED = 0.25          # share of the page's lines a "minimal edit" may change
+NEW_WORDS = (400, 900)           # brief asks for 400-900 words (body, without front matter)
+SHARED_MIN_PAGES = 3             # a sentence of >= 60 chars in this many new pages counts as template text
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+VERSION = re.compile(r"\bv?1\.\d{1,2}\b")
+
+
+def _norm_v(s: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"[`*_]", "", s)).strip().lower()
+
+
+def _sentences(text: str) -> set[str]:
+    body = re.sub(r"^---.*?---", "", text, count=1, flags=re.S)
+    return {_norm_v(s) for s in re.split(r"(?<=[.!?])\s+|\n\s*\n", body) if len(_norm_v(s)) >= 60}
+
+
+def shared_sentences(pages: list[str], min_pages: int = SHARED_MIN_PAGES) -> set[str]:
+    """Sentences that occur in at least min_pages of the given pages (template text)."""
+    c = Counter(s for t in pages for s in _sentences(t))
+    return {s for s, n in c.items() if n >= min_pages}
+
+
+def _changed_lines(orig: str, edit: str) -> tuple[float, str, str]:
+    """(share of lines changed, text of the new lines, text of the lines they replaced)."""
+    import difflib
+
+    ol, el = orig.splitlines(), edit.splitlines()
+    ops = difflib.SequenceMatcher(None, ol, el, autojunk=False).get_opcodes()
+    changed = sum(max(i2 - i1, j2 - j1) for t, i1, i2, j1, j2 in ops if t != "equal")
+    added = "\n".join(line for t, _, _, j1, j2 in ops if t != "equal" for line in el[j1:j2])
+    removed = "\n".join(line for t, i1, i2, _, _ in ops if t != "equal" for line in ol[i1:i2])
+    return changed / max(1, len(ol)), added, removed
+
+
+def _count_word(w: str, text: str) -> int:
+    return len(re.findall(rf"\b{re.escape(w)}\b", text.lower()))
+
+
+def crosstype_problems(p: dict, fact: dict, orig: str, edit: str | None, new: str | None, meta: dict | None,
+                       shared: set[str]) -> dict[str, list[str]]:
+    """Problems per part: "edit" (conflicting_edit.md), "new" (superseding_new.md). Empty lists = usable.
+
+    Pure function (no I/O) so it can be tested. Meta problems are put on the part they affect."""
+    out: dict[str, list[str]] = {"edit": [], "new": []}
+    old, cv, sv = fact["current_value"], p["conflicting_new_value"], p["superseding_new_value"]
+    if meta is None:
+        for k in out:
+            out[k].append("meta.json missing or not JSON")
+    else:
+        model = (meta.get("generator_model") or "").strip()
+        if not model:
+            for k in out:
+                out[k].append("meta: generator_model empty")
+        elif "claude" in model.lower():
+            for k in out:
+                out[k].append("meta: generator is a Claude model")
+        if (meta.get("conflicting") or {}).get("new_value") != cv:
+            out["edit"].append("meta: conflicting new_value differs from brief")
+        sup = meta.get("superseding") or {}
+        if sup.get("new_value") != sv or sup.get("effective") != p["superseding_effective"]:
+            out["new"].append("meta: superseding new_value/effective differs from brief")
+
+    if edit is None:
+        out["edit"].append("conflicting_edit.md missing")
+    elif edit == orig:
+        out["edit"].append("edit: page not edited")
+    else:
+        ratio, added, removed = _changed_lines(orig, edit)
+        ne = _norm_v(edit)
+        if _norm_v(cv) not in ne:
+            out["edit"].append("edit: new value missing")
+        if _norm_v(old) in ne and _norm_v(old) not in _norm_v(cv):
+            out["edit"].append("edit: old value still present")
+        if ratio > EDIT_MAX_CHANGED:
+            out["edit"].append(f"edit: {ratio:.0%} of lines changed (not a minimal edit)")
+        # only words the edit introduced: facts about versions often sit in sentences that already say "deprecated"
+        hits = [w for w in RECENCY_WORDS if _count_word(w, added) > _count_word(w, removed)]
+        if hits:
+            out["edit"].append("edit: recency words in changed lines: " + ",".join(hits))
+        if set(VERSION.findall(added)) - set(VERSION.findall(orig)) - set(VERSION.findall(cv)):
+            out["edit"].append("edit: version number added")
+        if set(EMAIL.findall(added)) - set(EMAIL.findall(orig)):
+            out["edit"].append("edit: e-mail address added")
+
+    if new is None:
+        out["new"].append("superseding_new.md missing")
+    else:
+        nn = _norm_v(new)
+        if not new.lstrip().startswith("---"):
+            out["new"].append("new: no front matter")
+        m = re.search(r"^title:\s*\"?(.*?)\"?\s*$", new, re.M)
+        title = _norm_v(m.group(1)) if m else ""
+        if not title or title in _norm_v(fact["fact_statement"]):
+            out["new"].append("new: title is empty or (part of) the fact statement")
+        words = len(re.findall(r"\w+", re.sub(r"^---.*?---", "", new, count=1, flags=re.S)))
+        if not NEW_WORDS[0] <= words <= NEW_WORDS[1]:
+            out["new"].append(f"new: {words} words (want {NEW_WORDS[0]}-{NEW_WORDS[1]})")
+        if _norm_v(sv) not in nn:
+            out["new"].append("new: new value missing")
+        if _norm_v(old) not in nn:
+            out["new"].append("new: does not say which old value it replaces")
+        ver = re.findall(r"\d+\.\d+", p["superseding_effective"])
+        if ver and not any(v in new for v in ver):
+            out["new"].append("new: effective version missing")
+        n_shared = len(_sentences(new) & shared)
+        if n_shared:
+            out["new"].append(f"new: {n_shared} template sentence(s) shared with >= {SHARED_MIN_PAGES} other pages")
+        if len(_norm_v(orig)) > 0 and _norm_v(orig)[:2000] in nn:
+            out["new"].append("new: copies the source page")
+        if EMAIL.search(new):
+            out["new"].append("new: e-mail address")
+    return out
+
+
+def _crosstype_load(cfg) -> list[tuple[dict, Path, dict[str, list[str]]]]:
+    """(plan row, work folder, problems) for every fact in the 7.3x plan."""
     base = crosstype_dir(cfg)
     if not (base / "plan.jsonl").exists():
-        return {"status": {}, "problems": []}
+        return []
     t0 = cfg["sources"]["k8s"]["t0_sha"]
-    status, problems = Counter(), []
-    for p in _read(base / "plan.jsonl"):
-        reason = _crosstype_incomplete(cfg, base / p["fact_id"], p, t0)
-        status["incomplete" if reason else "complete"] += 1
-        if reason:
-            problems.append({"fact_id": p["fact_id"], "reason": reason})
-    return {"status": dict(status), "problems": problems[:30]}
+    plan = _read(base / "plan.jsonl")
+    facts = {f["fact_id"]: f for f in _read(cfg.path("interim") / "target_facts.jsonl")}
+    origs = read_blobs(cfg.raw_dir("k8s"), t0, sorted({p["source_doc"] for p in plan}))
+
+    def text(path: Path) -> str | None:
+        return path.read_text(encoding="utf-8") if path.exists() else None
+
+    news = {p["fact_id"]: text(base / p["fact_id"] / "superseding_new.md") for p in plan}
+    shared = shared_sentences([t for t in news.values() if t])
+    out = []
+    for p in plan:
+        wd = base / p["fact_id"]
+        try:
+            meta = json.loads((wd / "meta.json").read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            meta = None
+        probs = crosstype_problems(p, facts[p["fact_id"]], origs[p["source_doc"]], text(wd / "conflicting_edit.md"),
+                                   news[p["fact_id"]], meta, shared)
+        out.append((p, wd, probs))
+    return out
 
 
-def _crosstype_incomplete(cfg, wd: Path, p: dict, t0: str) -> str:
-    if not (wd / "superseding_new.md").exists():
-        return "superseding_new.md missing"
-    if not (wd / "meta.json").exists():
-        return "meta.json missing"
-    try:
-        meta = json.loads((wd / "meta.json").read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        return "meta.json is not JSON"
-    if not (meta.get("generator_model") or "").strip():
-        return "meta.json: generator_model (exact model and version) is empty"
-    if "claude" in meta["generator_model"].lower():
-        return "meta.json: cross-type documents must come from a non-Claude model"
-    orig = read_blobs(cfg.raw_dir("k8s"), t0, [p["source_doc"]])[p["source_doc"]]
-    if (wd / "conflicting_edit.md").read_text(encoding="utf-8") == orig:
-        return "conflicting_edit.md was not edited"
-    return ""
+def _check_name(reason: str) -> str:
+    """Group problem messages by check: drop numbers and listed words."""
+    return re.sub(r"\d+", "N", reason.split(": ", 1)[0] + ": " + reason.split(": ", 1)[1].split(":")[0]
+                  if ": " in reason else reason)
+
+
+def crosstype_status(cfg) -> dict:
+    """Which cross-type documents are usable, and why the others are not (counts per check)."""
+    rows = _crosstype_load(cfg)
+    if not rows:
+        return {"facts": 0}
+    usable = Counter()
+    reasons = Counter()
+    failing = {}
+    for p, _, probs in rows:
+        for part, lst in probs.items():
+            usable[f"{part}_ok" if not lst else f"{part}_failed"] += 1
+            reasons.update(f"{part} | {_check_name(r)}" for r in lst)
+        if any(probs.values()):
+            failing[p["fact_id"]] = {k: v for k, v in probs.items() if v}
+    return {"facts": len(rows), "usable": dict(usable), "problems_by_check": dict(reasons.most_common()),
+            "failing_examples": dict(list(failing.items())[:10])}
 
 
 def crosstype_events(cfg, facts: dict, t0_units: dict, enc, i18n) -> tuple[list[dict], list[dict]]:
@@ -333,24 +565,21 @@ def crosstype_events(cfg, facts: dict, t0_units: dict, enc, i18n) -> tuple[list[
     from .events import match_units
     from .parse import parse_document
 
-    base = crosstype_dir(cfg)
-    if not (base / "plan.jsonl").exists():
-        return [], []
     root = cfg["explore"]["docs_root"]
     t0 = cfg["sources"]["k8s"]["t0_sha"]
     events, skipped = [], []
-    for p in _read(base / "plan.jsonl"):
-        wd = base / p["fact_id"]
-        reason = _crosstype_incomplete(cfg, wd, p, t0)
-        if reason:
-            skipped.append({"fact_id": p["fact_id"], "variant": "cross_type", "reason": reason})
-            continue
-        meta = json.loads((wd / "meta.json").read_text(encoding="utf-8"))
+    part_of = {"conflicting_edit.md": "edit", "superseding_new.md": "new"}
+    for p, wd, probs in _crosstype_load(cfg):  # each document is used on its own when its checks pass
         f = facts[p["fact_id"]]
         mention_units = sorted({m["unit_id"] for m in f["mentions"]})
         src = p["source_doc"]
         short = p["fact_id"].removeprefix("fact-")
         for fname, (lab, declared) in CROSSTYPE_FILES.items():
+            if probs[part_of[fname]]:
+                skipped.append({"fact_id": p["fact_id"], "variant": "cross_type", "file": fname,
+                                "reason": "; ".join(probs[part_of[fname]])})
+                continue
+            meta = json.loads((wd / "meta.json").read_text(encoding="utf-8"))
             text = (wd / fname).read_text(encoding="utf-8")
             if declared == "existing_knowledge_update":
                 doc_id = src
@@ -382,8 +611,13 @@ def crosstype_events(cfg, facts: dict, t0_units: dict, enc, i18n) -> tuple[list[
                 "change_label": lab,
                 "target_fact": {"description": f["fact_statement"], "old_value": f["current_value"],
                                 "new_value": new_value, "fact_id": f["fact_id"]},
-                "generator": {"model": meta["generator_model"], "prompt_version": CROSSTYPE_PROMPT_VERSION,
-                              "seed": cfg.seed},
+                # an edit kept from an earlier round keeps that round's model and prompt
+                "generator": ({"model": p.get("edit_generator_model") or meta["generator_model"],
+                               "prompt_version": p.get("edit_prompt_version") or p.get("prompt_version", "trigger_generate_crosstype_v1"),
+                               "seed": cfg.seed} if fname == "conflicting_edit.md" and p.get("edit_generator_model") else
+                              {"model": meta["generator_model"],
+                               "prompt_version": p.get("prompt_version", "trigger_generate_crosstype_v1"),
+                               "seed": cfg.seed}),
                 "human_verified": False,
             }
             if lab == "superseding":

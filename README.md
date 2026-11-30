@@ -102,7 +102,14 @@ that would overwrite stored work refuse to run unless given `--force`.
   1. `uv run kmsdata crosstype-export` writes one work folder per fact to `data/llm_outputs/7.3x_triggers/`,
      each with `brief.md` (prompt `prompts/trigger_generate_crosstype_v1.md`).
   2. A model from a family other than Claude (e.g. Codex) carries out each brief and writes the exact
-     model version into `meta.json`. `uv run kmsdata crosstype-status` lists folders that are not usable yet.
+     model version into `meta.json`. `uv run kmsdata crosstype-status` checks the content of every document
+     (values match the brief, the edit is minimal and adds no recency words or versions, the new page has its
+     own title, the right value and version, 400–900 words, and no sentences shared with other pages).
+     A document is used only if it passes.
+  2b. `uv run kmsdata crosstype-redo` archives the round in `data/llm_outputs/7.3x_rejected/round_NN/`, keeps
+     the documents that pass, and writes new briefs (prompt `trigger_generate_crosstype_v2`) for the rest.
+     Round 1 (2026-11-30): every new page was the same template text and 96 used the wrong value, so all 124
+     were redone; 102 of 124 edits were kept.
   3. `uv run kmsdata check-export --variant cross_type` writes label-hidden items to
      `data/llm_outputs/7.4x_blind_check/`. A Claude model answers them into `out/chunk_NN.csv`; set
      `llm.crosstype_checker_label` in the config to its exact version.

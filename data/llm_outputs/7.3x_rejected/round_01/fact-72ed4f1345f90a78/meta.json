@@ -1,0 +1,13 @@
+{
+  "fact_id": "fact-72ed4f1345f90a78",
+  "old_value": "2 CPUs",
+  "conflicting": {
+    "new_value": "1 CPU"
+  },
+  "superseding": {
+    "new_value": "1 CPU",
+    "effective": "Kubernetes v1.21"
+  },
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}

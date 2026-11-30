@@ -1,0 +1,13 @@
+{
+  "fact_id": "fact-66090ce06055ec95",
+  "old_value": "--cert-dir",
+  "conflicting": {
+    "new_value": "--pki-path"
+  },
+  "superseding": {
+    "new_value": "--pki-path",
+    "effective": "Kubernetes v1.21"
+  },
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}

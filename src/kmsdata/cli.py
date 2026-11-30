@@ -196,6 +196,17 @@ def crosstype_export(force: bool = typer.Option(False, "--force", help="overwrit
         raise typer.BadParameter(str(e))
 
 
+@app.command("crosstype-redo")
+def crosstype_redo(force: bool = typer.Option(False, "--force", help="overwrite an existing archive of this round")):
+    """v0.2: archive the current 7.3x round, keep outputs that pass the checks, reissue briefs for the rest."""
+    from . import synth
+
+    try:
+        typer.echo(json.dumps(synth.crosstype_redo(load_config(), force=force), indent=2))
+    except (FileExistsError, ValueError) as e:
+        raise typer.BadParameter(str(e))
+
+
 @app.command("crosstype-status")
 def crosstype_status():
     """v0.2: which cross-type work folders are complete and usable."""

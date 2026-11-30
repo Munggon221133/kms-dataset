@@ -1,0 +1,13 @@
+{
+  "fact_id": "fact-b14d0bdf8b7dfb6d",
+  "old_value": "--cluster-signing-cert-file",
+  "conflicting": {
+    "new_value": "--cluster-signing-ca-file"
+  },
+  "superseding": {
+    "new_value": "--cluster-signing-ca-file",
+    "effective": "Kubernetes v1.21"
+  },
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}

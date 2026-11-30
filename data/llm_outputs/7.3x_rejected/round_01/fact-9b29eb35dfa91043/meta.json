@@ -1,0 +1,13 @@
+{
+  "fact_id": "fact-9b29eb35dfa91043",
+  "old_value": "certificates.k8s.io",
+  "conflicting": {
+    "new_value": "csr.k8s.io"
+  },
+  "superseding": {
+    "new_value": "csr.k8s.io",
+    "effective": "Kubernetes v1.21"
+  },
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}

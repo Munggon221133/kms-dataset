@@ -1,0 +1,13 @@
+{
+  "fact_id": "fact-76ca7fe723ab7278",
+  "old_value": "/metrics",
+  "conflicting": {
+    "new_value": "/stats/prometheus"
+  },
+  "superseding": {
+    "new_value": "/stats/prometheus",
+    "effective": "Kubernetes v1.21"
+  },
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}

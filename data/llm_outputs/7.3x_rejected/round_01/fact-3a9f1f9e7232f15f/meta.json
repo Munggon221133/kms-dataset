@@ -1,0 +1,13 @@
+{
+  "fact_id": "fact-3a9f1f9e7232f15f",
+  "old_value": ".spec.volumes",
+  "conflicting": {
+    "new_value": ".spec.configSources"
+  },
+  "superseding": {
+    "new_value": ".spec.configSources",
+    "effective": "Kubernetes v1.21"
+  },
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}

@@ -1,0 +1,13 @@
+{
+  "fact_id": "fact-8a03a480b3dafc48",
+  "old_value": "Retain",
+  "conflicting": {
+    "new_value": "Archive"
+  },
+  "superseding": {
+    "new_value": "Archive",
+    "effective": "Kubernetes v1.21"
+  },
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}

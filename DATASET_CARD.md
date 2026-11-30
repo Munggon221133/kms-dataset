@@ -12,7 +12,7 @@ collection with full Git history, and it is used to build:
 | --- | --- |
 | RQ1: cross-document dependency edges | rule-based graph (`CONTAINS`, `REFERENCES`) and 388 hidden links, in two variants (anchor kept / anchor neutralised) |
 | RQ2: impact of a new document | 394 multi-file change events from Git. Impact sets reviewed by people for 130 events (30 by two people, 100 by one) and by LLMs for 150; 250 reviewed in all (178 in test), the other 144 unreviewed (silver). 10 events run on T0, the other 384 need the corpus at their base commit |
-| RQ3: additive / superseding / conflicting | 315 synthetic events (125 facts), filtered by an independent model; 48 checked by a person. 2 oversized events are left out of `experiment_set/` |
+| RQ3: additive / superseding / conflicting | 315 synthetic events (124 facts), filtered by an independent model; 48 checked by a person. 2 oversized events are left out of `experiment_set/` |
 | RQ4: incremental vs full rebuild | 2,647-commit replay sequence, 54 checkpoints, and `materialize` for any commit |
 | RQ6: wrong declared document type | nested 10 / 25 / 50 % flips of `declared_type` |
 | RQ3 (supporting) | WikiContradict pairs, Text2KGBench sample; CLARK-News (local only) |

@@ -1,0 +1,13 @@
+{
+  "fact_id": "fact-76ae39944736e1d9",
+  "old_value": "NEVER `true` when a Pod is terminating",
+  "conflicting": {
+    "new_value": "ready` is `true` for a terminating Pod as long as the Pod's Ready condition remains True"
+  },
+  "superseding": {
+    "new_value": "ready` is `true` for a terminating Pod as long as the Pod's Ready condition remains True",
+    "effective": "Kubernetes v1.21"
+  },
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}

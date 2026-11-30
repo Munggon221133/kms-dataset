@@ -1,0 +1,13 @@
+{
+  "fact_id": "fact-88f8640ab1bae207",
+  "old_value": "system-cluster-critical and system-node-critical",
+  "conflicting": {
+    "new_value": "system-core-critical and system-infra-critical"
+  },
+  "superseding": {
+    "new_value": "system-core-critical and system-infra-critical",
+    "effective": "Kubernetes v1.21"
+  },
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}

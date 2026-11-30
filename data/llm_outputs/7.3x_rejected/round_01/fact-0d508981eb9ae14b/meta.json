@@ -1,0 +1,13 @@
+{
+  "fact_id": "fact-0d508981eb9ae14b",
+  "old_value": "allowVolumeExpansion",
+  "conflicting": {
+    "new_value": "volumeExpandable"
+  },
+  "superseding": {
+    "new_value": "volumeExpandable",
+    "effective": "Kubernetes v1.21"
+  },
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}

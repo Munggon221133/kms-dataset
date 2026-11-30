@@ -1,0 +1,13 @@
+{
+  "fact_id": "fact-61c2b37e2a7c7ae5",
+  "old_value": "--config",
+  "conflicting": {
+    "new_value": "--kubeadm-config"
+  },
+  "superseding": {
+    "new_value": "--kubeadm-config",
+    "effective": "Kubernetes v1.21"
+  },
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}

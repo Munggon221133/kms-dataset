@@ -1,0 +1,13 @@
+{
+  "fact_id": "fact-40f9a50860e535f1",
+  "old_value": "--certificate-key",
+  "conflicting": {
+    "new_value": "--control-plane-key"
+  },
+  "superseding": {
+    "new_value": "--control-plane-key",
+    "effective": "Kubernetes v1.21"
+  },
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}

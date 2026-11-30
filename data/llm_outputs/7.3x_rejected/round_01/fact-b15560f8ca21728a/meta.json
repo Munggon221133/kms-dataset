@@ -1,0 +1,13 @@
+{
+  "fact_id": "fact-b15560f8ca21728a",
+  "old_value": "$GOPATH/src/github.com/kubernetes-sigs/reference-docs.",
+  "conflicting": {
+    "new_value": "$HOME/src/reference-docs"
+  },
+  "superseding": {
+    "new_value": "$HOME/src/reference-docs",
+    "effective": "Kubernetes v1.21"
+  },
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}

@@ -1,0 +1,13 @@
+{
+  "fact_id": "fact-901b592f202c6d06",
+  "old_value": "ANDed together",
+  "conflicting": {
+    "new_value": "ORed together (an object matches if at least one requirement is satisfied)"
+  },
+  "superseding": {
+    "new_value": "ORed together (an object matches if at least one requirement is satisfied)",
+    "effective": "Kubernetes v1.21"
+  },
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}
