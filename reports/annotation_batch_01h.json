@@ -3,7 +3,7 @@
   "annotators": 1,
   "items": 119,
   "answer_files": [
-    "annotation\\batch_01h\\answers_Mark.csv"
+    "annotation\\batch_01h\\answers_H1.csv"
   ],
   "impact_labels": {
     "yes": 19,
