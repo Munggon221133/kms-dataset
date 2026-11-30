@@ -62,12 +62,23 @@ def events():
         raise typer.Exit(1)
 
 
+def _existing_files(paths: list[Path]) -> list[Path]:
+    missing = [str(p) for p in paths if not p.is_file()]
+    if missing:
+        raise typer.BadParameter("answer file not found: " + ", ".join(missing))
+    return paths
+
+
 @app.command("annotate-build")
-def annotate_build(batch: str = "batch_01"):
+def annotate_build(batch: str = "batch_01",
+                   force: bool = typer.Option(False, "--force", help="overwrite an existing batch (deletes it)")):
     """Phase 6: sample events, add decoys, write blind review files to annotation/<batch>/."""
     from . import annotation as mod
 
-    typer.echo(json.dumps(mod.build_batch(load_config(), batch), indent=2))
+    try:
+        typer.echo(json.dumps(mod.build_batch(load_config(), batch, force=force), indent=2))
+    except FileExistsError as e:
+        raise typer.BadParameter(str(e))
 
 
 @app.command("annotate-import")
@@ -78,15 +89,19 @@ def annotate_import(answers: list[Path], batch: str = "batch_01",
 
     if kind not in ("human", "llm"):
         raise typer.BadParameter("kind must be human or llm")
-    typer.echo(json.dumps(mod.import_batch(load_config(), batch, answers, kind), indent=2))
+    typer.echo(json.dumps(mod.import_batch(load_config(), batch, _existing_files(answers), kind), indent=2))
 
 
 @app.command("annotate-human-check")
-def annotate_human_check(src: str = "batch_01", dst: str = "batch_01h", per_stratum: int = 10):
+def annotate_human_check(src: str = "batch_01", dst: str = "batch_01h", per_stratum: int = 10,
+                         force: bool = typer.Option(False, "--force", help="overwrite an existing batch")):
     """Copy a stratified subset of LLM-reviewed events into a blind batch for people to check."""
     from . import annotation as mod
 
-    typer.echo(json.dumps(mod.build_human_check(load_config(), src, dst, per_stratum), indent=2))
+    try:
+        typer.echo(json.dumps(mod.build_human_check(load_config(), src, dst, per_stratum, force=force), indent=2))
+    except FileExistsError as e:
+        raise typer.BadParameter(str(e))
 
 
 @app.command("annotate-compare")
@@ -105,15 +120,6 @@ def facts():
     typer.echo(json.dumps(mod.run(load_config()), indent=2))
 
 
-@app.command("facts-confirm")
-def facts_confirm(mode: str = typer.Argument(..., help="dry-run | pilot | submit | status | collect"),
-                  limit: Optional[int] = typer.Option(None, help="pilot/dry-run: only this many candidates")):
-    """Phase 7.2: confirm target facts with the generator LLM (Batch API, budget-capped)."""
-    from . import fact_confirm as mod
-
-    typer.echo(json.dumps(mod.run(load_config(), mode, limit), indent=2, ensure_ascii=False))
-
-
 @app.command("review-page")
 def review_page(batch: str):
     """Build annotation/<batch>/review.html, an offline page for human reviewers."""
@@ -127,7 +133,7 @@ def import_batch02(answers: list[Path]):
     """Plan 7.5: import reviewer sheets for the synthetic-label check (annotation/batch_02)."""
     from . import synth
 
-    typer.echo(json.dumps(synth.import_batch02(load_config(), answers), indent=2))
+    typer.echo(json.dumps(synth.import_batch02(load_config(), _existing_files(answers)), indent=2))
 
 
 @app.command()

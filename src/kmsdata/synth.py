@@ -17,12 +17,26 @@ from .corpus import read_blobs
 
 PROMPT_VERSION = "trigger_generate_v1"
 PROMPT_PATH = Path(__file__).resolve().parents[2] / "prompts" / f"{PROMPT_VERSION}.md"
-AGENT_DIR = "llm_agent/7.3"
 LABELS = ("additive", "superseding", "conflicting")
 
 
 def _read(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.open(encoding="utf-8")]
+
+
+def triggers_dir(cfg) -> Path:
+    """Stored 7.3 work folders (one per fact) written by the generator agents."""
+    return cfg.path("llm_outputs") / "7.3_triggers"
+
+
+def check_dir(cfg) -> Path:
+    """Stored 7.4 blind-check items, key and the independent checker's answers."""
+    return cfg.path("llm_outputs") / "7.4_blind_check"
+
+
+def _refuse_overwrite(path: Path, force: bool, what: str) -> None:
+    if path.exists() and any(path.iterdir()) and not force:
+        raise FileExistsError(f"{path} already holds {what}; pass force=True to regenerate (this deletes it)")
 
 
 def pick_source_doc(fact: dict, doc_tokens: dict[str, int]) -> str:
@@ -48,7 +62,9 @@ def pick_examples(fact: dict, folder: str, docs: list[dict], root: str, seed: in
     return sorted(rng.sample(pool, min(k, len(pool))))
 
 
-def export(cfg, tag: str, fact_ids: list[str] | None = None, per_agent: int = 4) -> dict:
+def export(cfg, fact_ids: list[str] | None = None, per_agent: int = 4, force: bool = False) -> dict:
+    """One-off: write a work folder per fact for the generator agents. Refuses to touch the stored
+    outputs unless force=True."""
     root = cfg["explore"]["docs_root"]
     t0 = cfg["sources"]["k8s"]["t0_sha"]
     facts = _read(cfg.path("interim") / "target_facts.jsonl")
@@ -57,7 +73,8 @@ def export(cfg, tag: str, fact_ids: list[str] | None = None, per_agent: int = 4)
     docs = _read(cfg.path("processed") / "k8s" / "documents.jsonl")
     tokens = {d["doc_id"]: d["n_tokens"] for d in docs}
     template = PROMPT_PATH.read_text(encoding="utf-8")
-    base = cfg.path("interim") / AGENT_DIR / tag
+    base = triggers_dir(cfg)
+    _refuse_overwrite(base, force, "the stored 7.3 agent outputs")
     if base.exists():
         shutil.rmtree(base)
     base.mkdir(parents=True)
@@ -87,22 +104,23 @@ def export(cfg, tag: str, fact_ids: list[str] | None = None, per_agent: int = 4)
                   .replace("{examples}", "\n".join(ex_block) or "(no example pages found in this section)"))
         (wd / "brief.md").write_text(prompt, encoding="utf-8", newline="\n")
         plan.append({"fact_id": f["fact_id"], "source_doc": src, "folder": folder, "examples": ex,
-                     "work_dir": str(wd)})
-    (base / "plan.jsonl").write_text("".join(json.dumps(p) + "\n" for p in plan), encoding="utf-8")
+                     "work_dir": f["fact_id"]})  # relative to triggers_dir
+    (base / "plan.jsonl").write_text("".join(json.dumps(p) + "\n" for p in plan), encoding="utf-8", newline="\n")
     groups = [plan[i:i + per_agent] for i in range(0, len(plan), per_agent)]
-    (base / "groups.json").write_text(json.dumps([[p["fact_id"] for p in g] for g in groups]), encoding="utf-8")
+    (base / "groups.json").write_text(json.dumps([[p["fact_id"] for p in g] for g in groups]), encoding="utf-8",
+                                      newline="\n")
     return {"facts": len(plan), "agents": len(groups), "dir": str(base)}
 
 
-def check_outputs(cfg, tag: str) -> dict:
+def check_outputs(cfg) -> dict:
     """Which work folders have all four outputs, and whether superseding.md was actually edited."""
-    base = cfg.path("interim") / AGENT_DIR / tag
+    base = triggers_dir(cfg)
     t0 = cfg["sources"]["k8s"]["t0_sha"]
     plan = _read(base / "plan.jsonl")
     status = Counter()
     problems = []
     for p in plan:
-        wd = Path(p["work_dir"])
+        wd = base / p["fact_id"]
         missing = [n for n in ("additive.md", "conflicting.md", "meta.json") if not (wd / n).exists()]
         orig = read_blobs(cfg.raw_dir("k8s"), t0, [p["source_doc"]])[p["source_doc"]]
         edited = (wd / "superseding.md").read_text(encoding="utf-8") != orig
@@ -120,10 +138,7 @@ def check_outputs(cfg, tag: str) -> dict:
     return {"status": dict(status), "problems": problems[:30]}
 
 
-AGENT_MODEL_LABEL = "claude-sonnet (Claude Code subagent)"
-
-
-def to_events(cfg, tag: str) -> tuple[list[dict], list[dict]]:
+def to_events(cfg) -> tuple[list[dict], list[dict]]:
     """Convert completed work folders into synthetic_events records (plan 2.2 + 7.3 table).
 
     additive:    new page,      declared new_knowledge,             gold_impact empty, related_units = mentions
@@ -140,14 +155,15 @@ def to_events(cfg, tag: str) -> tuple[list[dict], list[dict]]:
     enc = tiktoken.get_encoding(cfg["tokenizer"]["encoding"])
     i18n = load_i18n(cfg.raw_dir("k8s"), t0)
     facts = {f["fact_id"]: f for f in _read(cfg.path("interim") / "target_facts.jsonl")}
-    base = cfg.path("interim") / AGENT_DIR / tag
+    base = triggers_dir(cfg)
     t0_units: dict[str, list[dict]] = {}
     for u in _read(cfg.path("processed") / "k8s" / "units.jsonl"):
         t0_units.setdefault(u["doc_id"], []).append(u)
 
     events, skipped = [], []
+    label = cfg["llm"]["generator_label"]
     for p in _read(base / "plan.jsonl"):
-        wd = Path(p["work_dir"])
+        wd = base / p["fact_id"]
         f = facts[p["fact_id"]]
         try:
             meta = json.loads((wd / "meta.json").read_text(encoding="utf-8"))
@@ -193,7 +209,7 @@ def to_events(cfg, tag: str) -> tuple[list[dict], list[dict]]:
                 "change_label": lab,
                 "target_fact": {"description": f["fact_statement"], "old_value": f["current_value"],
                                 "new_value": new_value, "fact_id": f["fact_id"]},
-                "generator": {"model": AGENT_MODEL_LABEL, "prompt_version": PROMPT_VERSION, "seed": cfg.seed},
+                "generator": {"model": label, "prompt_version": PROMPT_VERSION, "seed": cfg.seed},
                 "human_verified": False,
             }
             if lab == "additive":
@@ -207,19 +223,20 @@ def to_events(cfg, tag: str) -> tuple[list[dict], list[dict]]:
 
 # ------------------------------------------------------------------ 7.4 blind check (external model, e.g. Codex)
 
-CHECK_DIR = "llm_agent/7.4"
+# 7.4 lives in check_dir(cfg)
 
 
-def export_check(cfg, tag: str = "full", chunk_size: int = 25) -> dict:
+def export_check(cfg, chunk_size: int = 25, force: bool = False) -> dict:
     """Pair each synthetic trigger with ONE existing unit that states the old fact, hide the label,
     and write chunk files for an external checker. The key goes to a separate folder."""
     import hashlib
 
-    events, _ = to_events(cfg, tag)
+    events, _ = to_events(cfg)
     units = {u["unit_id"]: u for u in _read(cfg.path("processed") / "k8s" / "units.jsonl")}
     facts = {f["fact_id"]: f for f in _read(cfg.path("interim") / "target_facts.jsonl")}
     root = cfg["explore"]["docs_root"]
-    base = cfg.path("interim") / CHECK_DIR
+    base = check_dir(cfg)
+    _refuse_overwrite(base, force, "the stored 7.4 items, key and Codex answers")
     if base.exists():
         shutil.rmtree(base)
     (base / "items").mkdir(parents=True)
@@ -247,7 +264,7 @@ def export_check(cfg, tag: str = "full", chunk_size: int = 25) -> dict:
         for it in part:
             L += [f"## Item {it['item_id']}\n", f"### Existing text (from `{it['unit_doc']}`)\n",
                   fenced_md(it["unit_text"]), "", "### New page\n", fenced_md(it["trigger"]), ""]
-        (base / "items" / f"chunk_{k // chunk_size + 1:02d}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+        (base / "items" / f"chunk_{k // chunk_size + 1:02d}.md").write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
     with (base / "key" / "key.jsonl").open("w", encoding="utf-8", newline="\n") as fh:
         for it in items:
             fh.write(json.dumps({k: it[k] for k in ("item_id", "event_id", "label", "unit_id")}) + "\n")
@@ -271,12 +288,12 @@ def _norm(s: str) -> str:
     return re.sub(r"[`*_]", "", s).lower()
 
 
-def auto_checks(cfg, tag: str = "full") -> dict:
+def auto_checks(cfg) -> dict:
     """Plan 7.4 steps 1, 2 and 4. Returns per-event flags and a summary; nothing is dropped here."""
     import math
     import re
 
-    events, skipped = to_events(cfg, tag)
+    events, skipped = to_events(cfg)
     facts = _read(cfg.path("interim") / "target_facts.jsonl")
     by_fact = {f["fact_id"]: f for f in facts}
     out = []
@@ -338,11 +355,11 @@ EXCLUDED_DUPLICATE_FACTS = {
 }
 
 
-def write_synthetic_events(cfg, tag: str = "full") -> dict:
+def write_synthetic_events(cfg) -> dict:
     from .parse import write_jsonl
 
-    events, skipped = to_events(cfg, tag)
-    checks = {r["event_id"]: r["flags"] for r in auto_checks(cfg, tag)["per_event"]}
+    events, skipped = to_events(cfg)
+    checks = {r["event_id"]: r["flags"] for r in auto_checks(cfg)["per_event"]}
     kept, excluded = [], []
     for e in events:
         fid = e["target_fact"]["fact_id"]
@@ -384,12 +401,12 @@ def read_check_answers(out_dir: Path, known: set[str]) -> tuple[dict, dict]:
     return rows, problems
 
 
-def import_check(cfg, checker: str, tag: str = "full", out_dir: Path | None = None, write: bool = True) -> dict:
+def import_check(cfg, checker: str, out_dir: Path | None = None, write: bool = True) -> dict:
     """Score the blind labels against the key. Keep only events whose blind label matches the intended
     label (plan 7.4 step 3); every event, matched or not, is kept with its check result in interim."""
     from .parse import write_jsonl
 
-    base = cfg.path("interim") / CHECK_DIR
+    base = check_dir(cfg)
     out_dir = out_dir or base / "out"
     key = {k["item_id"]: k for k in _read(base / "key" / "key.jsonl")}
     ans, problems = read_check_answers(out_dir, set(key))
@@ -423,13 +440,13 @@ def import_check(cfg, checker: str, tag: str = "full", out_dir: Path | None = No
     write_jsonl(cfg.path("processed") / "k8s" / "synthetic_events.jsonl", kept)
     res["kept"] = len(kept)
     res["kept_by_label"] = dict(Counter(e["change_label"] for e in kept))
-    (cfg.path("reports") / "synthetic_blind_check.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+    (cfg.path("reports") / "synthetic_blind_check.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8", newline="\n")
     return res
 
 
 # ------------------------------------------------------------------ 7.5 human check
 
-def build_human_check_75(cfg, frac: float = 0.15) -> dict:
+def build_human_check_75(cfg, frac: float = 0.15, force: bool = False) -> dict:
     """Plan 7.5: sample 15% of records that passed 7.4, equally across the three labels; two questions
     per record (label correct? reads naturally?). Labels are shown, as the plan asks reviewers to
     verify them."""
@@ -444,6 +461,7 @@ def build_human_check_75(cfg, frac: float = 0.15) -> dict:
         pool = sorted((e for e in events if e["change_label"] == lab), key=lambda e: e["event_id"])
         pick += rng.sample(pool, min(per, len(pool)))
     d = cfg.path("annotation") / "batch_02"
+    _refuse_overwrite(d, force, "the batch_02 review files and answers")
     if d.exists():
         shutil.rmtree(d)
     (d / "items").mkdir(parents=True)
@@ -459,7 +477,7 @@ def build_human_check_75(cfg, frac: float = 0.15) -> dict:
              f"{meaning[e['change_label']]}.\n", f"**Fact:** {e['target_fact']['description']}  ",
              f"**Old value:** `{e['target_fact']['old_value']}`  **New value:** `{e['target_fact']['new_value']}`\n",
              "## Existing text\n", fenced(old, "markdown"), "", "## New page\n", fenced(e["trigger"]["new_content"], "markdown")]
-        (d / "items" / f"{no:03d}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+        (d / "items" / f"{no:03d}.md").write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
         rows.append([f"{no:03d}", e["event_id"], e["change_label"], "", "", ""])
     with (d / "answers_template.csv").open("w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh)
@@ -511,5 +529,5 @@ def import_batch02(cfg, answer_files: list[Path]) -> dict:
         a = [sheets[0][i]["label_correct"] for i in ids]
         b = [sheets[1][i]["label_correct"] for i in ids]
         res["kappa_label_correct"] = cohen_kappa(a, b)
-    (cfg.path("reports") / "synthetic_human_check.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+    (cfg.path("reports") / "synthetic_human_check.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8", newline="\n")
     return res

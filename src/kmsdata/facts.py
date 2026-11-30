@@ -12,7 +12,7 @@ import json
 import re
 from collections import Counter, defaultdict
 
-from .explore import _quantiles, _table
+from .reporting import quantiles, table
 
 PROSE_TYPES = {"paragraph", "list", "table"}
 _PLACEHOLDER_RE = re.compile(r"\[\[[^\]]*\]\]")
@@ -150,14 +150,14 @@ def _report(cfg, units, mentions, cands, stats):
     for kind in ("inline_code", "version", "quantity"):
         rows.append([kind, sum(1 for m in mentions if m["kind"] == kind), stats[f"{kind}:groups_total"],
                      stats[f"{kind}:lt"], stats[f"{kind}:kept"], stats[f"{kind}:gt"]])
-    L.append(_table(["kind", "mentions", "groups", f"< {fc['min_docs']} docs", "kept", f"> {fc['max_docs']} docs"], rows) + "\n")
+    L.append(table(["kind", "mentions", "groups", f"< {fc['min_docs']} docs", "kept", f"> {fc['max_docs']} docs"], rows) + "\n")
     L.append(f"**Candidates kept: {len(cands)}** (written to `data/interim/fact_candidates.jsonl`).\n")
     sub = Counter((c["kind"], c["subtype"]) for c in cands)
-    L.append("Kept candidates by subtype:\n\n" + _table(["kind", "subtype", "candidates"],
+    L.append("Kept candidates by subtype:\n\n" + table(["kind", "subtype", "candidates"],
              [[k, s, n] for (k, s), n in sub.most_common()]) + "\n")
-    L.append(_table(["metric", "n", "min", "p25", "median", "p75", "p95", "max", "mean"], [
-        ["documents per candidate"] + _quantiles([c["n_docs"] for c in cands]),
-        ["mentions per candidate"] + _quantiles([c["n_mentions"] for c in cands]),
+    L.append(table(["metric", "n", "min", "p25", "median", "p75", "p95", "max", "mean"], [
+        ["documents per candidate"] + quantiles([c["n_docs"] for c in cands]),
+        ["mentions per candidate"] + quantiles([c["n_mentions"] for c in cands]),
     ]) + "\n")
     import random
     rng = random.Random(cfg.seed)
@@ -167,4 +167,4 @@ def _report(cfg, units, mentions, cands, stats):
         L.append(f"- **{c['kind']}/{c['subtype']}** `{c['value']}`: {c['n_docs']} docs, {c['n_mentions']} mentions. "
                  f"e.g. \"{ex[:200]}\"")
     L.append("")
-    (cfg.path("reports") / "fact_candidates.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    (cfg.path("reports") / "fact_candidates.md").write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")

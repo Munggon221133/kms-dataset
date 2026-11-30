@@ -11,7 +11,7 @@ from markdown_it import MarkdownIt
 
 from . import mdtext
 from .corpus import ls_tree, read_blobs
-from .explore import GLOSSARY_DIR, Resolver, build_url_index, load_redirects, static_doc_prefixes
+from .links import GLOSSARY_DIR, Resolver, build_url_index, load_redirects, static_doc_prefixes
 
 _md = MarkdownIt("commonmark").enable("table")
 LINK_FORMS_MASKABLE = {"markdown", "html"}

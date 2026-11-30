@@ -49,5 +49,5 @@ T0 `40728c2fbabd5facf6dae3028cb9aca0ed37e211` (2021-01-01T00:00:00Z), end `1d3e6
 
 ## Software
 
-Python 3.11.14; pydantic 2.14.4, pyyaml 6.0.4, typer 0.29.3, markdown-it-py 4.3.0, tiktoken 0.14.0, anthropic 2.14.0, huggingface-hub 2.5.0, requests 2.34.2. Exact pins are in `uv.lock`. Tokenizer for token counts: tiktoken `o200k_base`.
+Python 3.11.14; pydantic 2.14.4, pyyaml 6.0.4, typer 0.29.3, markdown-it-py 4.3.0, tiktoken 0.14.0, huggingface-hub 2.5.0, requests 2.34.2, matplotlib 3.11.2. Exact pins are in `uv.lock`. Tokenizer for token counts: tiktoken `o200k_base`.
 

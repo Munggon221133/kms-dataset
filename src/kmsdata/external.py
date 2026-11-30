@@ -11,7 +11,7 @@ import zipfile
 from collections import Counter
 from pathlib import Path
 
-from .explore import _quantiles, _table
+from .reporting import quantiles, table
 from .parse import write_jsonl
 
 
@@ -125,14 +125,14 @@ def _report(cfg, wc, cd, cq, tk, totals):
          "original ids are kept. Licences and what may be committed are in `DATA_LICENSES.md`.\n"]
     L += ["## WikiContradict → `data/processed/wikicontradict/pairs.jsonl`\n",
           f"{len(wc)} contradiction pairs (Wikipedia passages + question with two answers). No original split.\n",
-          _table(["conflict_type", "pairs"], Counter(x["conflict_type"] for x in wc).most_common()) + "\n",
-          _table(["same_passage", "pairs"], Counter(x["same_passage"] for x in wc).most_common()) + "\n"]
+          table(["conflict_type", "pairs"], Counter(x["conflict_type"] for x in wc).most_common()) + "\n",
+          table(["same_passage", "pairs"], Counter(x["same_passage"] for x in wc).most_common()) + "\n"]
     L += ["## CLARK-News → `data/processed/clark/{documents,questions}.jsonl` (local only, not committed)\n",
           f"{len(cd)} dated news documents from {len({d['url'] for d in cd})} URLs; {len(cq)} questions whose answer "
           "is valid between `answer_valid_from` and `answer_valid_to`.\n",
-          _table(["metric", "n", "min", "p25", "median", "p75", "p95", "max", "mean"],
-                 [["document characters"] + _quantiles([len(d["text"]) for d in cd])]) + "\n",
-          _table(["question_type", "questions"], Counter(q["question_type"] for q in cq).most_common(12)) + "\n",
+          table(["metric", "n", "min", "p25", "median", "p75", "p95", "max", "mean"],
+                 [["document characters"] + quantiles([len(d["text"]) for d in cd])]) + "\n",
+          table(["question_type", "questions"], Counter(q["question_type"] for q in cq).most_common(12)) + "\n",
           "Document years: " + ", ".join(f"{y}: {c}" for y, c in sorted(Counter(d["timestamp"][:4] for d in cd).items())) + "\n",
           f"Open-ended answer windows: {sum(not q['answer_valid_from'] for q in cq)} questions have no start date, "
           f"{sum(not q['answer_valid_to'] for q in cq)} no end date, none lack both.\n",
@@ -142,8 +142,8 @@ def _report(cfg, wc, cd, cq, tk, totals):
           f"equally over {len(totals)} ontologies (seed {cfg.seed}). Wikidata-TekGen's `_unseen` test files are "
           "folded into their ontology and marked `subset: unseen` "
           f"({sum(1 for r in tk if r['subset'] == 'unseen')} sampled).\n",
-          _table(["corpus/ontology", "available", "sampled"],
+          table(["corpus/ontology", "available", "sampled"],
                  [[k, v, sum(1 for r in tk if f"{r['corpus']}/{r['ontology_id']}" == k)] for k, v in sorted(totals.items())]) + "\n",
-          _table(["metric", "n", "min", "p25", "median", "p75", "p95", "max", "mean"],
-                 [["gold triples per sentence"] + _quantiles([len(r["gold_triples"]) for r in tk])]) + "\n"]
-    (cfg.path("reports") / "external_stats.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+          table(["metric", "n", "min", "p25", "median", "p75", "p95", "max", "mean"],
+                 [["gold triples per sentence"] + quantiles([len(r["gold_triples"]) for r in tk])]) + "\n"]
+    (cfg.path("reports") / "external_stats.md").write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")

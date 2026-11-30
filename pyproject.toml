@@ -13,7 +13,6 @@ dependencies = [
     "requests>=2.32",
     "huggingface-hub>=0.24",
     "matplotlib>=3.9",
-    "anthropic>=2.14.0",
 ]
 
 [project.scripts]

@@ -33,7 +33,7 @@ class Config(dict):
     def write_lock(self, lock: dict[str, Any]) -> None:
         p = self.path("sources_lock")
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(json.dumps(lock, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        p.write_text(json.dumps(lock, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
 
 
 @lru_cache(maxsize=4)

@@ -104,7 +104,7 @@ def run(cfg) -> dict:
 
 
 def _report(cfg, events, res):
-    from .explore import _table
+    from .reporting import table
 
     L = ["# Phase 8 label-noise variants (RQ6)\n",
          "Files: `data/processed/k8s/mislabel_variants/rate_{10,25,50}.jsonl`, one line per event of "
@@ -113,15 +113,15 @@ def _report(cfg, events, res):
          "Strata are (source, true declared_type, change_label), so every flip direction and every label gets "
          "the same rate. Flips are nested: an event flipped at 10% is flipped at 25% and 50%.\n",
          "## Checks\n",
-         _table(["rate", "events", "flipped", "actual rate", "within 1 pp"],
+         table(["rate", "events", "flipped", "actual rate", "within 1 pp"],
                 [[v["target"], v["n"], v["flipped"], v["actual"], v["within_1pp"]] for v in res["rates"].values()]) + "\n",
          f"Nested across rates: **{res['nested']}**. Re-running with the same seed gives identical files "
          "(checked by test).\n", "## Flips per stratum\n"]
     strata = sorted(next(iter(res["rates"].values()))["per_stratum"])
-    L.append(_table(["stratum (source | true type | label)"] + [f"{v['target']:.0%}" for v in res["rates"].values()],
+    L.append(table(["stratum (source | true type | label)"] + [f"{v['target']:.0%}" for v in res["rates"].values()],
                     [[s] + [v["per_stratum"][s] for v in res["rates"].values()] for s in strata]) + "\n")
     L.append("Notes:\n\n- The synthetic events use fixed declared types (additive and conflicting are "
              "`new_knowledge`, superseding is `existing_knowledge_update`). A flip therefore makes the declared "
              "type contradict the content in a controlled way.\n- Git events are 83% `existing_knowledge_update`, "
              "so most git flips go in that direction; the proportion flipped is the same in both directions.\n")
-    (cfg.path("reports") / "mislabel_stats.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    (cfg.path("reports") / "mislabel_stats.md").write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")

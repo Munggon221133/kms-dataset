@@ -1,8 +1,12 @@
-"""Phase 7.2: confirm target facts with the generator LLM.
+"""Phase 7.2: confirm target facts.
 
-For every 7.1 candidate, the LLM sees all sentences that mention it and says which ones state the
-same changeable fact. Mentions it rejects are dropped; groups left with fewer than `min_docs`
+For every 7.1 candidate, an LLM saw all sentences that mention it and said which ones state the same
+changeable fact. Mentions it rejected are dropped; groups left with fewer than `min_docs_confirmed`
 documents are dropped (plan 7.2 step 2). Output: data/interim/target_facts.jsonl.
+
+The answers came from Claude Sonnet sub-agents in Claude Code (no API key; researcher's choice,
+2026-11-30). Their inputs and answers are stored in data/llm_outputs/7.2_fact_confirm/ and
+`import_agent_answers` rebuilds the target facts from them without any model call.
 """
 
 from __future__ import annotations
@@ -12,12 +16,11 @@ import random
 from collections import Counter
 from pathlib import Path
 
-from . import llm
-
 PROMPT_VERSION = "fact_confirm_v1"
 PROMPT_PATH = Path(__file__).resolve().parents[2] / "prompts" / f"{PROMPT_VERSION}.md"
 FACT_TYPES = ["default_value", "version", "limit_or_number", "name_or_identifier",
               "api_group_or_version", "behavior", "other"]
+# Answer format the agents had to follow (checked by import_agent_answers)
 SCHEMA = {
     "type": "object",
     "properties": {
@@ -38,21 +41,8 @@ def _read(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.open(encoding="utf-8")]
 
 
-def build_requests(cfg, candidates: list[dict]) -> list[dict]:
-    template = PROMPT_PATH.read_text(encoding="utf-8")
-    root = cfg["explore"]["docs_root"]
-    reqs = []
-    for c in candidates:
-        lines = [f"[m{i}] ({m['doc_id'][len(root):]}) {m['sentence']}" for i, m in enumerate(c["mentions"], 1)]
-        prompt = (template.replace("{value}", c["value"]).replace("{kind}", f"{c['kind']}/{c['subtype']}")
-                  .replace("{mentions}", "\n".join(lines)))
-        reqs.append({"custom_id": c["candidate_id"], "params": {
-            "model": cfg["llm"]["generator_model"],
-            "max_tokens": cfg["llm"]["max_tokens"]["confirm"],
-            "output_config": {"effort": cfg["llm"]["effort"], "format": {"type": "json_schema", "schema": SCHEMA}},
-            "messages": [{"role": "user", "content": prompt}],
-        }})
-    return reqs
+def agent_dir(cfg) -> Path:
+    return cfg.path("llm_outputs") / "7.2_fact_confirm"
 
 
 def apply_results(cfg, candidates: list[dict], results_path: Path) -> dict:
@@ -117,67 +107,16 @@ def apply_results(cfg, candidates: list[dict], results_path: Path) -> dict:
             "fact_types": dict(Counter(f["fact_type"] for f in selected))}
 
 
-def run(cfg, mode: str, limit: int | None = None) -> dict:
-    """mode: dry-run | pilot (sync, first `limit` candidates) | submit (batch) | status | collect."""
+def export_agent_chunks(cfg, chunk_size: int, force: bool = False) -> list[str]:
+    """Write the agents' input files (one-off; the stored inputs were made with chunk_size=40).
+    Refuses to overwrite stored inputs unless force=True."""
+    d = agent_dir(cfg)
+    if any(d.glob("chunk_*.md")) and not force:
+        raise FileExistsError(f"{d} already holds the stored 7.2 inputs; pass force=True to regenerate them")
     cands = _read(cfg.path("interim") / "fact_candidates.jsonl")
-    if limit:
-        cands = random.Random(cfg.seed).sample(cands, min(limit, len(cands)))
-    reqs = build_requests(cfg, cands)
-    step = "7.2_confirm" + ("_pilot" if mode == "pilot" else "")
-    if mode == "dry-run":
-        led = llm.Ledger(cfg)
-        (led.dir / f"{step}.requests.dryrun.jsonl").write_text(
-            "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in reqs), encoding="utf-8")
-        return llm.estimate(cfg, reqs, expected_output=700)
-    if mode == "pilot":
-        out = llm.run_sync(cfg, step, reqs, expected_output=700)
-        return apply_results_preview(cfg, cands, out)
-    if mode == "submit":
-        return llm.submit_batch(cfg, step, reqs, expected_output=700)
-    led = llm.Ledger(cfg)
-    sub = [r for r in led.rows() if r.get("kind") == "submitted" and r["step"] == step]
-    if not sub:
-        raise RuntimeError(f"no submitted batch for {step}")
-    bid = sub[-1]["batch_id"]
-    if mode == "status":
-        return llm.batch_status(bid)
-    if mode == "collect":
-        out = llm.collect_batch(cfg, step, bid)
-        return apply_results(cfg, cands, out)
-    raise ValueError(mode)
-
-
-def apply_results_preview(cfg, cands, out: Path) -> dict:
-    """Pilot: show answers without writing target_facts.jsonl."""
-    by_id = {c["candidate_id"]: c for c in cands}
-    rows = []
-    for r in _read(out):
-        a = json.loads(r["text"]) if r["text"] else {}
-        c = by_id[r["custom_id"]]
-        rows.append({"value": c["value"], "n_mentions": len(c["mentions"]), "stop": r["stop_reason"],
-                     "fact": a.get("is_changeable_fact"), "kept": len(a.get("same_fact_mention_ids", [])),
-                     "statement": a.get("fact_statement", "")[:160], "type": a.get("fact_type"),
-                     "cost_usd": round(r["cost_usd"], 4)})
-    return {"pilot": rows, "total_cost_usd": round(sum(x["cost_usd"] for x in rows), 4)}
-
-
-# ------------------------------------------------------------------ Claude Code sub-agent route
-# No API key is available (researcher's choice, 2026-11-30): the same prompt is answered by
-# Claude Sonnet sub-agents in Claude Code. Inputs are written as files; agents write JSONL answers;
-# answers are converted to the same results format and go through the same apply_results().
-
-AGENT_DIR = "llm_agent/7.2"
-AGENT_MODEL_LABEL = "claude-sonnet (Claude Code subagent)"
-
-
-def export_agent_chunks(cfg, chunk_size: int, limit: int | None = None, tag: str = "full") -> list[str]:
-    cands = _read(cfg.path("interim") / "fact_candidates.jsonl")
-    if limit:
-        cands = random.Random(cfg.seed).sample(cands, min(limit, len(cands)))
     template = PROMPT_PATH.read_text(encoding="utf-8")
     instructions = template.split("Term: {value}")[0].rstrip()
     root = cfg["explore"]["docs_root"]
-    d = cfg.path("interim") / AGENT_DIR / tag
     (d / "out").mkdir(parents=True, exist_ok=True)
     names = []
     for k in range(0, len(cands), chunk_size):
@@ -195,15 +134,15 @@ def export_agent_chunks(cfg, chunk_size: int, limit: int | None = None, tag: str
             L.append(f"Term: `{c['value']}`  \nKind: {c['kind']}/{c['subtype']}\n\nSentences:\n")
             L += [f"[m{i}] ({m['doc_id'][len(root):]}) {m['sentence']}" for i, m in enumerate(c["mentions"], 1)]
             L.append("")
-        (d / f"{name}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+        (d / f"{name}.md").write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
         names.append(name)
-    (d / "candidate_ids.json").write_text(json.dumps([c["candidate_id"] for c in cands]), encoding="utf-8")
+    (d / "candidate_ids.json").write_text(json.dumps([c["candidate_id"] for c in cands]), encoding="utf-8", newline="\n")
     return names
 
 
-def import_agent_answers(cfg, tag: str = "full") -> dict:
-    """Validate agent JSONL answers, convert to results format, then apply_results()."""
-    d = cfg.path("interim") / AGENT_DIR / tag
+def import_agent_answers(cfg) -> dict:
+    """Validate the stored agent answers, convert them to results format, then apply_results()."""
+    d = agent_dir(cfg)
     expected = json.loads((d / "candidate_ids.json").read_text(encoding="utf-8"))
     cands = {c["candidate_id"]: c for c in _read(cfg.path("interim") / "fact_candidates.jsonl")}
     rows, problems = {}, []
@@ -226,23 +165,18 @@ def import_agent_answers(cfg, tag: str = "full") -> dict:
                 problems.append(f"{p.name}:{i}: duplicate {cid}")
             rows[cid] = a
     missing = [c for c in expected if c not in rows]
-    res = cfg.path("interim") / "llm" / f"7.2_confirm_agent_{tag}.results.jsonl"
+    res = cfg.path("interim") / "llm" / "7.2_confirm_agent_full.results.jsonl"
     res.parent.mkdir(parents=True, exist_ok=True)
+    label = cfg["llm"]["generator_label"]
     with res.open("w", encoding="utf-8", newline="\n") as f:
         for cid in expected:
             if cid in rows:
                 f.write(json.dumps({"custom_id": cid, "type": "succeeded", "stop_reason": "end_turn",
-                                    "model": AGENT_MODEL_LABEL, "text": json.dumps(rows[cid], ensure_ascii=False)},
+                                    "model": label, "text": json.dumps(rows[cid], ensure_ascii=False)},
                                    ensure_ascii=False) + "\n")
     out = {"answered": len(rows), "expected": len(expected), "missing": missing[:20], "n_missing": len(missing),
            "problems": problems[:20], "n_problems": len(problems)}
-    if tag == "full":
-        out.update(apply_results(cfg, [cands[c] for c in expected], res))
-    else:  # pilot: summary only, does not write target_facts.jsonl
-        ans = [json.loads(l)["text"] for l in res.open(encoding="utf-8")]
-        ans = [json.loads(a) for a in ans]
-        out["pilot_is_fact"] = sum(a["is_changeable_fact"] for a in ans)
-        out["pilot_fact_types"] = dict(Counter(a["fact_type"] for a in ans if a["is_changeable_fact"]))
+    out.update(apply_results(cfg, [cands[c] for c in expected], res))
     return out
 
 

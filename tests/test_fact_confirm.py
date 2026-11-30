@@ -2,9 +2,8 @@ import json
 
 import pytest
 
-from kmsdata import llm
 from kmsdata.config import load_config
-from kmsdata.fact_confirm import apply_results, build_requests
+from kmsdata.fact_confirm import apply_results
 
 
 def _cand(cid, n_docs):
@@ -28,13 +27,6 @@ def cfg(tmp_path, monkeypatch):
     return c2
 
 
-def test_requests_use_generator_model_and_schema(cfg):
-    r = build_requests(cfg, [_cand("c1", 3)])[0]
-    assert r["custom_id"] == "c1"
-    assert r["params"]["model"] == cfg["llm"]["generator_model"]
-    assert r["params"]["output_config"]["format"]["type"] == "json_schema"
-    assert "[m1]" in r["params"]["messages"][0]["content"]
-
 
 def test_apply_results_filters(cfg, tmp_path):
     cfg["facts"]["min_docs_confirmed"] = 3
@@ -53,12 +45,6 @@ def test_apply_results_filters(cfg, tmp_path):
     facts = [json.loads(l) for l in (tmp_path / "interim" / "target_facts.jsonl").open(encoding="utf-8")]
     assert facts[0]["n_docs"] == 3 and facts[0]["n_mentions_dropped"] == 1
 
-
-def test_budget_refuses_oversized_batch(cfg):
-    cfg["llm"]["budget_usd"] = 0.01
-    reqs = build_requests(cfg, [_cand(f"c{i}", 3) for i in range(5)])
-    with pytest.raises(llm.BudgetExceeded):
-        llm.submit_batch(cfg, "test", reqs, expected_output=700)
 
 
 def test_dedupe_merges_overlapping_facts():

@@ -5,7 +5,10 @@ seed: 13
 
 paths:
   raw: data/raw
+  # regenerable scratch (never committed)
   interim: data/interim
+  # LLM / agent / Codex outputs that cannot be regenerated (committed)
+  llm_outputs: data/llm_outputs
   processed: data/processed
   reports: reports
   annotation: annotation
@@ -94,28 +97,13 @@ facts:
   # facts whose mention units overlap at least this much are merged as duplicates
   merge_jaccard: 0.5
 
-# Phase 7 LLM settings. Approved 2026-11-30: generator = Claude Sonnet 5.5.
-# The API key is read from the environment only (ANTHROPIC_API_KEY or an `ant auth login`
-# profile); it is never written to config, logs or data files.
+# Phase 7 model labels written into the records. No API was called: 7.2/7.3 were answered by Claude
+# Sonnet sub-agents in Claude Code, and 7.4 by OpenAI Codex (researcher, 2026-11-30). Their outputs are
+# stored in data/llm_outputs/ and replayed by `build-all`.
 llm:
-  generator_model: claude-sonnet-5-5
-  # 7.4 blind check: should differ from the generator. Done in OpenAI Codex (researcher, 2026-11-30);
-  # the exact model version was not recorded.
-  checker_model: null
+  generator_label: "claude-sonnet (Claude Code subagent)"
+  # 7.4 blind check; the exact Codex model version was not recorded
   checker_label: "codex (model not recorded)"
-  use_batch_api: true
-  effort: medium
-  # hard ceiling across all Phase 7 LLM calls; a batch is not submitted if its worst case
-  # (max_tokens on every request) would exceed what is left
-  budget_usd: 50
-  # USD per million tokens, Anthropic list prices cached 2026-11-03
-  prices:
-    claude-sonnet-5-5: {input: 2.0, output: 10.0}
-    claude-opus-5-5: {input: 4.0, output: 20.0}
-    claude-haiku-5-5: {input: 0.10, output: 0.50}
-  batch_discount: 0.5
-  max_tokens:
-    confirm: 4000
 
 annotation:
   n_events: 150

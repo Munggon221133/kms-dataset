@@ -23,8 +23,8 @@ uv run pytest               # tests
 ```
 
 `build-all` makes no LLM calls and asks no reviewers. The LLM, Codex and human answers it needs are stored
-in the repository (`data/interim/llm*`, `annotation/`), and the steps that used them are rebuilt from
-those files. Running it twice gives byte-identical files; checksums are in `data/processed/MANIFEST.json`.
+in the repository (`data/llm_outputs/`, `annotation/`), and the steps that used them are rebuilt from
+those files. `data/interim/` is local scratch that `build-all` recreates; it is not tracked. Running it twice gives byte-identical files; checksums are in `data/processed/MANIFEST.json`.
 
 Single phases: `explore`, `parse`, `graph`, `events`, `facts`, `mislabel`, `external`, `splits`.
 To get the corpus graph at any commit, for example a replay checkpoint:
@@ -35,7 +35,8 @@ uv run kmsdata materialize --sha <commit-sha>
 
 Commands that are **not** part of `build-all`, because they need people or LLMs or would overwrite
 stored work: `annotate-build`, `annotate-import`, `annotate-human-check`, `annotate-compare`,
-`review-page`, `import-batch02`, `facts-confirm`.
+`review-page`, `import-batch02`. One-off generators that would overwrite stored work refuse to run
+unless given `--force`.
 
 ## Experiment set as plain folders
 

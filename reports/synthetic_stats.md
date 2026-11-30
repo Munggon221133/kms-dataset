@@ -2,7 +2,7 @@
 
 Generator: Claude Sonnet sub-agents in Claude Code (prompt `prompts/trigger_generate_v1.md`), 25 agents
 of 5–6 facts each, plus a 3-fact pilot. Sub-agent tokens: about 2.5M. Work folders:
-`data/interim/llm_agent/7.3/full/<fact_id>/`.
+`data/llm_outputs/7.3_triggers/<fact_id>/` (pilot folders were deleted in v0.2).
 
 ## Output
 

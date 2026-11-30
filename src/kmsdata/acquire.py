@@ -72,7 +72,7 @@ def acquire_zenodo(cfg: Config, name: str) -> dict:
     rec = requests.get(f"https://zenodo.org/api/records/{src['zenodo_record']}", timeout=60)
     rec.raise_for_status()
     meta = rec.json()
-    (dest / "zenodo_record.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    (dest / "zenodo_record.json").write_text(json.dumps(meta, indent=2), encoding="utf-8", newline="\n")
     for f in meta.get("files", []):
         target = dest / f["key"]
         expected = f.get("checksum", "")  # "md5:<hex>"
@@ -120,7 +120,7 @@ def run(cfg: Config, only: list[str] | None = None) -> dict:
         except Exception as e:  # noqa: BLE001 - Phase 1 must report, not hide, failures
             errors[name] = repr(e)
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
-    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
 
     lock = cfg.read_lock()
     for name, entry in manifest.items():

@@ -18,7 +18,7 @@ from pathlib import Path
 
 from . import mdtext
 from .corpus import load_corpus, ls_tree, read_blobs
-from .explore import GLOSSARY_DIR, Resolver, build_url_index, load_redirects, static_doc_prefixes
+from .links import GLOSSARY_DIR, Resolver, build_url_index, load_redirects, static_doc_prefixes
 from .graph import extract_links, reference_defs
 
 ANSWERS = ("yes", "no", "unsure")
@@ -124,7 +124,7 @@ def item_id(event_id: str, doc_id: str) -> str:
     return hashlib.sha256(f"{event_id}|{doc_id}".encode()).hexdigest()[:10]
 
 
-def build_batch(cfg, batch: str = "batch_01") -> dict:
+def build_batch(cfg, batch: str = "batch_01", force: bool = False) -> dict:
     import tiktoken
 
     from .parse import load_i18n, parse_document
@@ -133,6 +133,8 @@ def build_batch(cfg, batch: str = "batch_01") -> dict:
     root = cfg["explore"]["docs_root"]
     out_dir = cfg.path("annotation") / batch
     key_dir = cfg.path("annotation") / f"{batch}_key"
+    if (out_dir / "events").exists() and any((out_dir / "events").iterdir()) and not force:
+        raise FileExistsError(f"{out_dir} already holds review files (and maybe answers); use --force to overwrite")
     (out_dir / "events").mkdir(parents=True, exist_ok=True)
     key_dir.mkdir(parents=True, exist_ok=True)
 
@@ -179,7 +181,7 @@ def build_batch(cfg, batch: str = "batch_01") -> dict:
                   "<details><summary>Show document</summary>\n", fenced(text, "markdown"), "</details>\n"]
             items.append({"item_id": iid, "event_no": no, "event_id": e["event_id"], "doc_id": d})
             key.append({"item_id": iid, "event_id": e["event_id"], "doc_id": d, "role": role})
-        (out_dir / "events" / f"{no:03d}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+        (out_dir / "events" / f"{no:03d}.md").write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
 
     with (out_dir / "answers_template.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
@@ -306,7 +308,7 @@ def import_batch(cfg, batch: str, answer_files: list[Path], kind: str = "human")
     write_jsonl(path, events)
     qkey = "quality" if kind == "human" else "llm_quality"
     res["event_quality"] = dict(Counter(e["gold_impact"].get(qkey, "unreviewed") for e in events))
-    (cfg.path("reports") / f"annotation_{batch}{suffix}.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+    (cfg.path("reports") / f"annotation_{batch}{suffix}.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8", newline="\n")
     return res
 
 
@@ -357,7 +359,8 @@ def merge_reviewer(cfg, batch: str, reviewer: str) -> tuple[Path, dict]:
 
 # ------------------------------------------------------------------ human spot-check of LLM labels
 
-def build_human_check(cfg, src: str = "batch_01", dst: str = "batch_01h", per_stratum: int = 10) -> dict:
+def build_human_check(cfg, src: str = "batch_01", dst: str = "batch_01h", per_stratum: int = 10,
+                      force: bool = False) -> dict:
     """Pick events reviewed by the LLM reviewers, equally from llm_quality gold / rejected / silver,
     and copy their (blind) review files into annotation/<dst>/ with an answer sheet and a key.
 
@@ -367,6 +370,8 @@ def build_human_check(cfg, src: str = "batch_01", dst: str = "batch_01h", per_st
     import shutil
 
     ann = cfg.path("annotation")
+    if (ann / dst / "events").exists() and any((ann / dst / "events").iterdir()) and not force:
+        raise FileExistsError(f"{ann / dst} already holds review files (and maybe answers); use --force to overwrite")
     items = _read(ann / src / "items.jsonl")
     key = {k["item_id"]: k for k in _read(ann / f"{src}_key" / "key.jsonl")}
     events = {e["event_id"]: e for e in _read(cfg.path("processed") / "k8s" / "events.jsonl")}
@@ -436,5 +441,5 @@ def compare_human_llm(cfg, human_batch: str = "batch_01h", llm_batch: str = "bat
     pairs = Counter((verdict(v["h"]), verdict(v["l"])) for v in ev.values())
     res["event_verdict_human_x_llm"] = {f"{h}|{l}": n for (h, l), n in sorted(pairs.items())}
     res["event_verdict_agreement"] = sum(n for (h, l), n in pairs.items() if h == l) / max(1, sum(pairs.values()))
-    (cfg.path("reports") / f"compare_{human_batch}_vs_llm.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+    (cfg.path("reports") / f"compare_{human_batch}_vs_llm.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8", newline="\n")
     return res

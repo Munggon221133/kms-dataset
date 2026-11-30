@@ -1,5 +1,5 @@
 from kmsdata import mdtext
-from kmsdata.explore import Resolver
+from kmsdata.links import Resolver
 
 
 def test_split_front_matter():

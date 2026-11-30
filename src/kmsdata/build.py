@@ -29,7 +29,7 @@ def rebuild_synthetic(cfg) -> dict:
     all_path = cfg.path("interim") / "synthetic_events_all.jsonl"
     if all_path.exists():
         all_path.unlink()  # import_check prefers this file; start from the agent outputs instead
-    synth.write_synthetic_events(cfg, "full")
+    synth.write_synthetic_events(cfg)
     r = synth.import_check(cfg, cfg["llm"]["checker_label"])
     answers = sorted(p for p in (cfg.path("annotation") / "batch_02").glob("answers_*.csv")
                      if p.name != "answers_template.csv")
@@ -46,7 +46,7 @@ def build_all(cfg) -> dict:
     _step(log, "graph (Phase 4)", lambda: graph_run.run(cfg))
     _step(log, "events (Phase 5, re-applies stored Phase 6 labels)", lambda: events.run(cfg))
     _step(log, "fact candidates (7.1)", lambda: facts.run(cfg))
-    _step(log, "target facts from stored 7.2 answers", lambda: fact_confirm.import_agent_answers(cfg, "full"))
+    _step(log, "target facts from stored 7.2 answers", lambda: fact_confirm.import_agent_answers(cfg))
     _step(log, "synthetic events from stored 7.3/7.4/7.5 outputs", lambda: rebuild_synthetic(cfg))
     _step(log, "mislabel variants (Phase 8)", lambda: mislabel.run(cfg))
     _step(log, "external datasets (Phase 9)", lambda: external.run(cfg))
@@ -86,7 +86,7 @@ def final_stats(cfg) -> Path:
     import platform
     from importlib import metadata
 
-    from .explore import _table
+    from .reporting import table
 
     root = cfg.path("processed")
     lists = json.loads((root / "k8s" / "splits.json").read_text(encoding="utf-8"))
@@ -119,17 +119,17 @@ def final_stats(cfg) -> Path:
     syn = [json.loads(l) for l in (root / "k8s" / "synthetic_events.jsonl").open(encoding="utf-8")]
     ev = [json.loads(l) for l in (root / "k8s" / "events.jsonl").open(encoding="utf-8")]
     from collections import Counter
-    pk = ["pydantic", "pyyaml", "typer", "markdown-it-py", "tiktoken", "anthropic", "huggingface-hub", "requests"]
+    pk = ["pydantic", "pyyaml", "typer", "markdown-it-py", "tiktoken", "huggingface-hub", "requests", "matplotlib"]
     vers = {p: metadata.version(p) for p in pk}
     L = ["# Final statistics (v0.1)\n",
          f"T0 `{cfg['sources']['k8s']['t0_sha']}` ({cfg['sources']['k8s']['t0_date']}), end "
          f"`{cfg['sources']['k8s']['end_sha']}`, seed {cfg.seed}, split time cut {lists['meta']['time_cut']}.\n",
          "## Records per file and split\n",
-         _table(["file", "records", "dev", "test", "note"], rows) + "\n",
+         table(["file", "records", "dev", "test", "note"], rows) + "\n",
          "## Labels\n",
-         _table(["git event quality", "events"], sorted(Counter(e["gold_impact"]["quality"] for e in ev).items())) + "\n",
-         _table(["git event llm_quality", "events"], sorted(Counter(e["gold_impact"].get("llm_quality", "not reviewed") for e in ev).items())) + "\n",
-         _table(["synthetic label", "events", "human_verified"],
+         table(["git event quality", "events"], sorted(Counter(e["gold_impact"]["quality"] for e in ev).items())) + "\n",
+         table(["git event llm_quality", "events"], sorted(Counter(e["gold_impact"].get("llm_quality", "not reviewed") for e in ev).items())) + "\n",
+         table(["synthetic label", "events", "human_verified"],
                 [[lab, sum(e["change_label"] == lab for e in syn), sum(e["change_label"] == lab and e["human_verified"] for e in syn)]
                  for lab in ("additive", "superseding", "conflicting")]) + "\n",
          "## Software\n",

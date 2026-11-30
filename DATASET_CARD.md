@@ -36,7 +36,10 @@ changes. Other attributions are in `DATA_LICENSES.md`.
 ## How it was built
 
 All steps are deterministic unless marked as LLM or human. Run `kmsdata build-all` to rebuild every
-output from `data/raw/` and the stored LLM and human answers; no model calls are made.
+output from `data/raw/` and the stored LLM and human answers; no model calls are made. The LLM, agent
+and Codex outputs, which cannot be regenerated, are in `data/llm_outputs/` (`7.2_fact_confirm/`,
+`7.3_triggers/`, `7.4_blind_check/`); human answers are in `annotation/`. `prompts/codex_*.md` still name
+the old `data/interim/llm_agent/` paths, as the record of the prompts that were given.
 
 1. **Scope** (decided by the researcher after the Phase 2 exploration): only narrative pages. Generated
    API, config and CLI references, feature-gate pages, the glossary and the metrics list are excluded.

@@ -1,8 +1,0 @@
-{
-  "fact_id": "fact-2a854cfa8c839c7e",
-  "old_value": "use verb",
-  "superseding": {"new_value": "admit verb", "effective": "Kubernetes v1.21"},
-  "conflicting": {"new_value": "bind verb"},
-  "additive": {"new_information": "Explains scoping the use verb with resourceNames, tiered ClusterRoles, policy selection order, and troubleshooting and auditing of policy access."},
-  "notes": ""
-}

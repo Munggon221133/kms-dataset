@@ -29,10 +29,5 @@ def head_sha(repo: Path, ref: str = "HEAD") -> str:
     return git(repo, "rev-parse", ref).strip()
 
 
-def ls_files(repo: Path, sha: str, prefix: str) -> list[str]:
-    out = git(repo, "ls-tree", "-r", "--name-only", sha, "--", prefix)
-    return [line for line in out.splitlines() if line]
-
-
 def show_file(repo: Path, sha: str, path: str) -> str:
     return git(repo, "show", f"{sha}:{path}")

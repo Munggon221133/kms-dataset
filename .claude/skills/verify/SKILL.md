@@ -24,9 +24,10 @@ Pass condition: `manifest_sha256` matches `data/processed/MANIFEST.json` as comm
   with `git checkout -- .` once that diff is empty.
 - `build-all` finds human answer sheets by pattern (`annotation/batch_02/answers_*.csv`, excluding the
   template). An extra CSV in that folder counts as one more reviewer.
-- Never run `annotate-build` or `synth.export_check` to check something: they delete and regenerate
-  review folders, and the 7.4 folder holds the stored Codex answers.
-- Import commands with a missing file exit 1 with a raw `FileNotFoundError` traceback.
+- Never run `annotate-build --force` or `synth.export_check(force=True)` to check something: they delete
+  and regenerate review folders, and `data/llm_outputs/7.4_blind_check/` holds the stored Codex answers.
+  Without `--force` they refuse when the output exists, which is a safe probe.
+- Import commands with a missing file exit 2 with a one-line `answer file not found` error.
 
 ## Narrow checks
 
