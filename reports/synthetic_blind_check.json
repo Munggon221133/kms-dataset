@@ -43,10 +43,28 @@
     "superseding|unrelated": 15
   },
   "low_confidence": 1,
-  "kept": 315,
+  "cross_type": {
+    "checker": "claude-sonnet-5-5 (Claude Sonnet 5.5), prompt claude_7.4x_check_v1, 2026-12-01",
+    "answered": 247,
+    "expected": 247,
+    "problems": {
+      "unknown": 0,
+      "invalid": 0,
+      "duplicate": 0
+    },
+    "confusion_intended_x_blind": {
+      "conflicting|additive": 14,
+      "conflicting|conflicting": 96,
+      "conflicting|unrelated": 13,
+      "superseding|additive": 1,
+      "superseding|superseding": 122,
+      "superseding|unrelated": 1
+    }
+  },
+  "kept": 533,
   "kept_by_label": {
     "additive": 116,
-    "superseding": 97,
-    "conflicting": 102
+    "superseding": 219,
+    "conflicting": 198
   }
 }

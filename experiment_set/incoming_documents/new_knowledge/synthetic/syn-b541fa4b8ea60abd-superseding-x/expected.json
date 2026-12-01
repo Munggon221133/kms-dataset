@@ -1,0 +1,39 @@
+{
+ "event_id": "syn-b541fa4b8ea60abd-superseding-x",
+ "source": "synthetic",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (existing_knowledge_base/ as provided)",
+ "document_path_in_kb": "existing_knowledge_base/contribute/new-content/synthetic-b541fa4b8ea60abd-superseding-x.md",
+ "expected_classification": "superseding",
+ "fact": {
+  "statement": "The Kubernetes Slack channel for docs questions is #sig-docs.",
+  "old_value": "#sig-docs",
+  "new_value": "#docs-help"
+ },
+ "must_flag_documents": [
+  "existing_knowledge_base/contribute/_index.md",
+  "existing_knowledge_base/contribute/advanced.md",
+  "existing_knowledge_base/contribute/new-content/new-features.md",
+  "existing_knowledge_base/contribute/new-content/open-a-pr.md",
+  "existing_knowledge_base/contribute/new-content/overview.md",
+  "existing_knowledge_base/contribute/review/for-approvers.md"
+ ],
+ "must_flag_units": [
+  "content/en/docs/contribute/_index.md#get-involved-with-sig-docs#l3",
+  "content/en/docs/contribute/advanced.md#propose-improvements#p2",
+  "content/en/docs/contribute/new-content/new-features.md#for-developers-or-other-sig-members/pr-ready-for-review#p2",
+  "content/en/docs/contribute/new-content/new-features.md#for-documentation-contributors#p2",
+  "content/en/docs/contribute/new-content/open-a-pr.md#changes-using-github/addressing-feedback-in-github#p4",
+  "content/en/docs/contribute/new-content/open-a-pr.md#work-from-a-local-fork/addressing-feedback-locally/merge-conflicts-and-rebasing#p1",
+  "content/en/docs/contribute/new-content/open-a-pr.md#work-from-a-local-fork/create-a-branch#l2",
+  "content/en/docs/contribute/new-content/open-a-pr.md#work-from-a-local-fork/squashing-commits#p1",
+  "content/en/docs/contribute/new-content/overview.md#before-you-begin/choose-which-git-branch-to-use#p3",
+  "content/en/docs/contribute/review/for-approvers.md#triage-and-categorize-issues/triaging-an-issue#p6"
+ ],
+ "related_units_not_to_change": [],
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "openai",
+ "variant": "cross_type"
+}

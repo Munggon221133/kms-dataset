@@ -15,13 +15,13 @@ T0 `40728c2fbabd5facf6dae3028cb9aca0ed37e211` (2021-01-01T00:00:00Z), end `1d3e6
 | `k8s/events_single.jsonl` | 2349 | 714 | 1635 | rebuilt by `kmsdata parse/graph/events`, not committed |
 | `k8s/link_masks.jsonl` | 388 | 111 | 277 |  |
 | `k8s/link_masks_no_anchor.jsonl` | 388 | 111 | 277 |  |
-| `k8s/mislabel_variants/rate_10.jsonl` | 709 |  |  |  |
-| `k8s/mislabel_variants/rate_25.jsonl` | 709 |  |  |  |
-| `k8s/mislabel_variants/rate_50.jsonl` | 709 |  |  |  |
+| `k8s/mislabel_variants/rate_10.jsonl` | 927 |  |  |  |
+| `k8s/mislabel_variants/rate_25.jsonl` | 927 |  |  |  |
+| `k8s/mislabel_variants/rate_50.jsonl` | 927 |  |  |  |
 | `k8s/renames.jsonl` | 710 |  |  |  |
 | `k8s/replay/checkpoints.jsonl` | 54 |  |  |  |
 | `k8s/replay/sequence.jsonl` | 2647 |  |  |  |
-| `k8s/synthetic_events.jsonl` | 315 | 88 | 227 |  |
+| `k8s/synthetic_events.jsonl` | 533 | 145 | 388 |  |
 | `k8s/units.jsonl` | 19433 |  |  | rebuilt by `kmsdata parse/graph/events`, not committed |
 | `text2kgbench/sample.jsonl` | 500 | 145 | 355 |  |
 | `wikicontradict/pairs.jsonl` | 253 | 63 | 190 |  |
@@ -44,8 +44,8 @@ T0 `40728c2fbabd5facf6dae3028cb9aca0ed37e211` (2021-01-01T00:00:00Z), end `1d3e6
 | synthetic label | events | human_verified |
 | --- | --- | --- |
 | additive | 116 | 16 |
-| superseding | 97 | 16 |
-| conflicting | 102 | 16 |
+| superseding | 219 | 16 |
+| conflicting | 198 | 16 |
 
 ### Synthetic label × declared document type
 
@@ -54,10 +54,10 @@ If a label sits in only one column, the document type alone gives it away (revie
 | label | new_knowledge | existing_knowledge_update |
 | --- | --- | --- |
 | additive | 116 | 0 |
-| superseding | 0 | 97 |
-| conflicting | 102 | 0 |
+| superseding | 122 | 97 |
+| conflicting | 102 | 96 |
 
-Type-only baseline (predict the majority label for each declared type, read no content): accuracy 0.676; superseding recall 1.000, precision 1.000.
+Type-only baseline (predict the majority label for each declared type, read no content): accuracy 0.411; superseding recall 1.000, precision 0.411.
 
 ## Software
 

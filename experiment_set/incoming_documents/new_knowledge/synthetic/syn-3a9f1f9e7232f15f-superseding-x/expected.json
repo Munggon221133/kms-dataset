@@ -1,0 +1,29 @@
+{
+ "event_id": "syn-3a9f1f9e7232f15f-superseding-x",
+ "source": "synthetic",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (existing_knowledge_base/ as provided)",
+ "document_path_in_kb": "existing_knowledge_base/concepts/configuration/synthetic-3a9f1f9e7232f15f-superseding-x.md",
+ "expected_classification": "superseding",
+ "fact": {
+  "statement": "Each ConfigMap or Secret to use must be referred to in .spec.volumes, with one entry needed per object.",
+  "old_value": ".spec.volumes",
+  "new_value": ".spec.volumeSources"
+ },
+ "must_flag_documents": [
+  "existing_knowledge_base/concepts/configuration/configmap.md",
+  "existing_knowledge_base/concepts/configuration/secret.md"
+ ],
+ "must_flag_units": [
+  "content/en/docs/concepts/configuration/configmap.md#using-configmaps/using-configmaps-as-files-from-a-pod#p5",
+  "content/en/docs/concepts/configuration/configmap.md#using-configmaps/using-configmaps-as-files-from-a-pod#p6",
+  "content/en/docs/concepts/configuration/secret.md#using-secrets/using-secrets-as-files-from-a-pod#p5",
+  "content/en/docs/concepts/configuration/secret.md#using-secrets/using-secrets-as-files-from-a-pod#p6"
+ ],
+ "related_units_not_to_change": [],
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "openai",
+ "variant": "cross_type"
+}

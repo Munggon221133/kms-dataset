@@ -107,7 +107,7 @@ llm:
   # v0.2 cross-type triggers (7.3x) come from a non-Claude model, whose exact name and version are stored
   # per fact in data/llm_outputs/7.3x_triggers/<fact>/meta.json (generator_model). Their blind check (7.4x)
   # uses a Claude model, i.e. a family other than the generator's. Set the exact version here when it runs.
-  crosstype_checker_label: "claude (version to be recorded)"
+  crosstype_checker_label: "claude-sonnet-5-5 (Claude Sonnet 5.5), prompt claude_7.4x_check_v1, 2026-12-01"
 
 synthetic:
   # triggers longer than this (tokens) stay in synthetic_events.jsonl but are left out of experiment_set/;

@@ -8,9 +8,9 @@ Strata are (source, true declared_type, change_label), so every flip direction a
 
 | rate | events | flipped | actual rate | within 1 pp |
 | --- | --- | --- | --- | --- |
-| 0.1 | 709 | 71 | 0.1001 | True |
-| 0.25 | 709 | 177 | 0.2496 | True |
-| 0.5 | 709 | 354 | 0.4993 | True |
+| 0.1 | 927 | 93 | 0.1003 | True |
+| 0.25 | 927 | 232 | 0.2503 | True |
+| 0.5 | 927 | 464 | 0.5005 | True |
 
 Nested across rates: **True**. Re-running with the same seed gives identical files (checked by test).
 
@@ -20,9 +20,11 @@ Nested across rates: **True**. Re-running with the same seed gives identical fil
 | --- | --- | --- | --- |
 | git\|existing_knowledge_update\|git | 33/328 | 82/328 | 164/328 |
 | git\|new_knowledge\|git | 6/66 | 17/66 | 33/66 |
-| synthetic\|existing_knowledge_update\|superseding | 10/97 | 24/97 | 48/97 |
+| synthetic\|existing_knowledge_update\|conflicting | 10/96 | 24/96 | 48/96 |
+| synthetic\|existing_knowledge_update\|superseding | 10/97 | 24/97 | 49/97 |
 | synthetic\|new_knowledge\|additive | 12/116 | 29/116 | 58/116 |
-| synthetic\|new_knowledge\|conflicting | 10/102 | 25/102 | 51/102 |
+| synthetic\|new_knowledge\|conflicting | 10/102 | 26/102 | 51/102 |
+| synthetic\|new_knowledge\|superseding | 12/122 | 30/122 | 61/122 |
 
 Notes:
 

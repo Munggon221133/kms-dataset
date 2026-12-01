@@ -26,9 +26,9 @@ later state of the docs are in `../experiment_set_replay/` (see its README) and 
 
 | Folder | Documents | Expected classification | dev / test |
 | --- | --- | --- | --- |
-| `incoming_documents/new_knowledge/synthetic/` | 218 | additive 116, conflicting 102 | 61 / 157 |
+| `incoming_documents/new_knowledge/synthetic/` | 340 | additive 116, conflicting 102, superseding 122 | 95 / 245 |
 | `incoming_documents/new_knowledge/git/` | 4 | — | 3 / 1 |
-| `incoming_documents/existing_knowledge_update/synthetic/` | 95 | superseding 95 | 26 / 69 |
+| `incoming_documents/existing_knowledge_update/synthetic/` | 191 | conflicting 96, superseding 95 | 49 / 142 |
 | `incoming_documents/existing_knowledge_update/git/` | 6 | — | 6 / 0 |
 
 ## How to run one test
