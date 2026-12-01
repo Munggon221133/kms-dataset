@@ -73,8 +73,8 @@ This feature depends on the `RootCAConfigMap` feature gate enabled which publish
 1. If the pod does not contain any `imagePullSecrets`, then `imagePullSecrets`
    of the ServiceAccount referenced by `serviceAccountName` are added to the pod.
 1. It adds a `volume` to the pod which contains a token for API access
-   if neither the ServiceAccount `automountServiceAccountToken` nor the Pod's
-   `automountServiceAccountToken` is set to `false`.
+   if neither the ServiceAccount `automountApiToken` nor the Pod's
+   `automountApiToken` is set to `false`.
 1. It adds a `volumeSource` to each container of the pod mounted at
    `/var/run/secrets/kubernetes.io/serviceaccount`, if the previous step has
    created a volume for ServiceAccount token.

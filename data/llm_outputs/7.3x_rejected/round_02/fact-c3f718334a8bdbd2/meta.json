@@ -1,0 +1,1 @@
+{"fact_id":"fact-c3f718334a8bdbd2","old_value":"regardless of their terminating state","conflicting":{"new_value":"only when they are not terminating (serving is identical to ready)"},"superseding":{"new_value":"only while they are not terminating (identical to ready)","effective":"Kubernetes v1.21"},"generator_model":"GPT-6 (Codex), 2026-11-30","notes":""}

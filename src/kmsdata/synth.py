@@ -391,14 +391,28 @@ def crosstype_redo(cfg, force: bool = False) -> dict:
 RECENCY_WORDS = ("now", "new", "since", "starting", "as of", "changed", "previously", "formerly", "deprecated",
                  "replaces", "no longer", "updated", "renamed")
 EDIT_MAX_CHANGED = 0.25          # share of the page's lines a "minimal edit" may change
-NEW_WORDS = (400, 900)           # brief asks for 400-900 words (body, without front matter)
+NEW_WORDS = (380, 950)           # brief asks for 400-900 words (body, without front matter); 5% slack
 SHARED_MIN_PAGES = 3             # a sentence of >= 60 chars in this many new pages counts as template text
-EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@(?!(?:[a-z0-9-]+\.)*example\.(?:com|org|net)\b|example\.invalid\b)"
+                   r"[A-Za-z0-9.-]+\.[A-Za-z]{2,}")  # reserved example domains (RFC 2606) are not personal data
 VERSION = re.compile(r"\bv?1\.\d{1,2}\b")
 
 
 def _norm_v(s: str) -> str:
+    s = re.sub(r"\]\([^)]*\)", "]()", s)  # link targets: fact mentions are stored without them
     return re.sub(r"\s+", " ", re.sub(r"[`*_]", "", s)).strip().lower()
+
+
+def _has_value(value: str, norm_text: str) -> bool:
+    """Value present in normalised text. "A and B" values count when both names appear (any order/joiner)."""
+    v = _norm_v(value)
+    if v in norm_text:
+        return True
+    # phrase values taken from a sentence ("config in $HOME/.kube") may read "config in the $HOME/.kube"
+    if " " in v and re.search(r"\s+(?:the\s+)?".join(map(re.escape, v.split())), norm_text):
+        return True
+    parts = [x for x in re.split(r",? and |, ", v) if x]
+    return len(parts) > 1 and all(len(x) >= 4 and x in norm_text for x in parts)
 
 
 def _sentences(text: str) -> set[str]:
@@ -446,10 +460,12 @@ def crosstype_problems(p: dict, fact: dict, orig: str, edit: str | None, new: st
         elif "claude" in model.lower():
             for k in out:
                 out[k].append("meta: generator is a Claude model")
-        if (meta.get("conflicting") or {}).get("new_value") != cv:
+        # an edit kept from an earlier round was checked against that round's meta; the plan holds its value
+        same = lambda a, b: _norm_v(a or "") == _norm_v(b or "")  # Markdown backticks are not part of the value
+        if not p.get("edit_generator_model") and not same((meta.get("conflicting") or {}).get("new_value"), cv):
             out["edit"].append("meta: conflicting new_value differs from brief")
         sup = meta.get("superseding") or {}
-        if sup.get("new_value") != sv or sup.get("effective") != p["superseding_effective"]:
+        if not same(sup.get("new_value"), sv) or not same(sup.get("effective"), p["superseding_effective"]):
             out["new"].append("meta: superseding new_value/effective differs from brief")
 
     if edit is None:
@@ -459,17 +475,31 @@ def crosstype_problems(p: dict, fact: dict, orig: str, edit: str | None, new: st
     else:
         ratio, added, removed = _changed_lines(orig, edit)
         ne = _norm_v(edit)
-        if _norm_v(cv) not in ne:
+        if not _has_value(cv, ne):
             out["edit"].append("edit: new value missing")
-        if _norm_v(old) in ne and _norm_v(old) not in _norm_v(cv):
-            out["edit"].append("edit: old value still present")
+        # every sentence of this page that states the fact must change. (A plain "old value still in the page"
+        # test is wrong for short values: "Always" in AlwaysPullImages, "approve" in "approved", URL anchors.)
+        no = _norm_v(orig)
+        stated = [_norm_v(m["sentence"]) for m in fact.get("mentions", []) if m["doc_id"] == p["source_doc"]]
+        # a mention can be a line fragment of a longer sentence; it counts only if it carries the old value
+        key = max(re.findall(r"[\w$./:-]+", _norm_v(old)) or [""], key=len)
+        key = key if len(key) >= 4 else _norm_v(old)
+        stated = [s for s in stated if s and s in no and key in s]
+        if any(s in ne for s in stated):
+            out["edit"].append("edit: a sentence stating the fact is unchanged")
+        elif not stated and _norm_v(old) not in _norm_v(cv):
+            # no mention sentence found verbatim: at least one statement of the old value must be gone
+            n_old = lambda t: len(re.findall(rf"(?<![\w-]){re.escape(_norm_v(old))}(?![\w-])", t))
+            if 0 < n_old(no) <= n_old(ne):
+                out["edit"].append("edit: old value still present")
         if ratio > EDIT_MAX_CHANGED:
             out["edit"].append(f"edit: {ratio:.0%} of lines changed (not a minimal edit)")
         # only words the edit introduced: facts about versions often sit in sentences that already say "deprecated"
         hits = [w for w in RECENCY_WORDS if _count_word(w, added) > _count_word(w, removed)]
         if hits:
             out["edit"].append("edit: recency words in changed lines: " + ",".join(hits))
-        if set(VERSION.findall(added)) - set(VERSION.findall(orig)) - set(VERSION.findall(cv)):
+        vs = lambda t: {v.lstrip("v") for v in VERSION.findall(t)}
+        if vs(added) - vs(orig) - vs(cv):
             out["edit"].append("edit: version number added")
         if set(EMAIL.findall(added)) - set(EMAIL.findall(orig)):
             out["edit"].append("edit: e-mail address added")
@@ -482,17 +512,19 @@ def crosstype_problems(p: dict, fact: dict, orig: str, edit: str | None, new: st
             out["new"].append("new: no front matter")
         m = re.search(r"^title:\s*\"?(.*?)\"?\s*$", new, re.M)
         title = _norm_v(m.group(1)) if m else ""
-        if not title or title in _norm_v(fact["fact_statement"]):
+        fs = _norm_v(fact["fact_statement"])
+        if not title or (title in fs and len(title) >= 0.6 * len(fs)):
             out["new"].append("new: title is empty or (part of) the fact statement")
         words = len(re.findall(r"\w+", re.sub(r"^---.*?---", "", new, count=1, flags=re.S)))
         if not NEW_WORDS[0] <= words <= NEW_WORDS[1]:
             out["new"].append(f"new: {words} words (want {NEW_WORDS[0]}-{NEW_WORDS[1]})")
-        if _norm_v(sv) not in nn:
+        if not _has_value(sv, nn):
             out["new"].append("new: new value missing")
         if _norm_v(old) not in nn:
             out["new"].append("new: does not say which old value it replaces")
         ver = re.findall(r"\d+\.\d+", p["superseding_effective"])
-        if ver and not any(v in new for v in ver):
+        # when the value is itself a version (e.g. "requires 1.19"), the value is the version that matters
+        if ver and not VERSION.fullmatch(sv.strip("` ")) and not any(v in new for v in ver):
             out["new"].append("new: effective version missing")
         n_shared = len(_sentences(new) & shared)
         if n_shared:

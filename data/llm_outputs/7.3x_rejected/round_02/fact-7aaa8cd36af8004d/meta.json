@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-7aaa8cd36af8004d",
+  "old_value": "--enable-admission-plugins",
+  "conflicting": {"new_value": "--admission-plugins-list"},
+  "superseding": {"new_value": "--enable-admission-controllers", "effective": "Kubernetes v1.21"},
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}

@@ -1,0 +1,1 @@
+{"fact_id":"fact-c6dd24ec836e5b49","old_value":"fsGroup","conflicting":{"new_value":"ownerGroup"},"superseding":{"new_value":"volumeGroup","effective":"Kubernetes v1.21"},"generator_model":"GPT-6 (Codex), 2026-11-30","notes":""}

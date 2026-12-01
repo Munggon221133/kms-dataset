@@ -34,9 +34,9 @@ there been recent restarts?
 
 Continue debugging depending on the state of the pods.
 
-### My pod stays pending
+### My pod is unschedulable
 
-If a pod is stuck in `Pending` it means that it can not be scheduled onto a
+If a pod is marked `Unschedulable`, it means that it cannot be scheduled onto a
 node. Generally this is because there are insufficient resources of one type or
 another that prevent scheduling. Look at the output of the `kubectl describe
 ...` command above. There should be messages from the scheduler about why it

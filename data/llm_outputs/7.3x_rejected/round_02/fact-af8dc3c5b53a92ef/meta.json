@@ -1,0 +1,1 @@
+{"fact_id":"fact-af8dc3c5b53a92ef","old_value":"kube-dns","conflicting":{"new_value":"coredns"},"superseding":{"new_value":"coredns","effective":"Kubernetes v1.21"},"generator_model":"GPT-6 (Codex), 2026-11-30","notes":""}

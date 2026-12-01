@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-5ee1b425768a5d52",
+  "old_value": "more than one default StorageClass makes PVC without storageClassName fail",
+  "conflicting": {"new_value": "with more than one default StorageClass, a PVC without storageClassName is still created and uses the most recently created default StorageClass"},
+  "superseding": {"new_value": "with more than one default StorageClass, a PVC without storageClassName is created and uses the most recently created default StorageClass", "effective": "Kubernetes v1.21"},
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}

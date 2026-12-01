@@ -48,7 +48,7 @@ management policies to determine some placement preferences on the node.
 The CPU Manager policy is set with the `--cpu-manager-policy` kubelet
 option. There are two supported policies:
 
-* [`none`](#none-policy): the default policy.
+* [`static`](#static-policy): the default policy.
 * [`static`](#static-policy): allows pods with certain resource characteristics to be
   granted increased CPU affinity and exclusivity on the node.
 

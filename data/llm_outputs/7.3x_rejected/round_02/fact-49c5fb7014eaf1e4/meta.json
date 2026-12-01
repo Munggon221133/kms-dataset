@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-49c5fb7014eaf1e4",
+  "old_value": "--token",
+  "conflicting": {"new_value": "--bootstrap-token"},
+  "superseding": {"new_value": "--bootstrap-token", "effective": "Kubernetes v1.21"},
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}

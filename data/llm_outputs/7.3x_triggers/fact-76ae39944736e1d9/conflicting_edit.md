@@ -102,7 +102,7 @@ The three conditions are `ready`, `serving`, and `terminating`.
 
 `ready` is a condition that maps to a Pod's `Ready` condition. A running Pod with the `Ready`
 condition set to `True` should have this EndpointSlice condition also set to `true`. For
-compatibility reasons, `ready` is NEVER `true` when a Pod is terminating. Consumers should refer
+compatibility reasons, `ready` is `true` for a terminating Pod as long as the Pod's Ready condition remains True. Consumers should refer
 to the `serving` condition to inspect the readiness of terminating Pods. The only exception to
 this rule is for Services with `spec.publishNotReadyAddresses` set to `true`. Endpoints for these
 Services will always have the `ready` condition set to `true`.
@@ -117,12 +117,7 @@ the pod is also terminating.
 
 {{< note >}}
 
-Although `serving` is almost identical to `ready`, it was added to prevent break the existing meaning
-of `ready`. It may be unexpected for existing clients if `ready` could be `true` for terminating
-endpoints, since historically terminating endpoints were never included in the Endpoints or
-EndpointSlice API to begin with. For this reason, `ready` is _always_ `false` for terminating
-endpoints, and a new condition `serving` was added in v1.20 so that clients can track readiness
-for terminating pods independent of the existing semantics for `ready`.
+Although `serving` is almost identical to `ready`, it provides a signal for consumers that need to distinguish endpoints that are serving while their Pods terminate. A terminating endpoint can remain ready while the Pod's Ready condition is True. The `serving` condition gives clients a separate way to track readiness during termination alongside `terminating`.
 
 {{< /note >}}
 

@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-3f1389f36916a83c",
+  "old_value": "default",
+  "conflicting": {"new_value": "the service account named after the Pod's namespace"},
+  "superseding": {"new_value": "default-workload", "effective": "Kubernetes v1.21"},
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}

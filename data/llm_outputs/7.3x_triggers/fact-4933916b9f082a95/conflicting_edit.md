@@ -77,12 +77,12 @@ the pod can be scheduled. In most cases, `hostPort` is unnecessary; try using a
 service object to expose your pod. If you do require `hostPort` then you can
 only schedule as many pods as there are nodes in your container cluster.
 
-### My pod stays waiting
+### My pod stays in ContainerCreating
 
-If a pod is stuck in the `Waiting` state, then it has been scheduled to a
+If a pod is stuck in the `ContainerCreating` state, then it has been scheduled to a
 worker node, but it can't run on that machine. Again, the information from
 `kubectl describe ...` should be informative. The most common cause of
-`Waiting` pods is a failure to pull the image. There are three things to check:
+A common reason for a Pod to remain in `ContainerCreating` is a failure to pull the image. There are three things to check:
 
 * Make sure that you have the name of the image correct.
 * Have you pushed the image to the repository?

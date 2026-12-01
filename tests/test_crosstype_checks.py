@@ -41,7 +41,10 @@ def test_edit_checks():
 def test_new_page_checks():
     swapped = NEW.replace("/etc/kubernetes/static-pods", "/etc/kubernetes/pods")
     assert "new: new value missing" in probs(new=swapped)["new"]
-    assert any("title" in r for r in probs(new=NEW.replace("Static Pods with kubeadm", "kubeadm writes static Pod"))["new"])
+    fact_title = NEW.replace("Static Pods with kubeadm", "kubeadm writes static Pod manifests to /etc/kubernetes/manifests")
+    assert any("title" in r for r in probs(new=fact_title)["new"])
+    # a short topic name that happens to occur in the fact sentence is a normal title
+    assert probs(new=NEW.replace("Static Pods with kubeadm", "Static Pod"))["new"] == []
     assert any("words" in r for r in probs(new=NEW.replace(BODY, "short"))["new"])
     wrong_meta = {**META, "superseding": {"new_value": "/etc/kubernetes/pods", "effective": "Kubernetes v1.21"}}
     p = probs(meta=wrong_meta)
@@ -69,3 +72,35 @@ def test_brief_marks_accepted_edit(tmp_path: Path):
     assert "already accepted" in kept and "Edit it in place" not in kept
     for b in (full, kept):
         assert "{" + "superseding_new_value}" not in b and "/etc/kubernetes/static-pods" in b
+
+
+def test_round2_false_positives_fixed():
+    # value inside other words or URL anchors is not a leftover statement of the fact
+    fact = {**FACT, "current_value": "Always", "mentions": []}
+    orig = "---\ntitle: A\n---\n\nThe policy is `Always`.\n\nEnable AlwaysPullImages.\n"
+    edit = orig.replace("`Always`.", "`/etc/kubernetes/pods`.")
+    assert crosstype_problems(PLAN, fact, orig, edit, NEW, META, set())["edit"] == []
+    # a mention sentence that still carries the old value fails
+    fact2 = {**FACT, "mentions": [{"doc_id": "content/en/docs/a.md", "sentence": "Also `/etc/kubernetes/manifests` here."}]}
+    orig2 = ORIG + "\nAlso `/etc/kubernetes/manifests` here.\n"
+    edit2 = orig2.replace("Kubeadm writes manifests to `/etc/kubernetes/manifests`",
+                          "Kubeadm writes manifests to `/etc/kubernetes/pods`")
+    assert "edit: a sentence stating the fact is unchanged" in crosstype_problems(PLAN, fact2, orig2, edit2, NEW, META,
+                                                                                  set())["edit"]
+    # backticks in meta values, reserved example e-mail domains, version-valued facts
+    meta = {**META, "conflicting": {"new_value": "`/etc/kubernetes/pods`"}}
+    assert probs(meta=meta)["edit"] == []
+    assert probs(new=NEW + "\nkubectl --as=user@example.invalid get pods\n")["new"] == []
+    assert any("e-mail" in r for r in probs(new=NEW + "\nWrite to someone@corp.io\n")["new"])
+
+
+def test_compound_value_any_order():
+    from kmsdata.synth import _has_value, _norm_v
+    assert _has_value("a-critical and b-critical", _norm_v("use `b-critical` or `a-critical`"))
+    assert not _has_value("a-critical and b-critical", _norm_v("use `a-critical` only"))
+
+
+def test_phrase_value_with_article():
+    from kmsdata.synth import _has_value, _norm_v
+    assert _has_value("config in $HOME/.config/kube", _norm_v("a file named `config` in the `$HOME/.config/kube` dir"))
+    assert not _has_value("config in $HOME/.config/kube", _norm_v("a file named `config` in the `$HOME/.kube` dir"))

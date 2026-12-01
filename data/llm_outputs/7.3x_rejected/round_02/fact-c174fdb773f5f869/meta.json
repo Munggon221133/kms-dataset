@@ -1,0 +1,1 @@
+{"fact_id":"fact-c174fdb773f5f869","old_value":"--resolv-conf","conflicting":{"new_value":"--dns-resolv-path"},"superseding":{"new_value":"--resolver-config","effective":"Kubernetes v1.21"},"generator_model":"GPT-6 (Codex), 2026-11-30","notes":""}

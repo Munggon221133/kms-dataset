@@ -1,0 +1,1 @@
+{"fact_id":"fact-e8cde694936386d4","old_value":"admin.conf","conflicting":{"new_value":"kubectl.conf"},"superseding":{"new_value":"cluster-admin.conf","effective":"Kubernetes v1.21"},"generator_model":"GPT-6 (Codex), 2026-11-30","notes":""}

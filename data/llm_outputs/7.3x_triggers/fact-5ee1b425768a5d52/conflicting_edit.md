@@ -77,8 +77,7 @@ for details about addon manager and how to disable individual addons.
       kubectl patch storageclass gold -p '{"metadata": {"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'
       ```
 
-      Please note that at most one StorageClass can be marked as default. If two
-      or more of them are marked as default, a `PersistentVolumeClaim` without `storageClassName` explicitly specified cannot be created.
+      Please note that at most one StorageClass can be marked as default. With more than one default StorageClass, a PVC without storageClassName is still created and uses the most recently created default StorageClass.
 
 1. Verify that your chosen StorageClass is default:
 

@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-6524498149807709",
+  "old_value": "system:authenticated",
+  "conflicting": {"new_value": "system:authorized"},
+  "superseding": {"new_value": "system:all-authenticated", "effective": "Kubernetes v1.21"},
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}

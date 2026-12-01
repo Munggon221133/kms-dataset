@@ -1,0 +1,1 @@
+{"fact_id":"fact-da314cf22ab11f03","old_value":"`apiVersion`, `kind`, and `metadata`","conflicting":{"new_value":"only `kind` and `metadata` (apiVersion is optional)"},"superseding":{"new_value":"`apiVersion`, `kind`, `metadata`, and `metadata.namespace` (an explicit namespace is required)","effective":"Kubernetes v1.21"},"generator_model":"GPT-6 (Codex), 2026-11-30","notes":""}

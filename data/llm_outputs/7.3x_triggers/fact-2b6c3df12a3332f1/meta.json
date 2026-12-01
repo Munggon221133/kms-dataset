@@ -1,0 +1,1 @@
+{"fact_id":"fact-2b6c3df12a3332f1","old_value":"config in $HOME/.kube","conflicting":{"new_value":"config in $HOME/.config/kube"},"superseding":{"new_value":"config in $HOME/.config/kube","effective":"Kubernetes v1.21"},"generator_model":"GPT-6 (Codex), 2026-11-30","notes":""}

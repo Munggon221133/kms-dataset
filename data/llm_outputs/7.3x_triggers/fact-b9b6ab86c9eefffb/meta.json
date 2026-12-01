@@ -1,0 +1,1 @@
+{"fact_id":"fact-b9b6ab86c9eefffb","old_value":"--pod-network-cidr","conflicting":{"new_value":"--cluster-pod-subnet"},"superseding":{"new_value":"--pod-cidr","effective":"Kubernetes v1.21"},"generator_model":"GPT-6 (Codex), 2026-11-30","notes":""}

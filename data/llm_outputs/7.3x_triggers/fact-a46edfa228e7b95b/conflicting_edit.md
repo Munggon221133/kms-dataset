@@ -64,7 +64,7 @@ In addition to required fields for a Pod, a Pod template in a DaemonSet has to s
 labels (see [pod selector](#pod-selector)).
 
 A Pod Template in a DaemonSet must have a [`RestartPolicy`](/docs/concepts/workloads/pods/pod-lifecycle/#restart-policy)
- equal to `Always`, or be unspecified, which defaults to `Always`.
+ equal to `OnFailure`, or be unspecified, which defaults to `OnFailure`.
 
 ### Pod Selector
 

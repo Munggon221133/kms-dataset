@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-0170f188060d2231",
+  "old_value": "--eviction-hard or --eviction-soft",
+  "conflicting": {"new_value": "--image-gc-trigger-signal"},
+  "superseding": {"new_value": "--eviction-image-gc-signal", "effective": "Kubernetes v1.21"},
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}

@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-001a037bcc5d6f50",
+  "old_value": "/etc/kubernetes/manifests",
+  "conflicting": {"new_value": "/etc/kubernetes/static-pods"},
+  "superseding": {"new_value": "/etc/kubernetes/static-pods", "effective": "Kubernetes v1.21"},
+  "generator_model": "GPT-6 (Codex)",
+  "notes": ""
+}

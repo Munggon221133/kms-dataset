@@ -1,0 +1,1 @@
+{"fact_id":"fact-84b2849098227555","old_value":".yaml, .yml, or .json","conflicting":{"new_value":".yaml, .json, or .toml"},"superseding":{"new_value":".yaml and .json (.yml dropped)","effective":"Kubernetes v1.21"},"generator_model":"GPT-6 (Codex), 2026-11-30","notes":""}

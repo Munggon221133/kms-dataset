@@ -41,10 +41,19 @@ this dataset, and the same values are used elsewhere in it.
 
 Work in the folder `C:\Users\MSI\Desktop\kms-dataset\data\llm_outputs\7.3x_triggers\fact-d8b4b80b5b96e32e`, i.e. the folder that holds this `brief.md`.
 
-## 1. `conflicting_edit.md`: already accepted, do not change it
+## 1. `conflicting_edit.md` (edited copy of the real page `setup/release/notes.md`): contradicts the fact
 
-The edit of `setup/release/notes.md` in this folder passed the checks in an earlier round. **Leave
-`conflicting_edit.md` exactly as it is.** Only write `superseding_new.md` and `meta.json`.
+- The file already contains the real page. **Edit it in place.** Do not rewrite it from scratch.
+- Find every place in this page that states the fact and replace the old value `ready, serving, and terminating` with
+  `ready and reachable`, as a plain present-tense fact. After the edit, `ready, serving, and terminating` must not appear
+  in the page where it states this fact.
+- Change as little as possible: replace the value and, only if needed, adjust the words right around it
+  so that each sentence stays **grammatical and makes sense**. Read every changed sentence once more.
+- It must give **no signal** of which value is newer or more correct. Do not add version numbers or
+  dates. Do not add the words "now", "new", "since", "starting", "as of", "changed", "previously",
+  "formerly", "deprecated", "replaces", "no longer", "updated" or "renamed". Do not add a note,
+  changelog line or callout about the change.
+- Leave the rest of the page exactly as it is.
 
 ## 2. `superseding_new.md` (new page): replaces the fact
 

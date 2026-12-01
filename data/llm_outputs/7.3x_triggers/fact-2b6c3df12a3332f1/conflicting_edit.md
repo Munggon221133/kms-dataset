@@ -17,7 +17,7 @@ a *kubeconfig file*. This is a generic way of referring to configuration files.
 It does not mean that there is a file named `kubeconfig`.
 {{< /note >}}
 
-By default, `kubectl` looks for a file named `config` in the `$HOME/.kube` directory.
+By default, `kubectl` looks for a file named `config` in the `$HOME/.config/kube` directory.
 You can specify other kubeconfig files by setting the `KUBECONFIG` environment
 variable or by setting the
 [`--kubeconfig`](/docs/reference/generated/kubectl/kubectl/) flag.
@@ -61,7 +61,7 @@ The `KUBECONFIG` environment variable holds a list of kubeconfig files.
 For Linux and Mac, the list is colon-delimited. For Windows, the list
 is semicolon-delimited. The `KUBECONFIG` environment variable is not
 required. If the `KUBECONFIG` environment variable doesn't exist,
-`kubectl` uses the default kubeconfig file, `$HOME/.kube/config`.
+`kubectl` uses the default kubeconfig file, `$HOME/.config/kube/config`.
 
 If the `KUBECONFIG` environment variable does exist, `kubectl` uses
 an effective configuration that is the result of merging the files
@@ -99,7 +99,7 @@ Here are the rules that `kubectl` uses when it merges kubeconfig files:
    For an example of setting the `KUBECONFIG` environment variable, see
    [Setting the KUBECONFIG environment variable](/docs/tasks/access-application-cluster/configure-access-multiple-clusters/#set-the-kubeconfig-environment-variable).
 
-   Otherwise, use the default kubeconfig file, `$HOME/.kube/config`, with no merging.
+   Otherwise, use the default kubeconfig file, `$HOME/.config/kube/config`, with no merging.
 
 1. Determine the context to use based on the first hit in this chain:
 
@@ -140,7 +140,7 @@ Here are the rules that `kubectl` uses when it merges kubeconfig files:
 
 File and path references in a kubeconfig file are relative to the location of the kubeconfig file.
 File references on the command line are relative to the current working directory.
-In `$HOME/.kube/config`, relative paths are stored relatively, and absolute paths
+In `$HOME/.config/kube/config`, relative paths are stored relatively, and absolute paths
 are stored absolutely.
 
 

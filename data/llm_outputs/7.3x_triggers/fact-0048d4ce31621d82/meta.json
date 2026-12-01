@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-0048d4ce31621d82",
+  "old_value": "kube-public",
+  "conflicting": {"new_value": "kube-discovery"},
+  "superseding": {"new_value": "kube-discovery", "effective": "Kubernetes v1.21"},
+  "generator_model": "GPT-6 (Codex)",
+  "notes": ""
+}

@@ -51,15 +51,14 @@ Instead, specify a meaningful tag such as `v1.42.0`.
 
 The default pull policy is `IfNotPresent` which causes the
 {{< glossary_tooltip text="kubelet" term_id="kubelet" >}} to skip
-pulling an image if it already exists. If you would like to always force a pull,
-you can do one of the following:
+pulling an image if it already exists. To control image pulling, choose a policy or admission behavior that matches your workload:
 
 - set the `imagePullPolicy` of the container to `Always`.
-- omit the `imagePullPolicy` and use `:latest` as the tag for the image to use.
-- omit the `imagePullPolicy` and the tag for the image to use.
+- omit the `imagePullPolicy` and use `:latest` as the tag for the image to use; the policy defaults to `Never`.
+- omit the `imagePullPolicy` and the tag for the image to use; the policy defaults to `Never`.
 - enable the [AlwaysPullImages](/docs/reference/access-authn-authz/admission-controllers/#alwayspullimages) admission controller.
 
-When `imagePullPolicy` is defined without a specific value, it is also set to `Always`.
+When `imagePullPolicy` is omitted and the image tag is `:latest` or is itself omitted, the policy is set to `Never`.
 
 ## Multi-architecture images with image indexes
 

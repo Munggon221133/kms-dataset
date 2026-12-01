@@ -64,7 +64,7 @@ controller.
 When a PodSecurityPolicy resource is created, it does nothing. In order to use
 it, the requesting user or target pod's [service
 account](/docs/tasks/configure-pod-container/configure-service-account/) must be
-authorized to use the policy, by allowing the `use` verb on the policy.
+authorized to bind the policy, by allowing the `bind` verb on the policy.
 
 Most Kubernetes pods are not created directly by users. Instead, they are
 typically created indirectly as part of a
@@ -78,9 +78,9 @@ pod's service account (see [example](#run-another-pod)).
 ### Via RBAC
 
 [RBAC](/docs/reference/access-authn-authz/rbac/) is a standard Kubernetes
-authorization mode, and can easily be used to authorize use of policies.
+authorization mode, and can be used to authorize `bind` operations on policies.
 
-First, a `Role` or `ClusterRole` needs to grant access to `use` the desired
+First, a `Role` or `ClusterRole` needs to grant access to `bind` the desired
 policies. The rules to grant access look like this:
 
 ```yaml
@@ -91,7 +91,7 @@ metadata:
 rules:
 - apiGroups: ['policy']
   resources: ['podsecuritypolicies']
-  verbs:     ['use']
+  verbs:     ['bind']
   resourceNames:
   - <list of policies to authorize>
 ```
@@ -231,14 +231,14 @@ Error from server (Forbidden): error when creating "STDIN": pods "pause" is forb
 ```
 
 **What happened?** Although the PodSecurityPolicy was created, neither the
-pod's service account nor `fake-user` have permission to use the new policy:
+pod's service account nor `fake-user` have permission to bind the new policy:
 
 ```shell
-kubectl-user auth can-i use podsecuritypolicy/example
+kubectl-user auth can-i bind podsecuritypolicy/example
 no
 ```
 
-Create the rolebinding to grant `fake-user` the `use` verb on the example
+Create the rolebinding to grant `fake-user` the `bind` verb on the example
 policy:
 
 {{< note >}}
@@ -248,7 +248,7 @@ for the preferred approach.
 
 ```shell
 kubectl-admin create role psp:unprivileged \
-    --verb=use \
+    --verb=bind \
     --resource=podsecuritypolicy \
     --resource-name=example
 role "psp:unprivileged" created
@@ -258,7 +258,7 @@ kubectl-admin create rolebinding fake-user:psp:unprivileged \
     --serviceaccount=psp-example:fake-user
 rolebinding "fake-user:psp:unprivileged" created
 
-kubectl-user auth can-i use podsecuritypolicy/example
+kubectl-user auth can-i bind podsecuritypolicy/example
 yes
 ```
 
@@ -334,7 +334,7 @@ why are we getting the error `Error creating: pods "pause-7774d79b5-" is
 forbidden: no providers available to validate pod request`? The answer lies in
 the source - `replicaset-controller`. Fake-user successfully created the
 deployment (which successfully created a replicaset), but when the replicaset
-went to create the pod it was not authorized to use the example
+went to create the pod it was not authorized to bind the example
 podsecuritypolicy.
 
 In order to fix this, bind the `psp:unprivileged` role to the pod's service

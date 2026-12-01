@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-337c82f5f47c1050",
+  "old_value": "40s",
+  "conflicting": {"new_value": "30s (sequence 10s, 20s, 30s)"},
+  "superseding": {"new_value": "60s (sequence 15s, 30s, 60s)", "effective": "Kubernetes v1.21"},
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}

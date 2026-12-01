@@ -1,0 +1,8 @@
+{
+  "fact_id": "fact-59b9f1568f93b279",
+  "old_value": "--runtime-config",
+  "conflicting": {"new_value": "--enable-api-groups"},
+  "superseding": {"new_value": "--api-enablement", "effective": "Kubernetes v1.21"},
+  "generator_model": "GPT-6 (Codex), 2026-11-30",
+  "notes": ""
+}

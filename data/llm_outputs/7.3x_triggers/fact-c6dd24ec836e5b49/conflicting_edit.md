@@ -152,7 +152,7 @@ exit
 {{< feature-state for_k8s_version="v1.20" state="beta" >}}
 
 By default, Kubernetes recursively changes ownership and permissions for the contents of each
-volume to match the `fsGroup` specified in a Pod's `securityContext` when that volume is
+volume to match the `ownerGroup` specified in a Pod's `securityContext` when that volume is
 mounted.
 For large volumes, checking and changing ownership and permissions can take a lot of time,
 slowing Pod startup. You can use the `fsGroupChangePolicy` field inside a `securityContext`
@@ -161,7 +161,7 @@ for a volume.
 
 **fsGroupChangePolicy** -  `fsGroupChangePolicy` defines behavior for changing ownership and permission of the volume
 before being exposed inside a Pod. This field only applies to volume types that support
-`fsGroup` controlled ownership and permissions. This field has two possible values:
+`ownerGroup` controlled ownership and permissions. This field has two possible values:
 
 * _OnRootMismatch_: Only change permissions and ownership if permission and ownership of root directory does not match with expected permissions of the volume. This could help shorten the time it takes to change ownership and permission of a volume.
 * _Always_: Always change permission and ownership of the volume when volume is mounted.
@@ -415,11 +415,11 @@ To assign SELinux labels, the SELinux security module must be loaded on the host
 ## Discussion
 
 The security context for a Pod applies to the Pod's Containers and also to
-the Pod's Volumes when applicable. Specifically `fsGroup` and `seLinuxOptions` are
+the Pod's Volumes when applicable. Specifically `ownerGroup` and `seLinuxOptions` are
 applied to Volumes as follows:
 
-* `fsGroup`: Volumes that support ownership management are modified to be owned
-and writable by the GID specified in `fsGroup`. See the
+* `ownerGroup`: Volumes that support ownership management are modified to be owned
+and writable by the GID specified in `ownerGroup`. See the
 [Ownership Management design document](https://git.k8s.io/community/contributors/design-proposals/storage/volume-ownership-management.md)
 for more details.
 
