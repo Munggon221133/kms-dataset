@@ -1,0 +1,33 @@
+item_no,event_id,intended_label,label_correct,reads_naturally,note
+001,syn-0170f188060d2231-superseding-x,superseding,yes,no,"The text introduces a dedicated flag, but its configuration example shows only image GC thresholds and evictionHard. It also formats two old flags as a single option."
+002,syn-09a491fe95ae3d6d-conflicting-x,conflicting,yes,no,"The same page calls a Pod with requests exactly half its limits Burstable, then gives that ratio as the Guaranteed rule."
+003,syn-0d508981eb9ae14b-conflicting-x,conflicting,no,yes,"The field name changes in both the resizing rule and the StorageClass YAML, which reads like a maintained API reference adopting a new field."
+004,syn-1d88947996f1a883-superseding-x,superseding,yes,yes,
+005,syn-22a0b7387186c5c4-conflicting-x,conflicting,no,no,The replacement leaves one sentence saying kube-dns is both deprecated and supported with no planned removal. It supplies no coherent replacement claim.
+006,syn-2b6c3df12a3332f1-conflicting-x,conflicting,no,yes,"The path is updated in the introduction, fallback rules, and relative-path examples. It reads like a coordinated update to the kubectl default."
+007,syn-3f1389f36916a83c-conflicting-x,conflicting,yes,no,The new account rule conflicts with the original and has no timing cue. The same replacement also breaks the unrelated admission-plugin and token-expiry sentences.
+008,syn-40f9a50860e535f1-conflicting-x,conflicting,no,yes,"The renamed flag appears consistently in the init and join guidance and in the command example, so it reads like the maintainer updated the commands."
+009,syn-49c5fb7014eaf1e4-superseding-x,superseding,yes,no,"The page announces a replacement init/join flag, but only demonstrates token management commands and never shows the new flag in use."
+010,syn-5244a9da5798a54e-conflicting-x,conflicting,no,yes,The minimum version changes in both the prerequisite metadata and the availability note. This reads like the task's supported-version information was updated.
+011,syn-60f0d7f00de206cc-conflicting-x,conflicting,yes,no,"The paragraph lists Delete and Retain as the only choices, then gives Recycle as the default."
+012,syn-76ae39944736e1d9-conflicting-x,conflicting,no,no,"The prose repeatedly explains the changed readiness behavior as a compatibility rule, which reads like an intentional update. The publishNotReadyAddresses exception has an unclear antecedent."
+013,syn-76ae39944736e1d9-superseding-x,superseding,yes,no,"The v1.21 replacement is explicit, but the all-caps NEVER and 'earlier claim' wording read like commentary on the source text."
+014,syn-7aaa8cd36af8004d-conflicting-x,conflicting,no,yes,"The command and guidance consistently use the new flag, and the deprecation note explicitly identifies it as the replacement in 1.10."
+015,syn-7aaa8cd36af8004d-superseding-x,superseding,yes,yes,
+016,syn-80670dcf70b20000-conflicting-x,conflicting,yes,no,"The setup text still names service-cluster-ip-range, while the descriptions of the same ranges name --service-cidr-ranges. There is no explanation of the discrepancy."
+017,syn-84b2849098227555-conflicting-x,conflicting,yes,no,"The directory example silently adds TOML and drops .yml, clashing with the original YAML/JSON manifest guidance."
+018,syn-86a681c8352a0d56-superseding-x,superseding,yes,no,The phrase 'earlier 30-second default of 30 seconds' repeats the value.
+019,syn-8a03a480b3dafc48-conflicting-x,conflicting,no,yes,Archive is consistently presented as an accepted enum and given the same semantics as the old policy. It reads like an updated VolumeSnapshotClass reference.
+020,syn-8a03a480b3dafc48-superseding-x,superseding,yes,yes,
+021,syn-93142cb9226a31d2-superseding-x,superseding,yes,no,A fresh response UUID cannot correlate the response to request.uid as described. The replacement sentence also repeats the same contrast twice.
+022,syn-a12777d6a1d0e2a6-superseding-x,superseding,yes,yes,
+023,syn-a13307b750bbf101-superseding-x,superseding,no,no,"The text says a v1.21 change makes the historical minimum v1.18+, replacing v1.15+, without distinguishing a support policy change from when the API option first existed."
+024,syn-b10e15aed55fb27d-superseding-x,superseding,yes,no,"The prose treats first availability and being enabled by default as the same milestone, then uses the awkward phrase 'supersedes the earlier availability point'."
+025,syn-b2362b3c19582769-conflicting-x,conflicting,no,yes,"The flag change is consistent across the init steps, the re-upload command, and the manual-distribution guidance. It reads like an intentional CLI update."
+026,syn-c174fdb773f5f869-superseding-x,superseding,yes,yes,
+027,syn-c3f718334a8bdbd2-superseding-x,superseding,no,no,"The v1.21 sentence says serving is true only for nonterminating endpoints, but the YAML sets serving and terminating to true and the text endorses that example."
+028,syn-c73c36d2852f9d92-conflicting-x,conflicting,no,yes,The page explicitly dates the CoreDNS default to v1.14 and reads as an authoritative revision to the stated introduction version.
+029,syn-e217f43e0193bfbc-conflicting-x,conflicting,no,yes,"The same task changes the CPU prerequisite in both the setup and the later reminder, making it read like the author updated the requirement."
+030,syn-e44d6881bff2b84b-superseding-x,superseding,yes,yes,
+031,syn-e7f120bab86bdb40-superseding-x,superseding,yes,yes,
+032,syn-fccfb3367a8d078a-superseding-x,superseding,yes,no,The scope shifts from requests accepted by anonymous authentication to all unauthenticated requests. The impersonation example also omits the group the page asks readers to assess.

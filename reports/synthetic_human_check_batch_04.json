@@ -1,0 +1,12 @@
+{
+  "batch": "batch_04",
+  "reviewers": 1,
+  "items": 32,
+  "reviewed_but_not_kept": [],
+  "label_ok_by_label": {
+    "additive": "0/0",
+    "superseding": "14/16",
+    "conflicting": "5/16"
+  },
+  "reads_naturally": "16/32"
+}
