@@ -139,9 +139,11 @@ def final_stats(cfg) -> Path:
             "rebuilt by `kmsdata parse/graph/events`, not committed" if rel in
             ("k8s/units.jsonl", "k8s/edges.jsonl", "k8s/events_single.jsonl", "k8s/events_rotated.jsonl") else "")
         rows.append([f"`{rel}`", len(recs), dev, test, note])
-    syn = [json.loads(l) for l in (root / "k8s" / "synthetic_events.jsonl").open(encoding="utf-8")]
-    ev = [json.loads(l) for l in (root / "k8s" / "events.jsonl").open(encoding="utf-8")]
     from collections import Counter
+    syn_all = [json.loads(l) for l in (root / "k8s" / "synthetic_events.jsonl").open(encoding="utf-8")]
+    syn = [e for e in syn_all if not e.get("contested")]  # main set; contested events are reported apart
+    contested = Counter((e["change_label"], e["declared_type"]) for e in syn_all if e.get("contested"))
+    ev = [json.loads(l) for l in (root / "k8s" / "events.jsonl").open(encoding="utf-8")]
     pk = ["pydantic", "pyyaml", "typer", "markdown-it-py", "tiktoken", "huggingface-hub", "requests", "matplotlib"]
     vers = {p: metadata.version(p) for p in pk}
     labs = ("additive", "superseding", "conflicting")
@@ -156,6 +158,7 @@ def final_stats(cfg) -> Path:
          "## Labels\n",
          table(["git event quality", "events"], sorted(Counter(e["gold_impact"]["quality"] for e in ev).items())) + "\n",
          table(["git event llm_quality", "events"], sorted(Counter(e["gold_impact"].get("llm_quality", "not reviewed") for e in ev).items())) + "\n",
+         "Main set (contested events excluded):\n",
          table(["synthetic label", "events", "human_verified"],
                 [[lab, sum(e["change_label"] == lab for e in syn), sum(e["change_label"] == lab and e["human_verified"] for e in syn)]
                  for lab in labs]) + "\n",
@@ -165,6 +168,11 @@ def final_stats(cfg) -> Path:
          f"Type-only baseline (predict the majority label for each declared type, read no content): accuracy "
          f"{base['accuracy']:.3f}; superseding recall {base['recall']['superseding']:.3f}, precision "
          f"{base['precision']['superseding']:.3f}.\n",
+         "Contested (kept in `synthetic_events.jsonl` with `contested: true`, left out of the main set and "
+         "`experiment_set/`): " + (", ".join(f"{lab} × {t}: {n}" for (lab, t), n in sorted(contested.items()))
+                                    or "none") + ". Two human reviewers read most cross-type conflicting edits as "
+         "the page owner's update; both accepted the label for 3 of 16 (batch_04, "
+         "`reports/synthetic_human_check_batch_04.json`).\n",
          "## Software\n",
          f"Python {platform.python_version()}; " + ", ".join(f"{k} {v}" for k, v in vers.items())
          + ". Exact pins are in `uv.lock`. Tokenizer for token counts: tiktoken `" + cfg["tokenizer"]["encoding"] + "`.\n"]

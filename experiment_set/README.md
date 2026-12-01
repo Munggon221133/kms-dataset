@@ -28,7 +28,7 @@ later state of the docs are in `../experiment_set_replay/` (see its README) and 
 | --- | --- | --- | --- |
 | `incoming_documents/new_knowledge/synthetic/` | 340 | additive 116, conflicting 102, superseding 122 | 95 / 245 |
 | `incoming_documents/new_knowledge/git/` | 4 | — | 3 / 1 |
-| `incoming_documents/existing_knowledge_update/synthetic/` | 191 | conflicting 96, superseding 95 | 49 / 142 |
+| `incoming_documents/existing_knowledge_update/synthetic/` | 95 | superseding 95 | 26 / 69 |
 | `incoming_documents/existing_knowledge_update/git/` | 6 | — | 6 / 0 |
 
 ## How to run one test
@@ -56,6 +56,9 @@ later state of the docs are in `../experiment_set_replay/` (see its README) and 
 - Synthetic documents longer than 30,000 tokens are left out (two superseding
   edits of release-notes pages); they stay in `data/processed/k8s/synthetic_events.jsonl` with the flag
   `oversized_trigger`.
+- Cross-type `conflicting` documents (an edited existing page with a different value and no version) are left
+  out: two human reviewers read most of them as an update by the page owner, not a contradiction (batch_04).
+  They stay in `data/processed/k8s/synthetic_events.jsonl` with `contested: true` for separate analysis.
 - Most synthetic documents and LLM labels were written by Claude models. Test the system with models from at
   least two families and report them separately. `generator_family` in `index.jsonl` gives the family that
   wrote each synthetic document.

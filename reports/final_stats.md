@@ -41,11 +41,13 @@ T0 `40728c2fbabd5facf6dae3028cb9aca0ed37e211` (2021-01-01T00:00:00Z), end `1d3e6
 | rejected | 55 |
 | silver | 40 |
 
+Main set (contested events excluded):
+
 | synthetic label | events | human_verified |
 | --- | --- | --- |
 | additive | 116 | 16 |
-| superseding | 219 | 16 |
-| conflicting | 198 | 16 |
+| superseding | 219 | 30 |
+| conflicting | 102 | 16 |
 
 ### Synthetic label × declared document type
 
@@ -55,9 +57,11 @@ If a label sits in only one column, the document type alone gives it away (revie
 | --- | --- | --- |
 | additive | 116 | 0 |
 | superseding | 122 | 97 |
-| conflicting | 102 | 96 |
+| conflicting | 102 | 0 |
 
-Type-only baseline (predict the majority label for each declared type, read no content): accuracy 0.411; superseding recall 1.000, precision 0.411.
+Type-only baseline (predict the majority label for each declared type, read no content): accuracy 0.501; superseding recall 1.000, precision 0.501.
+
+Contested (kept in `synthetic_events.jsonl` with `contested: true`, left out of the main set and `experiment_set/`): conflicting × existing_knowledge_update: 96. Two human reviewers read most cross-type conflicting edits as the page owner's update; both accepted the label for 3 of 16 (batch_04, `reports/synthetic_human_check_batch_04.json`).
 
 ## Software
 

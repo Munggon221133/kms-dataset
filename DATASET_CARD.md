@@ -12,7 +12,7 @@ collection with full Git history, and it is used to build:
 | --- | --- |
 | RQ1: cross-document dependency edges | rule-based graph (`CONTAINS`, `REFERENCES`) and 388 hidden links, in two variants (anchor kept / anchor neutralised) |
 | RQ2: impact of a new document | 394 multi-file change events from Git. Impact sets reviewed by people for 130 events (30 by two people, 100 by one) and by LLMs for 150; 250 reviewed in all (178 in test), the other 144 unreviewed (silver). 10 events run on T0, the other 384 need the corpus at their base commit |
-| RQ3: additive / superseding / conflicting | 315 synthetic events (124 facts), filtered by an independent model; 48 checked by a person. 2 oversized events are left out of `experiment_set/` |
+| RQ3: additive / superseding / conflicting | 437 synthetic events in the main set (124 facts): 315 standard (written by Claude) and 122 cross-type superseding new pages (written by GPT). Each was filtered by a model from the other family; 64 of them checked by people. 96 cross-type conflicting edits are kept apart as `contested`, and 2 oversized events are left out of `experiment_set/` |
 | RQ4: incremental vs full rebuild | 2,647-commit replay sequence, 54 checkpoints, and `materialize` for any commit |
 | RQ6: wrong declared document type | nested 10 / 25 / 50 % flips of `declared_type` |
 | RQ3 (supporting) | WikiContradict pairs, Text2KGBench sample; CLARK-News (local only) |
@@ -72,6 +72,19 @@ the old `data/interim/llm_agent/` paths, as the record of the prompts that were 
    - **Blind check (7.4):** OpenAI Codex labelled each trigger against one existing passage without seeing
      the label. 315 of 375 matched and were kept.
    - **Human check (7.5):** one person verified 48 kept events (16 per label) and confirmed all 48 labels.
+   - **Cross-type events (v0.2, 7.3x–7.5x):** so that the label no longer follows the document type, OpenAI
+     Codex (`GPT-6 (Codex), 2026-11-30`, prompt `trigger_generate_crosstype_v2`) wrote, per fact, a
+     conflicting edit of the real page (no version, no recency words) and a superseding new page. A first
+     round was rejected (template pages, wrong values; archived in `data/llm_outputs/7.3x_rejected/`).
+     Content checks (minimal edit, values, no template text, every sentence stating the fact changed)
+     passed 123 edits and 124 pages. Claude Sonnet 5.5 sub-agents then labelled them blind
+     (`prompts/claude_7.4x_check_v1.md`): superseding 122/124 and conflicting 96/123 matched and were kept.
+   - **Human check of the cross-type events (`batch_04`):** two people (H5, H6), 16 events per label.
+     Both accepted the superseding label for 14 of 16. For the conflicting edits, both accepted the label
+     for only 3 of 16 (H5 5, H6 7; kappa 0.46 on `label_correct`): an edit that changes the value
+     throughout a page with no version reads as the page owner's update, not a contradiction. The 96
+     conflicting edits are therefore flagged `contested: true`. They stay in `synthetic_events.jsonl` for
+     separate analysis but are left out of the main set, `experiment_set/` and the label statistics.
 7. **Label noise** (Phase 8): `declared_type` flipped at 10 / 25 / 50 %, nested, stratified by source,
    type and label.
 8. **External sets** (Phase 9): converted without altering text, keeping original ids.
@@ -102,23 +115,32 @@ See `reports/final_stats.md` (records per file and split) and the per-phase repo
     circular evaluation. Test with models from at least two families and report them separately;
     `generator_family` in `experiment_set/incoming_documents/index.jsonl` gives the family that wrote
     each synthetic document. The 7.4 filter used a model from another family (Codex); its exact model
-    version was not recorded.
-- **Human–human agreement is moderate and measured on 30 events only** (kappa 0.66, H1 vs H3). The 100
-  `batch_03` events and the 48 synthetic checks (7.5) have one person each.
+    version was not recorded. The cross-type pages were written by Codex and filtered by Claude Sonnet 5.5.
+    Two of them record the generator as `GPT-6 (Codex)` without the date the other 120 carry.
+- **Human–human agreement is moderate and measured on few events** (RQ2: kappa 0.66, H1 vs H3 on 30
+  events; cross-type synthetic check: kappa 0.46, H5 vs H6 on 32 events). The 100 `batch_03` events and
+  the 48 standard synthetic checks (7.5) have one person each.
+- **Synthetic text quality.** Reviewers judged half of the cross-type documents not to read naturally
+  (`reads_naturally` yes from both for 15 of 32), mostly small logic or wording slips in the pages.
 - **Synthetic surface cues.**
-  - **Label follows document type.** All 97 superseding events are `existing_knowledge_update` and all
-    additive and conflicting events are `new_knowledge`, so the declared type alone identifies
-    superseding. Until cross-type events are added (planned for a later version: conflicting edits of
-    existing pages and superseding new pages, written by a non-Claude model), report RQ3 as additive vs
-    conflicting, and report superseding separately with this caveat.
-  - **Superseding** triggers are edited real pages with explicit recency words, so they can be told
-    apart from the new pages without reading the content.
+  - **Label still partly follows document type.** Superseding now comes both as new pages (122) and as
+    edited pages (97), so a type-only baseline drops from accuracy 0.676 to 0.501 and its superseding
+    precision from 1.000 to 0.501. But every `existing_knowledge_update` event in the main set is still
+    superseding, because the conflicting edits were contested (see Phase 7 above): a type-only system
+    gets that type right for free. Report RQ3 per label and per declared type, and compare with the
+    type-only baseline in `reports/final_stats.md`.
+  - **Contested conflicting edits.** People read an unannounced value change in an existing page as an
+    update. Whether a system should call such an edit `superseding` or `conflicting` is an open question;
+    the 96 `contested` events can be used to study it, but not as gold for either label.
+  - **Recency words.** Superseding triggers, edited or new, state the version explicitly, which a system
+    can match without understanding the change.
   - **Small impact sets.** With the fact minimum lowered from 3 to 2 documents, most synthetic impact
-    sets have 1–2 documents (59 with one, 96 with two). Report results by impact-set size.
+    sets have 1–2 documents (main set: 59 with one, 174 with two, 67 with three; additive has none).
+    Report results by impact-set size.
   - **Oversized triggers.** Two superseding events edit release-notes pages (~70k tokens each). They are
     flagged `oversized_trigger` and left out of `experiment_set/` (`synthetic.max_trigger_tokens`).
-  - **Label balance:** after filtering the labels are unbalanced (116 / 97 / 102); report per-label or
-    macro scores.
+  - **Label balance:** the main set is unbalanced (additive 116, superseding 219, conflicting 102); report
+    per-label or macro scores.
 - **Few Git events can be scored on the T0 graph alone.** Only 10 of 394 touch nothing that changed
   after T0; those are in `experiment_set/`. The other 384 are in `experiment_set_replay/` and must be
   scored on the corpus at `parent_sha` (`kmsdata materialize`). `kmsdata validate` fails if an event

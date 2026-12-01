@@ -36,6 +36,7 @@ def check_dir(cfg, variant: str = "standard") -> Path:
 
 
 # v0.2 cross-type events: break the link between label and declared document type (review finding 3).
+CONTESTED_CROSSTYPE_LABELS = {"conflicting"}  # see the "contested" field in crosstype_events
 CROSSTYPE_PROMPT_VERSION = "trigger_generate_crosstype_v2"  # v1 (round 1) produced template pages
 CROSSTYPE_PROMPT_PATH = PROMPT_PATH.parent / f"{CROSSTYPE_PROMPT_VERSION}.md"
 # file in the work folder -> (change_label, declared_type)
@@ -651,6 +652,9 @@ def crosstype_events(cfg, facts: dict, t0_units: dict, enc, i18n) -> tuple[list[
                                "prompt_version": p.get("prompt_version", "trigger_generate_crosstype_v1"),
                                "seed": cfg.seed}),
                 "human_verified": False,
+                # batch_04 (H5, H6): an edit of an existing page that states a new value with no version reads
+                # as the owner's update, not a contradiction (both reviewers accepted 3/16). Kept, flagged.
+                "contested": lab in CONTESTED_CROSSTYPE_LABELS,
             }
             if lab == "superseding":
                 ev["target_fact"]["effective"] = p["superseding_effective"]

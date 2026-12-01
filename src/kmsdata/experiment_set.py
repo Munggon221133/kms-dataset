@@ -255,12 +255,15 @@ def export(cfg) -> dict:
 
     counts: Counter = Counter()
     replay_counts: Counter = Counter()
-    index, replay_index, left_out = [], [], []
+    index, replay_index, left_out, contested = [], [], [], []
     for kind, rows, fn in (("synthetic", _read(k8s / "synthetic_events.jsonl"), synthetic_item),
                            ("git", _read(k8s / "events.jsonl"), git_item)):
         for e in sorted(rows, key=lambda e: e["event_id"]):
             if any(f.startswith("oversized_trigger") for f in e.get("auto_check_flags", [])):
                 left_out.append(e["event_id"])
+                continue
+            if e.get("contested"):
+                contested.append(e["event_id"])
                 continue
             on_t0 = runs_on_t0(e, kb_set)
             if on_t0 and t0_problems(e, kb_set):
@@ -292,7 +295,7 @@ def export(cfg) -> dict:
                 for a, b in sorted({(k[0], k[1]) for k in c})}
 
     return {"knowledge_base_files": len(kb_ids), "incoming_on_t0": len(index), "replay": len(replay_index),
-            "left_out_oversized": left_out,
+            "left_out_oversized": left_out, "left_out_contested": len(contested),
             "by_folder": by_folder(counts), "replay_by_folder": by_folder(replay_counts)}
 
 
@@ -398,6 +401,9 @@ later state of the docs are in `../{REPLAY_NAME}/` (see its README) and must not
 - Synthetic documents longer than {cfg['synthetic']['max_trigger_tokens']:,} tokens are left out (two superseding
   edits of release-notes pages); they stay in `data/processed/k8s/synthetic_events.jsonl` with the flag
   `oversized_trigger`.
+- Cross-type `conflicting` documents (an edited existing page with a different value and no version) are left
+  out: two human reviewers read most of them as an update by the page owner, not a contradiction (batch_04).
+  They stay in `data/processed/k8s/synthetic_events.jsonl` with `contested: true` for separate analysis.
 - Most synthetic documents and LLM labels were written by Claude models. Test the system with models from at
   least two families and report them separately. `generator_family` in `index.jsonl` gives the family that
   wrote each synthetic document.

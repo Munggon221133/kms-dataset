@@ -96,6 +96,7 @@ class SyntheticEvent(Event):
     target_fact: TargetFact
     generator: Generator
     human_verified: bool = False
+    contested: bool = False  # label disputed by human review; kept for analysis, not in the main set
 
 
 class LinkMask(_Record):

@@ -3,7 +3,7 @@
 **Upload as:** `new_knowledge`  
 **Upload onto:** the knowledge base in `existing_knowledge_base/` as provided (T0)  
 **Split:** dev  
-**Label quality:** LLM-generated, checked by an independent model
+**Label quality:** human-verified
 
 ## What this document is
 

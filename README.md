@@ -41,15 +41,16 @@ kms-dataset/
 │   ├── batch_01h/, batch_01h_key/    30 of those events, reviewer H1
 │   ├── batch_01h2/                   the same 30 events, second reviewer H3 (imported into batch_01h)
 │   ├── batch_02/                     48 synthetic items, reviewer H2 (review.html)
-│   └── batch_03/, batch_03_key/      100 new events, reviewer H4
+│   ├── batch_03/, batch_03_key/      100 new events, reviewer H4
+│   └── batch_04/                     32 cross-type synthetic items, reviewers H5 and H6
 │
 ├── reports/                    statistics and notes per phase, figs/ (mostly written by `build-all`)
 │
 ├── experiment_set/             events that run on the T0 knowledge base, as plain markdown folders
 │   ├── README.md
 │   ├── existing_knowledge_base/      419 pages: the knowledge base at T0
-│   └── incoming_documents/           323 events, each with document.md, README.md, expected.json
-│       ├── new_knowledge/{git,synthetic}/              4 + 218
+│   └── incoming_documents/           445 events, each with document.md, README.md, expected.json
+│       ├── new_knowledge/{git,synthetic}/              4 + 340
 │       └── existing_knowledge_update/{git,synthetic}/  6 + 95
 │
 └── experiment_set_replay/      384 Git events that need the knowledge base at their own base commit
@@ -93,7 +94,7 @@ stored work: `annotate-build`, `annotate-import`, `annotate-human-check`, `annot
 `annotate-compare`, `review-page`, `import-batch02`, `synth-human-check`, `crosstype-export`, `check-export`. One-off generators
 that would overwrite stored work refuse to run unless given `--force`.
 
-## Work in progress for v0.2 (needs people or a non-Claude model)
+## v0.2 review fixes: how they were made
 
 - **More RQ2 review: done.** `annotation/batch_03/` (100 new events, H4) and `annotation/batch_01h2/` (second
   reviewer H3 on the batch_01h events) are imported. Re-import with the commands in each folder's README.
@@ -116,6 +117,12 @@ that would overwrite stored work refuse to run unless given `--force`.
   4. `uv run kmsdata build-all` keeps the cross-type events whose blind label matches.
   5. `uv run kmsdata synth-human-check --variant cross_type` samples about 15% of them, equally per label, into
      `annotation/batch_04/` for a human label check. `build-all` imports every `answers_*.csv` there.
+
+  Outcome (2026-12-01): round 2 passed 123 edits and 124 new pages; the blind check (Claude Sonnet 5.5) kept
+  96 conflicting edits and 122 superseding pages. In `batch_04` two reviewers (H5, H6) both accepted 14 of 16
+  superseding labels but only 3 of 16 conflicting ones: an unannounced value change in an existing page reads
+  as an update. The conflicting edits are kept with `contested: true` and left out of the main set and
+  `experiment_set/`. See "Known limitations" in `DATASET_CARD.md`.
 
 ## Experiment set as plain folders
 
@@ -182,8 +189,9 @@ events = [e for e in read_jsonl(K8S / "events.jsonl") if e["event_id"] in test_i
 # these only (with a bootstrap CI); unreviewed silver events are a noisy upper bound.
 reviewed = [e for e in events if e["gold_impact"]["quality"] != "silver" or "llm_quality" in e["gold_impact"]]
 
+# contested events (cross-type conflicting edits) are not gold for any label; leave them out of RQ3 scores
 synthetic = [e for e in read_jsonl(K8S / "synthetic_events.jsonl")
-             if e["event_id"] in set(splits["k8s_synthetic_events"]["test"])]
+             if e["event_id"] in set(splits["k8s_synthetic_events"]["test"]) and not e.get("contested")]
 noisy = {r["event_id"]: r["declared_type_noisy"] for r in read_jsonl(K8S / "mislabel_variants" / "rate_25.jsonl")}
 ```
 

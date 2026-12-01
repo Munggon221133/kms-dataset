@@ -21,7 +21,7 @@
   "content/en/docs/reference/setup-tools/kubeadm/kubeadm-init.md#init-workflow#l2"
  ],
  "related_units_not_to_change": [],
- "label_quality": "LLM-generated, checked by an independent model",
+ "label_quality": "human-verified",
  "base_kb": "T0",
  "generator_family": "openai",
  "variant": "cross_type"

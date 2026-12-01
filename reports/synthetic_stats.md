@@ -74,3 +74,23 @@ The three labels are no longer balanced, so evaluation should report per-label m
 ## 7.5 human check
 
 48 items (16 per label) are in `annotation/batch_02/`. Not yet reviewed.
+
+## v0.2: cross-type events (7.3x, 7.4x, batch_04)
+
+| Step | superseding (new page, `new_knowledge`) | conflicting (edited page, `existing_knowledge_update`) |
+| --- | --- | --- |
+| Content checks passed (round 2, Codex) | 124 / 124 | 123 / 124 |
+| Blind check matched (Claude Sonnet 5.5) | 122 / 124 | 96 / 123 (additive 14, unrelated 13) |
+| Human check, both reviewers accept (H5, H6) | 14 / 16 | 3 / 16 |
+| Used | main set | `contested: true`, not in the main set |
+
+- Prompts: `prompts/trigger_generate_crosstype_v2.md` (generation), `prompts/claude_7.4x_check_v1.md`
+  (blind check). Rejected rounds: `data/llm_outputs/7.3x_rejected/`.
+- Conflicting mismatches in the blind check mostly paired an edited page with a passage from another page on a
+  different subtopic, so the checker could not connect them.
+- Human reviewers: kappa 0.46 on `label_correct`; both said `reads_naturally` yes for 15 of 32. Their reason
+  for rejecting conflicting edits was the same: a value changed consistently across a page, with no version,
+  reads as the owner's update. Two edits also carried an implicit time signal the content checks missed (a
+  deprecation note naming a version; a fact whose value is itself a version).
+- Effect on the shortcut: type-only baseline accuracy 0.676 (v0.1) → 0.501 (main set); see
+  `reports/final_stats.md`.
