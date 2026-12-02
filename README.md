@@ -38,6 +38,11 @@ kms-dataset/
 │       ├── prompts/           prompts given to the LLM sub-agents and Codex (record)
 │       └── reports/           statistics and notes from the earlier releases
 │
+├── kubernetes_test/           test subset: the 6 pages of kubernetes/docs/concepts/workloads/pods/, same bytes
+│   ├── dataset.yaml           same as kubernetes/ except the name
+│   ├── docs/concepts/workloads/pods/*.md
+│   └── _site/i18n/en.toml     (evaluation data: use kubernetes/eval/)
+│
 ├── wikicontradict/eval/pairs.jsonl     external evaluation set (no markdown)
 └── text2kgbench/eval/sample.jsonl      external evaluation set (no markdown)
 ```
@@ -71,6 +76,14 @@ A data operation, with no code and no change to anything outside the new folder:
 
 Never edit files in `docs/` in place. A later snapshot of the same source is a new folder (for example
 `kubernetes-2023/`), so earlier results stay reproducible.
+
+## Test subset: kubernetes_test
+
+`kubernetes_test/` is a small copy of `kubernetes/` for quick test runs of the graph pipeline (agentic-knowledge-
+management's `config/dev.yaml` uses it). It holds the 6 pages of `concepts/workloads/pods/`, byte for byte and at
+the same paths, so document ids match `kubernetes/` and its evaluation data (`kubernetes/eval/`) applies as is.
+Links from these pages to other pages stay unresolved, because the other pages are not in the folder. Results on
+it are a smoke test, not research results.
 
 ## Building the graph for Kubernetes
 

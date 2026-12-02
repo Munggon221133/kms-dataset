@@ -1,0 +1,38 @@
+# Test subset of kubernetes/: the 6 pages of concepts/workloads/pods/ at T0, copied byte for byte with the same
+# paths (so document ids are the same as in kubernetes/). For quick test runs of the graph pipeline. Links to pages
+# outside this folder stay unresolved. Evaluation data: use kubernetes/eval/.
+name: kubernetes_test
+version: "0.1"
+license: CC-BY-4.0
+domain: Kubernetes
+id_prefix: content/en/docs/     # document id = id_prefix + path under docs/ (the ids of v0.2 and its labels)
+dialect: hugo
+tokenizer: o200k_base
+source:
+  repo: https://github.com/kubernetes/website.git
+  sha: 40728c2fbabd5facf6dae3028cb9aca0ed37e211
+  date: "2021-01-01T00:00:00Z"
+  path: content/en/docs/
+scope:
+  include: ["**/*.md"]
+  exclude:
+    - reference/kubernetes-api/**
+    - reference/config-api/**
+    - reference/command-line-tools-reference/**
+    - reference/kubectl/generated/**
+    - reference/glossary/**
+    - reference/instrumentation/**
+    - reference/setup-tools/kubeadm/generated/**
+    - doc-contributor-tools/**
+    - test.md
+  exclude_front_matter_true: [auto_generated, headless]
+  exclude_readme: true
+hugo:
+  content_root: content/en/
+  docs_url_prefix: /docs/
+  site_hosts: [kubernetes.io, www.kubernetes.io]
+  i18n_file: i18n/en.toml       # _site/i18n/en.toml = i18n/en.toml at source.sha
+  # v0.2 looked for static/_redirects.base, which does not exist at T0, so no redirects were applied
+  redirects_file: null
+  glossary_dir: content/en/docs/reference/glossary/
+  api_reference_prefix: /docs/reference/kubernetes-api/
