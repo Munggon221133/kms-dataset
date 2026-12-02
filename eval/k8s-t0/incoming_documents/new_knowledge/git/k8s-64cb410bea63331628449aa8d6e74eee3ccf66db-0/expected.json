@@ -1,0 +1,18 @@
+{
+ "event_id": "k8s-64cb410bea63331628449aa8d6e74eee3ccf66db-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0",
+ "base_commit": "df993e1261bfd961fa994a59662b1b6336cbf5c3",
+ "document_path_in_kb": "datasets/k8s-t0/docs/reference/node/topics-on-dockershim-and-cri-compatible-runtimes.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [],
+ "uncertain_documents": [],
+ "must_flag_units": [],
+ "label_source": "silver (co-edited in the same commit; not reviewed)",
+ "label_quality": "silver",
+ "change_title": "Collate and list resources about the dockershim removal",
+ "base_kb": "T0"
+}

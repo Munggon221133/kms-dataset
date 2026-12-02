@@ -1,0 +1,30 @@
+{
+ "event_id": "syn-d8b4b80b5b96e32e-conflicting",
+ "source": "synthetic",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (datasets/k8s-t0/docs/ as provided)",
+ "document_path_in_kb": "datasets/k8s-t0/docs/setup/release/synthetic-d8b4b80b5b96e32e-conflicting.md",
+ "expected_classification": "conflicting",
+ "fact": {
+  "statement": "EndpointSlice conditions are ready, serving, and terminating.",
+  "old_value": "ready, serving, and terminating",
+  "new_value": "ready and reachable"
+ },
+ "must_flag_documents": [
+  "datasets/k8s-t0/docs/concepts/services-networking/endpoint-slices.md",
+  "datasets/k8s-t0/docs/setup/release/notes.md",
+  "datasets/k8s-t0/docs/tasks/administer-cluster/enabling-endpointslices.md"
+ ],
+ "must_flag_units": [
+  "content/en/docs/concepts/services-networking/endpoint-slices.md#endpointslice-resources/conditions#p1",
+  "content/en/docs/setup/release/notes.md#v1200-beta2/changes-by-kind/api-change#l1",
+  "content/en/docs/setup/release/notes.md#v1200/changes-by-kind/api-change#l1",
+  "content/en/docs/tasks/administer-cluster/enabling-endpointslices.md#api-fields#l2"
+ ],
+ "related_units_not_to_change": [],
+ "label_quality": "human-verified",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
+}

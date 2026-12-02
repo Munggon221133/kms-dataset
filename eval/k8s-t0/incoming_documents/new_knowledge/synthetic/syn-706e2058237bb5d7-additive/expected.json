@@ -1,0 +1,25 @@
+{
+ "event_id": "syn-706e2058237bb5d7-additive",
+ "source": "synthetic",
+ "split": "dev",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (datasets/k8s-t0/docs/ as provided)",
+ "document_path_in_kb": "datasets/k8s-t0/docs/concepts/extend-kubernetes/synthetic-706e2058237bb5d7-additive.md",
+ "expected_classification": "additive",
+ "fact": {
+  "statement": "CustomResourceDefinition validation schemas use OpenAPI v3.0.",
+  "old_value": "OpenAPI v3.0",
+  "new_value": "OpenAPI v3.0"
+ },
+ "must_flag_documents": [],
+ "must_flag_units": [],
+ "related_units_not_to_change": [
+  "content/en/docs/concepts/extend-kubernetes/api-extension/custom-resources.md#choosing-a-method-for-adding-custom-resources/advanced-features-and-flexibility#t2",
+  "content/en/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md#specifying-a-structural-schema#p1",
+  "content/en/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md#specifying-a-structural-schema#p3"
+ ],
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
+}

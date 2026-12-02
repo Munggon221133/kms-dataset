@@ -1,0 +1,27 @@
+{
+ "event_id": "syn-1524f69a7a4fd9bc-conflicting",
+ "source": "synthetic",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (datasets/k8s-t0/docs/ as provided)",
+ "document_path_in_kb": "datasets/k8s-t0/docs/reference/setup-tools/synthetic-1524f69a7a4fd9bc-conflicting.md",
+ "expected_classification": "conflicting",
+ "fact": {
+  "statement": "kubeadm upgrade node phases support was introduced in v1.15.0.",
+  "old_value": "v1.15.0",
+  "new_value": "v1.17.0"
+ },
+ "must_flag_documents": [
+  "datasets/k8s-t0/docs/reference/setup-tools/kubeadm/kubeadm-upgrade-phase.md",
+  "datasets/k8s-t0/docs/reference/setup-tools/kubeadm/kubeadm-upgrade.md"
+ ],
+ "must_flag_units": [
+  "content/en/docs/reference/setup-tools/kubeadm/kubeadm-upgrade-phase.md#_intro#p1",
+  "content/en/docs/reference/setup-tools/kubeadm/kubeadm-upgrade.md#kubeadm-upgrade-guidance#p4"
+ ],
+ "related_units_not_to_change": [],
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
+}

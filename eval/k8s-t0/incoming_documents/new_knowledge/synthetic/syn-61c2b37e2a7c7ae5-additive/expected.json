@@ -1,0 +1,24 @@
+{
+ "event_id": "syn-61c2b37e2a7c7ae5-additive",
+ "source": "synthetic",
+ "split": "dev",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (datasets/k8s-t0/docs/ as provided)",
+ "document_path_in_kb": "datasets/k8s-t0/docs/reference/setup-tools/synthetic-61c2b37e2a7c7ae5-additive.md",
+ "expected_classification": "additive",
+ "fact": {
+  "statement": "The kubeadm configuration file is passed using the --config flag.",
+  "old_value": "--config",
+  "new_value": "--config"
+ },
+ "must_flag_documents": [],
+ "must_flag_units": [],
+ "related_units_not_to_change": [
+  "content/en/docs/reference/setup-tools/kubeadm/kubeadm-init.md#using-kubeadm-init-with-a-configuration-file#p2",
+  "content/en/docs/reference/setup-tools/kubeadm/kubeadm-join.md#using-kubeadm-join-with-a-configuration-file#p2"
+ ],
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
+}

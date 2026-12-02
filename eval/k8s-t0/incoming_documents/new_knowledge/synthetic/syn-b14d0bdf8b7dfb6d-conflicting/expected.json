@@ -1,0 +1,27 @@
+{
+ "event_id": "syn-b14d0bdf8b7dfb6d-conflicting",
+ "source": "synthetic",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (datasets/k8s-t0/docs/ as provided)",
+ "document_path_in_kb": "datasets/k8s-t0/docs/tasks/tls/synthetic-b14d0bdf8b7dfb6d-conflicting.md",
+ "expected_classification": "conflicting",
+ "fact": {
+  "statement": "To enable the built-in signer, pass --cluster-signing-cert-file and --cluster-signing-key-file to the controller manager.",
+  "old_value": "--cluster-signing-cert-file",
+  "new_value": "--cluster-signing-ca-file"
+ },
+ "must_flag_documents": [
+  "datasets/k8s-t0/docs/tasks/administer-cluster/kubeadm/kubeadm-certs.md",
+  "datasets/k8s-t0/docs/tasks/tls/managing-tls-in-a-cluster.md"
+ ],
+ "must_flag_units": [
+  "content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-certs.md#renew-certificates-with-the-kubernetes-certificates-api/set-up-a-signer#p3",
+  "content/en/docs/tasks/tls/managing-tls-in-a-cluster.md#a-note-to-cluster-administrators#p1"
+ ],
+ "related_units_not_to_change": [],
+ "label_quality": "human-verified",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
+}

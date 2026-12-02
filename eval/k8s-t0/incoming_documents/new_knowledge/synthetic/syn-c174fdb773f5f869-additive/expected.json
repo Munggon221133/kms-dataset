@@ -1,0 +1,25 @@
+{
+ "event_id": "syn-c174fdb773f5f869-additive",
+ "source": "synthetic",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (datasets/k8s-t0/docs/ as provided)",
+ "document_path_in_kb": "datasets/k8s-t0/docs/tasks/administer-cluster/synthetic-c174fdb773f5f869-additive.md",
+ "expected_classification": "additive",
+ "fact": {
+  "statement": "The kubelet's --resolv-conf flag sets the DNS resolution file path.",
+  "old_value": "--resolv-conf",
+  "new_value": "--resolv-conf"
+ },
+ "must_flag_documents": [],
+ "must_flag_units": [],
+ "related_units_not_to_change": [
+  "content/en/docs/tasks/administer-cluster/dns-custom-nameservers.md#introduction#p8",
+  "content/en/docs/tasks/administer-cluster/dns-debugging-resolution.md#known-issues#p1",
+  "content/en/docs/tasks/administer-cluster/dns-debugging-resolution.md#known-issues#p3"
+ ],
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
+}

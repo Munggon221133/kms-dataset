@@ -1,0 +1,27 @@
+{
+ "event_id": "syn-59b9f1568f93b279-superseding",
+ "source": "synthetic",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "T0 (datasets/k8s-t0/docs/ as provided)",
+ "document_path_in_kb": "datasets/k8s-t0/docs/reference/access-authn-authz/admission-controllers.md",
+ "expected_classification": "superseding",
+ "fact": {
+  "statement": "API groups/versions are enabled or disabled using the API server's --runtime-config flag.",
+  "old_value": "--runtime-config",
+  "new_value": "--api-enablement"
+ },
+ "must_flag_documents": [
+  "datasets/k8s-t0/docs/reference/using-api/_index.md",
+  "datasets/k8s-t0/docs/tasks/extend-kubernetes/setup-extension-api-server.md"
+ ],
+ "must_flag_units": [
+  "content/en/docs/reference/using-api/_index.md#enabling-or-disabling-api-groups#p1",
+  "content/en/docs/tasks/extend-kubernetes/setup-extension-api-server.md#setup-an-extension-api-server-to-work-with-the-aggregation-layer#l3"
+ ],
+ "related_units_not_to_change": [],
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
+}

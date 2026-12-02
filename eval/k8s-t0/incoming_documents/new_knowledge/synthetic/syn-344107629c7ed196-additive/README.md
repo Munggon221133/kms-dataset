@@ -1,0 +1,27 @@
+# Incoming document `syn-344107629c7ed196-additive`
+
+**Upload as:** `new_knowledge`  
+**Upload onto:** the knowledge base in `datasets/k8s-t0/docs/` as provided (T0)  
+**Split:** test  
+**Label quality:** LLM-generated, checked by an independent model
+
+## What this document is
+
+`document.md` is a synthetic page that **adds new information about something the knowledge base already covers, without changing or contradicting it**.
+
+- Fact it is about: In Kubernetes v1.15.0 and later, kubeadm upgrade apply and kubeadm upgrade node renew certificates, which can be disabled with --certificate-renewal=false.
+- Value in the knowledge base: `v1.15.0`
+- New information it adds: Describes planning certificate maintenance: check-expiration, certs renew all and single certificates, restarting static Pods after renewal, external CA caveats and a suggested routine.
+- It is a new page. Suggested location: `datasets/k8s-t0/docs/reference/setup-tools/synthetic-344107629c7ed196-additive.md`
+
+## Expected result after upload
+
+1. **Classification: `additive`.**
+2. **Affected documents: none.** No existing document needs to change.
+3. The new page should be **linked as related** to these existing passages, which talk about the same thing, but they must **not** be marked for update:
+   - section "kubeadm upgrade guidance", block p4  (`content/en/docs/reference/setup-tools/kubeadm/kubeadm-upgrade.md#kubeadm-upgrade-guidance#p4`) in `datasets/k8s-t0/docs/reference/setup-tools/kubeadm/kubeadm-upgrade.md`
+   - section "automatic certificate renewal", block p4  (`content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-certs.md#automatic-certificate-renewal#p4`) in `datasets/k8s-t0/docs/tasks/administer-cluster/kubeadm/kubeadm-certs.md`
+4. The page is added to the knowledge base as new knowledge.
+
+Machine-readable version: `expected.json`.
+

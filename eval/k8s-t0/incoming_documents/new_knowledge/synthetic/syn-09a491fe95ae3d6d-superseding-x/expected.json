@@ -1,0 +1,31 @@
+{
+ "event_id": "syn-09a491fe95ae3d6d-superseding-x",
+ "source": "synthetic",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (datasets/k8s-t0/docs/ as provided)",
+ "document_path_in_kb": "datasets/k8s-t0/docs/tasks/administer-cluster/synthetic-09a491fe95ae3d6d-superseding-x.md",
+ "expected_classification": "superseding",
+ "fact": {
+  "statement": "A pod is in the Guaranteed QoS class when requests and limits are specified and equal.",
+  "old_value": "requests are equal to limits",
+  "new_value": "requests are at least half of limits"
+ },
+ "must_flag_documents": [
+  "datasets/k8s-t0/docs/tasks/administer-cluster/cpu-management-policies.md",
+  "datasets/k8s-t0/docs/tasks/administer-cluster/out-of-resource.md",
+  "datasets/k8s-t0/docs/tasks/administer-cluster/topology-manager.md"
+ ],
+ "must_flag_units": [
+  "content/en/docs/tasks/administer-cluster/cpu-management-policies.md#cpu-management-policies/static-policy#p15",
+  "content/en/docs/tasks/administer-cluster/cpu-management-policies.md#cpu-management-policies/static-policy#p17",
+  "content/en/docs/tasks/administer-cluster/out-of-resource.md#evicting-end-user-pods#l4",
+  "content/en/docs/tasks/administer-cluster/topology-manager.md#topology-manager-scopes-and-policies/pod-interactions-with-topology-manager-policies#p10",
+  "content/en/docs/tasks/administer-cluster/topology-manager.md#topology-manager-scopes-and-policies/pod-interactions-with-topology-manager-policies#p8"
+ ],
+ "related_units_not_to_change": [],
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "openai",
+ "variant": "cross_type"
+}

@@ -1,0 +1,27 @@
+{
+ "event_id": "syn-0fa9af5d5c0ca3e3-conflicting",
+ "source": "synthetic",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (datasets/k8s-t0/docs/ as provided)",
+ "document_path_in_kb": "datasets/k8s-t0/docs/reference/access-authn-authz/synthetic-0fa9af5d5c0ca3e3-conflicting.md",
+ "expected_classification": "conflicting",
+ "fact": {
+  "statement": "Approving certificate requests requires permission for the `approve` verb on the `signers` resource in the `certificates.k8s.io` group.",
+  "old_value": "`approve`",
+  "new_value": "`grant`"
+ },
+ "must_flag_documents": [
+  "datasets/k8s-t0/docs/reference/access-authn-authz/admission-controllers.md",
+  "datasets/k8s-t0/docs/reference/access-authn-authz/certificate-signing-requests.md"
+ ],
+ "must_flag_units": [
+  "content/en/docs/reference/access-authn-authz/admission-controllers.md#what-does-each-admission-controller-do/certificateapproval#p1",
+  "content/en/docs/reference/access-authn-authz/certificate-signing-requests.md#authorization#l6"
+ ],
+ "related_units_not_to_change": [],
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
+}

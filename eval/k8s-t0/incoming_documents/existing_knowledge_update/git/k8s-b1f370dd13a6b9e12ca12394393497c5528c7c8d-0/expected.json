@@ -1,0 +1,24 @@
+{
+ "event_id": "k8s-b1f370dd13a6b9e12ca12394393497c5528c7c8d-0",
+ "source": "git",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "T0",
+ "base_commit": "012022d5ef6b9d6fdd5beb544cc291703e5a1fa5",
+ "document_path_in_kb": "datasets/k8s-t0/docs/setup/production-environment/windows/intro-windows-in-kubernetes.md",
+ "expected_classification": null,
+ "must_flag_documents": [],
+ "must_not_flag_documents": [
+  "datasets/k8s-t0/docs/reference/using-api/api-concepts.md",
+  "datasets/k8s-t0/docs/setup/best-practices/multiple-zones.md",
+  "datasets/k8s-t0/docs/tasks/administer-cluster/dns-custom-nameservers.md",
+  "datasets/k8s-t0/docs/tasks/administer-cluster/topology-manager.md",
+  "datasets/k8s-t0/docs/tasks/configure-pod-container/configure-gmsa.md"
+ ],
+ "uncertain_documents": [],
+ "must_flag_units": [],
+ "label_source": "human review",
+ "label_quality": "rejected",
+ "change_title": "Fix some spell checking",
+ "base_kb": "T0"
+}
