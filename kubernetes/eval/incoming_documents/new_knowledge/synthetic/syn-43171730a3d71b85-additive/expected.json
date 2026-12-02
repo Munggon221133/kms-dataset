@@ -1,0 +1,25 @@
+{
+ "event_id": "syn-43171730a3d71b85-additive",
+ "source": "synthetic",
+ "split": "dev",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (kubernetes/docs/ as provided)",
+ "document_path_in_kb": "kubernetes/docs/tasks/tls/synthetic-43171730a3d71b85-additive.md",
+ "expected_classification": "additive",
+ "fact": {
+  "statement": "Kubeconfig user client keys are stored in the `client-key-data` field.",
+  "old_value": "client-key-data",
+  "new_value": "client-key-data"
+ },
+ "must_flag_documents": [],
+ "must_flag_units": [],
+ "related_units_not_to_change": [
+  "content/en/docs/tasks/access-application-cluster/configure-access-multiple-clusters.md#define-clusters-users-and-contexts#p17",
+  "content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-certs.md#check-certificate-expiration#p9",
+  "content/en/docs/tasks/tls/manual-rotation-of-ca-certificates.md#rotate-the-ca-certificates-manually#l4"
+ ],
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
+}

@@ -1,0 +1,24 @@
+{
+ "event_id": "syn-1524f69a7a4fd9bc-additive",
+ "source": "synthetic",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (kubernetes/docs/ as provided)",
+ "document_path_in_kb": "kubernetes/docs/reference/setup-tools/synthetic-1524f69a7a4fd9bc-additive.md",
+ "expected_classification": "additive",
+ "fact": {
+  "statement": "kubeadm upgrade node phases support was introduced in v1.15.0.",
+  "old_value": "v1.15.0",
+  "new_value": "v1.15.0"
+ },
+ "must_flag_documents": [],
+ "must_flag_units": [],
+ "related_units_not_to_change": [
+  "content/en/docs/reference/setup-tools/kubeadm/kubeadm-upgrade-phase.md#_intro#p1",
+  "content/en/docs/reference/setup-tools/kubeadm/kubeadm-upgrade.md#kubeadm-upgrade-guidance#p4"
+ ],
+ "label_quality": "human-verified",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
+}

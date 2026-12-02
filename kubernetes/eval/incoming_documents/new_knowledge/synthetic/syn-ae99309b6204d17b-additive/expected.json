@@ -1,0 +1,27 @@
+{
+ "event_id": "syn-ae99309b6204d17b-additive",
+ "source": "synthetic",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (kubernetes/docs/ as provided)",
+ "document_path_in_kb": "kubernetes/docs/concepts/workloads/synthetic-ae99309b6204d17b-additive.md",
+ "expected_classification": "additive",
+ "fact": {
+  "statement": "The .spec.template is a pod template.",
+  "old_value": "pod template",
+  "new_value": "pod template"
+ },
+ "must_flag_documents": [],
+ "must_flag_units": [],
+ "related_units_not_to_change": [
+  "content/en/docs/concepts/workloads/controllers/daemonset.md#writing-a-daemonset-spec/pod-template#p2",
+  "content/en/docs/concepts/workloads/controllers/deployment.md#writing-a-deployment-spec/pod-template#p2",
+  "content/en/docs/concepts/workloads/controllers/job.md#writing-a-job-spec/pod-template#p2",
+  "content/en/docs/concepts/workloads/controllers/replicaset.md#writing-a-replicaset-manifest/pod-template#p1",
+  "content/en/docs/concepts/workloads/controllers/replicationcontroller.md#writing-a-replicationcontroller-spec/pod-template#p2"
+ ],
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
+}

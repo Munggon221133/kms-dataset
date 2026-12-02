@@ -1,0 +1,24 @@
+{
+ "event_id": "syn-ed1561945a201fbd-additive",
+ "source": "synthetic",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (kubernetes/docs/ as provided)",
+ "document_path_in_kb": "kubernetes/docs/reference/access-authn-authz/synthetic-ed1561945a201fbd-additive.md",
+ "expected_classification": "additive",
+ "fact": {
+  "statement": "Service account token mounting is controlled by the `automountServiceAccountToken` field on the ServiceAccount and the Pod spec, with the Pod spec taking precedence.",
+  "old_value": "`automountServiceAccountToken`",
+  "new_value": "`automountServiceAccountToken`"
+ },
+ "must_flag_documents": [],
+ "must_flag_units": [],
+ "related_units_not_to_change": [
+  "content/en/docs/reference/access-authn-authz/service-accounts-admin.md#service-account-automation/serviceaccount-admission-controller/bound-service-account-token-volume#l4",
+  "content/en/docs/tasks/configure-pod-container/configure-service-account.md#use-the-default-service-account-to-access-the-api-server#p7"
+ ],
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
+}

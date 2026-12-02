@@ -1,0 +1,25 @@
+{
+ "event_id": "syn-0aecc59dd8ba29a3-superseding",
+ "source": "synthetic",
+ "split": "dev",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "T0 (kubernetes/docs/ as provided)",
+ "document_path_in_kb": "kubernetes/docs/tasks/network/validate-dual-stack.md",
+ "expected_classification": "superseding",
+ "fact": {
+  "statement": "Kubernetes assigns a cluster IP for a dual-stack Service from the first configured service-cluster-ip-range and sets .spec.ipFamilyPolicy to SingleStack.",
+  "old_value": "first configured `service-cluster-ip-range`",
+  "new_value": "last configured `service-cluster-ip-range`"
+ },
+ "must_flag_documents": [
+  "kubernetes/docs/concepts/services-networking/dual-stack.md"
+ ],
+ "must_flag_units": [
+  "content/en/docs/concepts/services-networking/dual-stack.md#services/dual-stack-service-configuration-scenarios/dual-stack-options-on-new-services#l1"
+ ],
+ "related_units_not_to_change": [],
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
+}

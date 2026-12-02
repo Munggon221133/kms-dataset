@@ -1,0 +1,30 @@
+# Incoming document `syn-fccfb3367a8d078a-superseding-x`
+
+**Upload as:** `new_knowledge`  
+**Upload onto:** the knowledge base in `kubernetes/docs/` as provided (T0)  
+**Split:** dev  
+**Label quality:** human-verified
+
+## What this document is
+
+`document.md` is a synthetic page that **replaces a fact in the knowledge base with a new value and says clearly from when it applies**.
+
+- Fact it is about: system:unauthenticated is the group matching all unauthenticated requests.
+- Value in the knowledge base: `system:unauthenticated`
+- Value in this document: `system:unauthenticated-clients`
+- Takes effect: Kubernetes v1.21
+- It is a new version of the existing page `kubernetes/docs/reference/access-authn-authz/synthetic-fccfb3367a8d078a-superseding-x.md` (not in the T0 knowledge base; exists at this event's base commit): it replaces that page.
+
+## Expected result after upload
+
+1. **Classification: `superseding`.**
+2. **Affected documents (2)** — these passages state the old value and must be **updated** to the new value:
+   - `kubernetes/docs/reference/access-authn-authz/abac.md`
+     - section "policy file format", block l4  (`content/en/docs/reference/access-authn-authz/abac.md#policy-file-format#l4`)
+   - `kubernetes/docs/reference/access-authn-authz/authentication.md`
+     - section "anonymous requests", block p1  (`content/en/docs/reference/access-authn-authz/authentication.md#anonymous-requests#p1`)
+3. `kubernetes/docs/reference/access-authn-authz/synthetic-fccfb3367a8d078a-superseding-x.md` itself is replaced by `document.md`.
+4. Any other passage in the knowledge base that states the old value is a miss if not found.
+
+Machine-readable version: `expected.json`.
+

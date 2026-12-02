@@ -1,0 +1,30 @@
+{
+ "event_id": "syn-0048d4ce31621d82-conflicting",
+ "source": "synthetic",
+ "split": "dev",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (kubernetes/docs/ as provided)",
+ "document_path_in_kb": "kubernetes/docs/reference/setup-tools/synthetic-0048d4ce31621d82-conflicting.md",
+ "expected_classification": "conflicting",
+ "fact": {
+  "statement": "The `cluster-info` ConfigMap lives in the `kube-public` namespace.",
+  "old_value": "kube-public",
+  "new_value": "kube-discovery"
+ },
+ "must_flag_documents": [
+  "kubernetes/docs/reference/access-authn-authz/bootstrap-tokens.md",
+  "kubernetes/docs/reference/setup-tools/kubeadm/implementation-details.md",
+  "kubernetes/docs/tasks/tls/manual-rotation-of-ca-certificates.md"
+ ],
+ "must_flag_units": [
+  "content/en/docs/reference/access-authn-authz/bootstrap-tokens.md#configmap-signing#p4",
+  "content/en/docs/reference/setup-tools/kubeadm/implementation-details.md#kubeadm-init-workflow-internal-design/configure-tls-bootstrapping-for-node-joining/create-the-public-cluster-info-configmap#p1",
+  "content/en/docs/reference/setup-tools/kubeadm/implementation-details.md#kubeadm-join-phases-internal-design/discovery-cluster-info/shared-token-discovery#p1",
+  "content/en/docs/tasks/tls/manual-rotation-of-ca-certificates.md#rotate-the-ca-certificates-manually#l4"
+ ],
+ "related_units_not_to_change": [],
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
+}

@@ -1,0 +1,39 @@
+{
+ "event_id": "syn-da314cf22ab11f03-conflicting",
+ "source": "synthetic",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (kubernetes/docs/ as provided)",
+ "document_path_in_kb": "kubernetes/docs/tasks/job/synthetic-da314cf22ab11f03-conflicting.md",
+ "expected_classification": "conflicting",
+ "fact": {
+  "statement": "A Kubernetes object config needs apiVersion, kind, and metadata fields.",
+  "old_value": "`apiVersion`, `kind`, and `metadata`",
+  "new_value": "only `kind` and `metadata` (apiVersion is optional)"
+ },
+ "must_flag_documents": [
+  "kubernetes/docs/concepts/services-networking/ingress.md",
+  "kubernetes/docs/concepts/services-networking/network-policies.md",
+  "kubernetes/docs/concepts/workloads/controllers/daemonset.md",
+  "kubernetes/docs/concepts/workloads/controllers/job.md",
+  "kubernetes/docs/concepts/workloads/controllers/replicaset.md",
+  "kubernetes/docs/concepts/workloads/controllers/replicationcontroller.md",
+  "kubernetes/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md",
+  "kubernetes/docs/tasks/job/automated-tasks-with-cron-jobs.md"
+ ],
+ "must_flag_units": [
+  "content/en/docs/concepts/services-networking/ingress.md#the-ingress-resource#p3",
+  "content/en/docs/concepts/services-networking/network-policies.md#the-networkpolicy-resource#p5",
+  "content/en/docs/concepts/workloads/controllers/daemonset.md#writing-a-daemonset-spec/required-fields#p1",
+  "content/en/docs/concepts/workloads/controllers/job.md#writing-a-job-spec#p1",
+  "content/en/docs/concepts/workloads/controllers/replicaset.md#writing-a-replicaset-manifest#p1",
+  "content/en/docs/concepts/workloads/controllers/replicationcontroller.md#writing-a-replicationcontroller-spec#p1",
+  "content/en/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md#specifying-a-structural-schema#p1",
+  "content/en/docs/tasks/job/automated-tasks-with-cron-jobs.md#writing-a-cron-job-spec#p1"
+ ],
+ "related_units_not_to_change": [],
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
+}

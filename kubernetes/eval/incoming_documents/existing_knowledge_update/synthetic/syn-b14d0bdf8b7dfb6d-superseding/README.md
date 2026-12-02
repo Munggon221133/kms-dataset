@@ -1,0 +1,28 @@
+# Incoming document `syn-b14d0bdf8b7dfb6d-superseding`
+
+**Upload as:** `existing_knowledge_update`  
+**Upload onto:** the knowledge base in `kubernetes/docs/` as provided (T0)  
+**Split:** test  
+**Label quality:** LLM-generated, checked by an independent model
+
+## What this document is
+
+`document.md` is a synthetic page that **replaces a fact in the knowledge base with a new value and says clearly from when it applies**.
+
+- Fact it is about: To enable the built-in signer, pass --cluster-signing-cert-file and --cluster-signing-key-file to the controller manager.
+- Value in the knowledge base: `--cluster-signing-cert-file`
+- Value in this document: `--cluster-signing-ca-cert-file`
+- Takes effect: Kubernetes v1.21
+- It is a new version of the existing page `kubernetes/docs/tasks/tls/managing-tls-in-a-cluster.md`: it replaces that page.
+
+## Expected result after upload
+
+1. **Classification: `superseding`.**
+2. **Affected documents (1)** — these passages state the old value and must be **updated** to the new value:
+   - `kubernetes/docs/tasks/administer-cluster/kubeadm/kubeadm-certs.md`
+     - section "renew certificates with the kubernetes certificates api > set up a signer", block p3  (`content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-certs.md#renew-certificates-with-the-kubernetes-certificates-api/set-up-a-signer#p3`)
+3. `kubernetes/docs/tasks/tls/managing-tls-in-a-cluster.md` itself is replaced by `document.md`.
+4. Any other passage in the knowledge base that states the old value is a miss if not found.
+
+Machine-readable version: `expected.json`.
+

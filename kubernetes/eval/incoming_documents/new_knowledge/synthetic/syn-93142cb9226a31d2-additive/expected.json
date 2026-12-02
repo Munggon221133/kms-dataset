@@ -1,0 +1,25 @@
+{
+ "event_id": "syn-93142cb9226a31d2-additive",
+ "source": "synthetic",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (kubernetes/docs/ as provided)",
+ "document_path_in_kb": "kubernetes/docs/tasks/extend-kubernetes/synthetic-93142cb9226a31d2-additive.md",
+ "expected_classification": "additive",
+ "fact": {
+  "statement": "The admission response uid is copied from the request.uid sent to the webhook.",
+  "old_value": "copied from the request.uid",
+  "new_value": "copied from the request.uid"
+ },
+ "must_flag_documents": [],
+ "must_flag_units": [],
+ "related_units_not_to_change": [
+  "content/en/docs/reference/access-authn-authz/extensible-admission-controllers.md#webhook-request-and-response/response#l3",
+  "content/en/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning.md#webhook-request-and-response/response#l3",
+  "content/en/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning.md#webhook-request-and-response/response#l8"
+ ],
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
+}

@@ -1,0 +1,30 @@
+# Incoming document `syn-2ea53ed30c0638a7-superseding`
+
+**Upload as:** `existing_knowledge_update`  
+**Upload onto:** the knowledge base in `kubernetes/docs/` as provided (T0)  
+**Split:** test  
+**Label quality:** LLM-generated, checked by an independent model
+
+## What this document is
+
+`document.md` is a synthetic page that **replaces a fact in the knowledge base with a new value and says clearly from when it applies**.
+
+- Fact it is about: kubeadm saves the admin kubeconfig at /etc/kubernetes/admin.conf.
+- Value in the knowledge base: `/etc/kubernetes/admin.conf`
+- Value in this document: `/etc/kubernetes/admin/kubeconfig`
+- Takes effect: Kubernetes v1.21
+- It is a new version of the existing page `kubernetes/docs/reference/setup-tools/kubeadm/kubeadm-init.md`: it replaces that page.
+
+## Expected result after upload
+
+1. **Classification: `superseding`.**
+2. **Affected documents (2)** — these passages state the old value and must be **updated** to the new value:
+   - `kubernetes/docs/reference/setup-tools/kubeadm/implementation-details.md`
+     - section "kubeadm init workflow internal design > generate kubeconfig files for control plane components", block p3  (`content/en/docs/reference/setup-tools/kubeadm/implementation-details.md#kubeadm-init-workflow-internal-design/generate-kubeconfig-files-for-control-plane-components#p3`)
+   - `kubernetes/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade.md`
+     - section "upgrading control plane nodes", block p1  (`content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade.md#upgrading-control-plane-nodes#p1`)
+3. `kubernetes/docs/reference/setup-tools/kubeadm/kubeadm-init.md` itself is replaced by `document.md`.
+4. Any other passage in the knowledge base that states the old value is a miss if not found.
+
+Machine-readable version: `expected.json`.
+

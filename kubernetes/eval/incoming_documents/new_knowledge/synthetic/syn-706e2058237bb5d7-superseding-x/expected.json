@@ -1,0 +1,28 @@
+{
+ "event_id": "syn-706e2058237bb5d7-superseding-x",
+ "source": "synthetic",
+ "split": "dev",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (kubernetes/docs/ as provided)",
+ "document_path_in_kb": "kubernetes/docs/concepts/extend-kubernetes/synthetic-706e2058237bb5d7-superseding-x.md",
+ "expected_classification": "superseding",
+ "fact": {
+  "statement": "CustomResourceDefinition validation schemas use OpenAPI v3.0.",
+  "old_value": "OpenAPI v3.0",
+  "new_value": "OpenAPI v3.1"
+ },
+ "must_flag_documents": [
+  "kubernetes/docs/concepts/extend-kubernetes/api-extension/custom-resources.md",
+  "kubernetes/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md"
+ ],
+ "must_flag_units": [
+  "content/en/docs/concepts/extend-kubernetes/api-extension/custom-resources.md#choosing-a-method-for-adding-custom-resources/advanced-features-and-flexibility#t2",
+  "content/en/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md#specifying-a-structural-schema#p1",
+  "content/en/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md#specifying-a-structural-schema#p3"
+ ],
+ "related_units_not_to_change": [],
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "openai",
+ "variant": "cross_type"
+}

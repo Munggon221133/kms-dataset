@@ -2,4 +2,5 @@
 * text=auto eol=lf
 *.png binary
 # Raw dataset files are stored exactly as at their source (no line-ending conversion); the engine normalises them.
-datasets/** -text
+*/docs/** -text
+*/_site/** -text

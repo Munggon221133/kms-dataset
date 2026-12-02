@@ -50,8 +50,8 @@ Pinned versions are in `sources.lock.json`.
 
 | Converted file | Committed? | Why |
 | --- | --- | --- |
-| `eval/external/wikicontradict/pairs.jsonl` | yes | MIT. Passages are Wikipedia text (CC BY-SA 4.0), so credit Wikipedia and keep the article URL (`url` field). |
-| `eval/external/text2kgbench/sample.jsonl` | yes | Redistributable under either reading of its licence (CC BY 4.0 or CC BY-SA 4.0). It is treated as **CC BY-SA 4.0**, the stricter one. The DBpedia-WebNLG part comes from the WebNLG corpus, which is reported to carry a non-commercial clause; that was not verified from the downloaded files, so treat that part as non-commercial use only. |
+| `wikicontradict/eval/pairs.jsonl` | yes | MIT. Passages are Wikipedia text (CC BY-SA 4.0), so credit Wikipedia and keep the article URL (`url` field). |
+| `text2kgbench/eval/sample.jsonl` | yes | Redistributable under either reading of its licence (CC BY 4.0 or CC BY-SA 4.0). It is treated as **CC BY-SA 4.0**, the stricter one. The DBpedia-WebNLG part comes from the WebNLG corpus, which is reported to carry a non-commercial clause; that was not verified from the downloaded files, so treat that part as non-commercial use only. |
 | `data/processed/clark/*` | **no** (`.gitignore`) | No licence was found, so the data is all rights reserved and partly third-party news text. Only the converter is kept, on branch `legacy/kmsdata` (`src/kmsdata/external.py`): run `kmsdata acquire` then `kmsdata external` there to rebuild locally. |
 
 Attribution texts to include with the released dataset:

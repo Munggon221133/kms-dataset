@@ -1,0 +1,25 @@
+{
+ "event_id": "syn-86def7428f6b197f-superseding",
+ "source": "synthetic",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "T0 (kubernetes/docs/ as provided)",
+ "document_path_in_kb": "kubernetes/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md",
+ "expected_classification": "superseding",
+ "fact": {
+  "statement": "kubeadm bootstrap tokens expire after 24 hours by default.",
+  "old_value": "24 hours",
+  "new_value": "8 hours"
+ },
+ "must_flag_documents": [
+  "kubernetes/docs/reference/setup-tools/kubeadm/implementation-details.md"
+ ],
+ "must_flag_units": [
+  "content/en/docs/reference/setup-tools/kubeadm/implementation-details.md#kubeadm-init-workflow-internal-design/configure-tls-bootstrapping-for-node-joining/create-a-bootstrap-token#l2"
+ ],
+ "related_units_not_to_change": [],
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
+}

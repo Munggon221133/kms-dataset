@@ -1,0 +1,30 @@
+{
+ "event_id": "syn-f414a5a73fc1c6b9-superseding-x",
+ "source": "synthetic",
+ "split": "dev",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (kubernetes/docs/ as provided)",
+ "document_path_in_kb": "kubernetes/docs/tasks/configure-pod-container/synthetic-f414a5a73fc1c6b9-superseding-x.md",
+ "expected_classification": "superseding",
+ "fact": {
+  "statement": "kubectl supports kustomization.yaml since version 1.14.",
+  "old_value": "1.14",
+  "new_value": "1.16"
+ },
+ "must_flag_documents": [
+  "kubernetes/docs/tasks/configure-pod-container/configure-pod-configmap.md",
+  "kubernetes/docs/tasks/manage-kubernetes-objects/kustomization.md",
+  "kubernetes/docs/tutorials/stateful-application/mysql-wordpress-persistent-volume.md"
+ ],
+ "must_flag_units": [
+  "content/en/docs/tasks/configure-pod-container/configure-pod-configmap.md#create-a-configmap#p1",
+  "content/en/docs/tasks/configure-pod-container/configure-pod-configmap.md#create-a-configmap/create-a-configmap-from-generator#p1",
+  "content/en/docs/tasks/manage-kubernetes-objects/kustomization.md#_intro#p2",
+  "content/en/docs/tutorials/stateful-application/mysql-wordpress-persistent-volume.md#create-a-kustomizationyaml/add-a-secret-generator#p1"
+ ],
+ "related_units_not_to_change": [],
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "openai",
+ "variant": "cross_type"
+}

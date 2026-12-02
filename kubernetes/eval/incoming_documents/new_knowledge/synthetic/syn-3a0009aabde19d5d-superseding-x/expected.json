@@ -1,0 +1,29 @@
+{
+ "event_id": "syn-3a0009aabde19d5d-superseding-x",
+ "source": "synthetic",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (kubernetes/docs/ as provided)",
+ "document_path_in_kb": "kubernetes/docs/tasks/debug-application-cluster/synthetic-3a0009aabde19d5d-superseding-x.md",
+ "expected_classification": "superseding",
+ "fact": {
+  "statement": "Binding a Pod to a hostPort limits the number of places the Pod can be scheduled.",
+  "old_value": "limits the number of places the Pod can be scheduled",
+  "new_value": "does not restrict where the Pod can be scheduled (kubelet remaps conflicting host ports)"
+ },
+ "must_flag_documents": [
+  "kubernetes/docs/concepts/configuration/overview.md",
+  "kubernetes/docs/tasks/debug-application-cluster/debug-application.md",
+  "kubernetes/docs/tasks/debug-application-cluster/debug-pod-replication-controller.md"
+ ],
+ "must_flag_units": [
+  "content/en/docs/concepts/configuration/overview.md#services#l1",
+  "content/en/docs/tasks/debug-application-cluster/debug-application.md#diagnosing-the-problem/debugging-pods/my-pod-stays-pending#l2",
+  "content/en/docs/tasks/debug-application-cluster/debug-pod-replication-controller.md#debugging-pods/my-pod-stays-pending/using-hostport#p1"
+ ],
+ "related_units_not_to_change": [],
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "openai",
+ "variant": "cross_type"
+}

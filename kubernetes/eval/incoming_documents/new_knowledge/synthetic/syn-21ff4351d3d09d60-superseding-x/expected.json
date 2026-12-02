@@ -1,0 +1,27 @@
+{
+ "event_id": "syn-21ff4351d3d09d60-superseding-x",
+ "source": "synthetic",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (kubernetes/docs/ as provided)",
+ "document_path_in_kb": "kubernetes/docs/contribute/generate-ref-docs/synthetic-21ff4351d3d09d60-superseding-x.md",
+ "expected_classification": "superseding",
+ "fact": {
+  "statement": "For example, to build docs for Kubernetes 1.17, set K8S_RELEASE to 1.17.",
+  "old_value": "1.17",
+  "new_value": "1.21"
+ },
+ "must_flag_documents": [
+  "kubernetes/docs/contribute/generate-ref-docs/kubectl.md",
+  "kubernetes/docs/contribute/generate-ref-docs/kubernetes-api.md"
+ ],
+ "must_flag_units": [
+  "content/en/docs/contribute/generate-ref-docs/kubectl.md#setting-build-variables#l2",
+  "content/en/docs/contribute/generate-ref-docs/kubernetes-api.md#generating-the-api-reference-docs/setting-build-variables#l1"
+ ],
+ "related_units_not_to_change": [],
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "openai",
+ "variant": "cross_type"
+}

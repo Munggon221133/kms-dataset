@@ -1,4 +1,4 @@
-# Dataset card: Agentic KMS evaluation data (v0.3)
+# Dataset card: Agentic KMS evaluation data (v0.1 layout, in preparation)
 
 ## Summary
 
@@ -12,8 +12,8 @@ collection with full Git history, and it is used to build:
 | --- | --- |
 | RQ1: cross-document dependency edges | rule-based graph (`CONTAINS`, `REFERENCES`) and 388 hidden links, in two variants (anchor kept / anchor neutralised) |
 | RQ2: impact of a new document | 394 multi-file change events from Git. Impact sets reviewed by people for 130 events (30 by two people, 100 by one) and by LLMs for 150; 250 reviewed in all (178 in test), the other 144 unreviewed (silver). 10 events run on T0, the other 384 need the corpus at their base commit |
-| RQ3: additive / superseding / conflicting | 437 synthetic events in the main set (124 facts): 315 standard (written by Claude) and 122 cross-type superseding new pages (written by GPT). Each was filtered by a model from the other family; 64 of them checked by people. 96 cross-type conflicting edits are kept apart as `contested`, and 2 oversized events are left out of `eval/k8s-t0/` (knowledge base: `datasets/k8s-t0/docs/`) |
-| RQ4: incremental vs full rebuild | not in v0.3 (needs corpus states after T0): the 2,647-commit replay sequence and 54 checkpoints are at tag `v0.2` / branch `legacy/kmsdata` |
+| RQ3: additive / superseding / conflicting | 437 synthetic events in the main set (124 facts): 315 standard (written by Claude) and 122 cross-type superseding new pages (written by GPT). Each was filtered by a model from the other family; 64 of them checked by people. 96 cross-type conflicting edits are kept apart as `contested`, and 2 oversized events are left out of `kubernetes/eval/` (knowledge base: `kubernetes/docs/`) |
+| RQ4: incremental vs full rebuild | not in this layout (needs corpus states after T0): the 2,647-commit replay sequence and 54 checkpoints are at tag `v0.2` / branch `legacy/kmsdata` |
 | RQ6: wrong declared document type | nested 10 / 25 / 50 % flips of `declared_type` |
 | RQ3 (supporting) | WikiContradict pairs, Text2KGBench sample; CLARK-News (local only) |
 
@@ -35,12 +35,12 @@ changes. Other attributions are in `DATA_LICENSES.md`.
 
 ## How it was built
 
-The data was built with the `kmsdata` code, which is kept at tag `v0.2` and branch `legacy/kmsdata`; v0.3
-has data only (see "v0.3 layout" below). All steps are deterministic unless marked as LLM or human. On that
+The data was built with the `kmsdata` code, which is kept at tag `v0.2` and branch `legacy/kmsdata`; the
+current layout has data only (see "Layout" below). All steps are deterministic unless marked as LLM or human. On that
 branch, `kmsdata build-all` rebuilds every output from `data/raw/` and the stored LLM and human answers; no
 model calls are made. The LLM, agent
-and Codex outputs, which cannot be regenerated, are in `eval/k8s-t0/llm_outputs/` (`7.2_fact_confirm/`,
-`7.3_triggers/`, `7.4_blind_check/`); human answers are in `eval/k8s-t0/annotation/`. `eval/k8s-t0/prompts/codex_*.md` still name
+and Codex outputs, which cannot be regenerated, are in `kubernetes/eval/llm_outputs/` (`7.2_fact_confirm/`,
+`7.3_triggers/`, `7.4_blind_check/`); human answers are in `kubernetes/eval/annotation/`. `kubernetes/eval/prompts/codex_*.md` still name
 the old `data/interim/llm_agent/` paths, as the record of the prompts that were given.
 
 1. **Scope** (decided by the researcher after the Phase 2 exploration): only narrative pages. Generated
@@ -77,16 +77,16 @@ the old `data/interim/llm_agent/` paths, as the record of the prompts that were 
    - **Cross-type events (v0.2, 7.3x–7.5x):** so that the label no longer follows the document type, OpenAI
      Codex (`GPT-6 (Codex), 2026-11-30`, prompt `trigger_generate_crosstype_v2`) wrote, per fact, a
      conflicting edit of the real page (no version, no recency words) and a superseding new page. A first
-     round was rejected (template pages, wrong values; archived in `eval/k8s-t0/llm_outputs/7.3x_rejected/`).
+     round was rejected (template pages, wrong values; archived in `kubernetes/eval/llm_outputs/7.3x_rejected/`).
      Content checks (minimal edit, values, no template text, every sentence stating the fact changed)
      passed 123 edits and 124 pages. Claude Sonnet 5.5 sub-agents then labelled them blind
-     (`eval/k8s-t0/prompts/claude_7.4x_check_v1.md`): superseding 122/124 and conflicting 96/123 matched and were kept.
+     (`kubernetes/eval/prompts/claude_7.4x_check_v1.md`): superseding 122/124 and conflicting 96/123 matched and were kept.
    - **Human check of the cross-type events (`batch_04`):** two people (H5, H6), 16 events per label.
      Both accepted the superseding label for 14 of 16. For the conflicting edits, both accepted the label
      for only 3 of 16 (H5 5, H6 7; kappa 0.46 on `label_correct`): an edit that changes the value
      throughout a page with no version reads as the page owner's update, not a contradiction. The 96
      conflicting edits are therefore flagged `contested: true`. They stay in `synthetic_events.jsonl` for
-     separate analysis but are left out of the main set, `eval/k8s-t0/` (knowledge base: `datasets/k8s-t0/docs/`) and the label statistics.
+     separate analysis but are left out of the main set, `kubernetes/eval/incoming_documents/` and the label statistics.
 7. **Label noise** (Phase 8): `declared_type` flipped at 10 / 25 / 50 %, nested, stratified by source,
    type and label.
 8. **External sets** (Phase 9): converted without altering text, keeping original ids.
@@ -96,11 +96,11 @@ the old `data/interim/llm_agent/` paths, as the record of the prompts that were 
    - **Replay:** all test-period commits that change in-scope pages, including filtered ones, with
      checkpoints every 50 commits.
 
-Prompts are in `eval/k8s-t0/prompts/`; the LLM reviewer brief and the human guidelines are in `eval/k8s-t0/annotation/`.
+Prompts are in `kubernetes/eval/prompts/`; the LLM reviewer brief and the human guidelines are in `kubernetes/eval/annotation/`.
 
 ## Statistics
 
-See `eval/k8s-t0/reports/final_stats.md` (records per file and split) and the per-phase reports in `eval/k8s-t0/reports/`.
+See `kubernetes/eval/reports/final_stats.md` (records per file and split) and the per-phase reports in `kubernetes/eval/reports/`.
 
 ## Known limitations
 
@@ -115,7 +115,7 @@ See `eval/k8s-t0/reports/final_stats.md` (records per file and split) and the pe
   - **Shared model family:** most LLM labels come from Claude models, which may share errors.
   - **Circularity:** if the system under test also uses Claude, Claude-made labels and texts give a
     circular evaluation. Test with models from at least two families and report them separately;
-    `generator_family` in `eval/k8s-t0/incoming_documents/index.jsonl` gives the family that wrote
+    `generator_family` in `kubernetes/eval/incoming_documents/index.jsonl` gives the family that wrote
     each synthetic document. The 7.4 filter used a model from another family (Codex); its exact model
     version was not recorded. The cross-type pages were written by Codex and filtered by Claude Sonnet 5.5.
     Two of them record the generator as `GPT-6 (Codex)` without the date the other 120 carry.
@@ -130,7 +130,7 @@ See `eval/k8s-t0/reports/final_stats.md` (records per file and split) and the pe
     precision from 1.000 to 0.501. But every `existing_knowledge_update` event in the main set is still
     superseding, because the conflicting edits were contested (see Phase 7 above): a type-only system
     gets that type right for free. Report RQ3 per label and per declared type, and compare with the
-    type-only baseline in `eval/k8s-t0/reports/final_stats.md`.
+    type-only baseline in `kubernetes/eval/reports/final_stats.md`.
   - **Contested conflicting edits.** People read an unannounced value change in an existing page as an
     update. Whether a system should call such an edit `superseding` or `conflicting` is an open question;
     the 96 `contested` events can be used to study it, but not as gold for either label.
@@ -140,12 +140,12 @@ See `eval/k8s-t0/reports/final_stats.md` (records per file and split) and the pe
     sets have 1–2 documents (main set: 59 with one, 174 with two, 67 with three; additive has none).
     Report results by impact-set size.
   - **Oversized triggers.** Two superseding events edit release-notes pages (~70k tokens each). They are
-    flagged `oversized_trigger` and left out of `eval/k8s-t0/incoming_documents/` (`synthetic.max_trigger_tokens`).
+    flagged `oversized_trigger` and left out of `kubernetes/eval/incoming_documents/` (`synthetic.max_trigger_tokens`).
   - **Label balance:** the main set is unbalanced (additive 116, superseding 219, conflicting 102); report
     per-label or macro scores.
 - **Few Git events can be scored on the T0 graph alone.** Only 10 of 394 touch nothing that changed
-  after T0; those are in `eval/k8s-t0/incoming_documents/`. The other 384 must be scored on the corpus at
-  `parent_sha`; v0.3 has only the T0 corpus, so they are left out (their folders, `experiment_set_replay/`,
+  after T0; those are in `kubernetes/eval/incoming_documents/`. The other 384 must be scored on the corpus at
+  `parent_sha`; this layout has only the T0 corpus, so they are left out (their folders, `experiment_set_replay/`,
   and `kmsdata materialize` are on branch `legacy/kmsdata`). In v0.2, `kmsdata validate` checked that every
   event in the experiment set needs only pages of the T0 knowledge base.
 - **Scope choices.** Narrative pages only; links into excluded pages (mostly the glossary) produce no
@@ -155,21 +155,23 @@ See `eval/k8s-t0/reports/final_stats.md` (records per file and split) and the pe
 
 ## Reproducibility
 
-- Seed 13 is used everywhere. Files use LF line endings. `MANIFEST.json` holds the sha256 of every file under
-  `datasets/` and `eval/`.
-- `datasets/k8s-t0/docs/` is byte-identical to the 419 pages of `content/en/docs/` at the T0 commit, and
+- Seed 13 is used everywhere. Files use LF line endings, except raw `docs/` files, which keep their source bytes.
+  `MANIFEST.json` holds the sha256 of every file in the dataset folders.
+- `kubernetes/docs/` is byte-identical to the 419 pages of `content/en/docs/` at the T0 commit, and
   `_site/i18n/en.toml` to `i18n/en.toml` there.
 - On branch `legacy/kmsdata`: `kmsdata build-all` run twice gives identical files, `kmsdata validate` checks
   the schemas and cross-file rules, and `uv.lock` pins the versions (also listed in
-  `eval/k8s-t0/reports/final_stats.md`).
+  `kubernetes/eval/reports/final_stats.md`).
 - The corpus (documents, units, edges) is no longer stored. agentic-knowledge-management builds it from
-  `datasets/k8s-t0/` and its `parity-check` shows it is identical, in every field and id, to the v0.2 corpus.
+  `kubernetes/` and its `parity-check` shows it is identical, in every field and id, to the v0.2 corpus.
 
-## v0.3 layout
+## Layout
 
-v0.2 held the code that built the data and the processed corpus. v0.3 holds files only: raw markdown in
-`datasets/<name>/` (`docs/` + `dataset.yaml`) and evaluation data in `eval/`. The processing engine lives in
-agentic-knowledge-management. Removed from main and kept at `v0.2` / `legacy/kmsdata`: `src/`, `tests/`,
+Version label v0.1 (in preparation; no release tag yet; the older tags `v0.1` and `v0.2` mark the earlier,
+code-based releases). v0.2 held the code that built the data and the processed corpus. The current layout
+holds files only, one folder per source: `kubernetes/` (raw markdown in `docs/`, `dataset.yaml`, `_site/`,
+evaluation data in `eval/`), `wikicontradict/` and `text2kgbench/` (evaluation data in `eval/`). The
+processing engine lives in agentic-knowledge-management. Removed from main and kept at `v0.2` / `legacy/kmsdata`: `src/`, `tests/`,
 `config/default.yaml`, `pyproject.toml`, `uv.lock`, the processed corpus (`documents`, `units`, `edges`), the
 RQ4 replay data, `experiment_set_replay/`, and the RQ2 variants `events_single.jsonl` / `events_rotated.jsonl`
 (rebuild with `kmsdata events` on that branch).

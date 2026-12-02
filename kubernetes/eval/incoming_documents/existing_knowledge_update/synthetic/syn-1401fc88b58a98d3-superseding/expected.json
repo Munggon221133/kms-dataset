@@ -1,0 +1,25 @@
+{
+ "event_id": "syn-1401fc88b58a98d3-superseding",
+ "source": "synthetic",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "T0 (kubernetes/docs/ as provided)",
+ "document_path_in_kb": "kubernetes/docs/tasks/administer-cluster/reserve-compute-resources.md",
+ "expected_classification": "superseding",
+ "fact": {
+  "statement": "`cgroupfs` is the default cgroup driver of the kubelet.",
+  "old_value": "cgroupfs",
+  "new_value": "systemd"
+ },
+ "must_flag_documents": [
+  "kubernetes/docs/setup/production-environment/tools/kubeadm/install-kubeadm.md"
+ ],
+ "must_flag_units": [
+  "content/en/docs/setup/production-environment/tools/kubeadm/install-kubeadm.md#configure-cgroup-driver-used-by-kubelet-on-control-plane-node#p5"
+ ],
+ "related_units_not_to_change": [],
+ "label_quality": "human-verified",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
+}

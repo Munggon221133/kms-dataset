@@ -1,0 +1,27 @@
+{
+ "event_id": "syn-af8dc3c5b53a92ef-superseding",
+ "source": "synthetic",
+ "split": "test",
+ "upload_as": "existing_knowledge_update",
+ "base_knowledge_base": "T0 (kubernetes/docs/ as provided)",
+ "document_path_in_kb": "kubernetes/docs/tasks/administer-cluster/dns-custom-nameservers.md",
+ "expected_classification": "superseding",
+ "fact": {
+  "statement": "The DNS Service is named kube-dns for both CoreDNS and kube-dns deployments.",
+  "old_value": "kube-dns",
+  "new_value": "coredns"
+ },
+ "must_flag_documents": [
+  "kubernetes/docs/reference/setup-tools/kubeadm/implementation-details.md",
+  "kubernetes/docs/tasks/administer-cluster/dns-debugging-resolution.md"
+ ],
+ "must_flag_units": [
+  "content/en/docs/reference/setup-tools/kubeadm/implementation-details.md#kubeadm-init-workflow-internal-design/install-addons/dns#l1",
+  "content/en/docs/tasks/administer-cluster/dns-debugging-resolution.md#before-you-begin/is-dns-service-up#p4"
+ ],
+ "related_units_not_to_change": [],
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
+}

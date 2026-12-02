@@ -1,0 +1,28 @@
+{
+ "event_id": "syn-2a854cfa8c839c7e-conflicting",
+ "source": "synthetic",
+ "split": "test",
+ "upload_as": "new_knowledge",
+ "base_knowledge_base": "T0 (kubernetes/docs/ as provided)",
+ "document_path_in_kb": "kubernetes/docs/concepts/policy/synthetic-2a854cfa8c839c7e-conflicting.md",
+ "expected_classification": "conflicting",
+ "fact": {
+  "statement": "Using a PodSecurityPolicy requires the use verb on the podsecuritypolicies resource.",
+  "old_value": "use verb",
+  "new_value": "bind verb"
+ },
+ "must_flag_documents": [
+  "kubernetes/docs/concepts/policy/pod-security-policy.md",
+  "kubernetes/docs/reference/access-authn-authz/authorization.md"
+ ],
+ "must_flag_units": [
+  "content/en/docs/concepts/policy/pod-security-policy.md#authorizing-policies#p1",
+  "content/en/docs/concepts/policy/pod-security-policy.md#example/create-a-policy-and-a-pod#p11",
+  "content/en/docs/reference/access-authn-authz/authorization.md#determine-the-request-verb#l5"
+ ],
+ "related_units_not_to_change": [],
+ "label_quality": "LLM-generated, checked by an independent model",
+ "base_kb": "T0",
+ "generator_family": "claude",
+ "variant": "standard"
+}
