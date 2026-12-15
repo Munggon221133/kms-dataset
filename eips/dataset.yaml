@@ -1,0 +1,20 @@
+# Ethereum Improvement Proposals (EIPs) at 2026-12-15. Data only: how to read docs/.
+# docs/ holds 626 proposals, byte-identical to EIPS/ at source.sha.
+# Left out when the files were copied: the 365 files whose front matter has `status: Moved`. They are one-line
+# stubs that point to https://github.com/ethereum/ercs (the ERCs were split off in 2023). Links to them do not resolve.
+# Images and other files under assets/ at the source are not included.
+# The front matter field `requires` is the gold label in eval/requires_edges.jsonl: do not give front matter to a
+# model that predicts DEPENDS edges.
+name: eips
+version: "0.1"
+license: CC0-1.0
+domain: Ethereum
+id_prefix: EIPS/               # document id = id_prefix + path under docs/, e.g. EIPS/eip-1559.md
+dialect: commonmark
+source:
+  repo: https://github.com/ethereum/EIPs.git
+  sha: 4dd743554f61b153d43112104d1d2df3217e9083
+  date: "2026-12-15T16:11:16Z"
+  path: EIPS/
+scope:
+  include: ["**/*.md"]

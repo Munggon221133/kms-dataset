@@ -6,6 +6,7 @@ Pinned versions are in `sources.lock.json`.
 | Source | License (as found) | Redistribute? | Status |
 | --- | --- | --- | --- |
 | Kubernetes website docs | CC BY 4.0 (`LICENSE` at repo root) | Yes, with attribution | OK |
+| Ethereum EIPs | CC0 1.0 (`LICENSE.md` at repo root, read on 2026-12-15) | Yes, no conditions | OK |
 | WikiContradict | MIT (dataset card front matter `license: mit`, and "License: MIT.") | Yes, keep MIT notice | OK |
 | Text2KGBench | **Inconsistent**: see below | Unclear | Needs decision |
 | CLARK-News (ERASE repo) | **None found** | Unknown, assume no | Needs decision |
@@ -17,6 +18,16 @@ Pinned versions are in `sources.lock.json`.
 - Attribution text for derived files:
   "Contains material from the Kubernetes documentation (https://github.com/kubernetes/website),
   © The Kubernetes Authors, licensed under CC BY 4.0. Content was split into units and normalized."
+
+## Ethereum Improvement Proposals (EIPs)
+
+- Source: https://github.com/ethereum/EIPs, commit `4dd743554f61b153d43112104d1d2df3217e9083` (2026-12-15), folder `EIPS/`
+- `LICENSE.md`: CC0 1.0 Universal. EIP-1 requires every proposal to carry the line "Copyright and related rights
+  waived via CC0".
+- CC0 asks for no attribution. Credit is given anyway: "Contains Ethereum Improvement Proposals
+  (https://github.com/ethereum/EIPs), by the EIP authors, released under CC0 1.0."
+- `eips/docs/` holds 626 files unchanged. The 365 `status: Moved` stubs (ERCs, now in ethereum/ercs) and `assets/`
+  were not copied.
 
 ## WikiContradict
 

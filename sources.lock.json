@@ -1,4 +1,10 @@
 {
+  "eips": {
+    "head_sha": "4dd743554f61b153d43112104d1d2df3217e9083",
+    "kind": "git",
+    "retrieved": "2026-12-15T16:22:36Z",
+    "url": "https://github.com/ethereum/EIPs.git"
+  },
   "erase": {
     "head_sha": "b93f898780b3cf40fedd4e9a00c51af9a27688bc",
     "kind": "git",

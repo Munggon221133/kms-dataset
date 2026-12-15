@@ -43,6 +43,11 @@ kms-dataset/
 │   ├── docs/concepts/workloads/pods/*.md
 │   └── _site/i18n/en.toml     (evaluation data: use kubernetes/eval/)
 │
+├── eips/                      Ethereum Improvement Proposals at 2026-12-15 (CC0), plain CommonMark
+│   ├── dataset.yaml           name, licence, source commit, dialect (commonmark), id prefix
+│   ├── docs/                  626 raw proposals = EIPS/ at the source commit, without the 365 "Moved" stubs
+│   └── eval/                  requires_edges.jsonl: 943 author-written dependency edges (front matter `requires`)
+│
 ├── wikicontradict/eval/pairs.jsonl     external evaluation set (no markdown)
 └── text2kgbench/eval/sample.jsonl      external evaluation set (no markdown)
 ```

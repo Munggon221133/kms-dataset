@@ -24,6 +24,7 @@ RQ5 (multi-document questions) and human-labelled `DEPENDS` edges are out of sco
 | Source | Version | Licence |
 | --- | --- | --- |
 | kubernetes/website, `content/en/docs/` | T0 `40728c2fbabd5facf6dae3028cb9aca0ed37e211` (state on 2021-01-01); history to `1d3e64d31f7f2fa48cfef7be690bc5d0bfd7e44f` (2026-11-30) | CC BY 4.0 |
+| ethereum/EIPs, `EIPS/` (second markdown corpus, added 2026-12-15; see `eips/eval/README.md`) | `4dd743554f61b153d43112104d1d2df3217e9083` (2026-12-15) | CC0 1.0 |
 | WikiContradict (IBM Research) | HF revision `c20e361f985ed480a659b35d98b49f2311fcd174` | MIT (passages: Wikipedia, CC BY-SA 4.0) |
 | Text2KGBench | Zenodo 7916716 | treated as CC BY-SA 4.0. The DBpedia-WebNLG part may be non-commercial. |
 | CLARK-News (ERASE repository) | `b93f898780b3cf40fedd4e9a00c51af9a27688bc` | none found, so not redistributed |
