@@ -1,0 +1,38 @@
+# RQ1 second-tier impact gold set (work in progress)
+
+Gold set for impact finding that also covers units which depend on a changed fact without restating it
+("second-tier", T2). Design, definitions and annotation guideline: Claude Doc
+"Gold set ใหม่สำหรับวัดผลกระทบ (RQ1): second-tier impact" (2026-12-21).
+
+This folder only adds files. It does not change `incoming_documents/` or any other existing file.
+
+## Files
+
+| File | Content | Status |
+| --- | --- | --- |
+| `facts.jsonl` | 70 facts: 10 pilot (dev), 60 main (test), stratified by `fact_type`; one fact covers all its events | done |
+| `candidates.jsonl` | candidate units per fact, with the pools each came from and a shuffled `display_order` | P0, P1, P3, P4 done |
+| `judgments.jsonl` | one line per annotator per candidate | not started |
+| `gold.jsonl` | adjudicated gold per event | not started |
+| `tools/select_facts.py` | deterministic fact selection (seed 20261221) | |
+| `tools/build_pool.py` | pools P0, P1, P3, P4 (no LLM, no network) | |
+
+Run both tools from the kms-dataset root. Unit ids and `content_hash` come from `data/processed/k8s/units.jsonl`.
+
+## Pools
+
+| Pool | Method | k |
+| --- | --- | --- |
+| P0_old_gold | units in the old `expected.json` of the fact's events (must_flag + related) | all |
+| P1_bm25 | BM25 on leaf units; query = statement + new value + changed lines of the superseding trigger | 15 |
+| P2_dense | Qwen/Qwen3-Embedding-8B on the same query (query instruction, see tools/add_dense_pool.py) | 15, to do |
+| P3_entity | BM25 on the statement without the old value, only over units that do not contain the old value | 15 |
+| P4_local_context | units within ±3 of an old-gold unit in the same section, and code blocks in that section | up to 15 |
+| P5_llm_rerank | a model from a different family than the system under test | 15, to do |
+| P6_graph | REFERENCES + DEPENDS from old-gold units and the trigger page | 15, to do |
+| P7_human_search | added by annotators during annotation | to do |
+
+## Sampling weights
+
+Main oversamples `behavior`, `default_value` and `limit_or_number` (all test facts of those types are taken).
+`sampling_weight` = facts of that type in the split / facts selected; use it when reporting totals.
