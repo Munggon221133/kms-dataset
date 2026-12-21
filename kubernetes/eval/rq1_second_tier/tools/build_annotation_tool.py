@@ -26,10 +26,9 @@ def trigger_diff(index, f):
         return x["document_path_in_kb"], "\n".join(lines)
     return "", ""
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", choices=["practice", "pilot", "main"], required=True)
-    a = ap.parse_args()
+def load_phase(phase):
+    """Facts of one phase with their candidates in display order, as shown to annotators."""
+    a = argparse.Namespace(phase=phase)
     units = [json.loads(l) for l in open("data/processed/k8s/units.jsonl", encoding="utf-8")]
     byid = {u["unit_id"]: u for u in units}
     kids = collections.defaultdict(list)
@@ -68,6 +67,13 @@ def main():
         data_facts.append({"fact_id": f["fact_id"], "statement": f["statement"], "old_value": f["old_value"],
                            "new_value": f["new_value"], "event_types": types,
                            "trigger_doc": trig.replace("kubernetes/docs/", ""), "diff": diff, "items": items})
+    return data_facts, units, pool_version
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--phase", choices=["practice", "pilot", "main"], required=True)
+    a = ap.parse_args()
+    data_facts, units, pool_version = load_phase(a.phase)
     search = [[u["unit_id"], u["doc_id"].replace("content/en/docs/", ""), " > ".join(u.get("heading_path") or []),
                u["unit_type"], u["text"]] for u in units if u["unit_type"] in LEAF]
     payload = {"phase": a.phase, "pool_version": pool_version, "guideline_version": "0.1",

@@ -54,3 +54,14 @@ Main oversamples `behavior`, `default_value` and `limit_or_number` (all test fac
 4. The adjudicator decides every line of `disagreements.jsonl` in `annotation/adjudication.jsonl`
    (`fact_id`, `unit_id`, `label`, `tier`, `dependency_kind`, `note`), then runs `tools/build_gold.py` again.
    Agreement in `agreement.json` is always computed before adjudication.
+
+## LLM pre-annotation (decided 2026-12-21)
+
+The pilot is annotated by two people. An LLM from another model family labels the same pilot
+candidates with `tools/llm_annotate.py` (prompt `prompts/llm_annotator_v1.md`, the human guideline;
+any OpenAI-compatible endpoint; key in `LLM_API_KEY`). `tools/compare_llm.py` compares it with the
+people. If its kappa with each person is within 0.1 of the person-person kappa and it flags at least
+90% of the units people labelled must_update, the main set is pre-annotated by the LLM: people
+check every unit the LLM flags (must_update or should_review) and a random 20% of the rest.
+Report this as "LLM pre-annotation, human-verified". LLM output lives in
+`annotation/llm_judgments/` and never enters human agreement.
