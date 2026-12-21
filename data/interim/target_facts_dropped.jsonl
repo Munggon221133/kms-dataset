@@ -1,0 +1,345 @@
+{"candidate_id": "2cc9fa620c49ca04", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "049661f00a05609c", "reason": "not_changeable_fact", "llm_reason": "Punctuation fragment; sentences are unrelated."}
+{"candidate_id": "410393d3eff0e150", "reason": "not_changeable_fact", "llm_reason": "Sentences make different claims about the flag; no shared specific fact."}
+{"candidate_id": "f150dcf1fbaf59ec", "reason": "not_changeable_fact", "llm_reason": "Mentions are mostly explanatory of one page; no shared claim across pages."}
+{"candidate_id": "243fa839037e60f5", "reason": "not_changeable_fact", "llm_reason": "Different contexts (kubelet, kubeadm, controller manager) with no shared claim."}
+{"candidate_id": "cc1f2b5cdefb1faf", "reason": "not_changeable_fact", "llm_reason": "Sentences use the flag in different contexts without a shared specific claim."}
+{"candidate_id": "2138a286b4cad99b", "reason": "not_changeable_fact", "llm_reason": "Generic kubectl flag used for different purposes."}
+{"candidate_id": "6c6d66d6c9fada0a", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "958c13fbbdc01043", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "fb5b09dec83c6bec", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "633fedbb218c934c", "reason": "not_changeable_fact", "llm_reason": "Short flag used for unrelated purposes (git rebase, kubectl)."}
+{"candidate_id": "4988214111d3c81b", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary or placeholder without a shared specific claim."}
+{"candidate_id": "a91aee23cdd17abc", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary or placeholder without a shared specific claim."}
+{"candidate_id": "95f2c7a2f00df552", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary or placeholder without a shared specific claim."}
+{"candidate_id": "844816e864e67005", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary or placeholder without a shared specific claim."}
+{"candidate_id": "aff6a87c9a78bfaf", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary or placeholder without a shared specific claim."}
+{"candidate_id": "2eb252e638ed6633", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary or placeholder without a shared specific claim."}
+{"candidate_id": "4742870eb8bef63b", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary or placeholder without a shared specific claim."}
+{"candidate_id": "f21cc3baa26ecdaf", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary or placeholder without a shared specific claim."}
+{"candidate_id": "d77b5d4e1630fd1a", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary or placeholder without a shared specific claim."}
+{"candidate_id": "4216e435f530d876", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary or placeholder without a shared specific claim."}
+{"candidate_id": "2e2a325526868e36", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary or placeholder without a shared specific claim."}
+{"candidate_id": "39d04195d6e64f1a", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary or placeholder without a shared specific claim."}
+{"candidate_id": "ce1027b14454395a", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary or placeholder without a shared specific claim."}
+{"candidate_id": "f29b365b618f35f2", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary or placeholder without a shared specific claim."}
+{"candidate_id": "293a178a40325644", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary or placeholder without a shared specific claim."}
+{"candidate_id": "f8da52d8549a4ed9", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary or placeholder without a shared specific claim."}
+{"candidate_id": "1553fe5bfc5b3012", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary or placeholder without a shared specific claim."}
+{"candidate_id": "2de4514c1742ce2f", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary or placeholder without a shared specific claim."}
+{"candidate_id": "78a9e7bc87eb9a00", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary or placeholder without a shared specific claim."}
+{"candidate_id": "87ad1c55708d8c4a", "reason": "not_changeable_fact", "llm_reason": "Name of a kubeadm config object used for unrelated purposes; no shared specific claim."}
+{"candidate_id": "0f5250f691f29810", "reason": "not_changeable_fact", "llm_reason": "Generic Service type vocabulary; only one sentence states the default and others use the word for different purposes."}
+{"candidate_id": "e4b60ad5798657a3", "reason": "not_changeable_fact", "llm_reason": "Generic RBAC noun; sentences make unrelated claims."}
+{"candidate_id": "72c136979d92f755", "reason": "not_changeable_fact", "llm_reason": "Generic resource name; no shared specific claim."}
+{"candidate_id": "605f946409a0536f", "reason": "not_changeable_fact", "llm_reason": "HTTP method name used in different contexts."}
+{"candidate_id": "deea1f5bd93531e5", "reason": "not_changeable_fact", "llm_reason": "Generic workload resource noun; no shared specific claim."}
+{"candidate_id": "c98618d9fcc406b1", "reason": "not_changeable_fact", "llm_reason": "Generic workload resource noun; no shared specific claim."}
+{"candidate_id": "43969f611b0905f8", "reason": "not_changeable_fact", "llm_reason": "Output column name; no shared changeable claim."}
+{"candidate_id": "2a285becac0e45b0", "reason": "not_changeable_fact", "llm_reason": "Operator name used in different contexts (quota scopes, affinity, tolerations)."}
+{"candidate_id": "3ab35aa6a15ae880", "reason": "not_changeable_fact", "llm_reason": "Generic phase/status word used in different contexts."}
+{"candidate_id": "0e2df21c3551d720", "reason": "not_changeable_fact", "llm_reason": "Generic condition status value used for different conditions."}
+{"candidate_id": "7f3871583553e944", "reason": "not_changeable_fact", "llm_reason": "HTTP method name used in different contexts."}
+{"candidate_id": "d198d1a7f37e3fb3", "reason": "not_changeable_fact", "llm_reason": "Generic environment variable name; instructions, not a shared changeable fact."}
+{"candidate_id": "c6c5e24bef37cb66", "reason": "not_changeable_fact", "llm_reason": "Generic workload resource noun; no shared specific claim."}
+{"candidate_id": "868f0adce55646bd", "reason": "not_changeable_fact", "llm_reason": "Placeholder-style build variable instruction, not a changeable fact."}
+{"candidate_id": "6aba5918e4fa9167", "reason": "not_changeable_fact", "llm_reason": "Generic environment variable name used throughout tutorials; no single changeable claim."}
+{"candidate_id": "9dd5fcad34d9ae7f", "reason": "not_changeable_fact", "llm_reason": "Config object name used for different purposes."}
+{"candidate_id": "8a45f77304f602c0", "reason": "not_changeable_fact", "llm_reason": "Generic resource noun; sentences make unrelated claims."}
+{"candidate_id": "54b0728e0b533d74", "reason": "not_changeable_fact", "llm_reason": "Admission controller name mentioned in different contexts without a shared specific claim."}
+{"candidate_id": "4e171b177d390230", "reason": "not_changeable_fact", "llm_reason": "Generic Service type name used in many contexts."}
+{"candidate_id": "16ac855819bbe89a", "reason": "not_changeable_fact", "llm_reason": "kubectl output label in tutorials; not a changeable fact."}
+{"candidate_id": "ca1ca295e97806d1", "reason": "not_changeable_fact", "llm_reason": "Resource name; sentences do not share a specific claim."}
+{"candidate_id": "faa40a493f82c99d", "reason": "not_changeable_fact", "llm_reason": "Generic column/placeholder name."}
+{"candidate_id": "9ec5ea8b5f49c16e", "reason": "not_changeable_fact", "llm_reason": "Value used for different fields (restartPolicy, imagePullPolicy, reinvocationPolicy); no shared claim across pages."}
+{"candidate_id": "fb6f21b768fd2106", "reason": "not_changeable_fact", "llm_reason": "Taint effect name used in different contexts."}
+{"candidate_id": "68c5a8be4493fda2", "reason": "not_changeable_fact", "llm_reason": "Generic Kubernetes noun."}
+{"candidate_id": "200d543922eb2858", "reason": "not_changeable_fact", "llm_reason": "Plugin/term mentioned in unrelated contexts."}
+{"candidate_id": "92d08626c7f80012", "reason": "not_changeable_fact", "llm_reason": "Generic Service type name used in many contexts."}
+{"candidate_id": "78f77b1fc7ce1c2d", "reason": "not_changeable_fact", "llm_reason": "Admission plugin name mentioned in different contexts without a clearly shared specific claim."}
+{"candidate_id": "a8efde2522cf8302", "reason": "not_changeable_fact", "llm_reason": "Value None used for unrelated fields."}
+{"candidate_id": "9585e80300b6d4ed", "reason": "not_changeable_fact", "llm_reason": "Generic restart policy value used in different contexts."}
+{"candidate_id": "6b5f3f6ccbeccf0f", "reason": "not_changeable_fact", "llm_reason": "HTTP method name used in different contexts."}
+{"candidate_id": "9a031f2d03d0ea0d", "reason": "not_changeable_fact", "llm_reason": "Generic environment variable name."}
+{"candidate_id": "e4093a80c35c8269", "reason": "not_changeable_fact", "llm_reason": "HTTP method name used in different contexts."}
+{"candidate_id": "5abb522dd415d223", "reason": "not_changeable_fact", "llm_reason": "HTTP method name used in different contexts."}
+{"candidate_id": "453993f07aad9e04", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "d9fab3b5f3eb81f7", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "ebb00a041b63e1c0", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "8e3470ac5fca17a1", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "5014789f1eebac2a", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "79b03789e29481dc", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "610de6ad0b20fd54", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "9fcab6d0d1b34e63", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "44924778c450cedf", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "f90cfa22abe1507d", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "56d08c8ec811cab0", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "41386586bd8c3dec", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "2c5d97b3eb299ec7", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "a88241984a8efffc", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "339b4b44acdfb688", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "c49f99db9c88ae43", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "431c03c6d8478c94", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "74689c8e4c253a11", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "70b26fcb9be4f65e", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "0ef18e1bd058bb3a", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "91a29670dc6a9d1f", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "625eee699c0118ae", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "c8839bdb87e02a59", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "75d02ab2676e70dd", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "4b41eca3c265195e", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "87d9c7f8f0000175", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "8ee7ee9c90d265d3", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "5c7ec3ec0234aa42", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "d11409a1d04b2c35", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "8f2a6d9866c107ae", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "aca057e494a8d823", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "665e5d01f0ae9166", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "69b225b760a6aacb", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "ae632b615193c12e", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary; sentences share no specific changeable claim."}
+{"candidate_id": "c06c1b64891982f8", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "24012c0a79ed146b", "reason": "not_changeable_fact", "llm_reason": "Generic field name used in many different explanations."}
+{"candidate_id": "0e626f24c2ba59ab", "reason": "not_changeable_fact", "llm_reason": "Just a tool name mention, no shared specific claim."}
+{"candidate_id": "73a60744d16905bf", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "5d315aca608885d7", "reason": "not_changeable_fact", "llm_reason": "Generic word used for different purposes."}
+{"candidate_id": "8b6b30b48ed9bc15", "reason": "not_changeable_fact", "llm_reason": "Volume type name mentioned in varied lists without a shared specific claim."}
+{"candidate_id": "844fd5c0f09cc446", "reason": "not_changeable_fact", "llm_reason": "Generic resource name in unrelated contexts."}
+{"candidate_id": "265333ab6f532693", "reason": "not_changeable_fact", "llm_reason": "Generic word; only topology manager sentences relate to each other."}
+{"candidate_id": "e48fcc1fda940cf3", "reason": "not_changeable_fact", "llm_reason": "Generic field name."}
+{"candidate_id": "371e520380cafe5a", "reason": "not_changeable_fact", "llm_reason": "Mentions in troubleshooting contexts, no shared specific claim."}
+{"candidate_id": "578d84697dda920d", "reason": "not_changeable_fact", "llm_reason": "Generic resource name."}
+{"candidate_id": "4ed1ce3841754241", "reason": "not_changeable_fact", "llm_reason": "Generic verb/command."}
+{"candidate_id": "ca9b8ff2459fdcfe", "reason": "not_changeable_fact", "llm_reason": "Tool name; the only specific claim is in a single page."}
+{"candidate_id": "9cb37d3bc10722de", "reason": "not_changeable_fact", "llm_reason": "Shell command name."}
+{"candidate_id": "68dfc0407dc7e300", "reason": "not_changeable_fact", "llm_reason": "Generic field name."}
+{"candidate_id": "d55674deeda9c95f", "reason": "not_changeable_fact", "llm_reason": "Generic verb/command."}
+{"candidate_id": "51d45c2461933510", "reason": "not_changeable_fact", "llm_reason": "Generic field name used for different purposes."}
+{"candidate_id": "a139f2ae54aba89e", "reason": "not_changeable_fact", "llm_reason": "Example namespace name in tutorials."}
+{"candidate_id": "0f468bac809bbdca", "reason": "not_changeable_fact", "llm_reason": "Generic command name."}
+{"candidate_id": "94fd62fd7d404ec7", "reason": "not_changeable_fact", "llm_reason": "Generic command name used for different purposes."}
+{"candidate_id": "dc8ee44984fe7a9a", "reason": "not_changeable_fact", "llm_reason": "Volume type name mentioned in varied contexts."}
+{"candidate_id": "00e91b68069c1147", "reason": "not_changeable_fact", "llm_reason": "Generic verb/role name."}
+{"candidate_id": "bcb1867b6eae55b5", "reason": "not_changeable_fact", "llm_reason": "Generic volume type name with no single shared claim."}
+{"candidate_id": "9d1f1e8ce4cb61a2", "reason": "not_changeable_fact", "llm_reason": "Generic resource name."}
+{"candidate_id": "4890ddab2297f379", "reason": "not_changeable_fact", "llm_reason": "Generic field name."}
+{"candidate_id": "9cabcb2d57d50784", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "0f56d286fb8572db", "reason": "not_changeable_fact", "llm_reason": "Component name used in unrelated contexts."}
+{"candidate_id": "a1234448faa4380f", "reason": "not_changeable_fact", "llm_reason": "Placeholder word."}
+{"candidate_id": "2cd4943d54d26a19", "reason": "not_changeable_fact", "llm_reason": "Placeholder example domain."}
+{"candidate_id": "4f2adbd66be5240d", "reason": "not_changeable_fact", "llm_reason": "Generic command name used for different purposes."}
+{"candidate_id": "98f347471c0b9055", "reason": "not_changeable_fact", "llm_reason": "Shell command name."}
+{"candidate_id": "8ec0b0bf55f27cf6", "reason": "not_changeable_fact", "llm_reason": "Field name used in different contexts without a shared specific claim."}
+{"candidate_id": "2367c15951084568", "reason": "not_changeable_fact", "llm_reason": "Placeholder name."}
+{"candidate_id": "4b45746653c44b00", "reason": "not_changeable_fact", "llm_reason": "Example label or namespace name."}
+{"candidate_id": "57ca38b3c421fc5f", "reason": "not_changeable_fact", "llm_reason": "Generic verb used in many contexts."}
+{"candidate_id": "aa5664e4ce1d1d21", "reason": "not_changeable_fact", "llm_reason": "Generic shell command."}
+{"candidate_id": "57ed0ae8963dbb60", "reason": "not_changeable_fact", "llm_reason": "Generic shell command."}
+{"candidate_id": "45fb9b3b86e9351c", "reason": "not_changeable_fact", "llm_reason": "Generic word used for different purposes."}
+{"candidate_id": "ce7ddd105b473150", "reason": "not_changeable_fact", "llm_reason": "Field name used in different contexts."}
+{"candidate_id": "27f194b3c7cc0ff1", "reason": "not_changeable_fact", "llm_reason": "Volume type name mentioned broadly without a single shared claim."}
+{"candidate_id": "d9815aea2b65e61a", "reason": "not_changeable_fact", "llm_reason": "Generic command and field name."}
+{"candidate_id": "5a3fa01f94087dd8", "reason": "not_changeable_fact", "llm_reason": "Generic field name used in examples."}
+{"candidate_id": "3ab6d9fa2a10313d", "reason": "not_changeable_fact", "llm_reason": "Field name used in varied contexts without one shared checkable claim."}
+{"candidate_id": "5acc99bb4a9dada6", "reason": "not_changeable_fact", "llm_reason": "Example file name in tutorials."}
+{"candidate_id": "54cfe8e6a71d1878", "reason": "not_changeable_fact", "llm_reason": "Generic word with unrelated uses."}
+{"candidate_id": "aaf553d04373ff2d", "reason": "not_changeable_fact", "llm_reason": "Generic tool name with unrelated uses."}
+{"candidate_id": "0926243ead1d0f1d", "reason": "not_changeable_fact", "llm_reason": "Generic field name in different contexts."}
+{"candidate_id": "425c9fee19fded30", "reason": "not_changeable_fact", "llm_reason": "Shell command name."}
+{"candidate_id": "5c3fef32ee2dcdef", "reason": "not_changeable_fact", "llm_reason": "Generic word."}
+{"candidate_id": "f13c3ed930bce831", "reason": "not_changeable_fact", "llm_reason": "Component name used in many unrelated claims."}
+{"candidate_id": "b1baa8a53a9349f8", "reason": "not_changeable_fact", "llm_reason": "Component name used in many unrelated claims."}
+{"candidate_id": "339a0a5beb16e66f", "reason": "not_changeable_fact", "llm_reason": "Component name used in many unrelated claims."}
+{"candidate_id": "f5b07a1126927ca5", "reason": "not_changeable_fact", "llm_reason": "Script name mentioned in varied unrelated contexts."}
+{"candidate_id": "6e8a9e46c148f861", "reason": "not_changeable_fact", "llm_reason": "Command name; sentences just describe it generally."}
+{"candidate_id": "631fe4d8408fb722", "reason": "not_changeable_fact", "llm_reason": "Command name used in varied contexts."}
+{"candidate_id": "d821f015af9dd0e5", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "a91314f0759f002a", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "f6bbbab6fa4e9744", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "785c58f4f1163b4c", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "d0fb5b28c3a0f9ac", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "02355569783e76f0", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "dfa23358cd9638e2", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "77014d470e4b74d3", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "10fee609068f0aa9", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "be88f1723bccee63", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "01eca16f685fda90", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "717aa6934d63e073", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "e62fb114120771ec", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "56ac616758c62e4d", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "7db8df8e5fb21041", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "40e5f7a8df75e3ae", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "f3d1a47d23c6b28e", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "ca7a82da9b90df66", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "a6ef0a8e7b5f87b3", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "a813944298d14939", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "90a83eb7680f4292", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "a27b043a75a28803", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "441b3c1c012e549e", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "120a605c5d4be4cc", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "486ea94a04a59942", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "307d4627574ebd14", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "1d7a8fba378f8534", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "4dd4ab404870a78e", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "219ddedb1701f3e0", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "8b89806749e9b1c5", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "8863c5285ab11244", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "f8dbadd3ef82eede", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "fe139a476a80b1b6", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "cae3fc391275cd37", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "697198236554e79e", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "a8270dfb18ca0f91", "reason": "not_changeable_fact", "llm_reason": "Generic command or term without a shared specific changeable claim."}
+{"candidate_id": "f01629656ca752b9", "reason": "not_changeable_fact", "llm_reason": "Only one sentence states an API group; the others use the resource name for unrelated purposes."}
+{"candidate_id": "85b63c5b899ed5a9", "reason": "not_changeable_fact", "llm_reason": "Generic word used for different purposes (resource limit, list pagination parameter, CPU limit)."}
+{"candidate_id": "42dbb41f3ab9a3ab", "reason": "not_changeable_fact", "llm_reason": "Generic field name used in many different contexts without a shared specific claim."}
+{"candidate_id": "363accabb0ca7d3d", "reason": "not_changeable_fact", "llm_reason": "Generic API verb listed in varied contexts."}
+{"candidate_id": "e08ba856bcc55b65", "reason": "not_changeable_fact", "llm_reason": "Field name mentioned in different contexts (ephemeral containers, init containers, pod lifecycle) without one shared claim."}
+{"candidate_id": "d5a3038ad4cf39ce", "reason": "not_changeable_fact", "llm_reason": "Generic hostname used for unrelated purposes."}
+{"candidate_id": "a7374d563e4e816e", "reason": "not_changeable_fact", "llm_reason": "Generic word used for different things (subresource, CoreDNS plugin, audit backend)."}
+{"candidate_id": "d6f207128d5803cf", "reason": "not_changeable_fact", "llm_reason": "Command name used in different tools' descriptions; no shared changeable claim."}
+{"candidate_id": "904292134752bf09", "reason": "not_changeable_fact", "llm_reason": "Generic resource name used in varied contexts."}
+{"candidate_id": "0f774079b0eff588", "reason": "not_changeable_fact", "llm_reason": "Different claims in each sentence; no shared fact."}
+{"candidate_id": "668c5f46f22841e1", "reason": "not_changeable_fact", "llm_reason": "Generic field used for different purposes."}
+{"candidate_id": "97cfaba70a8481cd", "reason": "not_changeable_fact", "llm_reason": "Tool name mentioned without a specific changeable claim."}
+{"candidate_id": "d090a6f948e69394", "reason": "not_changeable_fact", "llm_reason": "Generic field name used in different contexts."}
+{"candidate_id": "0e8e17d457a2808b", "reason": "not_changeable_fact", "llm_reason": "Placeholder service name in example text."}
+{"candidate_id": "6fe3cfbd9b9d6948", "reason": "not_changeable_fact", "llm_reason": "Example name used for unrelated purposes."}
+{"candidate_id": "57184e16204d65ee", "reason": "not_changeable_fact", "llm_reason": "Generic field name used in different contexts."}
+{"candidate_id": "e70385224de0ab7b", "reason": "not_changeable_fact", "llm_reason": "Generic resource name used in different contexts."}
+{"candidate_id": "cce78b5aeba41019", "reason": "not_changeable_fact", "llm_reason": "Example object name in tutorials."}
+{"candidate_id": "c4b29cecc6f46c61", "reason": "not_changeable_fact", "llm_reason": "Example image tag in tutorials, not a Kubernetes fact."}
+{"candidate_id": "c5540130f189242f", "reason": "not_changeable_fact", "llm_reason": "Example image tag in tutorials, not a Kubernetes fact."}
+{"candidate_id": "f3bddd07b5bd69bc", "reason": "not_changeable_fact", "llm_reason": "Generic value used in unrelated contexts."}
+{"candidate_id": "e8eecdef181387e0", "reason": "not_changeable_fact", "llm_reason": "Field name described in varied contexts without a shared specific claim."}
+{"candidate_id": "028f8222d704787f", "reason": "not_changeable_fact", "llm_reason": "Field name described in varied contexts without a shared specific claim."}
+{"candidate_id": "e7d0235e86f92ed6", "reason": "not_changeable_fact", "llm_reason": "Resource name mentioned as an example in different contexts."}
+{"candidate_id": "10a25a41dfc7567f", "reason": "not_changeable_fact", "llm_reason": "Tool name mentioned generically."}
+{"candidate_id": "e02c9a7ae0f35ad8", "reason": "not_changeable_fact", "llm_reason": "Field used in different contexts with different claims."}
+{"candidate_id": "758270b3920e97d8", "reason": "not_changeable_fact", "llm_reason": "Generic word used for unrelated purposes."}
+{"candidate_id": "89c927b26b2ee5d1", "reason": "not_changeable_fact", "llm_reason": "Ordinary English word in code formatting."}
+{"candidate_id": "7c5279018ecd5d3f", "reason": "not_changeable_fact", "llm_reason": "Generic key name used in different contexts."}
+{"candidate_id": "175fa107f6b19372", "reason": "not_changeable_fact", "llm_reason": "Generic verb/command name used in varied contexts."}
+{"candidate_id": "cdee6a503a069827", "reason": "not_changeable_fact", "llm_reason": "Generic field name used for different purposes."}
+{"candidate_id": "95a4abd0518d5700", "reason": "not_changeable_fact", "llm_reason": "Image/container name mentioned in different contexts without a shared specific claim."}
+{"candidate_id": "a4992bb12cf7d13c", "reason": "not_changeable_fact", "llm_reason": "Field used in different contexts (probes vs autoscaler policy); no shared specific value."}
+{"candidate_id": "577f90d16c451931", "reason": "not_changeable_fact", "llm_reason": "Generic noun used for different purposes."}
+{"candidate_id": "7dd598c6f22bb5f5", "reason": "not_changeable_fact", "llm_reason": "Generic resource name used in unrelated contexts."}
+{"candidate_id": "a65e5b013d0ac1b1", "reason": "not_changeable_fact", "llm_reason": "Generic field name with no shared specific claim."}
+{"candidate_id": "e79031a13f1ac9b3", "reason": "not_changeable_fact", "llm_reason": "Generic field name used in unrelated contexts."}
+{"candidate_id": "15c7ac7de88352fe", "reason": "not_changeable_fact", "llm_reason": "Example value or namespace name, not a changeable fact."}
+{"candidate_id": "57aea14444a1a5fb", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "1b9a85b4d14c5335", "reason": "not_changeable_fact", "llm_reason": "Generic word used for PSP ranges and jsonpath operator, different purposes."}
+{"candidate_id": "e9ee4ca4239e29bb", "reason": "not_changeable_fact", "llm_reason": "Same word used for different fields and label values."}
+{"candidate_id": "951a79e09eb351b8", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "506d6f93b14af417", "reason": "not_changeable_fact", "llm_reason": "Command name used in varied contexts."}
+{"candidate_id": "96a14894786bc10e", "reason": "not_changeable_fact", "llm_reason": "Generic field name; no shared specific claim across pages."}
+{"candidate_id": "ab80f3a65141f8f8", "reason": "not_changeable_fact", "llm_reason": "Resource name in different contexts."}
+{"candidate_id": "dfad38ae82da83b4", "reason": "not_changeable_fact", "llm_reason": "Generic field name in varied contexts."}
+{"candidate_id": "12c40ac4d8b0f811", "reason": "not_changeable_fact", "llm_reason": "Field name used across many different claims."}
+{"candidate_id": "df237bbe45ce9dae", "reason": "not_changeable_fact", "llm_reason": "Generic word used for different purposes."}
+{"candidate_id": "e5595e4f210a9e01", "reason": "not_changeable_fact", "llm_reason": "Field name described in many ways, no single changeable claim."}
+{"candidate_id": "28a090f3be334fde", "reason": "not_changeable_fact", "llm_reason": "Generic field name in unrelated contexts."}
+{"candidate_id": "88c93b4ec34a2556", "reason": "not_changeable_fact", "llm_reason": "Usage instruction for a field, not a changeable fact."}
+{"candidate_id": "be6b9e03efb98664", "reason": "not_changeable_fact", "llm_reason": "Field name used in varied claims."}
+{"candidate_id": "d09f44f57aad78d1", "reason": "not_changeable_fact", "llm_reason": "Generic field name in unrelated resources."}
+{"candidate_id": "71ad3da02a2612d9", "reason": "not_changeable_fact", "llm_reason": "Command name used in different tools."}
+{"candidate_id": "d181d0a885169f42", "reason": "not_changeable_fact", "llm_reason": "Field name used in different contexts without a shared claim."}
+{"candidate_id": "0a454b2c297d001b", "reason": "not_changeable_fact", "llm_reason": "Generic word used for different purposes."}
+{"candidate_id": "1d86092a540b6b47", "reason": "not_changeable_fact", "llm_reason": "Generic field name; different uses."}
+{"candidate_id": "e76a7fe2d6b41e5f", "reason": "not_changeable_fact", "llm_reason": "Shell command name."}
+{"candidate_id": "ab5d0a3c1fc9f7a4", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary."}
+{"candidate_id": "8f5683de9192d1ae", "reason": "not_changeable_fact", "llm_reason": "Kustomize field usage instructions, no specific changeable value."}
+{"candidate_id": "07087ba56007de2d", "reason": "not_changeable_fact", "llm_reason": "Generic field name with varied usage."}
+{"candidate_id": "25f9b830f0c67cdc", "reason": "not_changeable_fact", "llm_reason": "Shell command name and unrelated use."}
+{"candidate_id": "33b8b295791722d6", "reason": "not_changeable_fact", "llm_reason": "Generic field name in unrelated contexts."}
+{"candidate_id": "525a02d43dd4f192", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary."}
+{"candidate_id": "f97925abf8a29a1f", "reason": "not_changeable_fact", "llm_reason": "Resource name in different contexts."}
+{"candidate_id": "099512e5a2176638", "reason": "not_changeable_fact", "llm_reason": "Command name and list type; unrelated uses."}
+{"candidate_id": "406b92d297df83a3", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary."}
+{"candidate_id": "066bb71322ad2a6f", "reason": "not_changeable_fact", "llm_reason": "Generic vocabulary."}
+{"candidate_id": "c2c386a27a9b8498", "reason": "not_changeable_fact", "llm_reason": "Generic term used for different purposes across sentences; no shared specific claim."}
+{"candidate_id": "bf035d52d73ccaae", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "ebd56b3da3886b46", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "8829f244f56e038c", "reason": "not_changeable_fact", "llm_reason": "Generic term used for different purposes across sentences; no shared specific claim."}
+{"candidate_id": "4de2341ad7997059", "reason": "not_changeable_fact", "llm_reason": "Generic term used for different purposes across sentences; no shared specific claim."}
+{"candidate_id": "93335560ac356181", "reason": "not_changeable_fact", "llm_reason": "Generic term used for different purposes across sentences; no shared specific claim."}
+{"candidate_id": "8b25b8d6e7ae30f1", "reason": "not_changeable_fact", "llm_reason": "Generic term used for different purposes across sentences; no shared specific claim."}
+{"candidate_id": "58821e90d9a7d6d4", "reason": "not_changeable_fact", "llm_reason": "Generic term used for different purposes across sentences; no shared specific claim."}
+{"candidate_id": "d80a6a294ee69814", "reason": "not_changeable_fact", "llm_reason": "Generic term used for different purposes across sentences; no shared specific claim."}
+{"candidate_id": "b577c3f8d085e45e", "reason": "not_changeable_fact", "llm_reason": "Generic term used for different purposes across sentences; no shared specific claim."}
+{"candidate_id": "77a6406477508e2a", "reason": "not_changeable_fact", "llm_reason": "Generic term used for different purposes across sentences; no shared specific claim."}
+{"candidate_id": "3891ff430633b521", "reason": "not_changeable_fact", "llm_reason": "Generic term used for different purposes across sentences; no shared specific claim."}
+{"candidate_id": "3a8cd5c0cc5551b3", "reason": "not_changeable_fact", "llm_reason": "Generic term used for different purposes across sentences; no shared specific claim."}
+{"candidate_id": "30dda0cebc22018f", "reason": "not_changeable_fact", "llm_reason": "Generic term used for different purposes across sentences; no shared specific claim."}
+{"candidate_id": "2af2ccb9dea7241a", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "05978e2b99f968d1", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "9fd5a59865d5681d", "reason": "not_changeable_fact", "llm_reason": "Generic term used for different purposes across sentences; no shared specific claim."}
+{"candidate_id": "d4f9f3a0045790dc", "reason": "not_changeable_fact", "llm_reason": "Generic term used for different purposes across sentences; no shared specific claim."}
+{"candidate_id": "819e26ee2c494ddb", "reason": "not_changeable_fact", "llm_reason": "Generic term used for different purposes across sentences; no shared specific claim."}
+{"candidate_id": "a398f85c6975b261", "reason": "not_changeable_fact", "llm_reason": "Generic term used for different purposes across sentences; no shared specific claim."}
+{"candidate_id": "c53c00ff015e7ec9", "reason": "not_changeable_fact", "llm_reason": "Generic term used for different purposes across sentences; no shared specific claim."}
+{"candidate_id": "86eb8b7fbf2d3f99", "reason": "not_changeable_fact", "llm_reason": "Generic term used for different purposes across sentences; no shared specific claim."}
+{"candidate_id": "f468ec8f979d4952", "reason": "not_changeable_fact", "llm_reason": "Generic term used for different purposes across sentences; no shared specific claim."}
+{"candidate_id": "2c9c665d6b2ca9c0", "reason": "not_changeable_fact", "llm_reason": "Generic term used for different purposes across sentences; no shared specific claim."}
+{"candidate_id": "fc790e86d0ab93ef", "reason": "not_changeable_fact", "llm_reason": "Generic term used for different purposes across sentences; no shared specific claim."}
+{"candidate_id": "fd7ed2238caf0f58", "reason": "not_changeable_fact", "llm_reason": "Generic term used for different purposes across sentences; no shared specific claim."}
+{"candidate_id": "fd1117f5d7ba0837", "reason": "not_changeable_fact", "llm_reason": "Mostly age columns in example kubectl output; no shared specific claim."}
+{"candidate_id": "80ad72ab6efd3718", "reason": "not_changeable_fact", "llm_reason": "10% appears in unrelated examples with no shared claim."}
+{"candidate_id": "40d0be7d98e4aa51", "reason": "not_changeable_fact", "llm_reason": "Unrelated uses of 10 minutes."}
+{"candidate_id": "790b6eeaabbeb0d7", "reason": "not_changeable_fact", "llm_reason": "Example replica counts, not a shared fact."}
+{"candidate_id": "f51c513558e0487e", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "7edd966bd505ce9e", "reason": "not_changeable_fact", "llm_reason": "Unrelated uses of 100%."}
+{"candidate_id": "876e98c481ef773f", "reason": "not_changeable_fact", "llm_reason": "Example memory values in tutorials."}
+{"candidate_id": "f9519b148177f96c", "reason": "not_changeable_fact", "llm_reason": "Example values in differing contexts, no single shared claim."}
+{"candidate_id": "71bdb5e0b3fdb0e7", "reason": "not_changeable_fact", "llm_reason": "Age columns in example output."}
+{"candidate_id": "a0913622f30a7352", "reason": "not_changeable_fact", "llm_reason": "Different contexts for 2 GB."}
+{"candidate_id": "28fe9fca445d25cc", "reason": "not_changeable_fact", "llm_reason": "Different contexts, no shared claim."}
+{"candidate_id": "bd759df598191d3b", "reason": "not_changeable_fact", "llm_reason": "Age columns in example output."}
+{"candidate_id": "7f02777f00693425", "reason": "not_changeable_fact", "llm_reason": "Example memory values."}
+{"candidate_id": "1155b0e117aaf499", "reason": "not_changeable_fact", "llm_reason": "Example replica counts."}
+{"candidate_id": "a3d284274024a5ef", "reason": "not_changeable_fact", "llm_reason": "Unrelated uses of 30s."}
+{"candidate_id": "769c8fbd2acf46cd", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "d795a72ced4e5a40", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "f8ff1824a164998c", "reason": "not_changeable_fact", "llm_reason": "Unrelated uses of 50%."}
+{"candidate_id": "28566b889520ccf7", "reason": "not_changeable_fact", "llm_reason": "Age columns in example output."}
+{"candidate_id": "fa24667576f9ec20", "reason": "not_changeable_fact", "llm_reason": "Unrelated uses of 75%."}
+{"candidate_id": "5b7a91389d3b6463", "reason": "not_changeable_fact", "llm_reason": "Age columns in example output."}
+{"candidate_id": "bd33bb082cfdd774", "reason": "not_changeable_fact", "llm_reason": "0.1 used for different purposes."}
+{"candidate_id": "188e55541a7e356f", "reason": "not_changeable_fact", "llm_reason": "Example CPU quantities."}
+{"candidate_id": "405e9fd309fb4ce1", "reason": "not_changeable_fact", "llm_reason": "Unrelated uses of 1.0."}
+{"candidate_id": "ddb47499a16e7f01", "reason": "not_changeable_fact", "llm_reason": "Many distinct facts mention 1.10, none shared by multiple pages."}
+{"candidate_id": "d15cc256321f16cf", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "fe435e227e2ebcc8", "reason": "not_changeable_fact", "llm_reason": "Distinct unrelated facts mention 1.15."}
+{"candidate_id": "358926297e8bc3f4", "reason": "not_changeable_fact", "llm_reason": "Distinct unrelated facts mention 1.16."}
+{"candidate_id": "6e65a903d445b386", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "aa9adf78022c856b", "reason": "not_changeable_fact", "llm_reason": "Unrelated claims that merely share the number 1.2."}
+{"candidate_id": "3354b69a0467a1fb", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "9d459193ba1d202e", "reason": "not_changeable_fact", "llm_reason": "Style-guide placeholders and unrelated uses of 1.4."}
+{"candidate_id": "bbbfcfed2be62398", "reason": "not_changeable_fact", "llm_reason": "Mixed unrelated claims and decimal values; no shared fact."}
+{"candidate_id": "5e92a8b8a99539e8", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "b1c991a4a5b56b8e", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "d4eb93af51089bd8", "reason": "not_changeable_fact", "llm_reason": "Distinct unrelated claims about 1.9 with no common fact across pages."}
+{"candidate_id": "b8c03ae26cffcdfe", "reason": "not_changeable_fact", "llm_reason": "Unrelated uses of 2.0 (nvidia-docker, OAuth, image tag, HPA example)."}
+{"candidate_id": "35c3f7776ed4151c", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "483e61866c7719bf", "reason": "not_changeable_fact", "llm_reason": "Unrelated claims about v1.12 with no shared fact."}
+{"candidate_id": "603fdc653ea6e12e", "reason": "not_changeable_fact", "llm_reason": "Different claims; no common fact across sentences."}
+{"candidate_id": "532a872000e873b7", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "f6f05354e8f1dfa7", "reason": "not_changeable_fact", "llm_reason": "Many distinct v1.16 claims with no shared fact."}
+{"candidate_id": "edea073d7b7c5ea3", "reason": "not_changeable_fact", "llm_reason": "Unrelated uses of v1.17."}
+{"candidate_id": "ece246cefc6665cb", "reason": "fewer_than_2_docs_after_filter", "n_docs": 1}
+{"candidate_id": "f6d0b75aa1a18562", "reason": "not_changeable_fact", "llm_reason": "Distinct unrelated v1.9 claims."}
+{"candidate_id": "bef28aa86f31f13b", "reason": "merged_duplicate", "into": "fact-77c31d3527fe1492"}
+{"candidate_id": "b91e46287e639106", "reason": "merged_duplicate", "into": "fact-18a0ad3536c0c227"}
+{"candidate_id": "4de3913dea9f5dfe", "reason": "merged_duplicate", "into": "fact-43171730a3d71b85"}
+{"candidate_id": "e42fb0773022504b", "reason": "merged_duplicate", "into": "fact-a12777d6a1d0e2a6"}
+{"candidate_id": "fa1db1717c6c158c", "reason": "merged_duplicate", "into": "fact-0048d4ce31621d82"}
+{"candidate_id": "68340d3c4e69036f", "reason": "merged_duplicate", "into": "fact-a46edfa228e7b95b"}
+{"candidate_id": "eda366049ee9df3b", "reason": "merged_duplicate", "into": "fact-0b751a7b88ef7c29"}
+{"candidate_id": "eeb360c1a0254f5f", "reason": "merged_duplicate", "into": "fact-84b2849098227555"}
+{"candidate_id": "f0598103e4eb1be4", "reason": "merged_duplicate", "into": "fact-901b592f202c6d06"}
+{"candidate_id": "565810ff7b6872dd", "reason": "merged_duplicate", "into": "fact-2b6c3df12a3332f1"}
+{"candidate_id": "601786835bc5c5fc", "reason": "merged_duplicate", "into": "fact-5ee1b425768a5d52"}
+{"candidate_id": "8d8edab8effa2203", "reason": "merged_duplicate", "into": "fact-6a4a6b4cf3f5ed08"}
+{"candidate_id": "c7255c64bb0b1f04", "reason": "merged_duplicate", "into": "fact-344107629c7ed196"}
+{"candidate_id": "c80dc02323485e93", "reason": "merged_duplicate", "into": "fact-748c4defd21d291c"}
+{"candidate_id": "dbfc1443db526448", "reason": "merged_duplicate", "into": "fact-84b2849098227555"}
+{"candidate_id": "dd1f5e10f9f6be39", "reason": "merged_duplicate", "into": "fact-cd719e9edf7e624d"}

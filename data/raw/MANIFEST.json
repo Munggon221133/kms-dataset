@@ -1,0 +1,78 @@
+{
+  "erase": {
+    "head_sha": "b93f898780b3cf40fedd4e9a00c51af9a27688bc",
+    "kind": "git",
+    "retrieved": "2026-11-30T05:35:23Z",
+    "url": "https://github.com/belindal/ERASE.git"
+  },
+  "k8s": {
+    "head_sha": "1d3e64d31f7f2fa48cfef7be690bc5d0bfd7e44f",
+    "kind": "git",
+    "retrieved": "2026-11-30T05:35:21Z",
+    "url": "https://github.com/kubernetes/website.git"
+  },
+  "text2kgbench": {
+    "doi": "10.5281/zenodo.7916716",
+    "files": [
+      {
+        "bytes": 5887337,
+        "path": "Text2KGBench.zip",
+        "sha256": "769678b74c54cddd520645c01517f23d87cf3d2d07125f8ca3d078950de3f6d8"
+      },
+      {
+        "bytes": 15734,
+        "path": "zenodo_record.json",
+        "sha256": "bc2ff6a9f752bc6cca76c8b5b9fb9a97248e2459a637783ffcb3cc86927e3083"
+      }
+    ],
+    "kind": "zenodo",
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "record": "7916716",
+    "retrieved": "2026-11-30T05:35:41Z"
+  },
+  "wikicontradict": {
+    "files": [
+      {
+        "bytes": 2307,
+        "path": ".gitattributes",
+        "sha256": "f4e703ea6e44bbebe53aceed2a89c11e40b88b7ae130c480c89860ab805ffc8f"
+      },
+      {
+        "bytes": 62713,
+        "path": "figs/Evaluation.pdf",
+        "sha256": "cdf59a207d16ba662c6ae2d885209daadfb4225add90d8d01819f2134209de12"
+      },
+      {
+        "bytes": 62411,
+        "path": "figs/Example.pdf",
+        "sha256": "7729df0a68eaf5d217594896da26af2f88f460981dfe449c0ebd9b71e448bc8e"
+      },
+      {
+        "bytes": 1339853,
+        "path": "HumanEval/WikiContradict_HumanEval_adjudication.json",
+        "sha256": "9e95ca8a96e990794912ac413e053b60a9ae6a351b78263142b4e0c49e8450e5"
+      },
+      {
+        "bytes": 15644,
+        "path": "README.md",
+        "sha256": "dc3d8f9ba172f25619c543897fe0faaa70b25fa27f3490def8c272a9260e10c0"
+      },
+      {
+        "bytes": 304596,
+        "path": "WikiContradict/WikiContradict_dataset_v1_rag_qa.csv",
+        "sha256": "cef10054f8aad3e36bca95a0873c2cbb0de8ab4d7b716cadacc5da7aa179ff2b"
+      },
+      {
+        "bytes": 304596,
+        "path": "WikiContradict_dataset_v1_rag_qa.csv",
+        "sha256": "cef10054f8aad3e36bca95a0873c2cbb0de8ab4d7b716cadacc5da7aa179ff2b"
+      }
+    ],
+    "kind": "huggingface",
+    "repo": "ibm-research/Wikipedia_contradict_benchmark",
+    "retrieved": "2026-11-30T05:35:26Z",
+    "revision": "c20e361f985ed480a659b35d98b49f2311fcd174"
+  }
+}

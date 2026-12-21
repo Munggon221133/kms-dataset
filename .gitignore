@@ -1,6 +1,8 @@
-# --- local working copies, never committed: data/raw (source clones), data/interim, data/processed
-# (v0.2 build outputs, incl. CLARK-News, which has no licence). Kept on disk for the legacy/kmsdata branch.
-data/
+# --- data/ is committed (researcher's decision, 2026-12-21), except the two source clones below:
+# they are git repositories of their own, so git would store only an empty link to them.
+# Re-create them with the clone steps of the legacy/kmsdata branch.
+data/raw/k8s-website/
+data/raw/erase/
 
 # --- environment and secrets
 .venv/

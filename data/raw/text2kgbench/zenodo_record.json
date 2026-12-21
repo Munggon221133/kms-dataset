@@ -1,0 +1,132 @@
+{
+  "created": "2023-05-09T23:07:04.023627+00:00",
+  "modified": "2023-05-23T01:57:48.525906+00:00",
+  "id": 7916716,
+  "conceptrecid": "7916715",
+  "doi": "10.5281/zenodo.7916716",
+  "conceptdoi": "10.5281/zenodo.7916715",
+  "doi_url": "https://doi.org/10.5281/zenodo.7916716",
+  "metadata": {
+    "title": "Text2KGBench: A Benchmark for Ontology-Driven Knowledge Graph Generation from Text",
+    "doi": "10.5281/zenodo.7916716",
+    "publication_date": "2023-05-09",
+    "description": "<p>This is the repository for ISWC 2023 Resource Track submission for&nbsp;<code>Text2KGBench: Benchmark for Ontology-Driven Knowledge Graph Generation from Text</code>. Text2KGBench is a benchmark to evaluate the capabilities of language models to generate KGs from natural language text guided by an ontology. Given an input ontology and a set of sentences, the task is to extract facts from the text while complying with the given ontology (concepts, relations, domain/range constraints) and being faithful to the input sentences.</p>\n\n<p>It contains two datasets (i) Wikidata-TekGen with 10 ontologies and 13,474 sentences and (ii) DBpedia-WebNLG with 19 ontologies and 4,860 sentences.</p>\n\n<p><strong>An example</strong></p>\n\n<p>An example test sentence:</p>\n\n<pre><code>Test Sentence:\n{\"id\": \"ont_music_test_n\", \"sent\": \"\\\"The Loco-Motion\\\" is a 1962 pop song written by \nAmerican songwriters Gerry Goffin and Carole King.\"}\n</code></pre>\n\n<p>An example of ontology:</p>\n\n<p>Ontology:&nbsp;<a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/wikidata_tekgen/ontologies/owl/ont_2_music.ttl\">Music Ontology</a></p>\n\n<p>Expected Output:</p>\n\n<pre><code>{\n \"id\": \"ont_k_music_test_n\", \n \"sent\": \"\\\"The Loco-Motion\\\" is a 1962 pop song written by American songwriters Gerry Goffin and Carole King.\", \n \"triples\": [\n  {\n    \"sub\": \"The Loco-Motion\", \n    \"rel\": \"publication date\",\n    \"obj\": \"01 January 1962\"\n  },{\n    \"sub\": \"The Loco-Motion\",\n    \"rel\": \"lyrics by\",\n    \"obj\": \"Gerry Goffin\"\n  },{\n    \"sub\": \"The Loco-Motion\", \n    \"rel\": \"lyrics by\", \n    \"obj\": \"Carole King\"\n  },]\n}\n</code></pre>\n\n<p>The data is released under a Creative Commons Attribution-ShareAlike 4.0 International (CC BY 4.0) License.</p>\n\n<p>The structure of the repo is as the following.</p>\n\n<ul>\n\t<li>Text2KGBench\n\t<ul>\n\t\t<li>src: the source code used for generation and evaluation, and baseline\n\t\t<ul>\n\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/src/benchmark\"><code>benchmark</code></a>&nbsp;the code used to generate the benchmark</li>\n\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/src/evaluation\"><code>evaluation</code></a>&nbsp;evaluation scripts for calculating the results</li>\n\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/src/evaluation\">baseline</a>&nbsp;code for generating the baselines including prompts, sentence similarities, and LLM client.</li>\n\t\t</ul>\n\t\t</li>\n\t\t<li>data: the benchmark datasets and baseline data. There are two datasets: wikidata_tekgen and dbpedia_webnlg.\n\t\t<ul>\n\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/wikidata_tekgen\">wikidata_tekgen</a>&nbsp;Wikidata-TekGen Dataset\n\t\t\t<ul>\n\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/wikidata_tekgen/ontologies\">ontologies</a>&nbsp;10 ontologies used by this dataset</li>\n\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/wikidata_tekgen/train\">train</a>&nbsp;training data</li>\n\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/wikidata_tekgen/test\">test</a>&nbsp;test data</li>\n\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/wikidata_tekgen/manually_verified_sentences\">manually_verified_sentences</a>&nbsp;ids of a subset of test cases manually validated</li>\n\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/wikidata_tekgen/unseen_sentences\">unseen_sentences</a>&nbsp;new sentences that are added by the authors which are not part of Wikipedia\n\t\t\t\t<ul>\n\t\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/wikidata_tekgen/unseen_sentences/test\">test unseen</a>&nbsp;test unseen test sentences</li>\n\t\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/wikidata_tekgen/unseen_sentences/ground_truth\">ground_truth</a>&nbsp;ground truth for unseen test sentences.</li>\n\t\t\t\t</ul>\n\t\t\t\t</li>\n\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/wikidata_tekgen/ground_truth\">ground_truth</a>&nbsp;ground truth for the test data</li>\n\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/wikidata_tekgen/baselines\">baselines</a>&nbsp;data related to running the baselines.\n\t\t\t\t<ul>\n\t\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/wikidata_tekgen/baselines/test_train_sent_similarity\">test_train_sent_similarity</a>&nbsp;for each test case, 5 most similar train sentences generated using SBERT T5-XXL model.</li>\n\t\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/wikidata_tekgen/baselines/prompts\">prompts</a>&nbsp;prompts corresponding to each test file\n\t\t\t\t\t<ul>\n\t\t\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/wikidata_tekgen/baselines/prompts/unseen\">unseen prompts</a>&nbsp;unseen prompts for the unseen test cases</li>\n\t\t\t\t\t</ul>\n\t\t\t\t\t</li>\n\t\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/wikidata_tekgen/baselines/Alpaca-LoRA-13B\">Alpaca-LoRA-13B</a>&nbsp;data related to the Alpaca-LoRA model\n\t\t\t\t\t<ul>\n\t\t\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/wikidata_tekgen/baselines/Alpaca-LoRA-13B/llm_responses\">llm_responses</a>&nbsp;raw LLM responses and extracted triples</li>\n\t\t\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/wikidata_tekgen/baselines/Alpaca-LoRA-13B/eval_metrics\">eval_metrics</a>&nbsp;ontology-level and aggregated evaluation results</li>\n\t\t\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/wikidata_tekgen/baselines/Alpaca-LoRA-13B/unseen\">unseen results</a>&nbsp;results for the unseen test cases\n\t\t\t\t\t\t<ul>\n\t\t\t\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/wikidata_tekgen/baselines/Alpaca-LoRA-13B/unseen/llm_responses\">llm_responses</a>&nbsp;raw LLM responses and extracted triples</li>\n\t\t\t\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/wikidata_tekgen/baselines/Alpaca-LoRA-13B/unseen/eval_metrics\">eval_metrics</a>&nbsp;ontology-level and aggregated evaluation results</li>\n\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t</li>\n\t\t\t\t\t</ul>\n\t\t\t\t\t</li>\n\t\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/wikidata_tekgen/baselines/Vicuna-13B\">Vicuna-13B</a>&nbsp;data related to the Vicuna-13B model\n\t\t\t\t\t<ul>\n\t\t\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/wikidata_tekgen/baselines/Vicuna-13B/llm_responses\">llm_responses</a>&nbsp;raw LLM responses and extracted triples</li>\n\t\t\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/wikidata_tekgen/baselines/Vicuna-13B/eval_metrics\">eval_metrics</a>&nbsp;ontology-level and aggregated evaluation results</li>\n\t\t\t\t\t</ul>\n\t\t\t\t\t</li>\n\t\t\t\t</ul>\n\t\t\t\t</li>\n\t\t\t</ul>\n\t\t\t</li>\n\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/dbpedia_webnlg\">dbpedia_webnlg</a>&nbsp;DBpedia Dataset\n\t\t\t<ul>\n\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/dbpedia_webnlg/ontologies\">ontologies</a>&nbsp;19 ontologies used by this dataset</li>\n\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/dbpedia_webnlg/train\">train</a>&nbsp;training data</li>\n\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/dbpedia_webnlg/test\">test</a>&nbsp;test data</li>\n\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/dbpedia_webnlg/ground_truth\">ground_truth</a>&nbsp;ground truth for the test data</li>\n\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/dbpedia_webnlg/baselines\">baselines</a>&nbsp;data related to running the baselines.\n\t\t\t\t<ul>\n\t\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/dbpedia_webnlg/baselines/test_train_sent_similarity\">test_train_sent_similarity</a>&nbsp;for each test case, 5 most similar train sentences generated using SBERT T5-XXL model.</li>\n\t\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/dbpedia_webnlg/baselines/prompts\">prompts</a>&nbsp;prompts corresponding to each test file</li>\n\t\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/dbpedia_webnlg/baselines/Alpaca-LoRA-13B\">Alpaca-LoRA-13B</a>&nbsp;data related to the Alpaca-LoRA model\n\t\t\t\t\t<ul>\n\t\t\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/dbpedia_webnlg/baselines/Alpaca-LoRA-13B/llm_responses\">llm_responses</a>&nbsp;raw LLM responses and extracted triples</li>\n\t\t\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/dbpedia_webnlg/baselines/Alpaca-LoRA-13B/eval_metrics\">eval_metrics</a>&nbsp;ontology-level and aggregated evaluation results</li>\n\t\t\t\t\t</ul>\n\t\t\t\t\t</li>\n\t\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/dbpedia_webnlg/baselines/Vicuna-13B\">Vicuna-13B</a>&nbsp;data related to the Vicuna-13B model\n\t\t\t\t\t<ul>\n\t\t\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/dbpedia_webnlg/baselines/Vicuna-13B/llm_responses\">llm_responses</a>&nbsp;raw LLM responses and extracted triples</li>\n\t\t\t\t\t\t<li><a href=\"https://github.com/cenguix/Text2KGBench/blob/main/data/dbpedia_webnlg/baselines/Vicuna-13B/eval_metrics\">eval_metrics</a>&nbsp;ontology-level and aggregated evaluation results</li>\n\t\t\t\t\t</ul>\n\t\t\t\t\t</li>\n\t\t\t\t</ul>\n\t\t\t\t</li>\n\t\t\t</ul>\n\t\t\t</li>\n\t\t</ul>\n\t\t</li>\n\t</ul>\n\t</li>\n</ul>\n\n<p>This benchmark contains data derived from the TekGen corpus (part of the KELM corpus) [1] released under CC BY-SA 2.0 license and WebNLG 3.0 corpus [2] released under CC BY-NC-SA 4.0 license.</p>\n\n<p>[1] Oshin Agarwal, Heming Ge, Siamak Shakeri, and Rami Al-Rfou. 2021. Knowledge Graph Based Synthetic Corpus Generation for Knowledge-Enhanced Language Model Pre-training. In Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, pages 3554&ndash;3565, Online. Association for Computational Linguistics.</p>\n\n<p>[2] Claire Gardent, Anastasia Shimorina, Shashi Narayan, and Laura Perez-Beltrachini. 2017. Creating Training Corpora for NLG Micro-Planners. In Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 179&ndash;188, Vancouver, Canada. Association for Computational Linguistics.</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Nandana Mihindukulasooriya",
+        "affiliation": "IBM Research Europe",
+        "orcid": "0000-0003-1707-4842"
+      },
+      {
+        "name": "Sanju Tiwari",
+        "affiliation": "Universidad Autonoma de Tamaulipas,\u00a0Mexico",
+        "orcid": "0000-0001-7197-0766"
+      },
+      {
+        "name": "Carlos F. Enguix",
+        "affiliation": "ACM SIGMOD Professional Member",
+        "orcid": "0000-0003-4303-983X"
+      },
+      {
+        "name": "Kusum Lata",
+        "affiliation": "Sharda University, India",
+        "orcid": "0000-0002-9492-7653"
+      }
+    ],
+    "keywords": [
+      "Benchmark",
+      "Relation Extraction",
+      "Knowledge Graph",
+      "Knowledge Graph Generation",
+      "Large Language Models"
+    ],
+    "version": "1.0",
+    "language": "eng",
+    "resource_type": {
+      "title": "Dataset",
+      "type": "dataset"
+    },
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "relations": {
+      "version": [
+        {
+          "index": 0,
+          "is_last": true,
+          "parent": {
+            "pid_type": "recid",
+            "pid_value": "7916715"
+          }
+        }
+      ]
+    }
+  },
+  "title": "Text2KGBench: A Benchmark for Ontology-Driven Knowledge Graph Generation from Text",
+  "links": {
+    "self": "https://zenodo.org/api/records/7916716",
+    "self_html": "https://zenodo.org/records/7916716",
+    "preview_html": "https://zenodo.org/records/7916716?preview=1",
+    "doi": "https://doi.org/10.5281/zenodo.7916716",
+    "self_doi": "https://doi.org/10.5281/zenodo.7916716",
+    "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.7916716",
+    "reserve_doi": "https://zenodo.org/api/records/7916716/draft/pids/doi",
+    "parent": "https://zenodo.org/api/records/7916715",
+    "parent_html": "https://zenodo.org/records/7916715",
+    "parent_doi": "https://doi.org/10.5281/zenodo.7916715",
+    "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.7916715",
+    "self_iiif_manifest": "https://zenodo.org/api/iiif/record:7916716/manifest",
+    "self_iiif_sequence": "https://zenodo.org/api/iiif/record:7916716/sequence/default",
+    "files": "https://zenodo.org/api/records/7916716/files",
+    "media_files": "https://zenodo.org/api/records/7916716/media-files",
+    "latest": "https://zenodo.org/api/records/7916716/versions/latest",
+    "latest_html": "https://zenodo.org/records/7916716/latest",
+    "versions": "https://zenodo.org/api/records/7916716/versions",
+    "draft": "https://zenodo.org/api/records/7916716/draft",
+    "access_links": "https://zenodo.org/api/records/7916716/access/links",
+    "access_grants": "https://zenodo.org/api/records/7916716/access/grants",
+    "access_users": "https://zenodo.org/api/records/7916716/access/users",
+    "access_request": "https://zenodo.org/api/records/7916716/access/request",
+    "access": "https://zenodo.org/api/records/7916716/access",
+    "communities": "https://zenodo.org/api/records/7916716/communities",
+    "communities-suggestions": "https://zenodo.org/api/records/7916716/communities-suggestions",
+    "request_deletion": "https://zenodo.org/api/records/7916716/request-deletion",
+    "file_modification": "https://zenodo.org/api/records/7916716/file-modification",
+    "quota_increase": "https://zenodo.org/api/records/7916716/quota-increase",
+    "requests": "https://zenodo.org/api/records/7916716/requests"
+  },
+  "updated": "2023-05-23T01:57:48.525906+00:00",
+  "recid": "7916716",
+  "revision": 9,
+  "files": [
+    {
+      "id": "0771d423-d89a-43c8-ada2-0abc3f4ead62",
+      "key": "Text2KGBench.zip",
+      "size": 5887337,
+      "checksum": "md5:7c7a01a78d55652d7a92aa34c73029c7",
+      "links": {
+        "self": "https://zenodo.org/api/records/7916716/files/Text2KGBench.zip/content"
+      }
+    }
+  ],
+  "swh": {},
+  "owners": [
+    {
+      "id": "544877"
+    }
+  ],
+  "status": "published",
+  "stats": {
+    "downloads": 244,
+    "unique_downloads": 229,
+    "views": 3086,
+    "unique_views": 2878,
+    "version_downloads": 244,
+    "version_unique_downloads": 229,
+    "version_unique_views": 2875,
+    "version_views": 3082
+  },
+  "state": "done",
+  "submitted": true
+}
