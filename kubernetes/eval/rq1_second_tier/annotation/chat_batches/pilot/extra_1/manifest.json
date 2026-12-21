@@ -1,0 +1,123 @@
+{
+ "01_0aecc59dd8ba29a3": {
+  "fact_id": "0aecc59dd8ba29a3",
+  "unit_ids": [
+   "content/en/docs/setup/release/notes.md#v1200/whats-new-major-themes/ipv4ipv6-run#p1",
+   "content/en/docs/concepts/services-networking/dual-stack.md#services#p3"
+  ]
+ },
+ "02_4933916b9f082a95": {
+  "fact_id": "4933916b9f082a95",
+  "unit_ids": [
+   "content/en/docs/tutorials/clusters/seccomp.md#create-pod-with-seccomp-profile-that-causes-violation#p6",
+   "content/en/docs/tutorials/stateful-application/basic-stateful-set.md#updating-statefulsets/rolling-update/staging-an-update#c13",
+   "content/en/docs/tasks/administer-cluster/kubeadm/adding-windows-nodes.md#getting-started-adding-a-windows-node-to-your-cluster/verifying-your-installation#p3",
+   "content/en/docs/concepts/workloads/controllers/replicationcontroller.md#running-an-example-replicationcontroller#p9",
+   "content/en/docs/tutorials/stateful-application/basic-stateful-set.md#updating-statefulsets/rolling-update/rolling-out-a-canary#c7",
+   "content/en/docs/concepts/workloads/pods/pod-lifecycle.md#container-states/waiting#p1",
+   "content/en/docs/concepts/containers/images.md#using-a-private-registry/configuring-nodes-to-authenticate-to-a-private-registry#c20",
+   "content/en/docs/setup/production-environment/tools/kubeadm/troubleshooting-kubeadm.md#pods-in-runcontainererror-crashloopbackoff-or-error-state#l2",
+   "content/en/docs/concepts/workloads/controllers/deployment.md#rolling-back-a-deployment#l3"
+  ]
+ },
+ "03_c6dd24ec836e5b49": {
+  "fact_id": "c6dd24ec836e5b49",
+  "unit_ids": [
+   "content/en/docs/concepts/policy/pod-security-policy.md#policy-reference/volumes-and-file-systems#p5"
+  ]
+ },
+ "04_86a681c8352a0d56": {
+  "fact_id": "86a681c8352a0d56",
+  "unit_ids": [
+   "content/en/docs/tasks/run-application/force-delete-stateful-set-pod.md#delete-pods#p1",
+   "content/en/docs/tasks/run-application/delete-stateful-set.md#deleting-a-statefulset/complete-deletion-of-a-statefulset#c2",
+   "content/en/docs/concepts/workloads/controllers/replicationcontroller.md#working-with-replicationcontrollers/deleting-just-a-replicationcontroller#p2",
+   "content/en/docs/concepts/workloads/pods/disruptions.md#pod-disruption-budgets#p11",
+   "content/en/docs/tasks/run-application/force-delete-stateful-set-pod.md#delete-pods/force-deletion#p3",
+   "content/en/docs/tasks/run-application/force-delete-stateful-set-pod.md#delete-pods/force-deletion#c6",
+   "content/en/docs/tasks/run-application/force-delete-stateful-set-pod.md#delete-pods/force-deletion#c4",
+   "content/en/docs/tasks/run-application/force-delete-stateful-set-pod.md#delete-pods#p7"
+  ]
+ },
+ "05_0fb785d299c0c13f": {
+  "fact_id": "0fb785d299c0c13f",
+  "unit_ids": [
+   "content/en/docs/tasks/tls/certificate-rotation.md#_intro#p1",
+   "content/en/docs/reference/access-authn-authz/bootstrap-tokens.md#configmap-signing#p7",
+   "content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-certs.md#check-certificate-expiration#p9",
+   "content/en/docs/setup/production-environment/tools/kubeadm/kubelet-integration.md#configure-kubelets-using-kubeadm/workflow-when-using-kubeadm-join#p4",
+   "content/en/docs/setup/production-environment/tools/kubeadm/troubleshooting-kubeadm.md#tls-certificate-errors#l3",
+   "content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-certs.md#automatic-certificate-renewal#p5",
+   "content/en/docs/setup/release/notes.md#v1200/whats-new-major-themes/introducing-rootcaconfigmap#p1",
+   "content/en/docs/reference/setup-tools/kubeadm/kubeadm-upgrade.md#kubeadm-upgrade-guidance#p4",
+   "content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-certs.md#check-certificate-expiration#p8",
+   "content/en/docs/reference/setup-tools/kubeadm/kubeadm-config.md#kubeadm-config-migrate#p1",
+   "content/en/docs/reference/access-authn-authz/service-accounts-admin.md#service-account-automation/serviceaccount-admission-controller/bound-service-account-token-volume#p3",
+   "content/en/docs/reference/setup-tools/kubeadm/kubeadm-join.md#securing-your-installation-even-more/turning-off-public-access-to-the-cluster-info-configmap#c5",
+   "content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade.md#how-it-works#l4",
+   "content/en/docs/tasks/administer-cluster/reconfigure-kubelet.md#reconfiguring-the-kubelet-on-a-running-node-in-your-cluster/generating-a-file-that-contains-the-current-configuration/generate-the-configuration-file#p1"
+  ]
+ },
+ "06_59b9f1568f93b279": {
+  "fact_id": "59b9f1568f93b279",
+  "unit_ids": [
+   "content/en/docs/tasks/administer-cluster/enable-disable-api.md#_intro#p5",
+   "content/en/docs/reference/access-authn-authz/admission-controllers.md#what-does-each-admission-controller-do/imagepolicywebhook/configuration-file-format#c5",
+   "content/en/docs/reference/access-authn-authz/extensible-admission-controllers.md#webhook-configuration/matching-requests-matchpolicy#p9",
+   "content/en/docs/tasks/administer-cluster/enable-disable-api.md#_intro#p1",
+   "content/en/docs/concepts/overview/kubernetes-api.md#api-groups-and-versioning/api-changes#p4",
+   "content/en/docs/tasks/administer-cluster/enable-disable-api.md#_intro#p2"
+  ]
+ },
+ "07_b15560f8ca21728a": {
+  "fact_id": "b15560f8ca21728a",
+  "unit_ids": [
+   "content/en/docs/contribute/generate-ref-docs/kubectl.md#checking-out-a-release-tag-in-k8siokubernetes#p1",
+   "content/en/docs/contribute/generate-ref-docs/quickstart.md#overview-of-update-imported-docs#p4",
+   "content/en/docs/contribute/generate-ref-docs/kubernetes-api.md#whats-next#l1",
+   "content/en/docs/contribute/generate-ref-docs/kubernetes-components.md#before-you-begin#p2",
+   "content/en/docs/contribute/generate-ref-docs/quickstart.md#overview-of-update-imported-docs#l10",
+   "content/en/docs/contribute/localization.md#translating-content/source-files#l3",
+   "content/en/docs/contribute/generate-ref-docs/kubectl.md#editing-the-kubectl-source-code#p1"
+  ]
+ },
+ "08_fccfb3367a8d078a": {
+  "fact_id": "fccfb3367a8d078a",
+  "unit_ids": [
+   "content/en/docs/reference/access-authn-authz/rbac.md#default-roles-and-role-bindings/api-discovery-roles#p5",
+   "content/en/docs/reference/access-authn-authz/rbac.md#default-roles-and-role-bindings/api-discovery-roles#p1",
+   "content/en/docs/reference/access-authn-authz/rbac.md#_intro#p2",
+   "content/en/docs/reference/access-authn-authz/rbac.md#api-objects/referring-to-subjects/rolebinding-examples#c17",
+   "content/en/docs/reference/access-authn-authz/abac.md#kubectl#p2",
+   "content/en/docs/reference/access-authn-authz/rbac.md#upgrading-from-abac#p1",
+   "content/en/docs/reference/access-authn-authz/rbac.md#api-objects/referring-to-subjects/rolebinding-examples#c15",
+   "content/en/docs/reference/access-authn-authz/authorization.md#using-flags-for-your-authorization-module#l3"
+  ]
+ },
+ "09_a13307b750bbf101": {
+  "fact_id": "a13307b750bbf101",
+  "unit_ids": [
+   "content/en/docs/reference/access-authn-authz/extensible-admission-controllers.md#webhook-request-and-response/request#p7",
+   "content/en/docs/reference/access-authn-authz/extensible-admission-controllers.md#webhook-request-and-response/request#p4",
+   "content/en/docs/reference/access-authn-authz/extensible-admission-controllers.md#webhook-request-and-response/request#p2",
+   "content/en/docs/reference/access-authn-authz/extensible-admission-controllers.md#webhook-configuration/matching-requests-rules#c7",
+   "content/en/docs/reference/access-authn-authz/extensible-admission-controllers.md#webhook-configuration/matching-requests-rules#c10",
+   "content/en/docs/reference/access-authn-authz/extensible-admission-controllers.md#webhook-request-and-response/request#c3",
+   "content/en/docs/reference/access-authn-authz/extensible-admission-controllers.md#webhook-configuration/reinvocation-policy#c9",
+   "content/en/docs/reference/access-authn-authz/extensible-admission-controllers.md#experimenting-with-admission-webhooks/prerequisites#l1",
+   "content/en/docs/reference/access-authn-authz/extensible-admission-controllers.md#webhook-request-and-response/request#c5"
+  ]
+ },
+ "10_bac3e92b6b0d8492": {
+  "fact_id": "bac3e92b6b0d8492",
+  "unit_ids": [
+   "content/en/docs/tasks/administer-cluster/dns-custom-nameservers.md#migration-to-coredns#p1",
+   "content/en/docs/tasks/administer-cluster/coredns.md#migrating-to-coredns/upgrading-an-existing-cluster-with-kubeadm#p1",
+   "content/en/docs/reference/setup-tools/kubeadm/kubeadm-config.md#_intro#p4",
+   "content/en/docs/reference/setup-tools/kubeadm/kubeadm-upgrade.md#kubeadm-upgrade-guidance#p3",
+   "content/en/docs/tasks/access-application-cluster/configure-dns-cluster.md#_intro#p1",
+   "content/en/docs/tasks/administer-cluster/dns-custom-nameservers.md#introduction#p2",
+   "content/en/docs/tasks/administer-cluster/coredns.md#about-coredns#p2"
+  ]
+ }
+}

@@ -4,7 +4,9 @@ the answers that the chat model gives back.
 Export (run from the kms-dataset root):
     python kubernetes/eval/rq1_second_tier/tools/chat_batches.py export --phase pilot
   -> annotation/chat_batches/<phase>/NN_<fact_id>.md. Paste one file per new chat.
-     With an existing answers file, only units not yet answered are exported (use after a pool change).
+     The first export fills annotation/chat_batches/<phase>/. Later exports (after a pool change)
+     go to annotation/chat_batches/<phase>/extra_N/ and hold only units that are in no earlier
+     batch and not yet answered, so files already pasted into a chat stay valid.
 Import:
     save each chat answer as annotation/chat_batches/<phase>/answers/NN_<fact_id>.txt, then
     python kubernetes/eval/rq1_second_tier/tools/chat_batches.py import --phase pilot --model "<model name>"
@@ -39,8 +41,12 @@ def export(a):
             if l.strip():
                 j = json.loads(l)
                 done.add((j["fact_id"], j["unit_id"]))
-    d = ROOT + f"annotation/chat_batches/{a.phase}/"
-    os.makedirs(d + "answers", exist_ok=True)
+    base = ROOT + f"annotation/chat_batches/{a.phase}/"
+    sets = batch_sets(a.phase)
+    for sd in sets:
+        for m in json.load(open(sd + "manifest.json", encoding="utf-8")).values():
+            done |= {(m["fact_id"], u) for u in m["unit_ids"]}
+    d = base if not sets else base + f"extra_{len(sets)}/"
     manifest, total = {}, 0
     for k, f in enumerate(facts, 1):
         items = [it for it in f["items"] if (f["fact_id"], it["unit_id"]) not in done]
@@ -60,15 +66,27 @@ def export(a):
                 lines += ["Context after:", it["next"][:MAX_CTX]]
             lines.append("")
         lines.append(f"Now answer with {len(items)} JSON lines, n = 1..{len(items)}.")
+        os.makedirs(d, exist_ok=True)
         open(d + name + ".md", "w", encoding="utf-8", newline="\n").write("\n".join(lines))
         manifest[name] = {"fact_id": f["fact_id"], "unit_ids": [it["unit_id"] for it in items]}
         total += len(items)
+    if not manifest:
+        print("nothing new to export")
+        return
+    os.makedirs(d + "answers", exist_ok=True)
     json.dump(manifest, open(d + "manifest.json", "w", encoding="utf-8", newline="\n"), indent=1)
     print(f"{len(manifest)} files, {total} units -> {d}")
 
+def batch_sets(phase):
+    base = ROOT + f"annotation/chat_batches/{phase}/"
+    sets = [base] if os.path.exists(base + "manifest.json") else []
+    k = 1
+    while os.path.exists(base + f"extra_{k}/manifest.json"):
+        sets.append(base + f"extra_{k}/")
+        k += 1
+    return sets
+
 def do_import(a):
-    d = ROOT + f"annotation/chat_batches/{a.phase}/"
-    manifest = json.load(open(d + "manifest.json", encoding="utf-8"))
     facts, _, pool_version = load_phase(a.phase)
     text_of = {(f["fact_id"], it["unit_id"]): it["text"] for f in facts for it in f["items"]}
     path = out_name(a.phase, a.model)
@@ -78,7 +96,9 @@ def do_import(a):
         have = {(j["fact_id"], j["unit_id"]) for j in map(json.loads, filter(str.strip, open(path, encoding="utf-8")))}
     out = open(path, "a", encoding="utf-8", newline="\n")
     ok = bad = missing = 0
-    for name, m in sorted(manifest.items()):
+    jobs = [(d, name, m) for d in batch_sets(a.phase)
+            for name, m in sorted(json.load(open(d + "manifest.json", encoding="utf-8")).items())]
+    for d, name, m in jobs:
         p = d + "answers/" + name + ".txt"
         if not os.path.exists(p):
             missing += len(m["unit_ids"])
@@ -95,7 +115,7 @@ def do_import(a):
                 got[n] = parse(json.dumps(j), text_of[(m["fact_id"], uid)])
             except Exception as e:  # noqa: BLE001 - report and continue
                 bad += 1
-                print(f"{name}: cannot use line {line[:80]!r}: {e}")
+                print(f"{d[len(ROOT):]}{name}: cannot use line {line[:80]!r}: {e}")
         for n, uid in enumerate(m["unit_ids"], 1):
             if n not in got:
                 missing += 1

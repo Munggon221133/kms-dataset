@@ -11,7 +11,7 @@ This folder only adds files. It does not change `incoming_documents/` or any oth
 | File | Content | Status |
 | --- | --- | --- |
 | `facts.jsonl` | 70 facts: 10 pilot (dev), 60 main (test), stratified by `fact_type`; one fact covers all its events | done |
-| `candidates.jsonl` | candidate units per fact, with the pools each came from and a shuffled `display_order` | P0, P1, P3, P4, P6 (REFERENCES only) done; P2, P5 to do |
+| `candidates.jsonl` | candidate units per fact, with the pools each came from and a shuffled `display_order` | P0, P1, P2, P3, P4, P6 (REFERENCES only) done; P2 missing for fact b541fa4b8ea60abd; P5 to do |
 | `practice_facts.jsonl`, `practice_candidates.jsonl`, `annotation/annotate_practice.html` | 2 training facts outside the annotated set; never used in gold | done |
 | `annotation/annotate_pilot.html`, `annotation/annotate_main.html` | single-file annotation tool, works offline in any browser | done |
 | `annotation/judgments/*.jsonl` | exported by the tool, one file per annotator and phase | not started |
@@ -20,12 +20,14 @@ This folder only adds files. It does not change `incoming_documents/` or any oth
 | `tools/select_facts.py` | deterministic fact selection (seed 20261221) | |
 | `tools/build_pool.py` | pools P0, P1, P3, P4 (no LLM, no network) | |
 | `tools/add_dense_pool.py` | pool P2 (Qwen/Qwen3-Embedding-8B) | |
+| `tools/import_pool.py` | copy a pool computed elsewhere (e.g. P2 on a GPU machine) into candidates.jsonl | |
+| `tools/chat_batches.py` | LLM pre-annotation through a chat window: export per-fact files, import answers | |
 | `tools/add_graph_pool.py` | pool P6 (REFERENCES now; DEPENDS when an edges file with them exists) | |
 | `tools/make_practice.py` | practice set and page | |
 | `tools/build_annotation_tool.py` + `tools/annotation_template.html` | rebuild the tool after the pool changes | |
 | `tools/build_gold.py` | kappa, PSA, Krippendorff's alpha (bootstrap CI over facts), disagreements, gold per event | |
 
-Run the tools from the kms-dataset root, in this order: `select_facts.py`, `build_pool.py` (rewrites candidates.jsonl with P0-P4 only), `add_dense_pool.py`, `add_graph_pool.py`, then `build_annotation_tool.py`. Unit ids and `content_hash` come from `data/processed/k8s/units.jsonl`.
+Run the tools from the kms-dataset root, in this order: `select_facts.py`, `build_pool.py` (rewrites candidates.jsonl with P0-P4 only), `add_dense_pool.py` (or `import_pool.py --pool P2_dense`), `add_graph_pool.py`, then `build_annotation_tool.py`. Unit ids and `content_hash` come from `data/processed/k8s/units.jsonl`.
 
 ## Pools
 
