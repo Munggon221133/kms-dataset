@@ -7,6 +7,7 @@ Run from the kms-dataset root, on a machine with the model:
 Query = the same text as P1 (statement + new value + changed lines of the superseding trigger).
 Qwen3-Embedding: queries get the instruction prefix "Instruct: <QUERY_TASK>\nQuery:", units get no prefix.
 e5 models: "query: " / "passage: ". Cosine similarity, top 15.
+Run after build_pool.py (which rewrites candidates.jsonl with P0-P4 only), before or after add_graph_pool.py.
 Rows already in candidates.jsonl get a P2 entry in pool_sources; new units get new rows.
 display_order is reshuffled per fact (seed 20261221) because no annotation has started.
 Re-running replaces earlier P2 entries. Embeddings are cached in .cache/ next to this script.
@@ -100,7 +101,8 @@ def main():
             cur[uid]["pool_sources"].append(src)
             added += 1
     rng = random.Random(SEED)
-    version = "pool-v1-P0-P1-P2-P3-P4"
+    from add_graph_pool import pool_version
+    version = pool_version([r for f in facts for r in by_fact[f["fact_id"]].values()])
     with open(ROOT + "candidates.jsonl", "w", encoding="utf-8", newline="\n") as out:
         for f in facts:
             cur = list(by_fact[f["fact_id"]].values())

@@ -59,6 +59,11 @@ def changed_lines(event_folder, kb_path):
     return "\n".join(l[2:] for l in difflib.ndiff(old, new) if l.startswith("+ "))
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--facts", default=ROOT + "facts.jsonl")
+    ap.add_argument("--out", default=ROOT + "candidates.jsonl")
+    args = ap.parse_args()
     units = [json.loads(l) for l in open("data/processed/k8s/units.jsonl", encoding="utf-8")]
     byid = {u["unit_id"]: u for u in units}
     leaves = [u for u in units if u["unit_type"] in LEAF]
@@ -72,9 +77,9 @@ def main():
     for v in children.values():
         v.sort(key=lambda u: u["order"])
     index = {e["event_id"]: e for e in map(json.loads, open("kubernetes/eval/incoming_documents/index.jsonl", encoding="utf-8"))}
-    facts = [json.loads(l) for l in open(ROOT + "facts.jsonl", encoding="utf-8")]
+    facts = [json.loads(l) for l in open(args.facts, encoding="utf-8")]
     rng = random.Random(SEED)
-    out = open(ROOT + "candidates.jsonl", "w", encoding="utf-8", newline="\n")
+    out = open(args.out, "w", encoding="utf-8", newline="\n")
     stats = []
     for f in facts:
         pool = collections.OrderedDict()

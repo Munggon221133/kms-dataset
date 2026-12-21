@@ -28,7 +28,7 @@ def trigger_diff(index, f):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", choices=["pilot", "main"], required=True)
+    ap.add_argument("--phase", choices=["practice", "pilot", "main"], required=True)
     a = ap.parse_args()
     units = [json.loads(l) for l in open("data/processed/k8s/units.jsonl", encoding="utf-8")]
     byid = {u["unit_id"]: u for u in units}
@@ -39,10 +39,11 @@ def main():
     for v in kids.values():
         v.sort(key=lambda u: u["order"])
     index = {e["event_id"]: e for e in map(json.loads, open("kubernetes/eval/incoming_documents/index.jsonl", encoding="utf-8"))}
-    facts = [f for f in map(json.loads, open(ROOT + "facts.jsonl", encoding="utf-8")) if f["phase"] == a.phase]
+    prefix = "practice_" if a.phase == "practice" else ""
+    facts = [f for f in map(json.loads, open(ROOT + prefix + "facts.jsonl", encoding="utf-8")) if f["phase"] == a.phase]
     cands = collections.defaultdict(list)
     pool_version = None
-    for c in map(json.loads, open(ROOT + "candidates.jsonl", encoding="utf-8")):
+    for c in map(json.loads, open(ROOT + prefix + "candidates.jsonl", encoding="utf-8")):
         cands[c["fact_id"]].append(c)
         pool_version = c["pool_version"]
     def ctx(uid):
