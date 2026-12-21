@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RQ1 second-tier impact annotation</title>
+<style>
+  :root { --b:#d0d7de; --muted:#57606a; --acc:#0969da; --ok:#1a7f37; --warn:#9a6700; --bad:#cf222e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color:#1f2328; }
+  header { display:flex; gap:12px; align-items:center; padding:8px 14px; border-bottom:1px solid var(--b); background:#f6f8fa; position:sticky; top:0; z-index:2; }
+  header h1 { font-size:15px; margin:0 12px 0 0; }
+  header .sp { flex:1; }
+  button { font:inherit; padding:4px 10px; border:1px solid var(--b); border-radius:6px; background:#fff; cursor:pointer; }
+  button.primary { background:var(--acc); color:#fff; border-color:var(--acc); }
+  button:disabled { opacity:.5; cursor:default; }
+  input[type=text], textarea, select { font:inherit; border:1px solid var(--b); border-radius:6px; padding:4px 6px; }
+  textarea { width:100%; }
+  main { display:grid; grid-template-columns:240px 1fr 360px; min-height:calc(100vh - 46px); }
+  nav { border-right:1px solid var(--b); overflow:auto; max-height:calc(100vh - 46px); position:sticky; top:46px; }
+  nav .fact { padding:6px 10px; border-bottom:1px solid #eee; cursor:pointer; }
+  nav .fact.cur { background:#ddf4ff; }
+  nav .fact small { color:var(--muted); display:block; }
+  section.center { padding:12px 16px; overflow:auto; }
+  aside { border-left:1px solid var(--b); padding:12px; overflow:auto; max-height:calc(100vh - 46px); position:sticky; top:46px; }
+  .card { border:1px solid var(--b); border-radius:8px; padding:10px 12px; margin-bottom:12px; }
+  .card h2 { font-size:14px; margin:0 0 6px; }
+  .kv { display:grid; grid-template-columns:110px 1fr; gap:2px 8px; }
+  .kv b { color:var(--muted); font-weight:600; }
+  pre { white-space:pre-wrap; word-break:break-word; margin:0; font:13px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .ctx { color:#8c959f; border-left:3px solid #eee; padding-left:8px; margin:6px 0; }
+  .unit { border-left:3px solid var(--acc); padding:6px 8px; background:#f6f8fa; margin:6px 0; }
+  .diff .add { color:var(--ok); } .diff .del { color:var(--bad); } .diff .hunk { color:var(--muted); }
+  .chips { display:flex; flex-wrap:wrap; gap:4px; margin:8px 0; }
+  .chip { min-width:30px; text-align:center; padding:2px 6px; border-radius:6px; border:1px solid var(--b); cursor:pointer; font-size:12px; }
+  .chip.cur { outline:2px solid var(--acc); }
+  .chip.must_update { background:#ffebe9; } .chip.should_review { background:#fff8c5; }
+  .chip.not_affected { background:#dafbe1; } .chip.cannot_judge { background:#eaeef2; }
+  .row { margin:8px 0; }
+  .row label { margin-right:12px; }
+  .muted { color:var(--muted); font-size:12px; }
+  .err { color:var(--bad); min-height:1.2em; }
+  details summary { cursor:pointer; font-weight:600; }
+  .res { border-bottom:1px solid #eee; padding:6px 0; }
+  .res pre { max-height:120px; overflow:auto; }
+  #login { max-width:520px; margin:60px auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>RQ1 second-tier impact annotation</h1>
+  <span id="who" class="muted"></span>
+  <span class="sp"></span>
+  <span id="progress" class="muted"></span>
+  <button id="btnExport">Export judgments</button>
+  <label class="muted" style="cursor:pointer"><input type="file" id="fileImport" accept=".jsonl,.json" hidden><u>Import</u></label>
+</header>
+<div id="login" class="card" hidden>
+  <h2>Annotator ID</h2>
+  <p class="muted">Use the code you were given (for example A1). Do not use your name or email. Your answers stay in this browser until you export them.</p>
+  <input type="text" id="annId" placeholder="A1"> <button class="primary" id="btnStart">Start</button>
+</div>
+<main id="app" hidden>
+  <nav id="factList"></nav>
+  <section class="center">
+    <div class="card" id="factCard"></div>
+    <div class="chips" id="chips"></div>
+    <div class="card" id="itemCard"></div>
+  </section>
+  <aside>
+    <div class="card">
+      <h2>Label this unit</h2>
+      <div class="row" id="labels"></div>
+      <div class="row" id="tierRow"><b>Tier</b><br>
+        <label><input type="radio" name="tier" value="T1"> T1 states the fact</label>
+        <label><input type="radio" name="tier" value="T2"> T2 depends on it</label></div>
+      <div class="row" id="kindRow"><b>Dependency kind</b><br><select id="kind">
+        <option value="">(choose)</option><option>derived_claim</option><option>example_instance</option>
+        <option>procedure_step</option><option>precondition</option><option>quantitative</option><option>alias_reference</option></select></div>
+      <div class="row"><b>Evidence span</b> <button id="btnSel" title="Select text in the unit first">Use selected text</button>
+        <textarea id="evidence" rows="2"></textarea></div>
+      <div class="row"><b>Rationale</b> <span class="muted">(one sentence that starts from the fact)</span>
+        <textarea id="rationale" rows="3"></textarea></div>
+      <div class="row"><b>via_unit_ids</b> <span class="muted">(optional, comma separated)</span>
+        <input type="text" id="via" style="width:100%"></div>
+      <div class="row"><b>Confidence</b> <select id="conf"><option value="">-</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+        <span class="muted">1 = guess, 5 = certain</span></div>
+      <div class="err" id="err"></div>
+      <button id="btnPrev">&larr; Prev</button> <button class="primary" id="btnSave">Save &amp; next &rarr;</button>
+      <p class="muted">Keys: 1 must_update, 2 should_review, 3 not_affected, 4 cannot_judge, Ctrl+Enter save.</p>
+    </div>
+    <details class="card"><summary>Search for missing units (P7)</summary>
+      <p class="muted">After the list, spend up to 5 minutes looking for affected units that are not in it.</p>
+      <input type="text" id="q" placeholder="words, all must match" style="width:100%">
+      <div id="results"></div>
+    </details>
+    <details class="card"><summary>Guideline (short)</summary>
+      <ol>
+        <li><b>T1</b>: the unit states the fact (old value or a paraphrase) &rarr; must_update, T1.</li>
+        <li><b>Substitution test</b>: accept the new value. If a sentence becomes false, an example now gives a different result than the text says, or a step stops working, and you can explain it in one sentence from the fact &rarr; must_update, T2.</li>
+        <li>Still true but could mislead (scope, emphasis, example) &rarr; should_review.</li>
+        <li>Otherwise not_affected. cannot_judge only when you lack the knowledge, with a note.</li>
+      </ol>
+      <p class="muted">Judge the unit, not the page. One inference step only (else should_review + via_unit_ids). A link alone is never enough. Same topic is not enough. The change is fictional: accept the new value. Put must_update on the unit that makes the wrong claim. Do not use LLM assistants or web search. Over 3 minutes on one unit &rarr; cannot_judge.</p>
+    </details>
+  </aside>
+</main>
+<script>
+const DATA = /*__DATA__*/null;
+const LABELS = ["must_update", "should_review", "not_affected", "cannot_judge"];
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+let annotator = localStorage.getItem("rq1st_last_annotator") || "";
+let S = null;            // state: {answers: {fact_id: {unit_id: {...}}}, added: {fact_id: [item]}}
+let fi = 0, ii = 0;      // current fact / item index
+let shownAt = null;      // timer start for current item
+const key = () => "rq1st_" + DATA.phase + "_" + annotator;
+const save = () => localStorage.setItem(key(), JSON.stringify(S));
+const searchById = new Map(DATA.search.map(r => [r[0], r]));
+
+function items(f) { return f.items.concat(S.added[f.fact_id] || []); }
+function ans(f, it) { return ((S.answers[f.fact_id] || {})[it.unit_id]) || null; }
+
+function stopTimer() {
+  if (shownAt == null) return;
+  const f = DATA.facts[fi], it = items(f)[ii];
+  if (it) {
+    S.time[f.fact_id + "|" + it.unit_id] = (S.time[f.fact_id + "|" + it.unit_id] || 0) + (Date.now() - shownAt) / 1000;
+    save();
+  }
+  shownAt = null;
+}
+function startTimer() { if (!document.hidden) shownAt = Date.now(); }
+document.addEventListener("visibilitychange", () => { if (document.hidden) stopTimer(); else startTimer(); });
+window.addEventListener("beforeunload", stopTimer);
+
+function renderFactList() {
+  const nav = $("factList"); nav.textContent = "";
+  let done = 0, total = 0;
+  DATA.facts.forEach((f, k) => {
+    const its = items(f), n = its.filter(it => ans(f, it)).length;
+    done += n; total += its.length;
+    const d = el("div", "fact" + (k === fi ? " cur" : ""));
+    d.append(el("div", null, (k + 1) + ". " + f.statement.slice(0, 70) + (f.statement.length > 70 ? "…" : "")));
+    d.append(el("small", null, n + " / " + its.length + " done"));
+    d.addEventListener("click", () => { stopTimer(); fi = k; ii = 0; render(); });
+    nav.append(d);
+  });
+  $("progress").textContent = done + " / " + total + " units";
+}
+
+function renderFact() {
+  const f = DATA.facts[fi], c = $("factCard"); c.textContent = "";
+  c.append(el("h2", null, "Fact " + (fi + 1) + " of " + DATA.facts.length));
+  const kv = el("div", "kv");
+  [["Statement", f.statement], ["Old value", f.old_value], ["New value", f.new_value],
+   ["Events", f.event_types.join(", ")]].forEach(([k, v]) => { kv.append(el("b", null, k)); kv.append(el("div", null, v)); });
+  c.append(kv);
+  if (f.diff) {
+    const det = el("details"); det.append(el("summary", null, "Edited page: " + f.trigger_doc));
+    const pre = el("pre", "diff");
+    f.diff.split("\n").forEach(line => {
+      const s = el("span", line.startsWith("+") ? "add" : line.startsWith("-") ? "del" : line.startsWith("@@") ? "hunk" : null, line + "\n");
+      pre.append(s);
+    });
+    det.append(pre); c.append(det);
+  }
+  c.append(el("p", "muted", "Accept the new value as true. The change is fictional."));
+}
+
+function renderChips() {
+  const f = DATA.facts[fi], box = $("chips"); box.textContent = "";
+  items(f).forEach((it, k) => {
+    const a = ans(f, it);
+    const ch = el("span", "chip" + (a ? " " + a.label : "") + (k === ii ? " cur" : ""), String(k + 1) + (it.added ? "+" : ""));
+    ch.title = a ? a.label : "not labelled";
+    ch.addEventListener("click", () => { stopTimer(); ii = k; render(); });
+    box.append(ch);
+  });
+}
+
+function renderItem() {
+  const f = DATA.facts[fi], its = items(f), it = its[ii], c = $("itemCard"); c.textContent = "";
+  if (!it) { c.append(el("p", null, "No candidates.")); return; }
+  c.append(el("h2", null, "Unit " + (ii + 1) + " of " + its.length + (it.added ? " (added by you)" : "")));
+  const kv = el("div", "kv");
+  [["Page", it.doc], ["Section", it.path], ["Type", it.type]].forEach(([k, v]) => { kv.append(el("b", null, k)); kv.append(el("div", null, v)); });
+  c.append(kv);
+  if (it.prev) { const p = el("div", "ctx"); p.append(el("pre", null, it.prev)); c.append(el("div", "muted", "Before:")); c.append(p); }
+  const u = el("div", "unit"); const pre = el("pre", null, it.text); pre.id = "unitText"; u.append(pre); c.append(u);
+  if (it.next) { const n = el("div", "ctx"); n.append(el("pre", null, it.next)); c.append(el("div", "muted", "After:")); c.append(n); }
+  c.append(el("div", "muted", it.unit_id));
+  // form
+  const a = ans(f, it) || {};
+  document.querySelectorAll("input[name=label]").forEach(r => r.checked = r.value === a.label);
+  document.querySelectorAll("input[name=tier]").forEach(r => r.checked = r.value === a.tier);
+  $("kind").value = a.dependency_kind || ""; $("evidence").value = a.evidence_span || "";
+  $("rationale").value = a.rationale || ""; $("via").value = (a.via_unit_ids || []).join(", ");
+  $("conf").value = a.confidence || ""; $("err").textContent = "";
+  syncForm();
+}
+
+function syncForm() {
+  const lab = (document.querySelector("input[name=label]:checked") || {}).value;
+  const tier = (document.querySelector("input[name=tier]:checked") || {}).value;
+  $("tierRow").style.display = lab === "must_update" ? "" : "none";
+  $("kindRow").style.display = lab === "must_update" && tier === "T2" ? "" : "none";
+}
+
+function collect() {
+  const lab = (document.querySelector("input[name=label]:checked") || {}).value;
+  const tier = lab === "must_update" ? ((document.querySelector("input[name=tier]:checked") || {}).value || null) : null;
+  const kind = lab === "must_update" && tier === "T2" ? ($("kind").value || null) : null;
+  const r = { label: lab, tier, dependency_kind: kind, evidence_span: $("evidence").value.trim(),
+              rationale: $("rationale").value.trim(),
+              via_unit_ids: $("via").value.split(",").map(s => s.trim()).filter(Boolean),
+              confidence: $("conf").value ? Number($("conf").value) : null };
+  let e = "";
+  if (!lab) e = "Choose a label.";
+  else if (lab === "must_update" && !tier) e = "Choose T1 or T2.";
+  else if (tier === "T2" && !kind) e = "Choose a dependency kind.";
+  else if (tier === "T2" && !r.evidence_span) e = "Add the evidence span.";
+  else if (lab !== "not_affected" && !r.rationale) e = "Write a rationale.";
+  else if (!r.confidence) e = "Choose a confidence.";
+  return [r, e];
+}
+
+function saveItem(move) {
+  const f = DATA.facts[fi], it = items(f)[ii];
+  const [r, e] = collect();
+  if (e) { $("err").textContent = e; return; }
+  stopTimer();
+  r.annotated_at = new Date().toISOString();
+  (S.answers[f.fact_id] = S.answers[f.fact_id] || {})[it.unit_id] = r;
+  save();
+  if (move) {
+    if (ii + 1 < items(f).length) ii++;
+    else if (fi + 1 < DATA.facts.length) { fi++; ii = 0; }
+  }
+  render();
+}
+
+function render() { renderFactList(); renderFact(); renderChips(); renderItem(); startTimer(); }
+
+function doSearch() {
+  const box = $("results"); box.textContent = "";
+  const terms = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!terms.length) return;
+  const f = DATA.facts[fi], have = new Set(items(f).map(it => it.unit_id));
+  let n = 0;
+  for (const r of DATA.search) {
+    const t = r[4].toLowerCase();
+    if (!terms.every(w => t.includes(w))) continue;
+    const d = el("div", "res");
+    d.append(el("div", "muted", r[1] + " — " + r[2]));
+    d.append(el("pre", null, r[4].slice(0, 400)));
+    const b = el("button", null, have.has(r[0]) ? "Already in list" : "Add to this fact");
+    b.disabled = have.has(r[0]);
+    b.addEventListener("click", () => addUnit(r));
+    d.append(b); box.append(d);
+    if (++n >= 30) { box.append(el("p", "muted", "Showing the first 30 matches. Add more words to narrow.")); break; }
+  }
+  if (!n) box.append(el("p", "muted", "No match."));
+}
+
+function addUnit(r) {
+  const f = DATA.facts[fi];
+  (S.added[f.fact_id] = S.added[f.fact_id] || []).push({ unit_id: r[0], doc: r[1], path: r[2], type: r[3], text: r[4], prev: "", next: "", added: true });
+  save(); stopTimer(); ii = items(f).length - 1; render(); doSearch();
+}
+
+function exportJsonl() {
+  stopTimer();
+  const lines = [];
+  DATA.facts.forEach(f => items(f).forEach(it => {
+    const a = ans(f, it); if (!a) return;
+    lines.push(JSON.stringify({ fact_id: f.fact_id, unit_id: it.unit_id, annotator_id: annotator, label: a.label, tier: a.tier,
+      dependency_kind: a.dependency_kind, evidence_span: a.evidence_span, rationale: a.rationale, via_unit_ids: a.via_unit_ids,
+      confidence: a.confidence, time_spent_s: Math.round(S.time[f.fact_id + "|" + it.unit_id] || 0),
+      added_by_search: !!it.added, phase: DATA.phase, pool_version: DATA.pool_version,
+      guideline_version: DATA.guideline_version, annotated_at: a.annotated_at }));
+  }));
+  const blob = new Blob([lines.join("\n") + "\n"], { type: "application/x-ndjson" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "judgments_" + DATA.phase + "_" + annotator + ".jsonl";
+  link.click(); URL.revokeObjectURL(link.href); startTimer();
+}
+
+function importJsonl(text) {
+  let n = 0;
+  const known = new Map(DATA.facts.map(f => [f.fact_id, f]));
+  text.split("\n").filter(Boolean).forEach(line => {
+    const j = JSON.parse(line); const f = known.get(j.fact_id); if (!f) return;
+    if (j.added_by_search && !items(f).some(it => it.unit_id === j.unit_id)) {
+      const r = searchById.get(j.unit_id);
+      if (r) (S.added[f.fact_id] = S.added[f.fact_id] || []).push({ unit_id: r[0], doc: r[1], path: r[2], type: r[3], text: r[4], prev: "", next: "", added: true });
+    }
+    (S.answers[f.fact_id] = S.answers[f.fact_id] || {})[j.unit_id] = { label: j.label, tier: j.tier, dependency_kind: j.dependency_kind,
+      evidence_span: j.evidence_span, rationale: j.rationale, via_unit_ids: j.via_unit_ids || [], confidence: j.confidence, annotated_at: j.annotated_at };
+    S.time[j.fact_id + "|" + j.unit_id] = j.time_spent_s || 0; n++;
+  });
+  save(); render(); alert("Imported " + n + " judgments.");
+}
+
+function boot() {
+  if (!annotator) { $("login").hidden = false; return; }
+  S = JSON.parse(localStorage.getItem(key()) || "null") || { answers: {}, added: {}, time: {} };
+  $("who").textContent = "Annotator " + annotator + " · phase " + DATA.phase + " · pool " + DATA.pool_version;
+  $("login").hidden = true; $("app").hidden = false;
+  const first = DATA.facts.findIndex(f => items(f).some(it => !ans(f, it)));
+  if (first >= 0) { fi = first; ii = items(DATA.facts[fi]).findIndex(it => !ans(DATA.facts[fi], it)); }
+  render();
+}
+
+// static wiring
+LABELS.forEach((l, k) => {
+  const lab = el("label"); const r = el("input"); r.type = "radio"; r.name = "label"; r.value = l;
+  r.addEventListener("change", syncForm); lab.append(r, " " + (k + 1) + " " + l); $("labels").append(lab, el("br"));
+});
+document.querySelectorAll("input[name=tier]").forEach(r => r.addEventListener("change", syncForm));
+$("btnSave").addEventListener("click", () => saveItem(true));
+$("btnPrev").addEventListener("click", () => { stopTimer(); if (ii > 0) ii--; else if (fi > 0) { fi--; ii = items(DATA.facts[fi]).length - 1; } render(); });
+$("btnSel").addEventListener("click", () => { const s = String(window.getSelection()); if (s) $("evidence").value = s.trim(); });
+$("btnExport").addEventListener("click", exportJsonl);
+$("fileImport").addEventListener("change", (ev) => { const fl = ev.target.files[0]; if (fl) fl.text().then(importJsonl); ev.target.value = ""; });
+$("q").addEventListener("keydown", (ev) => { if (ev.key === "Enter") doSearch(); });
+$("btnStart").addEventListener("click", () => {
+  const v = $("annId").value.trim();
+  if (!/^[A-Za-z0-9_-]{1,12}$/.test(v)) { alert("Use a short code such as A1."); return; }
+  annotator = v; localStorage.setItem("rq1st_last_annotator", v); boot();
+});
+document.addEventListener("keydown", (ev) => {
+  const typing = ["TEXTAREA", "INPUT", "SELECT"].includes(document.activeElement.tagName) && document.activeElement.type !== "radio";
+  if (ev.ctrlKey && ev.key === "Enter") { saveItem(true); ev.preventDefault(); return; }
+  if (typing) return;
+  const k = Number(ev.key);
+  if (k >= 1 && k <= 4) { const r = document.querySelector("input[name=label][value=" + LABELS[k - 1] + "]"); r.checked = true; syncForm(); }
+});
+boot();
+</script>
+</body>
+</html>

@@ -12,10 +12,15 @@ This folder only adds files. It does not change `incoming_documents/` or any oth
 | --- | --- | --- |
 | `facts.jsonl` | 70 facts: 10 pilot (dev), 60 main (test), stratified by `fact_type`; one fact covers all its events | done |
 | `candidates.jsonl` | candidate units per fact, with the pools each came from and a shuffled `display_order` | P0, P1, P3, P4 done |
-| `judgments.jsonl` | one line per annotator per candidate | not started |
-| `gold.jsonl` | adjudicated gold per event | not started |
+| `annotation/annotate_pilot.html`, `annotation/annotate_main.html` | single-file annotation tool, works offline in any browser | done |
+| `annotation/judgments/*.jsonl` | exported by the tool, one file per annotator and phase | not started |
+| `annotation/adjudication.jsonl` | adjudicator's decisions for `disagreements.jsonl` | not started |
+| `agreement.json`, `disagreements.jsonl`, `gold.jsonl` | written by `tools/build_gold.py` | not started |
 | `tools/select_facts.py` | deterministic fact selection (seed 20261221) | |
 | `tools/build_pool.py` | pools P0, P1, P3, P4 (no LLM, no network) | |
+| `tools/add_dense_pool.py` | pool P2 (Qwen/Qwen3-Embedding-8B) | |
+| `tools/build_annotation_tool.py` + `tools/annotation_template.html` | rebuild the tool after the pool changes | |
+| `tools/build_gold.py` | kappa, PSA, Krippendorff's alpha (bootstrap CI over facts), disagreements, gold per event | |
 
 Run both tools from the kms-dataset root. Unit ids and `content_hash` come from `data/processed/k8s/units.jsonl`.
 
@@ -36,3 +41,13 @@ Run both tools from the kms-dataset root. Unit ids and `content_hash` come from 
 
 Main oversamples `behavior`, `default_value` and `limit_or_number` (all test facts of those types are taken).
 `sampling_weight` = facts of that type in the split / facts selected; use it when reporting totals.
+
+## Annotation workflow
+
+1. Rebuild the tool after any pool change: `python kubernetes/eval/rq1_second_tier/tools/build_annotation_tool.py --phase pilot`.
+2. Send `annotation/annotate_pilot.html` to each annotator. They enter their code (A1, A2), label, and press
+   **Export judgments**. Answers also stay in their browser; **Import** restores them on another browser.
+3. Put the exported files in `annotation/judgments/` and run `tools/build_gold.py`.
+4. The adjudicator decides every line of `disagreements.jsonl` in `annotation/adjudication.jsonl`
+   (`fact_id`, `unit_id`, `label`, `tier`, `dependency_kind`, `note`), then runs `tools/build_gold.py` again.
+   Agreement in `agreement.json` is always computed before adjudication.
