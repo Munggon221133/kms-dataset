@@ -72,8 +72,22 @@ def load_phase(phase):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--phase", choices=["practice", "pilot", "main"], required=True)
+    ap.add_argument("--json", action="store_true",
+                    help="also write annotation/<phase>_set.json: the same facts and units, without the search index")
     a = ap.parse_args()
     data_facts, units, pool_version = load_phase(a.phase)
+    if a.json:
+        js = {"phase": a.phase, "pool_version": pool_version, "guideline_version": "0.1",
+              "labels": ["must_update", "should_review", "not_affected", "cannot_judge"],
+              "tiers": ["T1", "T2"],
+              "dependency_kinds": ["derived_claim", "example_instance", "procedure_step", "precondition",
+                                   "quantitative", "alias_reference"],
+              "facts": [dict(f, items=[dict(n=i + 1, **it) for i, it in enumerate(f["items"])]) for f in data_facts]}
+        os.makedirs(ROOT + "annotation", exist_ok=True)
+        jout = ROOT + f"annotation/{a.phase}_set.json"
+        with open(jout, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(js, fh, ensure_ascii=False, indent=1)
+        print(jout, round(os.path.getsize(jout) / 1e6, 1), "MB")
     search = [[u["unit_id"], u["doc_id"].replace("content/en/docs/", ""), " > ".join(u.get("heading_path") or []),
                u["unit_type"], u["text"]] for u in units if u["unit_type"] in LEAF]
     payload = {"phase": a.phase, "pool_version": pool_version, "guideline_version": "0.1",

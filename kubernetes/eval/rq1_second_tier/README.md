@@ -25,6 +25,7 @@ This folder only adds files. It does not change `incoming_documents/` or any oth
 | `tools/add_graph_pool.py` | pool P6 (REFERENCES now; DEPENDS when an edges file with them exists) | |
 | `tools/make_practice.py` | practice set and page | |
 | `tools/build_annotation_tool.py` + `tools/annotation_template.html` | rebuild the tool after the pool changes | |
+| `annotation/pilot_set.json` | the pilot set as plain JSON (`--json`): same facts, units, order and context as the HTML, items numbered `n`, no search index | |
 | `tools/build_gold.py` | kappa, PSA, Krippendorff's alpha (bootstrap CI over facts), disagreements, gold per event | |
 
 Run the tools from the kms-dataset root, in this order: `select_facts.py`, `build_pool.py` (rewrites candidates.jsonl with P0-P4 only), `add_dense_pool.py` (or `import_pool.py --pool P2_dense`), `add_graph_pool.py`, then `build_annotation_tool.py`. Unit ids and `content_hash` come from `data/processed/k8s/units.jsonl`.
