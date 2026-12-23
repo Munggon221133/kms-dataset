@@ -1,0 +1,1 @@
+{"batch": "batch_076", "n": 1, "label": "not_affected", "tier": null, "dependency_kind": null, "mixed_roles": false, "evidence_span": "", "rationale": "The unit is about attaching an imagePullSecret to the default service account; it does not state or rely on the default imagePullPolicy.", "confidence": 5}

@@ -1,0 +1,2 @@
+{"batch": "batch_024", "n": 1, "label": "not_affected", "tier": null, "dependency_kind": null, "mixed_roles": false, "evidence_span": "", "rationale": "The unit describes what the Pod phase summarizes and says nothing about hostPort or where a Pod can be scheduled.", "confidence": 5}
+{"batch": "batch_024", "n": 2, "label": "not_affected", "tier": null, "dependency_kind": null, "mixed_roles": false, "evidence_span": "", "rationale": "The sample output shows a scheduling failure caused by insufficient CPU, not by a hostPort conflict, so it stays valid.", "confidence": 5}

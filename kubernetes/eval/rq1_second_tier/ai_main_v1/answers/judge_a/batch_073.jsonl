@@ -1,0 +1,1 @@
+{"batch": "batch_073", "n": 1, "label": "not_affected", "tier": null, "dependency_kind": null, "mixed_roles": false, "evidence_span": "", "rationale": "The unit describes Pod anti-affinity and cross-node preemption and does not depend on kubeadm's minimum CPU requirement.", "confidence": 5}

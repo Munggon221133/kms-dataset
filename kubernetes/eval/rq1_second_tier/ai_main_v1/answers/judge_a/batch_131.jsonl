@@ -1,0 +1,1 @@
+{"batch": "batch_131", "n": 1, "label": "not_affected", "tier": null, "dependency_kind": null, "mixed_roles": false, "evidence_span": "", "rationale": "The unit describes running kubectl proxy as a sidecar to reach the API from a Pod; it does not mention or rely on Service Catalog or its minimum Kubernetes version.", "confidence": 5}

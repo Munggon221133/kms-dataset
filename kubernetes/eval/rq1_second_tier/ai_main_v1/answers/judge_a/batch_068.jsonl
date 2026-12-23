@@ -1,0 +1,1 @@
+{"batch": "batch_068", "n": 1, "label": "not_affected", "tier": null, "dependency_kind": null, "mixed_roles": false, "evidence_span": "", "rationale": "The unit only introduces the step of upgrading the kubeadm package and does not mention or rely on the certificate renewal opt-out flag.", "confidence": 5}

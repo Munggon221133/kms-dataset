@@ -65,3 +65,12 @@ python kubernetes/eval/rq1_second_tier/ai_main_v1/tools/main.py import --judge j
 ```
 
 `judge_b.py --status` prints "of 1479 judgments". That total is the pilot's and is wrong here; the batch count is right.
+
+## Status (2026-12-23)
+
+| Judge | State |
+|---|---|
+| Judge A `claude-opus-5-6` | Complete: 153 of 153 batches, 4,923 valid answers, 0 invalid lines, 0 retries. One fresh context per batch; each read its own batch and wrote its own answer |
+| Judge B `gpt-6.3-astra` | Not started |
+
+Judge A used about 55,000 tokens per batch, about 8.5 million in total. Its labels alone are one model's opinion. Nothing is reported as gold until Judge B is done.
