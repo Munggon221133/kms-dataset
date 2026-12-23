@@ -1,0 +1,14 @@
+{
+ "frozen_at": "2026-12-23T07:15:23Z",
+ "sha256": {
+  "kubernetes/eval/rq1_second_tier/ai_pilot_v2/internal/private_agreement/ANALYSIS_PROTOCOL.md": "6235f9d6a15eb09fe41e1a162f9951f89af3b28dcb1532992015ad595bf916e1",
+  "kubernetes/eval/rq1_second_tier/ai_pilot_v2/tools/agreement.py": "e87eae2786588d699cee458c78ff291d85077b2eb83a7d026ca12b94211ce193",
+  "kubernetes/eval/rq1_second_tier/ai_pilot_v2/internal/judgments/judge_a.jsonl": "8fd07f154216e0289d1fb754a7d34add891d6aaf7d80d1a54361e3f01c9be30e",
+  "kubernetes/eval/rq1_second_tier/ai_pilot_v2/internal/judgments/judge_b.jsonl": "e844303781e739f7761ee3e5bd9c2a7f1c3db682538374d19d268741dcc7499c",
+  "kubernetes/eval/rq1_second_tier/ai_pilot_v2/internal/candidates.jsonl": "f0b80d3cdd6660b4a5e8d46f2fb4cdfcd0fd1e6e2bad214df069c3ce8814e66c",
+  "kubernetes/eval/rq1_second_tier/ai_pilot_v2/internal/facts.jsonl": "11210e0eb64b778a4c480e14dd721fbecaada2f48970961a192f39b5ad3bdee7",
+  "kubernetes/eval/rq1_second_tier/ai_pilot_v2/internal/lexicon.json": "96a944389058142f004183e4e76d632d96d22bd282cf14e4b6e3b55c432c8506",
+  "kubernetes/eval/rq1_second_tier/ai_pilot_v2/internal/manifest.json": "34ace91e4128fb93fbf785d77d255df897e0857538300ae699d88414894baca2",
+  "kubernetes/eval/rq1_second_tier/ai_pilot_v2/internal/batches_r1.json": "17f340732c79e4e057518a17610d3df7c32cfca0d935665c95b11aaac8ae3454"
+ }
+}

@@ -1,0 +1,75 @@
+{"n": 1, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Only introduces the flow; makes no claim about the default.", "confidence": 5}
+{"n": 2, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes the administrator-specified soft eviction grace period, a different setting.", "confidence": 5}
+{"n": 3, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Force deletion semantics do not depend on the default grace period length.", "confidence": 5}
+{"n": 4, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Only a hook name.", "confidence": 5}
+{"n": 5, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns the --force flag on old kubectl versions, not the default period.", "confidence": 5}
+{"n": 6, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Only a link to container probes.", "confidence": 5}
+{"n": 7, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Force deletion behaviour is independent of the default grace period.", "confidence": 5}
+{"n": 8, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Lists ways to remove Pods on unreachable nodes; no dependence on the default length.", "confidence": 5}
+{"n": 9, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "LimitRange naming rule is unrelated.", "confidence": 5}
+{"n": 10, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Introduces a command for stuck pods; no dependence on the default.", "confidence": 5}
+{"n": 11, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Introduces the force delete command, which overrides the default.", "confidence": 5}
+{"n": 12, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Introduces hook handler types; unrelated to the grace period.", "confidence": 5}
+{"n": 13, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Refers to the eviction threshold grace period, a different setting.", "confidence": 5}
+{"n": 14, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Only introduces the two hooks.", "confidence": 5}
+{"n": 15, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "with the default grace period\n   (30 seconds)", "rationale": "Step 1 states the default grace period for deleting a Pod is 30 seconds, which is now 90 seconds.", "confidence": 5}
+{"n": 16, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Eviction honours terminationGracePeriodSeconds whatever the default is.", "confidence": 5}
+{"n": 17, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes force deletion and an unspecified small grace period, not the default.", "confidence": 5}
+{"n": 18, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The command reads the grace period from the Pod spec dynamically, so it still works.", "confidence": 5}
+{"n": 19, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Cascading deletion of Pods does not depend on the grace period length.", "confidence": 5}
+{"n": 20, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Only warns against a value of 0; does not rely on the default value.", "confidence": 5}
+{"n": 21, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Graceful deletion still works with this command; no duration is claimed.", "confidence": 5}
+{"n": 22, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Viewing a patched Deployment is unrelated.", "confidence": 5}
+{"n": 23, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "By default, all deletes are graceful within 30 seconds.", "rationale": "States the fact directly with the old 30 second value.", "confidence": 5}
+{"n": 24, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The command sets the grace period explicitly to 0.", "confidence": 5}
+{"n": 25, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Flag requirement for force deletion does not depend on the default.", "confidence": 5}
+{"n": 26, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The --cascade option is unrelated to the grace period.", "confidence": 5}
+{"n": 27, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes when PreStop is called and that it blocks; no duration involved.", "confidence": 5}
+{"n": 28, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describing a service is unrelated.", "confidence": 5}
+{"n": 29, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes where handlers execute; unrelated to the grace period.", "confidence": 5}
+{"n": 30, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Mentions grace period expiry generically and stays true for any default.", "confidence": 5}
+{"n": 31, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns unreachable nodes and the node timeout, not the default grace period.", "confidence": 5}
+{"n": 32, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Cluster DNS is unrelated.", "confidence": 5}
+{"n": 33, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes handler types; unrelated to the grace period.", "confidence": 5}
+{"n": 34, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Generic lead-in to crictl output.", "confidence": 5}
+{"n": 35, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Only a hook name.", "confidence": 5}
+{"n": 36, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes kubelet eviction flags; the 1m30s example is a different grace period.", "confidence": 5}
+{"n": 37, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Scheduling behaviour while waiting holds for any grace period length.", "confidence": 5}
+{"n": 38, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Windows container field limitations are unrelated.", "confidence": 5}
+{"n": 39, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes an explicit grace period of 0, not the default.", "confidence": 5}
+{"n": 40, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns PostStart hook timing; unrelated to the grace period.", "confidence": 5}
+{"n": 41, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Priority ordering is unrelated to the default length.", "confidence": 5}
+{"n": 42, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Refers to a very long grace period in general; stays true with a 90 second default.", "confidence": 5}
+{"n": 43, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes PostStart; unrelated to the grace period.", "confidence": 5}
+{"n": 44, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The 30 seconds here is the liveness probe example's timing, not the deletion grace period.", "confidence": 5}
+{"n": 45, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Refers to the eviction threshold grace period, a different setting.", "confidence": 5}
+{"n": 46, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Removing finalizers does not involve the default grace period.", "confidence": 5}
+{"n": 47, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Only links to the page on termination.", "confidence": 5}
+{"n": 48, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Pods are still terminated and replaced; no timing is claimed.", "confidence": 5}
+{"n": 49, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "General overview of lifecycle hooks.", "confidence": 5}
+{"n": 50, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The lesser-of rule holds for any default grace period and no value is stated.", "confidence": 5}
+{"n": 51, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Device plugins are unrelated.", "confidence": 5}
+{"n": 52, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The script reads the grace period from the Pod spec dynamically, so it still works.", "confidence": 5}
+{"n": 53, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Page introduction with no grace period claim.", "confidence": 5}
+{"n": 54, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The delete instruction still works and claims no duration.", "confidence": 5}
+{"n": 55, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Defines node shutdown grace period options, which are separate settings.", "confidence": 4}
+{"n": 56, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes the grace period concept without relying on its default value.", "confidence": 5}
+{"n": 57, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes when deletion completes without any duration.", "confidence": 5}
+{"n": 58, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Immutable ConfigMaps are unrelated.", "confidence": 5}
+{"n": 59, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "General caution on forced deletions, true for any default.", "confidence": 5}
+{"n": 60, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Label selectors are unrelated.", "confidence": 5}
+{"n": 61, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes the preemption time gap qualitatively; it and the advice hold with a 90 second default.", "confidence": 4}
+{"n": 62, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "etcd restore advice is unrelated.", "confidence": 5}
+{"n": 63, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "which is by default 30 seconds", "rationale": "States that the default graceful termination period is 30 seconds, which is now 90 seconds.", "confidence": 5}
+{"n": 64, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "PVC protection does not depend on the grace period length.", "confidence": 5}
+{"n": 65, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Hard eviction uses no graceful termination, so the default does not matter.", "confidence": 5}
+{"n": 66, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The 30 seconds is the autoscaler readiness delay default, a different rule.", "confidence": 5}
+{"n": 67, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "General caution on force deletion.", "confidence": 5}
+{"n": 68, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes grace period expiry generically, true for any value.", "confidence": 5}
+{"n": 69, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Generic lead-in for kubeadm notes.", "confidence": 5}
+{"n": 70, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The command sets the grace period explicitly to 0.", "confidence": 5}
+{"n": 71, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Deploying the event exporter is unrelated.", "confidence": 5}
+{"n": 72, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The example assumes an explicit value of 60 and its arithmetic still holds whatever the default is.", "confidence": 4}
+{"n": 73, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The command still performs a graceful deletion and contains no old value.", "confidence": 5}
+{"n": 74, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Hook failure behaviour is unrelated to the default.", "confidence": 5}
+{"n": 75, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Ephemeral volume security is unrelated.", "confidence": 5}

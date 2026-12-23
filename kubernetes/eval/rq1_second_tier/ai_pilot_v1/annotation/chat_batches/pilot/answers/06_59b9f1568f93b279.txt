@@ -1,0 +1,81 @@
+{"n": 1, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Purpose of PVC/PV in-use protection; no API enablement flag involved.", "confidence": 5}
+{"n": 2, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Pod names after recreation; unrelated to the flag.", "confidence": 5}
+{"n": 3, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Versioning compatibility for TokenReview; does not mention enabling an API group.", "confidence": 5}
+{"n": 4, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Introduces the aggregator routing flag, a different flag.", "confidence": 5}
+{"n": 5, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes service account flags only.", "confidence": 5}
+{"n": 6, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Feature state marker only.", "confidence": 5}
+{"n": 7, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Introduces a Pod configuration file.", "confidence": 5}
+{"n": 8, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "Specific API versions can be turned on or off by passing `--runtime-config=api/<version>`", "rationale": "States directly that API versions are turned on or off with the old flag.", "confidence": 5}
+{"n": 9, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "StatefulSet scaling advice; unrelated.", "confidence": 5}
+{"n": 10, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Feature state marker only.", "confidence": 5}
+{"n": 11, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "SubjectAccessReview response example; does not contain or depend on the flag.", "confidence": 5}
+{"n": 12, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Browser access to the apiserver proxy; unrelated.", "confidence": 5}
+{"n": 13, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "States the page's purpose without naming the flag; stays true.", "confidence": 5}
+{"n": 14, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "General introduction to extension apiserver steps; no flag claim.", "confidence": 5}
+{"n": 15, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Admission phase statement; unrelated to the flag.", "confidence": 5}
+{"n": 16, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Feature state marker only.", "confidence": 5}
+{"n": 17, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "PodDisruptionBudget status output; unrelated.", "confidence": 5}
+{"n": 18, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Requires the API to be enabled but does not say how; the requirement stays true.", "confidence": 5}
+{"n": 19, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "with `--runtime-config=flowcontrol.apiserver.k8s.io/v1beta1=true`", "rationale": "Tells the reader to enable an API group version with the old flag.", "confidence": 5}
+{"n": 20, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns the admission control config file flag, not API enablement.", "confidence": 5}
+{"n": 21, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "to disable `batch/v1`, set `--runtime-config=batch/v1=false`", "rationale": "Instructs enabling and disabling API versions with the old flag.", "confidence": 5}
+{"n": 22, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Bootstrap token and controller flags are different flags.", "confidence": 5}
+{"n": 23, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Deployment spec requirement; unrelated.", "confidence": 5}
+{"n": 24, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "group/version via the `--runtime-config` flag", "rationale": "States that the group/version is disabled via the old flag.", "confidence": 5}
+{"n": 25, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "pass `--runtime-config=api/all=false,api/v1=true`", "rationale": "Instructs turning off API versions by passing the old flag, which no longer holds.", "confidence": 5}
+{"n": 26, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns the admission control config file flag.", "confidence": 5}
+{"n": 27, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "Make sure the APIService API is enabled (check `--runtime-config`).", "rationale": "The first step names the old flag as the place to check whether an API is enabled.", "confidence": 5}
+{"n": 28, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Webhook side effects and reconciliation; unrelated to the flag.", "confidence": 5}
+{"n": 29, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes disable-admission-plugins, a different flag.", "confidence": 5}
+{"n": 30, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "ConfigMap motivation example; unrelated.", "confidence": 5}
+{"n": 31, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Feature gate life cycle, not API group enablement.", "confidence": 5}
+{"n": 32, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Introduces an example response; unrelated.", "confidence": 5}
+{"n": 33, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "SubjectAccessReview request example; does not contain or depend on the flag.", "confidence": 5}
+{"n": 34, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "About enabling the PodSecurityPolicy admission controller, not an API group.", "confidence": 5}
+{"n": 35, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Webhook rule matching after an API removal; no flag involved.", "confidence": 5}
+{"n": 36, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Includes a policy file; unrelated.", "confidence": 5}
+{"n": 37, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes the audit policy file flag.", "confidence": 5}
+{"n": 38, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "AdmissionConfiguration file example; does not use the flag.", "confidence": 5}
+{"n": 39, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Validating webhook behaviour; unrelated to the flag.", "confidence": 5}
+{"n": 40, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Defines admission webhooks; no flag claim.", "confidence": 5}
+{"n": 41, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "server and controller manager to pick up the `--runtime-config` changes.", "rationale": "Names the old flag as the mechanism for enabling or disabling groups or resources.", "confidence": 5}
+{"n": 42, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns the admission control config file flag.", "confidence": 5}
+{"n": 43, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Introduces the bootstrap token authenticator flag, a different flag.", "confidence": 5}
+{"n": 44, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Windows and Linux OS differences; unrelated.", "confidence": 5}
+{"n": 45, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Service account credentials; unrelated.", "confidence": 5}
+{"n": 46, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "PVC spec and naming; unrelated.", "confidence": 5}
+{"n": 47, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes the SubjectAccessReview payload; does not say how the group is enabled.", "confidence": 5}
+{"n": 48, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Init container behaviour; unrelated.", "confidence": 5}
+{"n": 49, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Anonymous access flag, a different flag.", "confidence": 5}
+{"n": 50, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Lists API server flags set by kubeadm; the API enablement flag is not among them.", "confidence": 5}
+{"n": 51, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "disable them by setting `--runtime-config` on the API server.", "rationale": "States the fact directly with the old flag.", "confidence": 5}
+{"n": 52, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Alpha API compatibility note; no flag claim.", "confidence": 5}
+{"n": 53, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Uses the enable-admission-plugins flag, which is unchanged.", "confidence": 5}
+{"n": 54, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Windows container prerequisites; unrelated.", "confidence": 5}
+{"n": 55, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Says API groups can be enabled or disabled, which stays true; it only links to the how-to.", "confidence": 5}
+{"n": 56, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Page introduction on admission webhooks; no flag claim.", "confidence": 5}
+{"n": 57, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Metrics endpoint and bind-address flag; unrelated.", "confidence": 5}
+{"n": 58, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Mutating webhook behaviour; unrelated to the flag.", "confidence": 5}
+{"n": 59, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Feature state marker only.", "confidence": 5}
+{"n": 60, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes the webhook response; no flag involved.", "confidence": 5}
+{"n": 61, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "group/version via the `--runtime-config` flag", "rationale": "States that the group/version is disabled via the old flag.", "confidence": 5}
+{"n": 62, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Only introduces an example request body.", "confidence": 5}
+{"n": 63, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "EBS volume creation; unrelated.", "confidence": 5}
+{"n": 64, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Feature state marker only.", "confidence": 5}
+{"n": 65, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Rewriting stored objects after API changes; does not involve the flag.", "confidence": 5}
+{"n": 66, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Uses the enable-admission-plugins flag, which is unchanged.", "confidence": 5}
+{"n": 67, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "PVC storage class semantics; unrelated.", "confidence": 5}
+{"n": 68, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Taint and toleration use cases; unrelated.", "confidence": 5}
+{"n": 69, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Client certificate flag, a different flag.", "confidence": 5}
+{"n": 70, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Webhook side effects and reconciliation; unrelated to the flag.", "confidence": 5}
+{"n": 71, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Pointer to PKI guidance; unrelated.", "confidence": 5}
+{"n": 72, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "(`--runtime-config=authorization.k8s.io/v1beta1=true`)", "rationale": "Says the API group must be enabled using the old flag.", "confidence": 5}
+{"n": 73, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Compares CRD and aggregated API features; no flag claim.", "confidence": 5}
+{"n": 74, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "RuntimeClass overhead admission behaviour; unrelated.", "confidence": 5}
+{"n": 75, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Audit backend batching flags; unrelated.", "confidence": 5}
+{"n": 76, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Webhook rule matching across groups; does not involve enabling them.", "confidence": 5}
+{"n": 77, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Anonymous access flag, a different flag.", "confidence": 5}
+{"n": 78, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes enable-priority-and-fairness, a different flag whose effect is unchanged.", "confidence": 5}
+{"n": 79, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "(`--runtime-config=imagepolicy.k8s.io/v1alpha1=true`)", "rationale": "Says the API group must be enabled using the old flag.", "confidence": 5}
+{"n": 80, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Feature state marker only.", "confidence": 5}
+{"n": 81, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Mentions a third-party solution; no flag claim.", "confidence": 5}

@@ -1,0 +1,85 @@
+{"n": 1, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Link list; no claim about matchPolicy availability.", "confidence": 5}
+{"n": 2, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Recommends Equivalent and describes its behaviour; no version claim, and it stays true where the option exists.", "confidence": 4}
+{"n": 3, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns admissionReviewVersions, not matchPolicy.", "confidence": 5}
+{"n": 4, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "CRD storage versions; unrelated to matchPolicy availability.", "confidence": 5}
+{"n": 5, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Default of failurePolicy, a different field.", "confidence": 5}
+{"n": 6, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes rules fields; the v1.14+ version applies to scope, not matchPolicy.", "confidence": 5}
+{"n": 7, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "General caution about deploying webhooks.", "confidence": 5}
+{"n": 8, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Introduces admissionReviewVersions only.", "confidence": 5}
+{"n": 9, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Example does not use matchPolicy.", "confidence": 5}
+{"n": 10, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Pod FQDN length; only links to webhooks.", "confidence": 5}
+{"n": 11, "label": "should_review", "tier": null, "dependency_kind": null, "evidence_span": "`matchPolicy: Equivalent` means the `extensions/v1beta1` request would be sent to the webhook", "rationale": "The semantics stay true, but with matchPolicy only in v1.18+ the example relies on extensions/v1beta1 deployments, which the page says were removed in v1.16, so the illustration could mislead.", "confidence": 2}
+{"n": 12, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Link list about securing a cluster.", "confidence": 5}
+{"n": 13, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "States that webhooks can be configured dynamically; no matchPolicy version.", "confidence": 5}
+{"n": 14, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "States the default value per API version, not the release in which the option became available.", "confidence": 3}
+{"n": 15, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "API aggregation advice; unrelated.", "confidence": 5}
+{"n": 16, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Health check command; unrelated.", "confidence": 5}
+{"n": 17, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Introduces rules examples; no matchPolicy claim.", "confidence": 5}
+{"n": 18, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Link list only.", "confidence": 5}
+{"n": 19, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Page introduction; no version claim.", "confidence": 5}
+{"n": 20, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Explains multiple API groups and versions for objects; independent of matchPolicy availability.", "confidence": 5}
+{"n": 21, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "HPA custom metrics history; unrelated.", "confidence": 5}
+{"n": 22, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Component reference list; unrelated.", "confidence": 5}
+{"n": 23, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "AdmissionReview version negotiation; does not depend on matchPolicy.", "confidence": 5}
+{"n": 24, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Secret types; unrelated.", "confidence": 5}
+{"n": 25, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Service health check port; unrelated.", "confidence": 5}
+{"n": 26, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Lead-in text only.", "confidence": 5}
+{"n": 27, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Pointer to another page only.", "confidence": 5}
+{"n": 28, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Lead-in label; the affected claim is in the list that follows.", "confidence": 5}
+{"n": 29, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Helm Tiller install; unrelated.", "confidence": 5}
+{"n": 30, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "reinvocationPolicy example; does not use matchPolicy.", "confidence": 5}
+{"n": 31, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Feature state of the RuntimeClass admission controller; unrelated.", "confidence": 5}
+{"n": 32, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Valid matchPolicy example without the old version; the v1.16 comment is about API deprecation.", "confidence": 4}
+{"n": 33, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Authorization modes lead-in; unrelated.", "confidence": 5}
+{"n": 34, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "RBAC subject example; unrelated.", "confidence": 5}
+{"n": 35, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Registration and naming of webhook configurations; no matchPolicy claim.", "confidence": 5}
+{"n": 36, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Job TTL settings; only links to webhooks.", "confidence": 5}
+{"n": 37, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "kubeadm certificates; unrelated.", "confidence": 5}
+{"n": 38, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Choice of validating webhooks for final state; independent of matchPolicy.", "confidence": 5}
+{"n": 39, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Link list only.", "confidence": 5}
+{"n": 40, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Version skew in the deprecation policy; a different rule.", "confidence": 5}
+{"n": 41, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "API aggregation comparison; unrelated.", "confidence": 5}
+{"n": 42, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "etcd support timeline; unrelated.", "confidence": 5}
+{"n": 43, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Definition of admission controllers; no matchPolicy claim.", "confidence": 5}
+{"n": 44, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Link list only.", "confidence": 5}
+{"n": 45, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "General description of admission webhooks; no version claim.", "confidence": 5}
+{"n": 46, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "General description of admission webhooks; no version claim.", "confidence": 5}
+{"n": 47, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Upgrade step to the target version; the old value is in the preceding list, not here.", "confidence": 5}
+{"n": 48, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Rules example without matchPolicy.", "confidence": 5}
+{"n": 49, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Recommends matchPolicy Equivalent without a version claim; the advice still holds where the option is available.", "confidence": 3}
+{"n": 50, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "CoreDNS description; unrelated.", "confidence": 5}
+{"n": 51, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "TTL controller time skew; unrelated.", "confidence": 5}
+{"n": 52, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "ZooKeeper directory listing; unrelated.", "confidence": 5}
+{"n": 53, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Default of failurePolicy, a different field.", "confidence": 5}
+{"n": 54, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "fsGroup output; unrelated.", "confidence": 5}
+{"n": 55, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Guestbook Service exposure; unrelated.", "confidence": 5}
+{"n": 56, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "General rule matching; does not depend on when matchPolicy became available.", "confidence": 5}
+{"n": 57, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "kubeadm upgrade scope; unrelated.", "confidence": 5}
+{"n": 58, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "States the v1beta1 default value, not the release in which the option is available.", "confidence": 4}
+{"n": 59, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Validating webhook best practice; independent of matchPolicy.", "confidence": 5}
+{"n": 60, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Definition of admission webhooks; no version claim.", "confidence": 5}
+{"n": 61, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes the problem of unmatched API versions; makes no claim about option availability.", "confidence": 4}
+{"n": 62, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The v1.16 removal of extensions/v1beta1 is a separate historical fact and equivalence semantics are unchanged.", "confidence": 4}
+{"n": 63, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Rules example without matchPolicy.", "confidence": 5}
+{"n": 64, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Default webhook timeout; a different field.", "confidence": 5}
+{"n": 65, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Defines the meaning of the allowed values, which does not change with the availability version.", "confidence": 5}
+{"n": 66, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Kustomize; unrelated.", "confidence": 5}
+{"n": 67, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Behaviour of the ValidatingAdmissionWebhook controller; no matchPolicy version.", "confidence": 5}
+{"n": 68, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Rule against skipping minor versions; unrelated to matchPolicy.", "confidence": 5}
+{"n": 69, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Reinvocation policy notes; unrelated to matchPolicy.", "confidence": 5}
+{"n": 70, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Lead-in saying the webhook could use matchPolicy; no version claim.", "confidence": 4}
+{"n": 71, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Aggregated API features; unrelated.", "confidence": 5}
+{"n": 72, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes webhook rules; no matchPolicy availability claim.", "confidence": 5}
+{"n": 73, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Patch support periods; the 1.18 mention is a different rule.", "confidence": 5}
+{"n": 74, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Service IP allocation; unrelated.", "confidence": 5}
+{"n": 75, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "available in v1.15+", "rationale": "States directly that the matchPolicy: Equivalent option is available in v1.15+, which is now v1.18+.", "confidence": 5}
+{"n": 76, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "admissionReviewVersions example without matchPolicy.", "confidence": 5}
+{"n": 77, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "CRD versus aggregated API comparison; no matchPolicy claim.", "confidence": 5}
+{"n": 78, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Pointers to the AdmissionConfiguration schema and config section only.", "confidence": 5}
+{"n": 79, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Introduces an example and links to a section; no version claim.", "confidence": 5}
+{"n": 80, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Dual-stack Services; unrelated.", "confidence": 5}
+{"n": 81, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "StorageClass parameters; unrelated.", "confidence": 5}
+{"n": 82, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Valid matchPolicy example that contains no version claim and still works where the option is available.", "confidence": 4}
+{"n": 83, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "In v1.15+, `matchPolicy` lets a webhook define how its `rules` are used to match incoming requests.", "rationale": "States directly that matchPolicy works in v1.15+, which is now v1.18+.", "confidence": 5}
+{"n": 84, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Minimum versions are for the admissionregistration API versions, not for matchPolicy.", "confidence": 4}
+{"n": 85, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Authorization modes; unrelated.", "confidence": 5}

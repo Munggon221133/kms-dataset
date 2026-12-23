@@ -1,0 +1,3 @@
+{"batch":"batch_043","n":1,"label":"not_affected","tier":null,"dependency_kind":null,"mixed_roles":false,"evidence_span":"","rationale":"The CSR output directory is independent of the reference-docs repository location.","confidence":5}
+{"batch":"batch_043","n":2,"label":"not_affected","tier":null,"dependency_kind":null,"mixed_roles":false,"evidence_span":"","rationale":"The removal step targets the Kubernetes repository, not the reference-docs repository whose base directory changed.","confidence":5}
+{"batch":"batch_043","n":3,"label":"not_affected","tier":null,"dependency_kind":null,"mixed_roles":false,"evidence_span":"","rationale":"Service IP allocation and cleanup controllers do not depend on the reference-docs repository location.","confidence":5}

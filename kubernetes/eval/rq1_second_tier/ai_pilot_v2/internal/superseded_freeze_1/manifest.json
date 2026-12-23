@@ -1,0 +1,55 @@
+{
+ "pilot": "ai_pilot_v2",
+ "frozen_at": "2026-12-23T04:43:05Z",
+ "seed": 20261221,
+ "split": "dev",
+ "scenarios": [
+  "0aecc59dd8ba29a3-s1",
+  "0fb785d299c0c13f-s1",
+  "4933916b9f082a95-s1",
+  "59b9f1568f93b279-s1",
+  "86a681c8352a0d56-s1",
+  "a13307b750bbf101-s1",
+  "b15560f8ca21728a-s1",
+  "bac3e92b6b0d8492-s1",
+  "c6dd24ec836e5b49-s1",
+  "fccfb3367a8d078a-s1",
+  "0aecc59dd8ba29a3-s2",
+  "0fb785d299c0c13f-s2",
+  "59b9f1568f93b279-s2",
+  "86a681c8352a0d56-s2",
+  "b15560f8ca21728a-s2",
+  "c6dd24ec836e5b49-s2"
+ ],
+ "candidates": 1479,
+ "unique_fact_units": 941,
+ "by_priority": {
+  "primary": 941,
+  "secondary": 538
+ },
+ "batches": 47,
+ "prompt_version": "llm_annotator_v2",
+ "sha256": {
+  "V2_PROTOCOL.md": "fd013582473694ff9b52794bdcec25f54ea5fa10e27c11f729b2aa0626894b31",
+  "T1_T2_DECISION_GUIDELINES.md": "2416dcb8e5ecba2fcd69e7fac2eebe3c42599c9826db539d27732cb22af2cde4",
+  "internal/llm_annotator_v2.md": "81a0d504b15b9b0da902f73943856bddbd165de6ae9b2d9d11f81e22e6a2f2b6",
+  "internal/lexicon.json": "96a944389058142f004183e4e76d632d96d22bd282cf14e4b6e3b55c432c8506",
+  "internal/facts.jsonl": "11210e0eb64b778a4c480e14dd721fbecaada2f48970961a192f39b5ad3bdee7",
+  "internal/candidates.jsonl": "f0b80d3cdd6660b4a5e8d46f2fb4cdfcd0fd1e6e2bad214df069c3ce8814e66c",
+  "internal/v1_v2_map.jsonl": "82af03335b6ff1881e5aaff07fbd543751f0320557d1550286b0c0188eec27c2",
+  "internal/batches_r1.json": "dd43b9b72d8b5b0be7c09cfbff6524112c7490f1fbb6914f1ae031b7ca7b3217",
+  "tools/v2.py": "de55274c283c06579f3bd1ff05d0b7c9b1fa71830b1bf3033e7266691248a95e",
+  "packages/annotator_A1/annotate_A1.html": "8f31d041d768e51b4f81a0cc9f652487ccc829ab620dfe09bc859ebb95e5a3aa",
+  "packages/annotator_A2/annotate_A2.html": "b4098196f069c3a405595c2cd408563e0e32de434b42e3f97c1569f5f08ca3a9"
+ },
+ "v1_sha256": {
+  "candidates.jsonl": "0c6dcee919be882b7a70ae1508fae0b9298c31ee87c2de224e04891b2083ca23",
+  "manifest.json": "a7a262a53d892dd69ffe2ae900602c9af1d208c18e338ecd1bdca4d34e937c61",
+  "judgments/judge_a/judgments.jsonl": "086cbc64fb34d1638e5121a8bef1ad162ed72814e516899ca6a5bf4f60643a95"
+ },
+ "source_sha256": {
+  "kubernetes/eval/rq1_second_tier/facts.jsonl": "73762349896c2e46e5ea7874965e9c34ec41078f26ba2db498200f80d5f5566b",
+  "kubernetes/eval/rq1_second_tier/candidates.jsonl": "f7ade1ee26ffa33505e2f6d49f4e1a2cc203108a542a6220e4af11484f66e1e5",
+  "data/processed/k8s/units.jsonl": "7dc7ff00b1266e3a6298d879d1a3d23f3e3ec6b7219bf02fddf7461f30054b6e"
+ }
+}

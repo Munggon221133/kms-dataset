@@ -1,0 +1,59 @@
+{
+ "pilot": "ai_pilot_v2",
+ "frozen_at": "2026-12-23T04:58:08Z",
+ "seed": 20261221,
+ "split": "dev",
+ "scenarios": [
+  "0aecc59dd8ba29a3-s1",
+  "0fb785d299c0c13f-s1",
+  "4933916b9f082a95-s1",
+  "59b9f1568f93b279-s1",
+  "86a681c8352a0d56-s1",
+  "a13307b750bbf101-s1",
+  "b15560f8ca21728a-s1",
+  "bac3e92b6b0d8492-s1",
+  "c6dd24ec836e5b49-s1",
+  "fccfb3367a8d078a-s1",
+  "0aecc59dd8ba29a3-s2",
+  "0fb785d299c0c13f-s2",
+  "59b9f1568f93b279-s2",
+  "86a681c8352a0d56-s2",
+  "b15560f8ca21728a-s2",
+  "c6dd24ec836e5b49-s2"
+ ],
+ "candidates": 1479,
+ "unique_fact_units": 941,
+ "by_priority": {
+  "primary": 941,
+  "secondary": 538
+ },
+ "batches": 47,
+ "prompt_version": "llm_annotator_v2.1",
+ "sha256": {
+  "V2_PROTOCOL.md": "355f3b8447bef54fc744f9ae1b09ae82050a7102e2167f5ae9b037bc7a68b57a",
+  "T1_T2_DECISION_GUIDELINES.md": "3673cf9b11d725507160e22081800d7425c5e274a52bc682ca287843b7007ae4",
+  "internal/llm_annotator_v2.md": "4980642fea09078b6d2c3c7845e89477cacc868624de2af4a01bc663d57fa985",
+  "internal/lexicon.json": "96a944389058142f004183e4e76d632d96d22bd282cf14e4b6e3b55c432c8506",
+  "internal/facts.jsonl": "11210e0eb64b778a4c480e14dd721fbecaada2f48970961a192f39b5ad3bdee7",
+  "internal/candidates.jsonl": "f0b80d3cdd6660b4a5e8d46f2fb4cdfcd0fd1e6e2bad214df069c3ce8814e66c",
+  "internal/v1_v2_map.jsonl": "82af03335b6ff1881e5aaff07fbd543751f0320557d1550286b0c0188eec27c2",
+  "internal/batches_r1.json": "17f340732c79e4e057518a17610d3df7c32cfca0d935665c95b11aaac8ae3454",
+  "tools/v2.py": "ef3c9503341a577ff011440a08f0b6469f88dbffa40c050d5551b508542d0c77",
+  "judge_b_blind_export/00_INSTRUCTIONS.md": "732d1e8a2862a63fbec9d310a214c7be848d06c78a45903464dddf03858fa8fa",
+  "judge_b_blind_export/01_ANNOTATION_GUIDELINES.md": "9d2d801821433b06520be7c9566833b03d9cc4ec6915f48e0ccd312ea171fe21",
+  "judge_b_blind_export/output_schema.json": "6d7fa54ccf387503e6101a1bff0b98084de0fc31f6d83d540bf4cde49814d9e9",
+  "HUMAN_ANNOTATION_INSTRUCTIONS.md": "91e8f58bb3315b5b97f0cbab28ae82fb245cf89bedcc9f602713b9cf0cc9d8ef",
+  "packages/annotator_A1/annotate_A1.html": "1ab7861c571fa099eba3b3d280206d5c4a27b00a394322a92dd7eb9c9bd9575d",
+  "packages/annotator_A2/annotate_A2.html": "c8dd5882f05065501b8bd29af2b3efb34497446e3f68a8a703bd7f5888526c8e"
+ },
+ "v1_sha256": {
+  "candidates.jsonl": "0c6dcee919be882b7a70ae1508fae0b9298c31ee87c2de224e04891b2083ca23",
+  "manifest.json": "a7a262a53d892dd69ffe2ae900602c9af1d208c18e338ecd1bdca4d34e937c61",
+  "judgments/judge_a/judgments.jsonl": "086cbc64fb34d1638e5121a8bef1ad162ed72814e516899ca6a5bf4f60643a95"
+ },
+ "source_sha256": {
+  "kubernetes/eval/rq1_second_tier/facts.jsonl": "73762349896c2e46e5ea7874965e9c34ec41078f26ba2db498200f80d5f5566b",
+  "kubernetes/eval/rq1_second_tier/candidates.jsonl": "f7ade1ee26ffa33505e2f6d49f4e1a2cc203108a542a6220e4af11484f66e1e5",
+  "data/processed/k8s/units.jsonl": "7dc7ff00b1266e3a6298d879d1a3d23f3e3ec6b7219bf02fddf7461f30054b6e"
+ }
+}

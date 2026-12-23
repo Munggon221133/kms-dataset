@@ -1,0 +1,62 @@
+{"n": 1, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Only points to API reference pages for v1beta2 configuration.", "confidence": 5}
+{"n": 2, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes SIG Docs; unrelated to the fact.", "confidence": 5}
+{"n": 3, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "kube-dns usage with kubeadm is deprecated as of v1.18 and will be removed in a future release", "rationale": "States the fact itself with the old deprecation version v1.18.", "confidence": 5}
+{"n": 4, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Says how to list/pull kube-dns images from v1.13 on; this does not depend on the deprecation version.", "confidence": 5}
+{"n": 5, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Explains the shared Service name; independent of the deprecation version.", "confidence": 5}
+{"n": 6, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Generic v1.20 release note on kubeadm deprecations; does not mention kube-dns.", "confidence": 5}
+{"n": 7, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Metrics deprecation policy, a different rule.", "confidence": 5}
+{"n": 8, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes the kubelet resolv-conf flag; unrelated to the deprecation version.", "confidence": 5}
+{"n": 9, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "About service account token feature gates; 1.21 here belongs to a different matter.", "confidence": 5}
+{"n": 10, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The need for a configuration file to use kube-dns holds whatever the deprecation version is.", "confidence": 5}
+{"n": 11, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "In Kubernetes 1.18, kube-dns usage with kubeadm has been deprecated and will be removed in a future version.", "rationale": "States the fact itself with the old deprecation version 1.18.", "confidence": 5}
+{"n": 12, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "About Secrets as environment variables; unrelated.", "confidence": 5}
+{"n": 13, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Says CoreDNS can replace kube-dns; makes no claim about when kube-dns was deprecated.", "confidence": 5}
+{"n": 14, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns a different deprecated feature gate.", "confidence": 5}
+{"n": 15, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Glossary include for kube-scheduler; unrelated.", "confidence": 5}
+{"n": 16, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "CoreDNS Service exposure and kubelet flag; independent of the fact.", "confidence": 5}
+{"n": 17, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Command for versions prior to 1.13; contains no old value and works the same.", "confidence": 5}
+{"n": 18, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Introduces a webhook response example; unrelated.", "confidence": 5}
+{"n": 19, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Points to the guide for using kube-dns in v1.13 and later; remains valid with a later deprecation.", "confidence": 5}
+{"n": 20, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "About custom resources and API groups; unrelated.", "confidence": 5}
+{"n": 21, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Release notes on dockershim and kubectl deprecations; not about kube-dns.", "confidence": 5}
+{"n": 22, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "v1.20 deprecation list has no kube-dns entry and makes no claim depending on the fact.", "confidence": 5}
+{"n": 23, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "About volumeBindingMode; unrelated.", "confidence": 5}
+{"n": 24, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes the required dns field; the configuration format does not depend on the deprecation version.", "confidence": 5}
+{"n": 25, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The kube-dns configuration contains no old value and still works.", "confidence": 5}
+{"n": 26, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Prerequisite of running CoreDNS and a migration link; independent of the deprecation version.", "confidence": 5}
+{"n": 27, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "States when CoreDNS became recommended (v1.12), a different fact.", "confidence": 5}
+{"n": 28, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Deprecation of node.k8s.io v1beta1; a different matter.", "confidence": 5}
+{"n": 29, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Health endpoint curl example; unrelated.", "confidence": 5}
+{"n": 30, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Instruction for versions prior to 1.13; not dependent on the deprecation version.", "confidence": 5}
+{"n": 31, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes the cluster-domain flag; unrelated to the fact.", "confidence": 5}
+{"n": 32, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The command contains no old value and behaves the same.", "confidence": 5}
+{"n": 33, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "StatefulSet watch command; unrelated.", "confidence": 5}
+{"n": 34, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "About a storage-class annotation; unrelated.", "confidence": 5}
+{"n": 35, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Migration behaviour from version 1.10 on; not dependent on when kube-dns was deprecated.", "confidence": 5}
+{"n": 36, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "HPA external metric example; unrelated.", "confidence": 5}
+{"n": 37, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Pod dnsPolicy behaviour; unrelated to the fact.", "confidence": 5}
+{"n": 38, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "1.18 here is a CRI-O version example, not the kube-dns deprecation.", "confidence": 5}
+{"n": 39, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "States CoreDNS GA in 1.11, a different fact.", "confidence": 5}
+{"n": 40, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Pod creation output; unrelated.", "confidence": 5}
+{"n": 41, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "CoreDNS feature gate removal in 1.13 and the option to use kube-dns remain true.", "confidence": 5}
+{"n": 42, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Lists DNS lookup types; unrelated to the fact.", "confidence": 5}
+{"n": 43, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "About a storage-class annotation; unrelated.", "confidence": 5}
+{"n": 44, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Points to the guide for 1.13 and later; still valid.", "confidence": 5}
+{"n": 45, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "About recursive kubectl operations; unrelated.", "confidence": 5}
+{"n": 46, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "CoreDNS being recommended and default from 1.11 is a different fact.", "confidence": 5}
+{"n": 47, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "In Kubernetes version 1.18 kube-dns usage with kubeadm is deprecated and will be removed in a future release", "rationale": "The first list item states the fact itself with the old version 1.18.", "confidence": 5}
+{"n": 48, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Points to a migration article; makes no claim about the deprecation version.", "confidence": 5}
+{"n": 49, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Only links to the kubeadm implementation details page.", "confidence": 5}
+{"n": 50, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Deprecation of CSI spec versions; a different matter.", "confidence": 5}
+{"n": 51, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "API server health endpoints; unrelated.", "confidence": 5}
+{"n": 52, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Mentions kube-dns manifests only for a taint toleration; does not depend on the deprecation version.", "confidence": 5}
+{"n": 53, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "1.18 here is a CRI-O version example, not the kube-dns deprecation.", "confidence": 5}
+{"n": 54, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Webhook and binary plugin models; unrelated.", "confidence": 5}
+{"n": 55, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Deprecation of the EndpointSlice topology field; a different matter.", "confidence": 5}
+{"n": 56, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "About the mount-options annotation; unrelated.", "confidence": 5}
+{"n": 57, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Release notes on other deprecations; no kube-dns claim.", "confidence": 5}
+{"n": 58, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes the addon subcommands; independent of the fact.", "confidence": 5}
+{"n": 59, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Service account credentials for API access; unrelated.", "confidence": 5}
+{"n": 60, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "General statement about DNS as a cluster add-on; unaffected.", "confidence": 5}
+{"n": 61, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Kubelet memory pressure polling; unrelated.", "confidence": 5}
+{"n": 62, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Kubelet node resource reclaiming; unrelated.", "confidence": 5}

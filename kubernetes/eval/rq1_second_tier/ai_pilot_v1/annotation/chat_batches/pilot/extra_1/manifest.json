@@ -1,0 +1,101 @@
+{
+ "02_4933916b9f082a95": {
+  "fact_id": "4933916b9f082a95",
+  "unit_ids": [
+   "content/en/docs/tasks/run-application/run-single-instance-stateful-application.md#accessing-the-mysql-instance#c5",
+   "content/en/docs/concepts/configuration/pod-priority-preemption.md#preemption/user-exposed-information#p2",
+   "content/en/docs/concepts/configuration/pod-priority-preemption.md#non-preempting-priorityclass#p2",
+   "content/en/docs/tasks/debug-application-cluster/debug-init-containers.md#getting-details-about-init-containers#c4",
+   "content/en/docs/tasks/job/fine-parallel-processing-work-queue.md#filling-the-queue-with-tasks#c3",
+   "content/en/docs/concepts/workloads/controllers/deployment.md#deployment-status/failed-deployment#c27",
+   "content/en/docs/tasks/debug-application-cluster/debug-running-pod.md#debugging-using-a-copy-of-the-pod/copying-a-pod-while-changing-its-command#c5",
+   "content/en/docs/tutorials/services/source-ip.md#source-ip-for-services-with-typeclusterip#c19",
+   "content/en/docs/tasks/debug-application-cluster/debug-application-introspection.md#using-kubectl-describe-pod-to-fetch-details-about-pods#p13",
+   "content/en/docs/concepts/scheduling-eviction/scheduling-framework.md#framework-workflow/extension-points/permit#p3",
+   "content/en/docs/concepts/configuration/pod-priority-preemption.md#troubleshooting/pods-are-preempted-but-the-preemptor-is-not-scheduled#p2",
+   "content/en/docs/concepts/services-networking/connect-applications-service.md#accessing-the-service/dns#c6",
+   "content/en/docs/tasks/run-application/run-replicated-stateful-application.md#scaling-the-number-of-replicas#c8",
+   "content/en/docs/tasks/job/coarse-parallel-processing-work-queue.md#caveats#p2",
+   "content/en/docs/tasks/run-application/run-replicated-stateful-application.md#sending-client-traffic#c6"
+  ]
+ },
+ "03_c6dd24ec836e5b49": {
+  "fact_id": "c6dd24ec836e5b49",
+  "unit_ids": [
+   "content/en/docs/setup/release/notes.md#v1200-beta2/changes-by-kind/api-change#l1",
+   "content/en/docs/concepts/policy/pod-security-policy.md#policy-reference/volumes-and-file-systems#l6",
+   "content/en/docs/setup/release/notes.md#v1200-alpha1/changes-by-kind/api-change#l1",
+   "content/en/docs/setup/release/notes.md#v1200/changes-by-kind/bug-or-regression#l1",
+   "content/en/docs/concepts/policy/pod-security-policy.md#what-is-a-pod-security-policy#t2",
+   "content/en/docs/setup/release/notes.md#v1200-beta2/changes-by-kind/feature#l1",
+   "content/en/docs/concepts/security/pod-security-standards.md#policies/restricted#p2",
+   "content/en/docs/setup/release/notes.md#v1200/changes-by-kind/feature#l1",
+   "content/en/docs/setup/release/notes.md#v1200-beta2/changes-by-kind/bug-or-regression#l1",
+   "content/en/docs/setup/release/notes.md#v1200/changes-by-kind/api-change#l1"
+  ]
+ },
+ "04_86a681c8352a0d56": {
+  "fact_id": "86a681c8352a0d56",
+  "unit_ids": [
+   "content/en/docs/reference/access-authn-authz/extensible-admission-controllers.md#webhook-configuration/timeouts#p3",
+   "content/en/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md#define-a-liveness-command#p7",
+   "content/en/docs/reference/access-authn-authz/extensible-admission-controllers.md#experimenting-with-admission-webhooks/configure-admission-webhooks-on-the-fly#p7",
+   "content/en/docs/concepts/architecture/nodes.md#graceful-node-shutdown#p7",
+   "content/en/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md#define-a-liveness-command#p18",
+   "content/en/docs/tasks/administer-cluster/nodelocaldns.md#motivation#l1",
+   "content/en/docs/reference/access-authn-authz/extensible-admission-controllers.md#webhook-configuration/timeouts#p8",
+   "content/en/docs/concepts/workloads/controllers/statefulset.md#pod-identity/stable-network-id#l4"
+  ]
+ },
+ "05_0fb785d299c0c13f": {
+  "fact_id": "0fb785d299c0c13f",
+  "unit_ids": [
+   "content/en/docs/reference/access-authn-authz/authentication.md#client-go-credential-plugins/input-and-output-formats#c13",
+   "content/en/docs/reference/access-authn-authz/bootstrap-tokens.md#configmap-signing#c6"
+  ]
+ },
+ "06_59b9f1568f93b279": {
+  "fact_id": "59b9f1568f93b279",
+  "unit_ids": [
+   "content/en/docs/concepts/cluster-administration/flow-control.md#enablingdisabling-api-priority-and-fairness#c2",
+   "content/en/docs/concepts/storage/storage-capacity.md#enabling-storage-capacity-tracking#p1"
+  ]
+ },
+ "08_fccfb3367a8d078a": {
+  "fact_id": "fccfb3367a8d078a",
+  "unit_ids": [
+   "content/en/docs/reference/setup-tools/kubeadm/implementation-details.md#kubeadm-init-workflow-internal-design/configure-tls-bootstrapping-for-node-joining/create-the-public-cluster-info-configmap#p2",
+   "content/en/docs/reference/setup-tools/kubeadm/implementation-details.md#kubeadm-join-phases-internal-design/discovery-cluster-info/shared-token-discovery#l3",
+   "content/en/docs/tasks/configure-pod-container/configure-service-account.md#service-account-issuer-discovery#p7"
+  ]
+ },
+ "09_a13307b750bbf101": {
+  "fact_id": "a13307b750bbf101",
+  "unit_ids": [
+   "content/en/docs/reference/access-authn-authz/extensible-admission-controllers.md#webhook-configuration/reinvocation-policy#p2",
+   "content/en/docs/reference/access-authn-authz/extensible-admission-controllers.md#webhook-request-and-response/request#c10",
+   "content/en/docs/reference/access-authn-authz/extensible-admission-controllers.md#webhook-configuration/matching-requests-objectselector#p1",
+   "content/en/docs/setup/production-environment/windows/intro-windows-in-kubernetes.md#supported-functionality-and-limitations/supported-functionality/networking/load-balancing-and-services#t2"
+  ]
+ },
+ "10_bac3e92b6b0d8492": {
+  "fact_id": "bac3e92b6b0d8492",
+  "unit_ids": [
+   "content/en/docs/setup/production-environment/container-runtimes.md#container-runtimes/cri-o#p8",
+   "content/en/docs/reference/access-authn-authz/admission-controllers.md#what-does-each-admission-controller-do/denyexeconprivileged#p3",
+   "content/en/docs/concepts/scheduling-eviction/pod-overhead.md#enabling-pod-overhead#p1",
+   "content/en/docs/setup/production-environment/tools/kubeadm/troubleshooting-kubeadm.md#not-possible-to-join-a-v118-node-to-a-v117-cluster-due-to-missing-rbac#p4",
+   "content/en/docs/reference/access-authn-authz/admission-controllers.md#what-does-each-admission-controller-do/denyescalatingexec#p3",
+   "content/en/docs/setup/release/notes.md#v1200/whats-new-major-themes/api-priority-and-fairness-graduates-to-beta#p1",
+   "content/en/docs/tasks/debug-application-cluster/debug-service.md#does-the-service-have-any-endpoints#p10",
+   "content/en/docs/concepts/services-networking/ingress.md#ingress-class/deprecated-annotation#p1",
+   "content/en/docs/setup/production-environment/tools/kubeadm/troubleshooting-kubeadm.md#not-possible-to-join-a-v118-node-to-a-v117-cluster-due-to-missing-rbac#p2",
+   "content/en/docs/tasks/administer-cluster/sysctl-cluster.md#enabling-unsafe-sysctls#l4",
+   "content/en/docs/setup/release/version-skew-policy.md#supported-versions#p2",
+   "content/en/docs/tasks/administer-cluster/topology-manager.md#how-topology-manager-works/enable-the-topology-manager-feature#p1",
+   "content/en/docs/reference/setup-tools/kubeadm/kubeadm-init.md#init-workflow#l2",
+   "content/en/docs/tasks/administer-cluster/enabling-endpointslices.md#enabling-endpointslices#l4",
+   "content/en/docs/setup/production-environment/container-runtimes.md#container-runtimes/cri-o#p22"
+  ]
+ }
+}

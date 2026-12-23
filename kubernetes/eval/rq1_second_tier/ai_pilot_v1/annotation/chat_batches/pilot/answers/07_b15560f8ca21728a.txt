@@ -1,0 +1,83 @@
+{"n": 1, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Deleted metrics are unrelated to the reference-docs directory.", "confidence": 5}
+{"n": 2, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "States the base directory of kubernetes/kubernetes, a different repository.", "confidence": 5}
+{"n": 3, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Pod verification step is unrelated.", "confidence": 5}
+{"n": 4, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Works in <k8s-base>, not the reference-docs directory.", "confidence": 5}
+{"n": 5, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Clones kubernetes/kubernetes, whose location is unchanged.", "confidence": 5}
+{"n": 6, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Clones the website repository, whose location is unchanged.", "confidence": 5}
+{"n": 7, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "PVC protection is unrelated.", "confidence": 5}
+{"n": 8, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Choosing a branch is unrelated to the directory.", "confidence": 5}
+{"n": 9, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Pod readiness is unrelated.", "confidence": 5}
+{"n": 10, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Kustomize bases are a different concept from the repository base directory.", "confidence": 5}
+{"n": 11, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The script clones into its own temporary directory under /tmp, independent of the manual base directory.", "confidence": 4}
+{"n": 12, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Service IP allocation is unrelated.", "confidence": 5}
+{"n": 13, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Only points to the upstream guide.", "confidence": 5}
+{"n": 14, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "GOPATH is still needed for the other repositories; no reference-docs path is stated.", "confidence": 4}
+{"n": 15, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns getting kubernetes/kubernetes only.", "confidence": 5}
+{"n": 16, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "ELB access logs are unrelated.", "confidence": 5}
+{"n": 17, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Navigation sentence that does not state or rely on the directory.", "confidence": 5}
+{"n": 18, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Fetches kubernetes/kubernetes, not reference-docs.", "confidence": 5}
+{"n": 19, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Finding website release branches is unrelated.", "confidence": 5}
+{"n": 20, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "kubeadm CSR directories are unrelated.", "confidence": 5}
+{"n": 21, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes a tools directory in the website repository.", "confidence": 5}
+{"n": 22, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Kustomize overlay example is unrelated.", "confidence": 5}
+{"n": 23, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Docker systemd directory is unrelated.", "confidence": 5}
+{"n": 24, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "List of links only.", "confidence": 5}
+{"n": 25, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Flow control commands are unrelated.", "confidence": 5}
+{"n": 26, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns editing kubectl source in kubernetes/kubernetes.", "confidence": 5}
+{"n": 27, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "List of links only.", "confidence": 5}
+{"n": 28, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns the staging directory in kubernetes/kubernetes.", "confidence": 5}
+{"n": 29, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Page purpose statement remains true.", "confidence": 5}
+{"n": 30, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "List of links only.", "confidence": 5}
+{"n": 31, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "src is described relative to the script's clone, not the local base directory path.", "confidence": 5}
+{"n": 32, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Introduces a Kustomize base example.", "confidence": 5}
+{"n": 33, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Kustomize base example is unrelated.", "confidence": 5}
+{"n": 34, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "NFS example link is unrelated.", "confidence": 5}
+{"n": 35, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns getting the website repository.", "confidence": 5}
+{"n": 36, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Kubelet's base directory is a different setting.", "confidence": 5}
+{"n": 37, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns the kubernetes/kubernetes checkout only.", "confidence": 5}
+{"n": 38, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The script clones reference-docs itself and no base directory path is given.", "confidence": 5}
+{"n": 39, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "List of links only.", "confidence": 5}
+{"n": 40, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes what kubernetes/kubernetes provides.", "confidence": 5}
+{"n": 41, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "etcd support timeline is unrelated.", "confidence": 5}
+{"n": 42, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Garbage collection is unrelated.", "confidence": 5}
+{"n": 43, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns cloning kubernetes/kubernetes.", "confidence": 5}
+{"n": 44, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Hugo shortcode example is unrelated.", "confidence": 5}
+{"n": 45, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "kubectl plugin commands are unrelated.", "confidence": 5}
+{"n": 46, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Only directs the reader to another guide.", "confidence": 5}
+{"n": 47, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Scope note about the topic; no directory involved.", "confidence": 5}
+{"n": 48, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Introduces links; no directory involved.", "confidence": 5}
+{"n": 49, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "List of links only.", "confidence": 5}
+{"n": 50, "label": "must_update", "tier": "T2", "dependency_kind": "procedure_step", "evidence_span": "go get -u github.com/kubernetes-sigs/reference-docs", "rationale": "The base directory is now $HOME/src/reference-docs, but go get places the clone under $GOPATH/src/github.com/kubernetes-sigs/reference-docs, so this step no longer puts the repository where it is expected.", "confidence": 4}
+{"n": 51, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Page purpose statement remains true.", "confidence": 5}
+{"n": 52, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The /etc/kubernetes path is unrelated.", "confidence": 5}
+{"n": 53, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "base directory is `$GOPATH/src/github.com/kubernetes-sigs/reference-docs.`", "rationale": "States the old base directory of the reference-docs clone.", "confidence": 5}
+{"n": 54, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Page introduction about upstream contributions; no directory involved.", "confidence": 5}
+{"n": 55, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Kubelet init configuration is unrelated.", "confidence": 5}
+{"n": 56, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "HA topology is unrelated.", "confidence": 5}
+{"n": 57, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "base directory is `$GOPATH/src/github.com/kubernetes-sigs/reference-docs.`", "rationale": "The third list item states the old base directory of the reference-docs clone.", "confidence": 5}
+{"n": 58, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "States the base directory of the website clone, a different repository.", "confidence": 5}
+{"n": 59, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Uses the remote URL and repository-relative paths, which are unchanged.", "confidence": 5}
+{"n": 60, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Operates in the kubernetes/kubernetes clone.", "confidence": 5}
+{"n": 61, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "List of links only.", "confidence": 5}
+{"n": 62, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes the script's purpose, which is unchanged.", "confidence": 5}
+{"n": 63, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Credential provider arguments are unrelated.", "confidence": 5}
+{"n": 64, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Only points to the prerequisites section.", "confidence": 5}
+{"n": 65, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns cloning kubernetes/kubernetes.", "confidence": 5}
+{"n": 66, "label": "must_update", "tier": "T2", "dependency_kind": "procedure_step", "evidence_span": "go get -u github.com/kubernetes-sigs/reference-docs", "rationale": "The base directory is now $HOME/src/reference-docs, but go get places the clone under $GOPATH/src/github.com/kubernetes-sigs/reference-docs, so this step no longer puts the repository where it is expected.", "confidence": 4}
+{"n": 67, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Pointer to feature documentation; unrelated.", "confidence": 5}
+{"n": 68, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Kustomize overlays are unrelated.", "confidence": 5}
+{"n": 69, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "RBAC is unrelated.", "confidence": 5}
+{"n": 70, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Setting GOPATH still works and is still used by the other repositories.", "confidence": 4}
+{"n": 71, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "gitRepo volumes are unrelated.", "confidence": 5}
+{"n": 72, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Local clones are still needed; the sentence gives no location.", "confidence": 4}
+{"n": 73, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Only points to the quickstart.", "confidence": 5}
+{"n": 74, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "CLI reference links are unrelated.", "confidence": 5}
+{"n": 75, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Clones kubernetes/kubernetes, whose location is unchanged.", "confidence": 5}
+{"n": 76, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns the <k8s-base> checkout only.", "confidence": 5}
+{"n": 77, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "repository is `$GOPATH/src/github.com/kubernetes-sigs/reference-docs.`", "rationale": "The third list item states the old base directory of the reference-docs clone.", "confidence": 5}
+{"n": 78, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes the build target's behaviour without relying on the literal base directory path.", "confidence": 5}
+{"n": 79, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Path is inside the kubernetes/kubernetes clone.", "confidence": 5}
+{"n": 80, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "API authentication is unrelated.", "confidence": 5}
+{"n": 81, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Secret volume paths are unrelated.", "confidence": 5}
+{"n": 82, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Clones the website repository, whose location is unchanged.", "confidence": 5}
+{"n": 83, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Page purpose statement remains true.", "confidence": 5}

@@ -1,0 +1,362 @@
+[
+ {
+  "batch": "01_0aecc59dd8ba29a3",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "calls": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "units": 71,
+  "units_seen": 71,
+  "end_seen": true,
+  "tokens": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 76425,
+   "cache_read_input_tokens": 106872,
+   "output_tokens": 6746
+  }
+ },
+ {
+  "batch": "02_4933916b9f082a95",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "calls": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "units": 75,
+  "units_seen": 75,
+  "end_seen": true,
+  "tokens": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 80637,
+   "cache_read_input_tokens": 111064,
+   "output_tokens": 6766
+  }
+ },
+ {
+  "batch": "03_c6dd24ec836e5b49",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "calls": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "units": 86,
+  "units_seen": 86,
+  "end_seen": true,
+  "tokens": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 80079,
+   "cache_read_input_tokens": 109545,
+   "output_tokens": 7729
+  }
+ },
+ {
+  "batch": "04_86a681c8352a0d56",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "calls": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "units": 75,
+  "units_seen": 75,
+  "end_seen": true,
+  "tokens": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 76040,
+   "cache_read_input_tokens": 106965,
+   "output_tokens": 6270
+  }
+ },
+ {
+  "batch": "05_0fb785d299c0c13f",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "calls": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "units": 103,
+  "units_seen": 103,
+  "end_seen": true,
+  "tokens": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 95689,
+   "cache_read_input_tokens": 124164,
+   "output_tokens": 8716
+  }
+ },
+ {
+  "batch": "06_59b9f1568f93b279",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "calls": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "units": 81,
+  "units_seen": 81,
+  "end_seen": true,
+  "tokens": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 83185,
+   "cache_read_input_tokens": 113517,
+   "output_tokens": 6857
+  }
+ },
+ {
+  "batch": "07_b15560f8ca21728a",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "calls": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "units": 83,
+  "units_seen": 83,
+  "end_seen": true,
+  "tokens": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 78321,
+   "cache_read_input_tokens": 108497,
+   "output_tokens": 7018
+  }
+ },
+ {
+  "batch": "08_fccfb3367a8d078a",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "calls": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "units": 86,
+  "units_seen": 86,
+  "end_seen": true,
+  "tokens": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 89602,
+   "cache_read_input_tokens": 120176,
+   "output_tokens": 7554
+  }
+ },
+ {
+  "batch": "09_a13307b750bbf101",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "calls": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "units": 85,
+  "units_seen": 85,
+  "end_seen": true,
+  "tokens": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 87694,
+   "cache_read_input_tokens": 118364,
+   "output_tokens": 7465
+  }
+ },
+ {
+  "batch": "10_bac3e92b6b0d8492",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "calls": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "units": 62,
+  "units_seen": 62,
+  "end_seen": true,
+  "tokens": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 51791,
+   "cache_read_input_tokens": 122938,
+   "output_tokens": 5416
+  }
+ },
+ {
+  "batch": "extra_1/02_4933916b9f082a95",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "calls": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "units": 15,
+  "units_seen": 15,
+  "end_seen": true,
+  "tokens": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 32139,
+   "cache_read_input_tokens": 107551,
+   "output_tokens": 2051
+  }
+ },
+ {
+  "batch": "extra_1/03_c6dd24ec836e5b49",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "calls": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "units": 10,
+  "units_seen": 10,
+  "end_seen": true,
+  "tokens": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 71144,
+   "cache_read_input_tokens": 146623,
+   "output_tokens": 2014
+  }
+ },
+ {
+  "batch": "extra_1/04_86a681c8352a0d56",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "calls": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "units": 8,
+  "units_seen": 8,
+  "end_seen": true,
+  "tokens": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 29787,
+   "cache_read_input_tokens": 105596,
+   "output_tokens": 1653
+  }
+ },
+ {
+  "batch": "extra_1/05_0fb785d299c0c13f",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "calls": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "units": 2,
+  "units_seen": 2,
+  "end_seen": true,
+  "tokens": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 27250,
+   "cache_read_input_tokens": 103831,
+   "output_tokens": 891
+  }
+ },
+ {
+  "batch": "extra_1/06_59b9f1568f93b279",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "calls": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "units": 2,
+  "units_seen": 2,
+  "end_seen": true,
+  "tokens": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 26984,
+   "cache_read_input_tokens": 103710,
+   "output_tokens": 739
+  }
+ },
+ {
+  "batch": "extra_1/08_fccfb3367a8d078a",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "calls": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "units": 3,
+  "units_seen": 3,
+  "end_seen": true,
+  "tokens": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 27547,
+   "cache_read_input_tokens": 104081,
+   "output_tokens": 935
+  }
+ },
+ {
+  "batch": "extra_1/09_a13307b750bbf101",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "calls": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "units": 4,
+  "units_seen": 4,
+  "end_seen": true,
+  "tokens": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 29774,
+   "cache_read_input_tokens": 106123,
+   "output_tokens": 1111
+  }
+ },
+ {
+  "batch": "extra_1/10_bac3e92b6b0d8492",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "calls": [
+   "Read",
+   "Write",
+   "SubagentHandback"
+  ],
+  "units": 15,
+  "units_seen": 15,
+  "end_seen": true,
+  "tokens": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 32419,
+   "cache_read_input_tokens": 108103,
+   "output_tokens": 1788
+  }
+ }
+]

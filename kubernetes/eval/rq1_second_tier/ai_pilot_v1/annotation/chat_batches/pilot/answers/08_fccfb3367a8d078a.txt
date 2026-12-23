@@ -1,0 +1,86 @@
+{"n": 1, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Pod conditions; unrelated to the unauthenticated group.", "confidence": 5}
+{"n": 2, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes legacy permissive ABAC policies for service accounts, not the unauthenticated group.", "confidence": 5}
+{"n": 3, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "ABAC policy for a service account user; does not use the unauthenticated group.", "confidence": 5}
+{"n": 4, "label": "must_update", "tier": "T2", "dependency_kind": "example_instance", "evidence_span": "\"group\": \"system:unauthenticated\"", "rationale": "Since the group is now system:unauthenticated-clients, the example policy line no longer matches unauthenticated requests, so 'anyone' can no longer make the read-only requests.", "confidence": 5}
+{"n": 5, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "List of links only.", "confidence": 5}
+{"n": 6, "label": "must_update", "tier": "T2", "dependency_kind": "example_instance", "evidence_span": "name: system:unauthenticated", "rationale": "Since the group is now system:unauthenticated-clients, this RoleBinding subject no longer matches unauthenticated users.", "confidence": 5}
+{"n": 7, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Flags for enabling ABAC do not depend on the group name.", "confidence": 5}
+{"n": 8, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "CRD manifest; unrelated.", "confidence": 5}
+{"n": 9, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "General authorization flow; no group name involved.", "confidence": 5}
+{"n": 10, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "ExternalName hostname issues; unrelated.", "confidence": 5}
+{"n": 11, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "General authentication step; no group name involved.", "confidence": 5}
+{"n": 12, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns system:authenticated, which is unchanged.", "confidence": 5}
+{"n": 13, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Lead-in for approved CSRs; unrelated.", "confidence": 5}
+{"n": 14, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes the policy object structure only.", "confidence": 5}
+{"n": 15, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "General authorization request attributes; no dependence on the group name.", "confidence": 5}
+{"n": 16, "label": "must_update", "tier": "T2", "dependency_kind": "alias_reference", "evidence_span": "`system:anonymous` user or the `system:unauthenticated` group", "rationale": "Since the group is now system:unauthenticated-clients, explicitly authorizing the named old group no longer grants access to anonymous users.", "confidence": 4}
+{"n": 17, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "CRD manifest; unrelated.", "confidence": 5}
+{"n": 18, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "DaemonSet scheduling; unrelated.", "confidence": 5}
+{"n": 19, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "CRD webhook conversion manifest; unrelated.", "confidence": 5}
+{"n": 20, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Dual-stack Service defaults; unrelated.", "confidence": 5}
+{"n": 21, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Anonymous request treatment stays true; the group name is not mentioned.", "confidence": 5}
+{"n": 22, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "RBAC API group overview; unrelated to the subject group name.", "confidence": 5}
+{"n": 23, "label": "must_update", "tier": "T2", "dependency_kind": "alias_reference", "evidence_span": "<b>system:authenticated</b> and <b>system:unauthenticated</b> groups", "rationale": "Since the group is now system:unauthenticated-clients, the listed current default binding of system:public-info-viewer names a group that no longer covers unauthenticated requests.", "confidence": 4}
+{"n": 24, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "HPA prerequisites; unrelated.", "confidence": 5}
+{"n": 25, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "CRD manifest; unrelated.", "confidence": 5}
+{"n": 26, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Resource quota behaviour; unrelated.", "confidence": 5}
+{"n": 27, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Username formats; not the unauthenticated group.", "confidence": 5}
+{"n": 28, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "treated as anonymous requests, and given a username of `system:anonymous` and a group of\n`system:unauthenticated`.", "rationale": "States directly that unauthenticated (anonymous) requests belong to the group system:unauthenticated, which is the old value.", "confidence": 5}
+{"n": 29, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Work queue message count; unrelated.", "confidence": 5}
+{"n": 30, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "REST attributes for authorization; unrelated to the group name.", "confidence": 5}
+{"n": 31, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "CRD categories; unrelated.", "confidence": 5}
+{"n": 32, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns the authenticated user Bob; unchanged.", "confidence": 5}
+{"n": 33, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Docker installation commands; unrelated.", "confidence": 5}
+{"n": 34, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Request verbs for non-resource requests; unrelated to the group name.", "confidence": 5}
+{"n": 35, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "CoreDNS deployment link; unrelated.", "confidence": 5}
+{"n": 36, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "group property set to `\"system:unauthenticated\"`.", "rationale": "States that the group value matching any unauthenticated user is system:unauthenticated, which is the old value.", "confidence": 5}
+{"n": 37, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Lead-in about a service account group; unrelated.", "confidence": 5}
+{"n": 38, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns system:authenticated, which is unchanged.", "confidence": 5}
+{"n": 39, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Overview of authentication methods; no group name involved.", "confidence": 5}
+{"n": 40, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Admission webhook matchPolicy advice; unrelated.", "confidence": 5}
+{"n": 41, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "ABAC policy for user bob; does not use the unauthenticated group.", "confidence": 5}
+{"n": 42, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Unset property semantics; unrelated to the group name.", "confidence": 5}
+{"n": 43, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Uses system:authenticated only, which is unchanged.", "confidence": 5}
+{"n": 44, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Pod Ready condition; unrelated.", "confidence": 5}
+{"n": 45, "label": "must_update", "tier": "T2", "dependency_kind": "example_instance", "evidence_span": "name: system:unauthenticated", "rationale": "Since the group is now system:unauthenticated-clients, these subjects no longer cover unauthenticated users and so no longer bind all users.", "confidence": 5}
+{"n": 46, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Uses system:serviceaccounts and system:authenticated only; both unchanged.", "confidence": 5}
+{"n": 47, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Cgroup drivers; unrelated.", "confidence": 5}
+{"n": 48, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Pod deletion command; unrelated.", "confidence": 5}
+{"n": 49, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "CRD manifest; unrelated.", "confidence": 5}
+{"n": 50, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Lead-in about Bob's policy; unrelated to the group.", "confidence": 5}
+{"n": 51, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "How multiple authorization modules combine; no group name involved.", "confidence": 5}
+{"n": 52, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "List of links with short descriptions that remain true.", "confidence": 5}
+{"n": 53, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Deployment selector immutability; unrelated.", "confidence": 5}
+{"n": 54, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Authentication maps requests to usernames; no group name involved.", "confidence": 5}
+{"n": 55, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Overview of authorization modes; no dependence on the group name.", "confidence": 5}
+{"n": 56, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Fair queuing; unrelated.", "confidence": 5}
+{"n": 57, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Authentication maps requests to usernames; no group name involved.", "confidence": 5}
+{"n": 58, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Page introduction only.", "confidence": 5}
+{"n": 59, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "List of links only.", "confidence": 5}
+{"n": 60, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "kube-proxy definition; unrelated.", "confidence": 5}
+{"n": 61, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns the user Bob; unchanged.", "confidence": 5}
+{"n": 62, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Overview of authentication methods; no group name involved.", "confidence": 5}
+{"n": 63, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "SubjectAccessReview whose group is an API group; unrelated.", "confidence": 5}
+{"n": 64, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Flow control API kinds; unrelated.", "confidence": 5}
+{"n": 65, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Only a link to an example file; a link is not enough.", "confidence": 5}
+{"n": 66, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Authorization mode flags; no dependence on the group name.", "confidence": 5}
+{"n": 67, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "CRD webhook conversion manifest; unrelated.", "confidence": 5}
+{"n": 68, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Specialized authorization verbs; unrelated to the group name.", "confidence": 5}
+{"n": 69, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "ConfigMap listing output; unrelated.", "confidence": 5}
+{"n": 70, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The nonResourcePath requirement stays true; it only refers to the examples.", "confidence": 5}
+{"n": 71, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "SIG Docs automation; unrelated.", "confidence": 5}
+{"n": 72, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Lead-in about a service account group; unrelated.", "confidence": 5}
+{"n": 73, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Behaviour of invalid or missing tokens is unchanged by the group rename.", "confidence": 5}
+{"n": 74, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Admission webhook rule fields; unrelated.", "confidence": 5}
+{"n": 75, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Future policy format; unrelated.", "confidence": 5}
+{"n": 76, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Running RBAC and ABAC together does not depend on the group name.", "confidence": 5}
+{"n": 77, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "`system:unauthenticated` matches all unauthenticated requests.", "rationale": "States the fact itself with the old value.", "confidence": 5}
+{"n": 78, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Generic request attributes; the unauthenticated group is not named.", "confidence": 5}
+{"n": 79, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Only a link to further reading.", "confidence": 5}
+{"n": 80, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Only a link to further reading.", "confidence": 5}
+{"n": 81, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "FlowSchema distinguisher method; unrelated.", "confidence": 5}
+{"n": 82, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Policy file line format; unrelated to the group name.", "confidence": 5}
+{"n": 83, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Default access for unauthenticated users and the disabling flag stay true; the group name is not used.", "confidence": 4}
+{"n": 84, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Mentions anonymous requests generally; no dependence on the group name.", "confidence": 5}
+{"n": 85, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Historical default of anonymous access; no group name involved.", "confidence": 5}
+{"n": 86, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Priority levels reference other system groups and users, not the unauthenticated group.", "confidence": 5}

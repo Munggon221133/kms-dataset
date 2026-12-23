@@ -1,0 +1,103 @@
+{"n": 1, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Uses the file-path field certificate-authority, not the embedded data field.", "confidence": 5}
+{"n": 2, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "HPA custom metrics history; unrelated.", "confidence": 5}
+{"n": 3, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Pod priority; unrelated.", "confidence": 5}
+{"n": 4, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Introduces a table of accounts; no field name involved.", "confidence": 5}
+{"n": 5, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes KUBERNETES_EXEC_INFO and provideClusterInfo; the CA data field appears only in the following example.", "confidence": 5}
+{"n": 6, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "etcd support timeline; unrelated.", "confidence": 5}
+{"n": 7, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Switching context does not involve the CA data field.", "confidence": 5}
+{"n": 8, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Server-side apply ownership; unrelated.", "confidence": 5}
+{"n": 9, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The view command still works whatever the field is called.", "confidence": 5}
+{"n": 10, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Hugo tabs shortcode; unrelated.", "confidence": 5}
+{"n": 11, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "CRD field pruning; unrelated to kubeconfig.", "confidence": 5}
+{"n": 12, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Uses the --certificate-authority flag with --embed-certs; kubectl writes the field itself, so the commands still work.", "confidence": 4}
+{"n": 13, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "General statement that libraries understand the kubeconfig format; names no field.", "confidence": 5}
+{"n": 14, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Server Side Apply; unrelated.", "confidence": 5}
+{"n": 15, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Certificate renewal on upgrade does not depend on the CA data field name.", "confidence": 5}
+{"n": 16, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Lead-in sentence about checking the current context.", "confidence": 5}
+{"n": 17, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "kubeadm upgrade steps; no kubeconfig field involved.", "confidence": 5}
+{"n": 18, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Page introduction only.", "confidence": 5}
+{"n": 19, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Generating keys and CSRs does not depend on the field name.", "confidence": 5}
+{"n": 20, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Disruption budget example; unrelated.", "confidence": 5}
+{"n": 21, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes contexts saved in .kube/config, not CA data.", "confidence": 5}
+{"n": 22, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Uses the file-path field certificate-authority, not the embedded data field.", "confidence": 5}
+{"n": 23, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "etcd backup; unrelated.", "confidence": 5}
+{"n": 24, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "CRD version migration; unrelated.", "confidence": 5}
+{"n": 25, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns kubelet client certificate renewal, not the CA data field.", "confidence": 5}
+{"n": 26, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "API group runtime config; unrelated.", "confidence": 5}
+{"n": 27, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "CSI ephemeral volumes; unrelated.", "confidence": 5}
+{"n": 28, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns user fields of the kubeconfig, not the cluster CA field.", "confidence": 5}
+{"n": 29, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Introduces cfssl; no kubeconfig field.", "confidence": 5}
+{"n": 30, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "API sub-resources; unrelated.", "confidence": 5}
+{"n": 31, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Says the discovery file is a regular kubeconfig, which stays true; names no field.", "confidence": 5}
+{"n": 32, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "kubectl installation; unrelated.", "confidence": 5}
+{"n": 33, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Lead-in to switching namespace.", "confidence": 5}
+{"n": 34, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "HPA container rename; unrelated.", "confidence": 5}
+{"n": 35, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Only an include directive.", "confidence": 4}
+{"n": 36, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Only a note label.", "confidence": 5}
+{"n": 37, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Probe headers; unrelated.", "confidence": 5}
+{"n": 38, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "List of links only.", "confidence": 5}
+{"n": 39, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Which CA signs certificates does not depend on the kubeconfig field name.", "confidence": 5}
+{"n": 40, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Namespace isolation; unrelated.", "confidence": 5}
+{"n": 41, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Secret data keys; unrelated.", "confidence": 5}
+{"n": 42, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Introduces openssl; no kubeconfig field.", "confidence": 5}
+{"n": 43, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Azure storage class; unrelated.", "confidence": 5}
+{"n": 44, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes root CA discovery without naming or relying on the kubeconfig field.", "confidence": 5}
+{"n": 45, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Namespace scope; unrelated.", "confidence": 5}
+{"n": 46, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Control-plane join steps; no field name involved.", "confidence": 5}
+{"n": 47, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "certificate-authority-data: REDACTED", "rationale": "The kubeconfig output shows the cluster CA data under the old field name, which is now ca-bundle-data.", "confidence": 5}
+{"n": 48, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Showing the current context does not involve the CA data field.", "confidence": 5}
+{"n": 49, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Refers to the CA certificate file, not the kubeconfig data field.", "confidence": 5}
+{"n": 50, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "file with only `server` and `certificate-authority-data` attributes set", "rationale": "States that the discovery kubeconfig carries the cluster CA in certificate-authority-data, which is now ca-bundle-data.", "confidence": 5}
+{"n": 51, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Deleting a CRD; unrelated.", "confidence": 5}
+{"n": 52, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns placeholder file pathnames, not embedded CA data.", "confidence": 5}
+{"n": 53, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "External CA mode depends on files being present, not on the field name.", "confidence": 5}
+{"n": 54, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The CA bundle here is a ConfigMap, not the kubeconfig field.", "confidence": 5}
+{"n": 55, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Helm lead-in; unrelated.", "confidence": 5}
+{"n": 56, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Page introduction on kubelet certificate rotation.", "confidence": 5}
+{"n": 57, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "ConfigMap key rules; unrelated.", "confidence": 5}
+{"n": 58, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "emptyDir uses; unrelated.", "confidence": 5}
+{"n": 59, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns the cluster and user fields of a context, not CA data.", "confidence": 5}
+{"n": 60, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Counts of clusters, users and contexts are unchanged.", "confidence": 5}
+{"n": 61, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Admission webhook deadlock; unrelated.", "confidence": 5}
+{"n": 62, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "Additionally, update the `certificate-authority-data` section in the kubeconfig files,", "rationale": "Tells the reader to update the old field in kubeconfig files and kubelet.conf, and the sed command matches the old name, so the steps no longer work with ca-bundle-data.", "confidence": 5}
+{"n": 63, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Says kubeconfig certificates are base64 encoded, which stays true; names no field.", "confidence": 5}
+{"n": 64, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "HostPort networking; unrelated.", "confidence": 5}
+{"n": 65, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "HA assumption for the rotation; independent of the field name.", "confidence": 5}
+{"n": 66, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Merge rules use the --certificate-authority flag, not the data field; the rules are unchanged.", "confidence": 5}
+{"n": 67, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Removing a CRD version; unrelated.", "confidence": 5}
+{"n": 68, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "API server availability during restart; unrelated to the field name.", "confidence": 5}
+{"n": 69, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The view command itself still works; only its output changes.", "confidence": 5}
+{"n": 70, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Setting contexts does not involve the CA data field.", "confidence": 5}
+{"n": 71, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Lead-in to setting the context.", "confidence": 5}
+{"n": 72, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Ephemeral storage measurement; unrelated.", "confidence": 5}
+{"n": 73, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Refers to the kubeconfig format and the users/clusters meaning only.", "confidence": 5}
+{"n": 74, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Link to merge documentation only.", "confidence": 5}
+{"n": 75, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Root CA hierarchy; no kubeconfig field.", "confidence": 5}
+{"n": 76, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The view command itself still works; only its output changes.", "confidence": 5}
+{"n": 77, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Sets user credentials, not cluster CA data.", "confidence": 5}
+{"n": 78, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Lead-in to a Deployment demo.", "confidence": 5}
+{"n": 79, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Link to instructions only.", "confidence": 5}
+{"n": 80, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "`certificate-authority-data`, `client-certificate-data`, `client-key-data`", "rationale": "Names certificate-authority-data as the key for embedded CA data; the key is now ca-bundle-data, so adding the -data suffix to certificate-authority no longer gives it.", "confidence": 5}
+{"n": 81, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Requires a kubeconfig-formatted file; names no field.", "confidence": 5}
+{"n": 82, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Default of a renewal flag; unrelated.", "confidence": 5}
+{"n": 83, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Points to the kubeconfig documentation; names no field.", "confidence": 5}
+{"n": 84, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Lead-in to planning considerations.", "confidence": 5}
+{"n": 85, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Setting contexts does not involve the CA data field.", "confidence": 5}
+{"n": 86, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Backup advice stays valid.", "confidence": 5}
+{"n": 87, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "EndpointSlice distribution; unrelated.", "confidence": 5}
+{"n": 88, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Says the bootstrap kubeconfig contains a CA certificate, which stays true whatever the field name.", "confidence": 5}
+{"n": 89, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Link to kubeconfig documentation only.", "confidence": 5}
+{"n": 90, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Switching context does not involve the CA data field.", "confidence": 5}
+{"n": 91, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Release note about the kube-root-ca.crt ConfigMap, not the kubeconfig field.", "confidence": 5}
+{"n": 92, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns the cluster and user entries, not the CA data field.", "confidence": 5}
+{"n": 93, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The view --minify command is unchanged.", "confidence": 5}
+{"n": 94, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Output is only a context name.", "confidence": 5}
+{"n": 95, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Lead-in sentence only.", "confidence": 5}
+{"n": 96, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Aggregation layer; unrelated.", "confidence": 5}
+{"n": 97, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "jq prerequisite for kubelet configuration; unrelated.", "confidence": 5}
+{"n": 98, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Cassandra terminology; unrelated.", "confidence": 5}
+{"n": 99, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "certificate-authority-data: REDACTED", "rationale": "The kubeconfig output shows the cluster CA data under the old field name, which is now ca-bundle-data.", "confidence": 5}
+{"n": 100, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns client-certificate-data and client-key-data, which did not change.", "confidence": 5}
+{"n": 101, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "`certificate-authority-data`. This may be expanded in the future.", "rationale": "Names certificate-authority-data as the key item in the cluster-info kubeconfig; the field is now ca-bundle-data.", "confidence": 5}
+{"n": 102, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Explains the context triple; no CA field.", "confidence": 5}
+{"n": 103, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "certificate-authority-data: <ca-cert>", "rationale": "The sample cluster-info kubeconfig holds the CA under the old field name, which is now ca-bundle-data.", "confidence": 5}

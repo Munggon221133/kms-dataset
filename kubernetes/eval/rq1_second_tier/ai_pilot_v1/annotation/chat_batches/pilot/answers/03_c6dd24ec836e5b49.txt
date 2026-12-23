@@ -1,0 +1,86 @@
+{"n": 1, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes GID annotations on PersistentVolumes and refers to security context GIDs generically, without naming the field.", "confidence": 4}
+{"n": 2, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "General definition of security contexts; no field name involved.", "confidence": 5}
+{"n": 3, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Container-level securityContext behaviour does not depend on the name of the volume group field.", "confidence": 5}
+{"n": 4, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "ConfigMap volume usage is unrelated to the field.", "confidence": 5}
+{"n": 5, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Generic shell instruction.", "confidence": 5}
+{"n": 6, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Kustomize example has no security context.", "confidence": 5}
+{"n": 7, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The exec command still works.", "confidence": 5}
+{"n": 8, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Process output depends on runAsUser only.", "confidence": 5}
+{"n": 9, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Release note tied to v1.20; it stays historically true for that version.", "confidence": 3}
+{"n": 10, "label": "must_update", "tier": "T2", "dependency_kind": "example_instance", "evidence_span": "fsGroup: 1000", "rationale": "Volume group ownership is now set by ownerGroup, so this manifest using fsGroup no longer gives the zookeeper group ownership of the volume.", "confidence": 5}
+{"n": 11, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Only includes an example file used to show the runAsUser override; no field is shown here.", "confidence": 4}
+{"n": 12, "label": "should_review", "tier": null, "dependency_kind": null, "evidence_span": "**FSGroup** - Controls the supplemental group applied to some volumes.", "rationale": "This is the PodSecurityPolicy control named after the old Pod field; the policy field is not stated to be renamed, but its name and scope could now mislead.", "confidence": 3}
+{"n": 13, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns PersistentVolume GID annotations, a different mechanism.", "confidence": 5}
+{"n": 14, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "General description of Pod Security Policies.", "confidence": 5}
+{"n": 15, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "hostPath permission advice does not rely on the field.", "confidence": 5}
+{"n": 16, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Kubelet filesystem partitions are unrelated.", "confidence": 5}
+{"n": 17, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Generic instruction to list processes.", "confidence": 5}
+{"n": 18, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "* `fsGroup`: Volumes that support ownership management are modified to be owned\nand writable by the GID specified in `fsGroup`.", "rationale": "States the fact itself with the old field name.", "confidence": 5}
+{"n": 19, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Ephemeral volume specification is unrelated.", "confidence": 5}
+{"n": 20, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Git status output for doc generation is unrelated.", "confidence": 5}
+{"n": 21, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Feature state marker for the change policy; does not mention the field name.", "confidence": 4}
+{"n": 22, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The apply command for the second example demonstrates runAsUser and is unchanged.", "confidence": 5}
+{"n": 23, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Secret volumes description is unrelated.", "confidence": 5}
+{"n": 24, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Node name output is unrelated.", "confidence": 5}
+{"n": 25, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns seLinuxOptions only.", "confidence": 5}
+{"n": 26, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The get pod command is unchanged.", "confidence": 5}
+{"n": 27, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Generic verification instruction.", "confidence": 5}
+{"n": 28, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns the privileged flag only.", "confidence": 5}
+{"n": 29, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Disk usage ranking is unrelated.", "confidence": 5}
+{"n": 30, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Service account Secret manifest is unrelated.", "confidence": 5}
+{"n": 31, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Token automounting is unrelated.", "confidence": 5}
+{"n": 32, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "The output shows that the `/data/demo` directory has group ID 2000, which is\nthe value of `fsGroup`.", "rationale": "Says the volume's group ID comes from fsGroup, which is the old field name.", "confidence": 4}
+{"n": 33, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Exit command is unchanged.", "confidence": 5}
+{"n": 34, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Memory-backed volume sizing is unrelated.", "confidence": 5}
+{"n": 35, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Image policy annotations are unrelated.", "confidence": 5}
+{"n": 36, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The ps command shows the process user, which does not depend on the field.", "confidence": 5}
+{"n": 37, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Feature state marker for Pod Security Policies.", "confidence": 5}
+{"n": 38, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "Because the `fsGroup` field of the `securityContext` object is set to 1000, the ownership of the Pods' PersistentVolumes is set to the zookeeper group", "rationale": "Restates that fsGroup determines volume group ownership, which is now done by ownerGroup.", "confidence": 4}
+{"n": 39, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Instruction to view file permissions stays valid.", "confidence": 5}
+{"n": 40, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Describes default root-only access, which does not depend on the field name.", "confidence": 4}
+{"n": 41, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The change policy values and their meaning do not depend on the group field name.", "confidence": 5}
+{"n": 42, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Node problem detector configuration is unrelated.", "confidence": 5}
+{"n": 43, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns runAsUser only.", "confidence": 5}
+{"n": 44, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "General discussion of security context privileges; no dependency on the field.", "confidence": 5}
+{"n": 45, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Cinder availability parameter is unrelated.", "confidence": 5}
+{"n": 46, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Eviction ranking is unrelated.", "confidence": 5}
+{"n": 47, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Reference doc generation is unrelated.", "confidence": 5}
+{"n": 48, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "This field only applies to volume types that support\n`fsGroup` controlled ownership and permissions.", "rationale": "Says volume ownership and permissions are controlled by fsGroup, which is now ownerGroup.", "confidence": 4}
+{"n": 49, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Kubelet dynamic config directory is unrelated.", "confidence": 5}
+{"n": 50, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Namespace scope list is unrelated.", "confidence": 5}
+{"n": 51, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Style guide list example is unrelated.", "confidence": 5}
+{"n": 52, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "emptyDir lifecycle does not depend on the field.", "confidence": 5}
+{"n": 53, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "CSR output is unrelated.", "confidence": 5}
+{"n": 54, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Volume binding plugin list is unrelated.", "confidence": 5}
+{"n": 55, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "kubeadm reset phases are unrelated.", "confidence": 5}
+{"n": 56, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "By default, Kubernetes recursively changes ownership and permissions for the contents of each\nvolume to match the `fsGroup` specified in a Pod's `securityContext`", "rationale": "Paraphrases the fact using the old field name.", "confidence": 5}
+{"n": 57, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Generic shell instruction.", "confidence": 5}
+{"n": 58, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "CSI ephemeral volume description is unrelated.", "confidence": 5}
+{"n": 59, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Recycler path replacement is unrelated.", "confidence": 5}
+{"n": 60, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Job spec requirement is unrelated.", "confidence": 5}
+{"n": 61, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Process output reflects runAsUser, not the volume group field.", "confidence": 5}
+{"n": 62, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Only a list of tutorial links.", "confidence": 5}
+{"n": 63, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The ls command itself still works and does not contain the old value.", "confidence": 5}
+{"n": 64, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "General statement about security contexts.", "confidence": 5}
+{"n": 65, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Windows storage limitations do not mention or depend on the field name.", "confidence": 5}
+{"n": 66, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns the user the entry point runs as, not the volume group.", "confidence": 5}
+{"n": 67, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "AppArmor feature state marker.", "confidence": 5}
+{"n": 68, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Release note describing the setting as of v1.20; it stays historically true for that version.", "confidence": 3}
+{"n": 69, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Read-only root filesystem policy is unrelated.", "confidence": 5}
+{"n": 70, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "Since `fsGroup` field is specified, all processes of the container are also part of the supplementary group ID 2000.\nThe owner for volume `/data/demo` and any files created in that volume will be Group ID 2000.", "rationale": "States that specifying fsGroup sets the volume's owning group, using the old field name.", "confidence": 5}
+{"n": 71, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns runAsGroup only.", "confidence": 5}
+{"n": 72, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Certificate generation is unrelated.", "confidence": 5}
+{"n": 73, "label": "must_update", "tier": "T2", "dependency_kind": "example_instance", "evidence_span": "fsGroup: 2000", "rationale": "The volume group is now specified in ownerGroup, so this example using fsGroup no longer sets volume ownership.", "confidence": 5}
+{"n": 74, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Generic instruction.", "confidence": 5}
+{"n": 75, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Viewing a registry Secret is unrelated.", "confidence": 5}
+{"n": 76, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "ConfigMap description is unrelated.", "confidence": 5}
+{"n": 77, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Output shows the resulting ownership and does not contain the field name; it remains right once the manifest is corrected.", "confidence": 4}
+{"n": 78, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Lead-in phrase with no claim.", "confidence": 5}
+{"n": 79, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Mentions only the securityContext field, which is unchanged.", "confidence": 5}
+{"n": 80, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "`testfile` has group ID 2000, which is the value of `fsGroup`", "rationale": "Attributes the group ID of files in the volume to fsGroup, the old field name.", "confidence": 4}
+{"n": 81, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Concerns MCS labels only.", "confidence": 5}
+{"n": 82, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The ps command is unchanged.", "confidence": 5}
+{"n": 83, "label": "must_update", "tier": "T1", "dependency_kind": null, "evidence_span": "Specifically `fsGroup` and `seLinuxOptions` are\napplied to Volumes as follows:", "rationale": "Names fsGroup as the security context field applied to volumes; that field is now ownerGroup.", "confidence": 4}
+{"n": 84, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "The id output shows numeric groups and does not contain the field name.", "confidence": 4}
+{"n": 85, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Server-side apply field ownership is a different concept.", "confidence": 5}
+{"n": 86, "label": "not_affected", "tier": null, "dependency_kind": null, "evidence_span": "", "rationale": "Refers to security context fields generically and links to the page without naming the field.", "confidence": 4}

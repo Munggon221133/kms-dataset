@@ -1,0 +1,36 @@
+{
+ "judged": {
+  "primary": {
+   "judge_a": {
+    "not_affected": 857,
+    "T1": 32,
+    "T2": 39,
+    "should_review": 13
+   }
+  },
+  "secondary": {
+   "judge_a": {
+    "not_affected": 483,
+    "T1": 22,
+    "should_review": 4,
+    "T2": 29
+   }
+  }
+ },
+ "human_reference_units": 0,
+ "human_validated_scenarios": "primary only",
+ "primary": {},
+ "secondary": {},
+ "ai_findings": {
+  "primary llm_single not_affected": 857,
+  "primary llm_single T1": 32,
+  "primary llm_single T2 T2_explicit": 37,
+  "primary llm_single should_review": 13,
+  "primary llm_single T2 T2_implicit": 2,
+  "secondary llm_single not_affected": 483,
+  "secondary llm_single T1": 22,
+  "secondary llm_single should_review": 4,
+  "secondary llm_single T2 T2_implicit": 3,
+  "secondary llm_single T2 T2_explicit": 26
+ }
+}

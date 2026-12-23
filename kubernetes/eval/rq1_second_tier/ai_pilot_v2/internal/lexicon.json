@@ -1,0 +1,52 @@
+{
+ "0aecc59dd8ba29a3": {
+  "exact": "first configured service-cluster-ip-range",
+  "alias": "(?i)first (configured )?(service[- ]cluster[- ]ip[- ]range|range)",
+  "generic": false
+ },
+ "4933916b9f082a95": {
+  "exact": "\\bWaiting\\b",
+  "alias": null,
+  "generic": true
+ },
+ "c6dd24ec836e5b49": {
+  "exact": "\\bfsGroup\\b",
+  "alias": "(?i)\\bfsgroup\\b",
+  "generic": false
+ },
+ "86a681c8352a0d56": {
+  "exact": "\\b30 seconds\\b",
+  "alias": "(?i)\\b30[- ]second\\b|\\b30s\\b|\\bthirty seconds\\b|grace-period[= ]30\\b|GracePeriodSeconds\\\"?: ?30\\b",
+  "generic": true
+ },
+ "0fb785d299c0c13f": {
+  "exact": "(?<![\\w-])certificate-authority-data(?![\\w-])",
+  "alias": "(?i)certificate-authority-data|CertificateAuthorityData",
+  "generic": false
+ },
+ "59b9f1568f93b279": {
+  "exact": "(?<![\\w-])--runtime-config(?![\\w-])",
+  "alias": "(?<![\\w-])runtime-config(?![\\w-])",
+  "generic": false
+ },
+ "b15560f8ca21728a": {
+  "exact": "\\$GOPATH/src/github\\.com/kubernetes-sigs/reference-docs",
+  "alias": "(\\$\\{GOPATH\\}|\\$\\(go env GOPATH\\)|GOPATH)/src/github\\.com/kubernetes-sigs/reference-docs",
+  "generic": false
+ },
+ "fccfb3367a8d078a": {
+  "exact": "system:unauthenticated(?![\\w-])",
+  "alias": null,
+  "generic": false
+ },
+ "a13307b750bbf101": {
+  "exact": "(?<![\\w.])v1\\.15\\+",
+  "alias": "(?<![\\w.])v?1\\.15(?!\\.?\\d)",
+  "generic": true
+ },
+ "bac3e92b6b0d8492": {
+  "exact": "(?<![\\w.])v?1\\.18(?!\\.?\\d)",
+  "alias": null,
+  "generic": true
+ }
+}

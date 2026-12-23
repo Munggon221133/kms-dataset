@@ -1,0 +1,220 @@
+{
+ "judge_a": {
+  "judged": 866,
+  "missing": 0,
+  "evidence_not_found": [],
+  "labels": {
+   "not_affected": 787,
+   "should_review": 12,
+   "T1": 52,
+   "T2": 15
+  }
+ },
+ "judge_b": null,
+ "status_of_findings": "llm_single",
+ "candidates": {
+  "original": 561,
+  "expanded": 866,
+  "overlap": 561,
+  "by_pool": {
+   "P6_graph": 144,
+   "P3_entity": 150,
+   "P4_local_context": 99,
+   "P8_related": 150,
+   "P2_dense": 150,
+   "P1_bm25": 150,
+   "P10_random": 150,
+   "P0_old_gold": 25,
+   "P7_changed_units": 20,
+   "P11_literal": 59
+  },
+  "only_in_pool": {
+   "P6_graph": 128,
+   "P3_entity": 98,
+   "P4_local_context": 60,
+   "P10_random": 150,
+   "P8_related": 96,
+   "P2_dense": 64,
+   "P1_bm25": 67,
+   "P11_literal": 59,
+   "P0_old_gold": 2
+  }
+ },
+ "findings": {
+  "T1": {
+   "n": 52,
+   "facts": 10,
+   "by_fact_type": {
+    "behavior": 15,
+    "name_or_identifier": 28,
+    "default_value": 3,
+    "version": 6
+   },
+   "same_page_as_a_stating_unit": 36,
+   "not_in_original_pool": 8,
+   "from_amendment_1": 6,
+   "contains_old_value_literally": 50,
+   "in_existing_labels": 25,
+   "kinds": {},
+   "found_by_text_retrieval": 40,
+   "by_pool": {
+    "P0_old_gold": 25,
+    "P7_changed_units": 19,
+    "P2_dense": 36,
+    "P1_bm25": 36,
+    "P8_related": 10,
+    "P3_entity": 2,
+    "P11_literal": 6,
+    "P4_local_context": 4,
+    "P6_graph": 1
+   },
+   "only_in_pool": {
+    "P8_related": 2,
+    "P1_bm25": 1,
+    "P2_dense": 4,
+    "P11_literal": 6,
+    "P4_local_context": 2,
+    "P0_old_gold": 2
+   }
+  },
+  "T2": {
+   "n": 15,
+   "facts": 4,
+   "by_fact_type": {
+    "behavior": 6,
+    "name_or_identifier": 9
+   },
+   "same_page_as_a_stating_unit": 8,
+   "not_in_original_pool": 5,
+   "from_amendment_1": 4,
+   "contains_old_value_literally": 11,
+   "in_existing_labels": 0,
+   "kinds": {
+    "derived_claim": 2,
+    "procedure_step": 2,
+    "example_instance": 5,
+    "alias_reference": 6
+   },
+   "found_by_text_retrieval": 8,
+   "by_pool": {
+    "P1_bm25": 4,
+    "P8_related": 3,
+    "P3_entity": 1,
+    "P2_dense": 7,
+    "P4_local_context": 4,
+    "P11_literal": 4,
+    "P7_changed_units": 1
+   },
+   "only_in_pool": {
+    "P1_bm25": 1,
+    "P8_related": 1,
+    "P4_local_context": 2,
+    "P11_literal": 4,
+    "P2_dense": 2
+   }
+  },
+  "should_review": {
+   "n": 12,
+   "facts": 6,
+   "by_fact_type": {
+    "behavior": 8,
+    "name_or_identifier": 1,
+    "default_value": 1,
+    "version": 2
+   },
+   "same_page_as_a_stating_unit": 5,
+   "not_in_original_pool": 6,
+   "from_amendment_1": 4,
+   "contains_old_value_literally": 8,
+   "in_existing_labels": 0,
+   "kinds": {},
+   "found_by_text_retrieval": 5,
+   "by_pool": {
+    "P8_related": 4,
+    "P3_entity": 1,
+    "P2_dense": 4,
+    "P4_local_context": 3,
+    "P1_bm25": 2,
+    "P11_literal": 4
+   },
+   "only_in_pool": {
+    "P4_local_context": 1,
+    "P8_related": 2,
+    "P11_literal": 4,
+    "P1_bm25": 1,
+    "P2_dense": 1
+   }
+  }
+ },
+ "existing_labels": {
+  "n": 25,
+  "confirmed_T1": 25,
+  "potential_gaps": 27,
+  "potential_errors": 0
+ },
+ "per_fact": {
+  "0aecc59dd8ba29a3": {
+   "type": "behavior",
+   "T1": 4,
+   "T2": 2,
+   "should_review": 3
+  },
+  "0fb785d299c0c13f": {
+   "type": "name_or_identifier",
+   "T1": 8,
+   "T2": 0,
+   "should_review": 1
+  },
+  "4933916b9f082a95": {
+   "type": "behavior",
+   "T1": 2,
+   "T2": 0,
+   "should_review": 4
+  },
+  "59b9f1568f93b279": {
+   "type": "name_or_identifier",
+   "T1": 13,
+   "T2": 0,
+   "should_review": 0
+  },
+  "86a681c8352a0d56": {
+   "type": "default_value",
+   "T1": 3,
+   "T2": 0,
+   "should_review": 1
+  },
+  "a13307b750bbf101": {
+   "type": "version",
+   "T1": 2,
+   "T2": 0,
+   "should_review": 2
+  },
+  "b15560f8ca21728a": {
+   "type": "name_or_identifier",
+   "T1": 3,
+   "T2": 2,
+   "should_review": 0
+  },
+  "bac3e92b6b0d8492": {
+   "type": "version",
+   "T1": 4,
+   "T2": 0,
+   "should_review": 0
+  },
+  "c6dd24ec836e5b49": {
+   "type": "behavior",
+   "T1": 9,
+   "T2": 4,
+   "should_review": 1
+  },
+  "fccfb3367a8d078a": {
+   "type": "name_or_identifier",
+   "T1": 4,
+   "T2": 7,
+   "should_review": 0
+  }
+ },
+ "ai_ai_agreement": "unavailable: one judge",
+ "human_human_agreement": "unavailable: no two independent human files",
+ "ai_human": "unavailable: no human judgments"
+}
