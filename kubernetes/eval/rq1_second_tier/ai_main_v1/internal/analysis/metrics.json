@@ -1,0 +1,96 @@
+{
+ "judged": {
+  "primary": {
+   "judge_a": {
+    "should_review": 63,
+    "not_affected": 4458,
+    "T1": 218,
+    "T2": 180,
+    "cannot_judge": 4
+   },
+   "judge_b": {
+    "should_review": 130,
+    "not_affected": 4403,
+    "T1": 227,
+    "T2": 159,
+    "cannot_judge": 4
+   }
+  },
+  "secondary": {
+   "judge_a": {},
+   "judge_b": {}
+  }
+ },
+ "human_reference_units": 0,
+ "human_validated_scenarios": "primary only",
+ "primary": {
+  "judge_a_vs_judge_b": {
+   "n": 4923,
+   "raw": 0.971,
+   "confusion": {
+    "T1|T1": 211,
+    "T1|T2": 2,
+    "T1|not_affected": 2,
+    "T1|should_review": 3,
+    "T2|T1": 13,
+    "T2|T2": 147,
+    "T2|not_affected": 2,
+    "T2|should_review": 18,
+    "cannot_judge|cannot_judge": 1,
+    "cannot_judge|not_affected": 3,
+    "not_affected|T2": 5,
+    "not_affected|cannot_judge": 2,
+    "not_affected|not_affected": 4381,
+    "not_affected|should_review": 70,
+    "should_review|T1": 3,
+    "should_review|T2": 5,
+    "should_review|cannot_judge": 1,
+    "should_review|not_affected": 15,
+    "should_review|should_review": 39
+   },
+   "kappa_must_update": {
+    "value": 0.947,
+    "ci95": [
+     0.919,
+     0.971
+    ]
+   },
+   "psa_must_update": {
+    "value": 0.952,
+    "ci95": [
+     0.925,
+     0.973
+    ]
+   },
+   "psa_T2": {
+    "value": 0.867,
+    "ci95": [
+     0.779,
+     0.921
+    ]
+   }
+  }
+ },
+ "secondary": {
+  "judge_a_vs_judge_b": null
+ },
+ "ai_findings": {
+  "primary llm_consensus not_affected": 4381,
+  "primary llm_disagreement not_affected/should_review": 85,
+  "primary llm_consensus should_review": 39,
+  "primary llm_consensus T1": 211,
+  "primary llm_disagreement T1/T2 T2_explicit": 14,
+  "primary llm_consensus T2 T2_implicit": 20,
+  "primary llm_consensus T2 T2_explicit": 127,
+  "primary llm_disagreement T2/should_review T2_implicit": 11,
+  "primary llm_disagreement T1/not_affected": 2,
+  "primary llm_disagreement T2/not_affected T2_explicit": 3,
+  "primary llm_disagreement T2/should_review T2_explicit": 12,
+  "primary llm_disagreement cannot_judge/not_affected": 5,
+  "primary llm_disagreement T1/should_review": 6,
+  "primary llm_disagreement T1/T2 T2_implicit": 1,
+  "primary llm_disagreement T2/not_affected T2_implicit": 4,
+  "primary llm_disagreement cannot_judge/should_review": 1,
+  "primary llm_consensus cannot_judge": 1
+ }
+}

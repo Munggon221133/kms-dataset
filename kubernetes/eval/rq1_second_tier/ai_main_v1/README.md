@@ -71,6 +71,21 @@ python kubernetes/eval/rq1_second_tier/ai_main_v1/tools/main.py import --judge j
 | Judge | State |
 |---|---|
 | Judge A `claude-opus-5-6` | Complete: 153 of 153 batches, 4,923 valid answers, 0 invalid lines, 0 retries. One fresh context per batch; each read its own batch and wrote its own answer |
-| Judge B `gpt-6.3-astra` | Not started |
+| Judge B `gpt-6.3-astra` | Complete: 153 of 153 batches, 4,923 valid answers. Codex version, model, effort, instruction and arguments are identical to the pilot's frozen configuration |
 
-Judge A used about 55,000 tokens per batch, about 8.5 million in total. Its labels alone are one model's opinion. Nothing is reported as gold until Judge B is done.
+Judge A used about 55,000 tokens per batch, about 8.5 million in total. Its labels alone are one model's opinion.
+
+## Agreement (private: not for future human annotators)
+
+`main.py analyze` writes `internal/analysis/`. Both judges, 4,923 units: raw agreement 0.971, kappa on must-update 0.947 (95% interval 0.919 to 0.971).
+144 units disagree and are left out of the labels. Of the 900 random controls, 899 are `not_affected` for both judges and one is `should_review` for Judge B.
+
+Units both judges agree on, lifted to sections (a section is T1 if it holds an agreed T1 unit, T2 if it holds an agreed T2 unit and no T1 unit):
+
+| | Sections | Facts with at least one |
+|---|---|---|
+| T1 | 197 | 59 of 60 |
+| T2 | 111 | 27 of 60 |
+| T2 where no agreed unit contains the old value | 6 | 4 |
+
+These counts include sections of the page an event replaces, which a ranking run leaves out.
