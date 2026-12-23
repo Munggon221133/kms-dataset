@@ -1,0 +1,16 @@
+# code commit c2ef2a7ed9cf11db8ada47a78b52f4b8574ecc25; G3 partial file sha256 2704c2d40c197fb7c8468beac60ca77df551330f59999f49447378451c1a17f8 (G3 still running)
+content/en/docs/concepts/cluster-administration/logging.md
+content/en/docs/concepts/cluster-administration/networking.md
+content/en/docs/concepts/cluster-administration/system-logs.md
+content/en/docs/concepts/configuration/configmap.md
+content/en/docs/concepts/configuration/overview.md
+content/en/docs/concepts/configuration/secret.md
+content/en/docs/concepts/containers/images.md
+content/en/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins.md
+content/en/docs/concepts/overview/working-with-objects/annotations.md
+content/en/docs/concepts/overview/working-with-objects/labels.md
+content/en/docs/concepts/services-networking/connect-applications-service.md
+content/en/docs/concepts/services-networking/service.md
+content/en/docs/concepts/storage/dynamic-provisioning.md
+content/en/docs/concepts/storage/persistent-volumes.md
+content/en/docs/concepts/storage/storage-classes.md

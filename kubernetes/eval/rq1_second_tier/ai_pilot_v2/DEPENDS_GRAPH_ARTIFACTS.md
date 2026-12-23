@@ -1,5 +1,18 @@
 # DEPENDS graph files
 
+**Update, 2026-12-23 (later the same day).** The files listed as missing below are present on the macOS machine, in
+`agentic-knowledge-management/output/exp-impact-01-g4pilotA/`, and their SHA-256 values match the table: `pilot_graph/edges_depends_within.jsonl`
+(88 lines), `edges_depends_cross.jsonl` (55 lines), `pilot_pages.txt` (16 lines). They have not been copied to `internal/graph_inputs/g4pilotA/`
+and `extend` has not been run, so there is still no round 2. The two open checks below (unit IDs, which judge model made the edges) are still
+open. The full G3 run on 419 pages is still in progress (14,480 within-page judgements written so far); G4 on the full knowledge base has not finished.
+
+**Update, 2026-12-23 (evening).** The three files were copied to `internal/graph_inputs/g4pilotA/` (hashes match) and `extend` was run:
+143 DEPENDS edges read (88 within a page, 55 across pages), **no new candidate for any of the 10 facts, so no round 2 was created.** Reason: none
+of the 15 pilot pages is a page that states one of the 10 facts, so no stating section has a DEPENDS edge. This says nothing about how useful
+DEPENDS is. Round 2 waits for the full G3 / G4 run on 419 pages. Which judge model made these edges is still not confirmed.
+
+The text below is the earlier note, kept as the record.
+
 2026-12-23. **The edge files of the 22 December 15-page run are not on this machine.** Searched: both project folders including ignored output folders, and every
 local and remote Git branch, by file name. Other projects on this computer were not searched.
 

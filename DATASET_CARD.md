@@ -19,6 +19,11 @@ collection with full Git history, and it is used to build:
 
 RQ5 (multi-document questions) and human-labelled `DEPENDS` edges are out of scope.
 
+**In progress, not part of this release (2026-12-23):** `kubernetes/eval/rq1_second_tier/`, an impact gold set that also
+covers units which depend on a changed fact without restating it. 70 facts are selected (10 DEV pilot, 60 TEST main). Only
+the pilot is labelled, by two AI judges from different model families; no person has labelled it yet and the main set is
+untouched. Do not report results on it as gold.
+
 ## Sources
 
 | Source | Version | Licence |

@@ -1,5 +1,7 @@
 # AI-assisted ground truth pilot v1 (10 DEV facts)
 
+**Superseded by `../ai_pilot_v2/` (2026-12-23), which has both judges.** Kept as the record of the one-judge pilot.
+
 AI labels here are provisional and are not gold. Start with `reports/AI_GROUND_TRUTH_PILOT_REPORT.md`; the rules are in `protocol.md`.
 
 | Path | Content |

@@ -2,6 +2,10 @@
 
 Status and open points: `V2_READINESS_REPORT.md`. Rules: `V2_PROTOCOL.md` and `T1_T2_DECISION_GUIDELINES.md`.
 
+**Now (2026-12-23):** both AI judges are complete (Judge A `claude-opus-5-6`, Judge B `gpt-6.3-astra` through Codex CLI). A1 and A2 have not
+started; human annotation is deferred until after the first results presentation (2026-12-24), as agreed with the research advisor. The
+DEPENDS round has not been run.
+
 | Path | Who may see it |
 |---|---|
 | `judge_b_blind_export/` | Judge B: upload one file from `batches/` per new chat |
@@ -16,7 +20,7 @@ Run from the kms-dataset root (Python 3.11+, no packages needed):
 ```
 V=kubernetes/eval/rq1_second_tier/ai_pilot_v2/tools
 python $V/check_packages.py                                          # before sending anything
-python $V/v2.py import --judge judge_b --model "GPT-5.5 Thinking"    # repeat until 0 problems; valid answers are kept
+python $V/v2.py import --judge judge_b --model gpt-6.3-astra         # repeat until 0 problems; valid answers are kept
 python $V/v2.py import --judge judge_a --model claude-opus-5-6
 python $V/v2.py analyze                                              # internal/analysis/metrics.json
 ```

@@ -29,6 +29,9 @@ kms-dataset/
 │       ├── README.md          how to run one incoming document against the knowledge base
 │       ├── incoming_documents/  445 events: document.md, README.md, expected.json each
 │       ├── rq1/               link_masks.jsonl, link_masks_no_anchor.jsonl (hidden links)
+│       ├── rq1_second_tier/   work in progress: impact gold set that also covers units which depend on a
+│       │                      changed fact without restating it. AI-judged pilot only, no human labels yet,
+│       │                      not in MANIFEST.json; status in its README.md
 │       ├── rq2/               events.jsonl (multi-file change events), renames.jsonl
 │       ├── rq3/               synthetic_events.jsonl (additive / superseding / conflicting)
 │       ├── rq6/mislabel_variants/rate_{10,25,50}.jsonl   declared-type flips

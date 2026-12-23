@@ -9,11 +9,11 @@
 | Rules, scenarios, candidates | FROZEN | `PREFLIGHT_REPORT.md`, `internal/manifest.json` |
 | Judge A | COMPLETE | 47 of 47 batches, 1,479 valid, 0 missing, 0 retries |
 | Judge B | COMPLETE | 47 of 47 batches, 1,479 valid, 0 missing; 1 failed attempt (network) repeated |
-| A1 and A2 | READY, not started | 10 primary scenarios, 941 units each; the full save, import and resume cycle is tested |
+| A1 and A2 | READY, not started; deferred until after the first results presentation (2026-12-24), agreed with the research advisor | 10 primary scenarios, 941 units each; the full save, import and resume cycle is tested |
 | Import, agreement, adjudication | READY | Tested on fabricated answers |
 | Judge A / Judge B agreement | DONE, private | `internal/private_agreement/`; not for A1, A2 or adjudicators |
 | Judges against people | READY, not run | `tools/agreement.py human`; refuses until A1 and A2 are complete |
-| DEPENDS round | BLOCKED | `DEPENDS_GRAPH_ARTIFACTS.md` |
+| DEPENDS round | NOT RUN; the 15-page pilot edge files are now found, with matching hashes | `DEPENDS_GRAPH_ARTIFACTS.md` |
 | Fact export bug | FIX PROPOSED, not applied | `proposed_exporter/` |
 
 ## Judge A execution

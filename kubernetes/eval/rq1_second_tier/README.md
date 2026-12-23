@@ -6,6 +6,21 @@ Gold set for impact finding that also covers units which depend on a changed fac
 
 This folder only adds files. It does not change `incoming_documents/` or any other existing file.
 
+## Status (2026-12-23)
+
+| Part | Status |
+| --- | --- |
+| Facts and candidate pools | 70 facts, 3,750 candidates (P0-P4, P6 with REFERENCES only). P2 is missing for one fact; P5 and the DEPENDS part of P6 are not done |
+| AI judges, pilot (10 DEV facts) | Done in `ai_pilot_v2/`: Judge A (`claude-opus-5-6`) and Judge B (`gpt-6.3-astra`), 1,479 units each. Their agreement is computed and kept private (`ai_pilot_v2/internal/private_agreement/`) |
+| Human annotation, pilot | Not started. Deferred until after the first results presentation (2026-12-24), as agreed with the research advisor. Packages for A1 and A2 are ready |
+| Scoring of methods against these labels | Not done. No retrieval or graph method has been scored on the AI labels yet |
+| DEPENDS round of the pilot | Not run. The edge files of the 15-page pilot graph are available (see `ai_pilot_v2/DEPENDS_GRAPH_ARTIFACTS.md`); the full G3 / G4 run is still in progress |
+| Main set (60 TEST facts) | Not started: no AI judge and no person has labelled it |
+
+The AI labels are provisional and are not gold. Report them as agreement between two models, never as accuracy.
+`ai_pilot_v1/` (one judge) is superseded by `ai_pilot_v2/`. The rows marked "not started" in the table below are the
+human files of this folder and are still correct.
+
 ## Files
 
 | File | Content | Status |
@@ -36,7 +51,7 @@ Run the tools from the kms-dataset root, in this order: `select_facts.py`, `buil
 | --- | --- | --- |
 | P0_old_gold | units in the old `expected.json` of the fact's events (must_flag + related) | all |
 | P1_bm25 | BM25 on leaf units; query = statement + new value + changed lines of the superseding trigger | 15 |
-| P2_dense | Qwen/Qwen3-Embedding-8B on the same query (query instruction, see tools/add_dense_pool.py) | 15, to do |
+| P2_dense | Qwen/Qwen3-Embedding-8B on the same query (query instruction, see tools/add_dense_pool.py) | 15; done except fact b541fa4b8ea60abd |
 | P3_entity | BM25 on the statement without the old value, only over units that do not contain the old value | 15 |
 | P4_local_context | units within ±3 of an old-gold unit in the same section, and code blocks in that section | up to 15 |
 | P5_llm_rerank | a model from a different family than the system under test | 15, to do |
@@ -68,3 +83,7 @@ people. If its kappa with each person is within 0.1 of the person-person kappa a
 check every unit the LLM flags (must_update or should_review) and a random 20% of the rest.
 Report this as "LLM pre-annotation, human-verified". LLM output lives in
 `annotation/llm_judgments/` and never enters human agreement.
+
+What was done instead for the pilot (2026-12-23): two AI judges from different model families labelled it
+(`ai_pilot_v2/`), and the two people come afterwards. The acceptance rule above is unchanged and can only be
+checked once A1 and A2 have finished.
