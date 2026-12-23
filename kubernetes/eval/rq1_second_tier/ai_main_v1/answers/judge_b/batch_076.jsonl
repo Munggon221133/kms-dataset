@@ -1,0 +1,1 @@
+{"batch":"batch_076","n":1,"label":"not_affected","tier":null,"dependency_kind":null,"mixed_roles":false,"evidence_span":"","rationale":"Configuring an image pull secret on a service account is independent of the default image pull policy.","confidence":5}

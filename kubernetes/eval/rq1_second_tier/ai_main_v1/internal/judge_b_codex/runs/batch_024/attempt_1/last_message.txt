@@ -1,0 +1,2 @@
+{"batch":"batch_024","n":1,"label":"not_affected","tier":null,"dependency_kind":null,"mixed_roles":false,"evidence_span":"","rationale":"The description of Pod phase as a lifecycle summary is independent of hostPort scheduling restrictions.","confidence":5}
+{"batch":"batch_024","n":2,"label":"not_affected","tier":null,"dependency_kind":null,"mixed_roles":false,"evidence_span":"","rationale":"The example shows a scheduling failure due to insufficient CPU, which remains possible when the kubelet remaps conflicting host ports.","confidence":5}

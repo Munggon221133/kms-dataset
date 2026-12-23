@@ -1,0 +1,1 @@
+{"batch":"batch_131","n":1,"label":"not_affected","tier":null,"dependency_kind":null,"mixed_roles":false,"evidence_span":"","rationale":"The paragraph describes using kubectl proxy in a sidecar container and does not depend on the minimum Kubernetes version required by Service Catalog.","confidence":5}

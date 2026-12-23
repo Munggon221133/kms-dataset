@@ -1,0 +1,46 @@
+{
+ "batch": "batch_085",
+ "attempt": "attempt_1",
+ "usable": true,
+ "started_at": "2026-12-23T13:47:27Z",
+ "ended_at": "2026-12-23T13:48:27Z",
+ "seconds": 59.3,
+ "exit": 0,
+ "model": "gpt-6.3-astra",
+ "reasoning_effort": "high",
+ "codex_version": "codex-cli 0.180.0",
+ "auth": "Logged in using ChatGPT",
+ "plan": "plus",
+ "frozen_config_sha256": "dcba429bdfff32ed846782c679e731156b376377ac57c1757e0902aad6cd741b",
+ "instruction_sha256": "972fb8910307da1aeef0203b5652270aa4a045b910af55748005f1b4b2c5444d",
+ "batch_sha256": "1d7bb3b7e289d20b3a70bea1e04b1aaa9ea468fd4ca55605a776a290e810eb3c",
+ "reply_sha256": "70b61b4b49539fd205e862beec27391e3b057009cea1358bf8741ccb72fab4e8",
+ "event_item_types": [
+  "agent_message"
+ ],
+ "tokens": {
+  "input_tokens": 14637,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2464,
+  "reasoning_output_tokens": 44
+ },
+ "usage_before": {
+  "auth": "chatgpt",
+  "plan": "plus",
+  "primary": {
+   "used_percent": 72,
+   "window_minutes": 300,
+   "resets_at": "2026-12-24 00:30 local"
+  },
+  "secondary": {
+   "used_percent": 31,
+   "window_minutes": 10080,
+   "resets_at": "2026-12-27 08:22 local"
+  },
+  "credits": false
+ },
+ "expected": 38,
+ "valid": 38,
+ "problems": []
+}
