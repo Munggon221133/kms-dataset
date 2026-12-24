@@ -1,0 +1,45 @@
+{
+ "round": "ai_test_ext_conflict_v1",
+ "frozen_at": "2026-12-24T07:59:57Z",
+ "seed": 20261221,
+ "split": "test",
+ "scenarios": [
+  "0d508981eb9ae14b-c1",
+  "0fa9af5d5c0ca3e3-c1",
+  "1524f69a7a4fd9bc-c1",
+  "3a9f1f9e7232f15f-c1",
+  "5badc5f6710bd411-c1",
+  "6524498149807709-c1",
+  "76ca7fe723ab7278-c1",
+  "84b2849098227555-c1",
+  "8c3bf64092151707-c1",
+  "8ed647e62e6c4b2d-c1",
+  "ab66d8da82575202-c1",
+  "b601ddf303553ac5-c1",
+  "c174fdb773f5f869-c1",
+  "d8b4b80b5b96e32e-c1",
+  "e8cde694936386d4-c1",
+  "ed1561945a201fbd-c1"
+ ],
+ "candidates": 380,
+ "batches": 16,
+ "prompt_version": "llm_annotator_v2.1",
+ "pools": {
+  "P14_prior_flag": 140,
+  "P15_prior_negative": 240
+ },
+ "reuse_events": 8,
+ "sha256": {
+  "internal/llm_annotator_v2.md": "4980642fea09078b6d2c3c7845e89477cacc868624de2af4a01bc663d57fa985",
+  "internal/facts.jsonl": "8b0799e0f4f133e198a81c41b40d4d4a11ef18d999303c65e17a8df5276c26c8",
+  "internal/candidates.jsonl": "066435fc041a5bc1a1128443bf8794de72a9cb0d799b8c2f82a05adb3b807d90",
+  "internal/batches_r1.json": "e0fc634e2669f0b2d63e44985fc3136436922b0fd68398a54bd3724dba6e720b",
+  "internal/judge_b_codex/instruction.txt": "972fb8910307da1aeef0203b5652270aa4a045b910af55748005f1b4b2c5444d",
+  "judge_b_blind_export/output_schema.json": "6d7fa54ccf387503e6101a1bff0b98084de0fc31f6d83d540bf4cde49814d9e9"
+ },
+ "source_sha256": {
+  "kubernetes/eval/rq1_second_tier/ai_test_ext_v1/internal/facts.jsonl": "340565ea97d3b06f50e235a89f5bbbe79e6215674ccc5187231a504d11c499d2",
+  "kubernetes/eval/rq1_second_tier/ai_test_ext_v1/internal/judgments/judge_a.jsonl": "ea9acaff7fe113700364aca2a88829788e5448446e116ddf9e3bc2b8d1ae15f0",
+  "data/processed/k8s/units.jsonl": "7dc7ff00b1266e3a6298d879d1a3d23f3e3ec6b7219bf02fddf7461f30054b6e"
+ }
+}

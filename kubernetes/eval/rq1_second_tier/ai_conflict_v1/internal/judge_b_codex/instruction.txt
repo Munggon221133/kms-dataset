@@ -1,0 +1,8 @@
+The supplied batch is the complete task.
+Follow its instructions exactly and use nothing but the supplied
+batch. Do not browse the web or access any other information.
+Judge every unit yourself by reading it.
+Do not label units with code, keyword matching, heuristics
+or automated classification scripts.
+Return the JSON Lines requested by the batch, one line per unit,
+in the original order, and nothing else.

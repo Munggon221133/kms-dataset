@@ -1,0 +1,156 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "One answer line (JSON Lines: one object per unit)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "batch",
+  "n",
+  "label",
+  "tier",
+  "dependency_kind",
+  "mixed_roles",
+  "evidence_span",
+  "rationale",
+  "confidence"
+ ],
+ "properties": {
+  "batch": {
+   "type": "string",
+   "pattern": "^batch_[0-9]{3}$"
+  },
+  "n": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 40
+  },
+  "label": {
+   "enum": [
+    "cannot_judge",
+    "must_update",
+    "not_affected",
+    "should_review"
+   ]
+  },
+  "tier": {
+   "enum": [
+    "T1",
+    "T2",
+    null
+   ]
+  },
+  "dependency_kind": {
+   "enum": [
+    "alias_reference",
+    "derived_claim",
+    "example_instance",
+    "precondition",
+    "procedure_step",
+    "quantitative",
+    null
+   ]
+  },
+  "mixed_roles": {
+   "type": "boolean"
+  },
+  "evidence_span": {
+   "type": "string"
+  },
+  "rationale": {
+   "type": "string",
+   "minLength": 1
+  },
+  "confidence": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 5
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "label": {
+      "const": "must_update"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "tier": {
+      "enum": [
+       "T1",
+       "T2"
+      ]
+     }
+    }
+   },
+   "else": {
+    "properties": {
+     "tier": {
+      "type": "null"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tier": {
+      "const": "T2"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "dependency_kind": {
+      "type": "string"
+     }
+    }
+   },
+   "else": {
+    "properties": {
+     "dependency_kind": {
+      "type": "null"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "mixed_roles": {
+      "const": true
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "tier": {
+      "const": "T1"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "label": {
+      "enum": [
+       "must_update",
+       "should_review"
+      ]
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "evidence_span": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  }
+ ]
+}

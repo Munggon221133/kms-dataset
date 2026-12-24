@@ -1,0 +1,71 @@
+{
+ "round": "ai_test_ext_v1",
+ "frozen_at": "2026-12-24T07:48:19Z",
+ "seed": 20261221,
+ "split": "test",
+ "scenarios": [
+  "0170f188060d2231-s1",
+  "09a491fe95ae3d6d-s1",
+  "0d508981eb9ae14b-s1",
+  "0fa9af5d5c0ca3e3-s1",
+  "1524f69a7a4fd9bc-s1",
+  "18a0ad3536c0c227-s1",
+  "21ff4351d3d09d60-s1",
+  "29b3864b367c0231-s1",
+  "3a9f1f9e7232f15f-s1",
+  "49c5fb7014eaf1e4-s1",
+  "4e3d9440b97b8600-s1",
+  "5badc5f6710bd411-s1",
+  "6524498149807709-s1",
+  "76ca7fe723ab7278-s1",
+  "8026f67bf4033f47-s1",
+  "80670dcf70b20000-s1",
+  "84b2849098227555-s1",
+  "8c3bf64092151707-s1",
+  "8ed647e62e6c4b2d-s1",
+  "9e460748692f30b4-s1",
+  "ab66d8da82575202-s1",
+  "af8dc3c5b53a92ef-s1",
+  "b10e15aed55fb27d-s1",
+  "b601ddf303553ac5-s1",
+  "c174fdb773f5f869-s1",
+  "d8b4b80b5b96e32e-s1",
+  "e8cde694936386d4-s1",
+  "ed1561945a201fbd-s1",
+  "f879e8bd36ee1380-s1"
+ ],
+ "candidates": 6488,
+ "batches": 176,
+ "prompt_version": "llm_annotator_v2.1",
+ "pools": {
+  "P3_entity": 435,
+  "P2_dense": 435,
+  "P8_related": 435,
+  "P1_bm25": 435,
+  "P4_local_context": 241,
+  "P0_old_gold": 87,
+  "P7_changed_units": 48,
+  "P6_graph": 419,
+  "P10_random": 435,
+  "P13_same_page": 4110,
+  "P11_literal": 155
+ },
+ "related": {
+  "sha256": "3dd7ad7cfe14f9d199fb829571dc659438f18f259b139acb4dd1ef3e64f46959",
+  "criterion": "top_k:5",
+  "run": "exp-impact-01"
+ },
+ "sha256": {
+  "internal/llm_annotator_v2.md": "4980642fea09078b6d2c3c7845e89477cacc868624de2af4a01bc663d57fa985",
+  "internal/facts.jsonl": "340565ea97d3b06f50e235a89f5bbbe79e6215674ccc5187231a504d11c499d2",
+  "internal/candidates.jsonl": "8182de7c6f61c53252e78a8b4ac4b1ff1b7ff2c87bae30674605de380ea13d9d",
+  "internal/batches_r1.json": "90f7d6b877bbb5fa80e2dfcdf4d30d0b976fff4f0b9def2566c219c86de8943e",
+  "internal/judge_b_codex/instruction.txt": "972fb8910307da1aeef0203b5652270aa4a045b910af55748005f1b4b2c5444d",
+  "judge_b_blind_export/output_schema.json": "6d7fa54ccf387503e6101a1bff0b98084de0fc31f6d83d540bf4cde49814d9e9"
+ },
+ "source_sha256": {
+  "kubernetes/eval/rq1_second_tier/ai_test_ext_v1/pool/facts.jsonl": "5fff50323c20ff4e01a665a0845f72f01fae21be4fa63fe3d26fdc88c1a3f15c",
+  "kubernetes/eval/rq1_second_tier/ai_test_ext_v1/pool/candidates.jsonl": "86e7b35b8b050658bfef9dc4ea83b473404a0c4f9924757c8c85eb195ace2c56",
+  "data/processed/k8s/units.jsonl": "7dc7ff00b1266e3a6298d879d1a3d23f3e3ec6b7219bf02fddf7461f30054b6e"
+ }
+}
