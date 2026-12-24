@@ -1,0 +1,1 @@
+{"batch": "batch_216", "n": 1, "label": "not_affected", "tier": null, "dependency_kind": null, "mixed_roles": false, "evidence_span": "", "rationale": "Renaming the controller manager signing cert flag does not change generating a CSR yaml blob and sending it to the apiserver.", "confidence": 5}
