@@ -4,6 +4,7 @@ Run from the kms-dataset root:
     main.py check                                                  the frozen package is intact and blinded
     main.py import --judge judge_a --model claude-opus-5-6         answers/<judge>/batch_NNN.jsonl -> internal/judgments/
     main.py analyze                                                agreement so far -> internal/analysis/
+    main.py consensus                                              agreed labels per unit -> internal/private_agreement/
 Judge B: tools/judge_b.py (the pilot's Codex runner, pointed at this folder).
 
 Differences from ai_pilot_v2, on purpose:
@@ -224,6 +225,22 @@ def check(a=None):
     print(json.dumps({"ok": True, "scenarios": len(man["scenarios"]), "units": len(seen), "batches": len(batches)}))
 
 
+def consensus(a=None):
+    """internal/analysis/reconciliation.jsonl in the pilot's consensus format, which second_tier_gold.py reads."""
+    scen = {s["fact_id"]: s for s in rows(INT + "facts.jsonl")}
+    name = {"T1": "must_update_T1", "T2": "must_update_T2"}
+    out = []
+    for r in rows(INT + "analysis/reconciliation.jsonl"):
+        assert set(r["labels"]) == {"judge_a", "judge_b"}, "both judges must have answered every unit"
+        la, lb = (name.get(r["labels"][j], r["labels"][j]) for j in ("judge_a", "judge_b"))
+        status = "mixed_role_requires_adjudication" if r["mixed_roles"] else "disagreement_requires_review" if la != lb else "agreed_" + la
+        out.append({"fact_id": r["fact_id"], "base_fact_id": scen[r["fact_id"]]["base_fact_id"], "population": "primary", "unit_id": r["unit_id"],
+                    "status": status, "judge_a": la, "judge_b": lb, "mixed_role_any": r["mixed_roles"], "t2_text": r["t2_text"],
+                    "provisional": True, "human_validated": False, "ground_truth": False})
+    write(INT + "private_agreement/provisional_consensus.jsonl", out)
+    print(json.dumps(dict(collections.Counter(o["status"] for o in out))))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -234,7 +251,8 @@ if __name__ == "__main__":
     i.add_argument("--judge", required=True, choices=["judge_a", "judge_b"])
     i.add_argument("--model", required=True)
     sub.add_parser("analyze")
+    sub.add_parser("consensus")
     args = ap.parse_args()
     if args.cmd != "build":
         use_main()
-    {"build": build, "check": check, "import": v2.import_, "analyze": v2.analyze}[args.cmd](args)
+    {"build": build, "check": check, "import": v2.import_, "analyze": v2.analyze, "consensus": consensus}[args.cmd](args)

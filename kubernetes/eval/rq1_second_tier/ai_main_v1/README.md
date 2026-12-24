@@ -89,3 +89,14 @@ Units both judges agree on, lifted to sections (a section is T1 if it holds an a
 | T2 where no agreed unit contains the old value | 6 | 4 |
 
 These counts include sections of the page an event replaces, which a ranking run leaves out.
+
+## Impact runs on these labels (private, TEST)
+
+`internal/private_agreement/impact_eval/`: gold files and three runs of `run_impact.py --split test` (`t1`, `t2`, `t1_t2`) with the method grid of the dev
+ablation run, unchanged. Each folder has `summary.json`, `rows.jsonl` and `table.md` (means per fact).
+
+- Gold: 166 T1 sections in 56 facts, 112 T2 sections in 27 facts, 106 events. Units with mixed roles (36), disagreements (140) and units both judges
+  call `should_review` or `cannot_judge` (40) are unknown: their sections leave the ranking.
+- recall@10, diff query: RRF 0.736 (T1) and 0.512 (T2); RRF + REFERENCES + RELATED with 5 seeds 0.737 and 0.526. Neither difference is significant.
+- No DEPENDS edges. About half of each method's top 10 was never judged and counts as wrong.
+- The runs record `code_commit f7044d4+dirty`: they were made with the `second_tier_gold.py` change that was committed right after them.
