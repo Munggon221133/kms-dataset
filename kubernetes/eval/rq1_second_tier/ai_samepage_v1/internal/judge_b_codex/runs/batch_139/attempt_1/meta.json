@@ -1,0 +1,46 @@
+{
+ "batch": "batch_139",
+ "attempt": "attempt_1",
+ "usable": true,
+ "started_at": "2026-12-24T09:52:15Z",
+ "ended_at": "2026-12-24T09:53:05Z",
+ "seconds": 50.6,
+ "exit": 0,
+ "model": "gpt-6-luna",
+ "reasoning_effort": "high",
+ "codex_version": "codex-cli 0.180.0",
+ "auth": "Logged in using ChatGPT",
+ "plan": "plus",
+ "frozen_config_sha256": "92311067f3fa2ef199dc5d5e7d65e8e9ba4f919ffaf7ae423bb81f3e6deff2b9",
+ "instruction_sha256": "972fb8910307da1aeef0203b5652270aa4a045b910af55748005f1b4b2c5444d",
+ "batch_sha256": "bc4acb523b0f282ba867885f5e7dbd18163372c67b98971712fb54e7bf5da003",
+ "reply_sha256": "75596c4e5502953ded44f9633d30cfb9536dfe28e5d039164b9c5f4c3814e779",
+ "event_item_types": [
+  "agent_message"
+ ],
+ "tokens": {
+  "input_tokens": 8289,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2484,
+  "reasoning_output_tokens": 198
+ },
+ "usage_before": {
+  "auth": "chatgpt",
+  "plan": "plus",
+  "primary": {
+   "used_percent": 11,
+   "window_minutes": 300,
+   "resets_at": "2026-12-24 19:29 local"
+  },
+  "secondary": {
+   "used_percent": 43,
+   "window_minutes": 10080,
+   "resets_at": "2026-12-27 08:22 local"
+  },
+  "credits": false
+ },
+ "expected": 40,
+ "valid": 40,
+ "problems": []
+}

@@ -1,0 +1,77 @@
+{
+ "batch": "batch_044",
+ "attempt": "attempt_1",
+ "usable": true,
+ "started_at": "2026-12-24T08:14:34Z",
+ "ended_at": "2026-12-24T08:15:25Z",
+ "seconds": 51.2,
+ "exit": 0,
+ "model": "gpt-6-luna",
+ "reasoning_effort": "high",
+ "codex_version": "codex-cli 0.180.0",
+ "auth": "Logged in using ChatGPT",
+ "plan": "plus",
+ "frozen_config_sha256": "92311067f3fa2ef199dc5d5e7d65e8e9ba4f919ffaf7ae423bb81f3e6deff2b9",
+ "instruction_sha256": "972fb8910307da1aeef0203b5652270aa4a045b910af55748005f1b4b2c5444d",
+ "batch_sha256": "a8e2556f32bf2a2c6e3c43e4fc6cbfac24e50a0c0974e148863059d68545f6c5",
+ "reply_sha256": "d48a7702f847ca4358d8ad894abc0391c4e6cde2a51820760a79a05b3f872e77",
+ "event_item_types": [
+  "agent_message"
+ ],
+ "tokens": {
+  "input_tokens": 8248,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2593,
+  "reasoning_output_tokens": 331
+ },
+ "usage_before": {
+  "auth": "chatgpt",
+  "plan": "plus",
+  "primary": {
+   "used_percent": 8,
+   "window_minutes": 300,
+   "resets_at": "2026-12-24 19:29 local"
+  },
+  "secondary": {
+   "used_percent": 43,
+   "window_minutes": 10080,
+   "resets_at": "2026-12-27 08:22 local"
+  },
+  "credits": false
+ },
+ "expected": 40,
+ "valid": 25,
+ "problems": [
+  "unit 26: fields do not match the schema",
+  "unit 27: fields do not match the schema",
+  "unit 28: fields do not match the schema",
+  "unit 29: fields do not match the schema",
+  "unit 30: fields do not match the schema",
+  "unit 31: fields do not match the schema",
+  "unit 32: fields do not match the schema",
+  "unit 33: fields do not match the schema",
+  "unit 34: fields do not match the schema",
+  "unit 35: fields do not match the schema",
+  "unit 36: fields do not match the schema",
+  "unit 37: fields do not match the schema",
+  "unit 38: fields do not match the schema",
+  "unit 39: fields do not match the schema",
+  "unit 40: fields do not match the schema",
+  "unit 26: missing",
+  "unit 27: missing",
+  "unit 28: missing",
+  "unit 29: missing",
+  "unit 30: missing",
+  "unit 31: missing",
+  "unit 32: missing",
+  "unit 33: missing",
+  "unit 34: missing",
+  "unit 35: missing",
+  "unit 36: missing",
+  "unit 37: missing",
+  "unit 38: missing",
+  "unit 39: missing",
+  "unit 40: missing"
+ ]
+}

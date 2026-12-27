@@ -25,7 +25,7 @@ From the `kms-dataset` root:
 python kubernetes/eval/rq1_second_tier/ai_samepage_v1/tools/samepage.py check
 python kubernetes/eval/rq1_second_tier/ai_samepage_v1/tools/judge_b.py --preflight
 python kubernetes/eval/rq1_second_tier/ai_samepage_v1/tools/judge_b.py --resume
-python kubernetes/eval/rq1_second_tier/ai_samepage_v1/tools/samepage.py import --judge judge_b --model gpt-6.3-astra
+python kubernetes/eval/rq1_second_tier/ai_samepage_v1/tools/samepage.py import --judge judge_b --model gpt-6-luna
 python kubernetes/eval/rq1_second_tier/ai_samepage_v1/tools/samepage.py analyze
 python kubernetes/eval/rq1_second_tier/ai_samepage_v1/tools/samepage.py consensus
 ```
@@ -38,7 +38,7 @@ Judge B needs the Codex CLI. Set `CODEX_EXE` to the binary when it is not at the
 | Judge | State |
 |---|---|
 | Judge A `claude-opus-5-6` | Complete: 263 of 263 batches, 9,340 valid answers, 0 invalid lines, 0 retries. One fresh context per batch; each read only its own batch and wrote its own answer. DEV: 1,136 `not_affected`, 1 `should_review`. TEST: 8,091 `not_affected`, 50 `should_review`, 38 `must_update` T2, 4 `must_update` T1, 20 `cannot_judge`. About 13.5 million tokens. Its labels alone are one model's opinion |
-| Judge B `gpt-6.3-astra` | Not started |
+| Judge B `gpt-6-luna` | Partial: 181 of 263 batches, 6,432 of 9,340 answers. Batches 146 and 154 have no accepted answer after 3 attempts each; 184 to 263 have not run. The model differs from the pilot and `ai_main_v1` (`gpt-6.3-astra`); effort, instruction and isolation are the same |
 
 ## Limits
 

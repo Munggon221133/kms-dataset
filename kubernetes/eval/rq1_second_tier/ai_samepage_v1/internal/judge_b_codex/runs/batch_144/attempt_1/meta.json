@@ -1,0 +1,49 @@
+{
+ "batch": "batch_144",
+ "attempt": "attempt_1",
+ "usable": true,
+ "started_at": "2026-12-24T09:57:22Z",
+ "ended_at": "2026-12-24T09:58:14Z",
+ "seconds": 51.5,
+ "exit": 0,
+ "model": "gpt-6-luna",
+ "reasoning_effort": "high",
+ "codex_version": "codex-cli 0.180.0",
+ "auth": "Logged in using ChatGPT",
+ "plan": "plus",
+ "frozen_config_sha256": "92311067f3fa2ef199dc5d5e7d65e8e9ba4f919ffaf7ae423bb81f3e6deff2b9",
+ "instruction_sha256": "972fb8910307da1aeef0203b5652270aa4a045b910af55748005f1b4b2c5444d",
+ "batch_sha256": "f07385b3aa4aa04492d225a42fc48a2a4152678ab13c1f4dcb61e11822b310d5",
+ "reply_sha256": "69b0a4da19aa7d9b58893a66893466f6c7b000fa3329408c4dbc64138430e7d3",
+ "event_item_types": [
+  "agent_message"
+ ],
+ "tokens": {
+  "input_tokens": 9661,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2563,
+  "reasoning_output_tokens": 321
+ },
+ "usage_before": {
+  "auth": "chatgpt",
+  "plan": "plus",
+  "primary": {
+   "used_percent": 11,
+   "window_minutes": 300,
+   "resets_at": "2026-12-24 19:29 local"
+  },
+  "secondary": {
+   "used_percent": 43,
+   "window_minutes": 10080,
+   "resets_at": "2026-12-27 08:22 local"
+  },
+  "credits": false
+ },
+ "expected": 40,
+ "valid": 39,
+ "problems": [
+  "unit 17: fields do not match the schema",
+  "unit 17: missing"
+ ]
+}

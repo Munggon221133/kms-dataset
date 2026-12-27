@@ -1,0 +1,2 @@
+{"batch":"batch_080","n":1,"label":"not_affected","tier":null,"dependency_kind":null,"mixed_roles":false,"evidence_span":"","rationale":"The paragraph describes how a recycler Pod volume path is replaced; it does not use or rely on the changed StorageClass annotation.","confidence":5}
+{"batch":"batch_080","n":2,"label":"not_affected","tier":null,"dependency_kind":null,"mixed_roles":false,"evidence_span":"","rationale":"The paragraph describes the Recycle reclaim policy and volume scrubbing, unrelated to the changed StorageClass annotation.","confidence":5}

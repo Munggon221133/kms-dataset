@@ -1,5 +1,5 @@
-"""Judge B for the same-page round: the pilot's Codex runner (ai_pilot_v2/tools/run_codex_judge_b.py), same model, effort,
-instruction and isolation, pointed at this folder. Run from the kms-dataset root, same flags:
+"""Judge B for the same-page round: the pilot's Codex runner (ai_pilot_v2/tools/run_codex_judge_b.py), same effort,
+instruction and isolation but model gpt-6-luna, pointed at this folder. Run from the kms-dataset root, same flags:
     --preflight   --batch 001   --resume   --status   --validate
 Set CODEX_EXE to the codex binary when it is not at the runner's default path."""
 import json, os, sys
@@ -10,6 +10,8 @@ import samepage  # noqa: E402
 
 samepage.use()  # before the runner is imported: it builds its paths from v2 at import time
 import run_codex_judge_b as r  # noqa: E402
+
+r.MODEL = "gpt-6-luna"  # this round only; the pilot and ai_main_v1 used the runner's gpt-6.3-astra
 
 
 def preflight():
