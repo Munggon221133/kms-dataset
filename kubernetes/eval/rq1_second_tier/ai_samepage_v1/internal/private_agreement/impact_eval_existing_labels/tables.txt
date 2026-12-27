@@ -1,0 +1,130 @@
+===== dev
+query=diff; sections are counted once per event; a NOEDGE row is the mean of its samples
+
+| method | events with same-page T2 | t1 found@10 | t1 found@20 | t1 found@50 | t2_same found@10 | t2_same found@20 | t2_same found@50 | t2_other found@10 | t2_other found@20 | t2_other found@50 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| rrf | 4 | 29.0 / 39 | 34.0 / 39 | 38.0 / 39 | 2.0 / 8 | 3.0 / 8 | 5.0 / 8 | 15.0 / 36 | 19.0 / 36 | 22.0 / 36 |
+| grrf:REFERENCES+RELATED/n5/h2/d0.9 | 4 | 29.0 / 39 | 32.0 / 39 | 37.0 / 39 | 3.0 / 8 | 3.0 / 8 | 4.0 / 8 | 15.0 / 36 | 17.0 / 36 | 21.0 / 36 |
+| graphrank:REFERENCES+RELATED/n5/h2/d0.9 | 4 | 22.0 / 39 | 26.0 / 39 | 30.0 / 39 | 3.0 / 8 | 3.0 / 8 | 3.0 / 8 | 8.0 / 36 | 11.0 / 36 | 15.0 / 36 |
+| grrf:REFERENCES+RELATED,TERM/n5/h2/d0.9 | 4 | 32.0 / 39 | 36.0 / 39 | 38.0 / 39 | 2.0 / 8 | 2.0 / 8 | 4.0 / 8 | 14.0 / 36 | 17.0 / 36 | 24.0 / 36 |
+| grrf:REFERENCES+RELATED+DEPENDS/n5/h2/d0.9 | 4 | 29.0 / 39 | 32.0 / 39 | 37.0 / 39 | 2.0 / 8 | 3.0 / 8 | 4.0 / 8 | 15.0 / 36 | 17.0 / 36 | 21.0 / 36 |
+| graphrank:REFERENCES+RELATED+DEPENDS/n5/h2/d0.9 | 4 | 21.0 / 39 | 26.0 / 39 | 29.0 / 39 | 3.0 / 8 | 3.0 / 8 | 3.0 / 8 | 8.0 / 36 | 11.0 / 36 | 15.0 / 36 |
+| grrf:REFERENCES+RELATED+NOEDGE/n5/h2/d0.9 | 4 | 29.0 / 39 | 32.0 / 39 | 37.0 / 39 | 3.0 / 8 | 3.0 / 8 | 4.0 / 8 | 15.0 / 36 | 17.0 / 36 | 20.6 / 36 |
+| graphrank:REFERENCES+RELATED+NOEDGE/n5/h2/d0.9 | 4 | 22.0 / 39 | 25.6 / 39 | 29.2 / 39 | 3.0 / 8 | 3.0 / 8 | 3.0 / 8 | 8.0 / 36 | 10.2 / 36 | 15.0 / 36 |
+
+| method | T1 found, T2 found | T1 found, T2 missed | T1 missed, T2 found | T1 missed, T2 missed |
+|---|---|---|---|---|
+| rrf | 2.0 | 1.0 | 0.0 | 5.0 |
+| grrf:REFERENCES+RELATED/n5/h2/d0.9 | 3.0 | 1.0 | 0.0 | 4.0 |
+| graphrank:REFERENCES+RELATED/n5/h2/d0.9 | 1.0 | 1.0 | 2.0 | 4.0 |
+| grrf:REFERENCES+RELATED,TERM/n5/h2/d0.9 | 2.0 | 4.0 | 0.0 | 2.0 |
+| grrf:REFERENCES+RELATED+DEPENDS/n5/h2/d0.9 | 2.0 | 2.0 | 0.0 | 4.0 |
+| graphrank:REFERENCES+RELATED+DEPENDS/n5/h2/d0.9 | 1.0 | 1.0 | 2.0 | 4.0 |
+| grrf:REFERENCES+RELATED+NOEDGE/n5/h2/d0.9 | 3.0 | 1.0 | 0.0 | 4.0 |
+| graphrank:REFERENCES+RELATED+NOEDGE/n5/h2/d0.9 | 1.0 | 1.0 | 2.0 | 4.0 |
+
+share of same-page T2 found@10, mean per fact (2 facts), method vs rrf
+grrf:REFERENCES+RELATED/n5/h2/d0.9                         0.611 vs 0.556  d +0.056 [+0.000,+0.111] p 1.000  +1/-0  MDE 0.156
+graphrank:REFERENCES+RELATED/n5/h2/d0.9                    0.611 vs 0.556  d +0.056 [+0.000,+0.111] p 1.000  +1/-0  MDE 0.156
+grrf:REFERENCES+RELATED,TERM/n5/h2/d0.9                    0.556 vs 0.556  d +0.000 [+0.000,+0.000] p 1.000  +0/-0  MDE 0.000
+grrf:REFERENCES+RELATED+DEPENDS/n5/h2/d0.9                 0.556 vs 0.556  d +0.000 [+0.000,+0.000] p 1.000  +0/-0  MDE 0.000
+graphrank:REFERENCES+RELATED+DEPENDS/n5/h2/d0.9            0.611 vs 0.556  d +0.056 [+0.000,+0.111] p 1.000  +1/-0  MDE 0.156
+grrf:REFERENCES+RELATED+NOEDGE/n5/h2/d0.9                  0.611 vs 0.556  d +0.056 [+0.000,+0.111] p 1.000  +1/-0  MDE 0.156
+graphrank:REFERENCES+RELATED+NOEDGE/n5/h2/d0.9             0.611 vs 0.556  d +0.056 [+0.000,+0.111] p 1.000  +1/-0  MDE 0.156
+query=full; sections are counted once per event; a NOEDGE row is the mean of its samples
+
+| method | events with same-page T2 | t1 found@10 | t1 found@20 | t1 found@50 | t2_same found@10 | t2_same found@20 | t2_same found@50 | t2_other found@10 | t2_other found@20 | t2_other found@50 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| rrf | 4 | 25.0 / 39 | 28.0 / 39 | 32.0 / 39 | 2.0 / 8 | 3.0 / 8 | 5.0 / 8 | 12.0 / 36 | 16.0 / 36 | 21.0 / 36 |
+| grrf:REFERENCES+RELATED/n5/h2/d0.9 | 4 | 26.0 / 39 | 27.0 / 39 | 30.0 / 39 | 3.0 / 8 | 3.0 / 8 | 4.0 / 8 | 11.0 / 36 | 12.0 / 36 | 17.0 / 36 |
+| graphrank:REFERENCES+RELATED/n5/h2/d0.9 | 4 | 20.0 / 39 | 23.0 / 39 | 25.0 / 39 | 3.0 / 8 | 3.0 / 8 | 3.0 / 8 | 7.0 / 36 | 10.0 / 36 | 12.0 / 36 |
+| grrf:REFERENCES+RELATED,TERM/n5/h2/d0.9 | 4 | 29.0 / 39 | 30.0 / 39 | 33.0 / 39 | 2.0 / 8 | 2.0 / 8 | 4.0 / 8 | 9.0 / 36 | 13.0 / 36 | 20.0 / 36 |
+| grrf:REFERENCES+RELATED+DEPENDS/n5/h2/d0.9 | 4 | 26.0 / 39 | 27.0 / 39 | 31.0 / 39 | 2.0 / 8 | 3.0 / 8 | 4.0 / 8 | 10.0 / 36 | 12.0 / 36 | 17.0 / 36 |
+| graphrank:REFERENCES+RELATED+DEPENDS/n5/h2/d0.9 | 4 | 19.0 / 39 | 23.0 / 39 | 24.0 / 39 | 3.0 / 8 | 3.0 / 8 | 3.0 / 8 | 7.0 / 36 | 10.0 / 36 | 12.0 / 36 |
+| grrf:REFERENCES+RELATED+NOEDGE/n5/h2/d0.9 | 4 | 25.6 / 39 | 27.0 / 39 | 30.4 / 39 | 3.0 / 8 | 3.0 / 8 | 4.0 / 8 | 10.4 / 36 | 12.0 / 36 | 16.6 / 36 |
+| graphrank:REFERENCES+RELATED+NOEDGE/n5/h2/d0.9 | 4 | 20.0 / 39 | 23.0 / 39 | 24.6 / 39 | 3.0 / 8 | 3.0 / 8 | 3.0 / 8 | 7.0 / 36 | 9.2 / 36 | 12.0 / 36 |
+
+| method | T1 found, T2 found | T1 found, T2 missed | T1 missed, T2 found | T1 missed, T2 missed |
+|---|---|---|---|---|
+| rrf | 2.0 | 1.0 | 0.0 | 5.0 |
+| grrf:REFERENCES+RELATED/n5/h2/d0.9 | 3.0 | 1.0 | 0.0 | 4.0 |
+| graphrank:REFERENCES+RELATED/n5/h2/d0.9 | 1.0 | 1.0 | 2.0 | 4.0 |
+| grrf:REFERENCES+RELATED,TERM/n5/h2/d0.9 | 2.0 | 4.0 | 0.0 | 2.0 |
+| grrf:REFERENCES+RELATED+DEPENDS/n5/h2/d0.9 | 2.0 | 2.0 | 0.0 | 4.0 |
+| graphrank:REFERENCES+RELATED+DEPENDS/n5/h2/d0.9 | 1.0 | 1.0 | 2.0 | 4.0 |
+| grrf:REFERENCES+RELATED+NOEDGE/n5/h2/d0.9 | 3.0 | 1.0 | 0.0 | 4.0 |
+| graphrank:REFERENCES+RELATED+NOEDGE/n5/h2/d0.9 | 1.0 | 1.0 | 2.0 | 4.0 |
+
+share of same-page T2 found@10, mean per fact (2 facts), method vs rrf
+grrf:REFERENCES+RELATED/n5/h2/d0.9                         0.611 vs 0.556  d +0.056 [+0.000,+0.111] p 1.000  +1/-0  MDE 0.156
+graphrank:REFERENCES+RELATED/n5/h2/d0.9                    0.611 vs 0.556  d +0.056 [+0.000,+0.111] p 1.000  +1/-0  MDE 0.156
+grrf:REFERENCES+RELATED,TERM/n5/h2/d0.9                    0.556 vs 0.556  d +0.000 [+0.000,+0.000] p 1.000  +0/-0  MDE 0.000
+grrf:REFERENCES+RELATED+DEPENDS/n5/h2/d0.9                 0.556 vs 0.556  d +0.000 [+0.000,+0.000] p 1.000  +0/-0  MDE 0.000
+graphrank:REFERENCES+RELATED+DEPENDS/n5/h2/d0.9            0.611 vs 0.556  d +0.056 [+0.000,+0.111] p 1.000  +1/-0  MDE 0.156
+grrf:REFERENCES+RELATED+NOEDGE/n5/h2/d0.9                  0.611 vs 0.556  d +0.056 [+0.000,+0.111] p 1.000  +1/-0  MDE 0.156
+graphrank:REFERENCES+RELATED+NOEDGE/n5/h2/d0.9             0.611 vs 0.556  d +0.056 [+0.000,+0.111] p 1.000  +1/-0  MDE 0.156
+===== test
+query=diff; sections are counted once per event; a NOEDGE row is the mean of its samples
+
+| method | events with same-page T2 | t1 found@10 | t1 found@20 | t1 found@50 | t2_same found@10 | t2_same found@20 | t2_same found@50 | t2_other found@10 | t2_other found@20 | t2_other found@50 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| rrf | 17 | 159.0 / 234 | 186.0 / 234 | 217.0 / 234 | 18.0 / 35 | 28.0 / 35 | 33.0 / 35 | 51.0 / 157 | 76.0 / 157 | 118.0 / 157 |
+| grrf:REFERENCES+RELATED/n5/h2/d0.9 | 17 | 154.0 / 234 | 187.0 / 234 | 210.0 / 234 | 21.0 / 35 | 25.0 / 35 | 34.0 / 35 | 43.0 / 157 | 67.0 / 157 | 101.0 / 157 |
+| graphrank:REFERENCES+RELATED/n5/h2/d0.9 | 17 | 120.0 / 234 | 156.0 / 234 | 178.0 / 234 | 16.0 / 35 | 19.0 / 35 | 23.0 / 35 | 37.0 / 157 | 46.0 / 157 | 60.0 / 157 |
+| grrf:REFERENCES+RELATED,TERM/n5/h2/d0.9 | 17 | 166.0 / 234 | 198.0 / 234 | 212.0 / 234 | 19.0 / 35 | 25.0 / 35 | 33.0 / 35 | 47.0 / 157 | 75.0 / 157 | 104.0 / 157 |
+| grrf:REFERENCES+RELATED+DEPENDS/n5/h2/d0.9 | 17 | 156.0 / 234 | 187.0 / 234 | 210.0 / 234 | 20.0 / 35 | 25.0 / 35 | 34.0 / 35 | 43.0 / 157 | 66.0 / 157 | 101.0 / 157 |
+| graphrank:REFERENCES+RELATED+DEPENDS/n5/h2/d0.9 | 17 | 118.0 / 234 | 158.0 / 234 | 175.0 / 234 | 16.0 / 35 | 18.0 / 35 | 23.0 / 35 | 37.0 / 157 | 45.0 / 157 | 60.0 / 157 |
+| grrf:REFERENCES+RELATED+NOEDGE/n5/h2/d0.9 | 17 | 153.6 / 234 | 186.8 / 234 | 211.2 / 234 | 21.4 / 35 | 25.0 / 35 | 34.0 / 35 | 43.2 / 157 | 67.2 / 157 | 100.4 / 157 |
+| graphrank:REFERENCES+RELATED+NOEDGE/n5/h2/d0.9 | 17 | 119.4 / 234 | 155.6 / 234 | 174.8 / 234 | 16.2 / 35 | 19.0 / 35 | 24.0 / 35 | 37.0 / 157 | 45.4 / 157 | 58.4 / 157 |
+
+| method | T1 found, T2 found | T1 found, T2 missed | T1 missed, T2 found | T1 missed, T2 missed |
+|---|---|---|---|---|
+| rrf | 16.0 | 13.0 | 2.0 | 4.0 |
+| grrf:REFERENCES+RELATED/n5/h2/d0.9 | 20.0 | 9.0 | 1.0 | 5.0 |
+| graphrank:REFERENCES+RELATED/n5/h2/d0.9 | 8.0 | 9.0 | 8.0 | 10.0 |
+| grrf:REFERENCES+RELATED,TERM/n5/h2/d0.9 | 18.0 | 11.0 | 1.0 | 5.0 |
+| grrf:REFERENCES+RELATED+DEPENDS/n5/h2/d0.9 | 19.0 | 10.0 | 1.0 | 5.0 |
+| graphrank:REFERENCES+RELATED+DEPENDS/n5/h2/d0.9 | 8.0 | 9.0 | 8.0 | 10.0 |
+| grrf:REFERENCES+RELATED+NOEDGE/n5/h2/d0.9 | 20.4 | 8.6 | 1.0 | 5.0 |
+| graphrank:REFERENCES+RELATED+NOEDGE/n5/h2/d0.9 | 7.8 | 9.2 | 8.4 | 9.6 |
+
+share of same-page T2 found@10, mean per fact (12 facts), method vs rrf
+grrf:REFERENCES+RELATED/n5/h2/d0.9                         0.642 vs 0.551  d +0.090 [-0.056,+0.285] p 0.503  +3/-1  MDE 0.256
+graphrank:REFERENCES+RELATED/n5/h2/d0.9                    0.444 vs 0.551  d -0.108 [-0.292,+0.017] p 0.375  +1/-3  MDE 0.246
+grrf:REFERENCES+RELATED,TERM/n5/h2/d0.9                    0.548 vs 0.551  d -0.003 [-0.073,+0.052] p 1.000  +2/-1  MDE 0.096
+grrf:REFERENCES+RELATED+DEPENDS/n5/h2/d0.9                 0.631 vs 0.551  d +0.080 [-0.066,+0.274] p 0.568  +3/-2  MDE 0.260
+graphrank:REFERENCES+RELATED+DEPENDS/n5/h2/d0.9            0.444 vs 0.551  d -0.108 [-0.292,+0.017] p 0.375  +1/-3  MDE 0.246
+grrf:REFERENCES+RELATED+NOEDGE/n5/h2/d0.9                  0.658 vs 0.551  d +0.107 [-0.039,+0.301] p 0.314  +4/-1  MDE 0.256
+graphrank:REFERENCES+RELATED+NOEDGE/n5/h2/d0.9             0.458 vs 0.551  d -0.093 [-0.285,+0.044] p 0.497  +2/-3  MDE 0.255
+query=full; sections are counted once per event; a NOEDGE row is the mean of its samples
+
+| method | events with same-page T2 | t1 found@10 | t1 found@20 | t1 found@50 | t2_same found@10 | t2_same found@20 | t2_same found@50 | t2_other found@10 | t2_other found@20 | t2_other found@50 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| rrf | 17 | 130.0 / 234 | 163.0 / 234 | 197.0 / 234 | 16.0 / 35 | 22.0 / 35 | 29.0 / 35 | 32.0 / 157 | 49.0 / 157 | 84.0 / 157 |
+| grrf:REFERENCES+RELATED/n5/h2/d0.9 | 17 | 129.0 / 234 | 161.0 / 234 | 192.0 / 234 | 16.0 / 35 | 21.0 / 35 | 30.0 / 35 | 30.0 / 157 | 45.0 / 157 | 71.0 / 157 |
+| graphrank:REFERENCES+RELATED/n5/h2/d0.9 | 17 | 99.0 / 234 | 142.0 / 234 | 174.0 / 234 | 13.0 / 35 | 17.0 / 35 | 22.0 / 35 | 28.0 / 157 | 36.0 / 157 | 49.0 / 157 |
+| grrf:REFERENCES+RELATED,TERM/n5/h2/d0.9 | 17 | 137.0 / 234 | 174.0 / 234 | 201.0 / 234 | 15.0 / 35 | 21.0 / 35 | 30.0 / 35 | 30.0 / 157 | 49.0 / 157 | 80.0 / 157 |
+| grrf:REFERENCES+RELATED+DEPENDS/n5/h2/d0.9 | 17 | 131.0 / 234 | 161.0 / 234 | 192.0 / 234 | 15.0 / 35 | 21.0 / 35 | 30.0 / 35 | 30.0 / 157 | 44.0 / 157 | 72.0 / 157 |
+| graphrank:REFERENCES+RELATED+DEPENDS/n5/h2/d0.9 | 17 | 97.0 / 234 | 144.0 / 234 | 172.0 / 234 | 13.0 / 35 | 16.0 / 35 | 22.0 / 35 | 28.0 / 157 | 35.0 / 157 | 49.0 / 157 |
+| grrf:REFERENCES+RELATED+NOEDGE/n5/h2/d0.9 | 17 | 128.6 / 234 | 160.8 / 234 | 193.4 / 234 | 16.4 / 35 | 21.0 / 35 | 30.0 / 35 | 30.0 / 157 | 45.0 / 157 | 71.0 / 157 |
+| graphrank:REFERENCES+RELATED+NOEDGE/n5/h2/d0.9 | 17 | 98.4 / 234 | 141.6 / 234 | 171.6 / 234 | 13.2 / 35 | 17.0 / 35 | 23.0 / 35 | 28.0 / 157 | 35.4 / 157 | 48.0 / 157 |
+
+| method | T1 found, T2 found | T1 found, T2 missed | T1 missed, T2 found | T1 missed, T2 missed |
+|---|---|---|---|---|
+| rrf | 12.0 | 12.0 | 4.0 | 7.0 |
+| grrf:REFERENCES+RELATED/n5/h2/d0.9 | 13.0 | 11.0 | 3.0 | 8.0 |
+| graphrank:REFERENCES+RELATED/n5/h2/d0.9 | 5.0 | 10.0 | 8.0 | 12.0 |
+| grrf:REFERENCES+RELATED,TERM/n5/h2/d0.9 | 12.0 | 13.0 | 3.0 | 7.0 |
+| grrf:REFERENCES+RELATED+DEPENDS/n5/h2/d0.9 | 12.0 | 12.0 | 3.0 | 8.0 |
+| graphrank:REFERENCES+RELATED+DEPENDS/n5/h2/d0.9 | 5.0 | 10.0 | 8.0 | 12.0 |
+| grrf:REFERENCES+RELATED+NOEDGE/n5/h2/d0.9 | 13.4 | 10.6 | 3.0 | 8.0 |
+| graphrank:REFERENCES+RELATED+NOEDGE/n5/h2/d0.9 | 4.8 | 10.2 | 8.4 | 11.6 |
+
+share of same-page T2 found@10, mean per fact (12 facts), method vs rrf
+grrf:REFERENCES+RELATED/n5/h2/d0.9                         0.586 vs 0.531  d +0.056 [-0.083,+0.250] p 1.000  +1/-1  MDE 0.253
+graphrank:REFERENCES+RELATED/n5/h2/d0.9                    0.409 vs 0.531  d -0.122 [-0.299,+0.000] p 0.252  +0/-3  MDE 0.237
+grrf:REFERENCES+RELATED,TERM/n5/h2/d0.9                    0.503 vs 0.531  d -0.028 [-0.083,+0.000] p 1.000  +0/-1  MDE 0.078
+grrf:REFERENCES+RELATED+DEPENDS/n5/h2/d0.9                 0.576 vs 0.531  d +0.045 [-0.087,+0.250] p 1.000  +1/-2  MDE 0.256
+graphrank:REFERENCES+RELATED+DEPENDS/n5/h2/d0.9            0.409 vs 0.531  d -0.122 [-0.299,+0.000] p 0.252  +0/-3  MDE 0.237
+grrf:REFERENCES+RELATED+NOEDGE/n5/h2/d0.9                  0.603 vs 0.531  d +0.072 [-0.056,+0.267] p 0.752  +2/-1  MDE 0.254
+graphrank:REFERENCES+RELATED+NOEDGE/n5/h2/d0.9             0.424 vs 0.531  d -0.107 [-0.290,+0.021] p 0.374  +1/-3  MDE 0.248
